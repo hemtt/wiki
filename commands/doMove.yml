@@ -10,8 +10,14 @@ syntax:
     type: Nothing
   left: !Item
     name: unit(s)
-    desc: or [[Array]] of [[Object]]s
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
   right: !Item
     name: position
     type: Position
