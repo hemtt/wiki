@@ -6,8 +6,9 @@ groups:
 syntax:
 - call: !Unary corpse
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s in format [primaryWeaponHolder, secondaryWeaponHolder]
+    type: !ArrayUnsized
+      value: Object
+    desc: in format [primaryWeaponHolder, secondaryWeaponHolder]
   right: !Item
     name: corpse
     desc: dead unit
