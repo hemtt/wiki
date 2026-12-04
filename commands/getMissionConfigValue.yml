@@ -16,8 +16,21 @@ groups:
 syntax:
 - call: !Unary attribute
   ret:
-    type: Number
-    desc: ', [[String]], [[Boolean]] or [[Array]], depending on the attribute value type. [[nil|Nil]] when the attribute is undefined.'
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    desc: depending on the attribute value type. [[nil|Nil]] when the attribute is undefined.
   right: !Item
     name: attribute
     desc: attribute name
@@ -26,8 +39,21 @@ syntax:
   - attribute
   - defaultValue
   ret:
-    type: Number
-    desc: ', [[String]], [[Boolean]] or [[Array]], depending on the attribute value type. Default value when the attribute is undefined.'
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    desc: depending on the attribute value type. Default value when the attribute is undefined.
   right: !Array
   - !Item
     name: attribute
