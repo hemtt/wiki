@@ -5,14 +5,27 @@ groups:
 syntax:
 - call: !Unary jsonValue
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      * [[HashMap]]
-      * [[Array]]
-      * [[Number]]
-      * [[String]]
-      * [[Boolean]]
-      * [[nil]]
+    type: !OneOf
+    - type: HashMapUnknown
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: Can be one of
   right: !Item
     name: jsonValue
     desc: JSON data
