@@ -6,7 +6,8 @@ groups:
 syntax:
 - call: !Unary customChannelID
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: with [colour, label, callSign, units, sentenceType, inUse, {{GVI|arma3|2.22|size= 0.75}} callSignVoN] (see [[radioChannelCreate]])
   right: !Item
     name: customChannelID
@@ -14,8 +15,54 @@ syntax:
     type: Number
 - call: !Unary option
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Array]]s in format [ [colour, label, callSign, units, sentenceType, inUse, callSignVoN],....] (see [[radioChannelCreate]])
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: ''
+        type: !ArraySized
+        - name: colour
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: label
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: callSign
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: units
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: sentenceType
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: inUse
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: callSignVoN
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
+      - name: '....'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+    desc: (see [[radioChannelCreate]])
   right: !Item
     name: option
     desc: '[[true]] to return only channels in use, [[false]] to return all available channels'
