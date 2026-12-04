@@ -15,15 +15,14 @@ syntax:
   left: !Item
     name: unit
     desc: if an array is given, only its first element is used
-    type: !ArrayUnsized
-      value: !OneOf
-      - type: Object
-        desc: null
-        since: null
-      - type: !ArrayUnsized
-          value: Object
-        desc: null
-        since: null
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: position
