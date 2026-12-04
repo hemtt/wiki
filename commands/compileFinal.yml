@@ -7,12 +7,26 @@ groups:
 syntax:
 - call: !Unary expression
   ret:
-    type: Code
-    desc: or [[HashMap]]
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: HashMapUnknown
+      desc: null
+      since: null
   right: !Item
     name: expression
-    desc: ', {{GVI|arma3|2.14|size= 0.75}} [[Code]] or [[HashMap]]'
-    type: String
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since:
+        arma3: '2.14'
+    - type: HashMapUnknown
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
