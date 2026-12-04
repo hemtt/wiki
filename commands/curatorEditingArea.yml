@@ -5,8 +5,10 @@ groups:
 syntax:
 - call: !Unary curator
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: 'of [[Array|array]]s in format: [ID, [[Position#PositionAGL|PositionAGL]], radius]'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    desc: 'in format: [ID, [[Position#PositionAGL|PositionAGL]], radius]'
   right: !Item
     name: curator
     desc: curator module.
