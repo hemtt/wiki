@@ -1,0 +1,18 @@
+id: UAVCrewCreated
+desc: Fires when UAV or UGV is assembled from Backpack after the AI crew is created
+params:
+- name: uav
+  desc: the assembled weapon
+  type: Object
+- name: driver
+  desc: AI driver
+  type: Object
+- name: gunner
+  desc: AI gunner
+  type: Object
+since:
+  arma3: '2.14'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"UAVCrewCreated\", {\n\tparams [\"_uav\", \"_driver\", \"_gunner\"];\n}];"
