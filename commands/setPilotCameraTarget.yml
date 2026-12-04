@@ -13,8 +13,13 @@ syntax:
     type: Object
   right: !Item
     name: target
-    desc: or [[Position#PositionASL|PositionASL]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position3dASL
+      desc: null
+      since: null
 argument_loc: Local
 effect_loc: Unspecified
 since:
