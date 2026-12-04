@@ -17,16 +17,29 @@ syntax:
     type: Boolean
   left: !Item
     name: position
-    desc: or [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]] (must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D)
-    type: Object
+    desc: (must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
   right: !Item
     name: area
-    desc: |-
-      , [[String]], [[Location]]
-      * [[Object]] - trigger
-      * [[String]] - marker name
-      * [[Location]] - location
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: trigger
+      since: null
+    - type: String
+      desc: marker name
+      since: null
+    - type: Location
+      desc: location
+      since: null
 - call: !Binary
   - position
   - - center
@@ -40,13 +53,26 @@ syntax:
     type: Boolean
   left: !Item
     name: position
-    desc: and/or [[Position]] to check. [[Position]] must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D (see note in description)
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    desc: position to check. [[Position]] must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D (see note in description)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: center
     desc: center of the area in format [[Position#Introduction|Position2D]], [[Position#Introduction|Position3D]] (must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D), [[Object]] or [[Group]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
   - !Item
     name: a
     desc: x axis (x / 2)
@@ -60,17 +86,19 @@ syntax:
     desc: rotation angle
     type: Number
     optional: true
+    default: '0'
   - !Item
     name: isRectangle
     desc: '[[true]] if rectangle, [[false]] if ellipse'
     type: Boolean
     optional: true
+    default: 'false'
   - !Item
     name: c
-    desc: ) z axis (z / 2)
+    desc: z axis (z / 2)
     type: Number
     optional: true
-    default: -1 (unlimited
+    default: -1 (unlimited)
     since:
       arma3: '1.60'
   - !Item
