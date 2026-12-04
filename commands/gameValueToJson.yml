@@ -9,8 +9,38 @@ syntax:
     desc: a JSON string or an empty string if ''data'' is not an array
   right: !Item
     name: data
-    desc: of [[Array]]s format [[key, value], [key, value], ...]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: ''
+        type: !ArraySized
+        - name: key
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: value
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
+      - name: ''
+        type: !ArraySized
+        - name: key
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: value
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
