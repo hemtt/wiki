@@ -6,8 +6,8 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[String]]s
+    type: !ArrayUnsized
+      value: String
   right: !Item
     name: vehicle
     desc: unit or vehicle
@@ -16,8 +16,8 @@ syntax:
   - vehicle
   - includeEmpty
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[String]]s
+    type: !ArrayUnsized
+      value: String
   right: !Array
   - !Item
     name: vehicle
