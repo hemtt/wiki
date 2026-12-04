@@ -7,9 +7,14 @@ groups:
 syntax:
 - call: !Unary extension
   ret:
-    type: Boolean
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
     desc: |-
-      or [[Nothing]]
       * [[false]] if extension unloading attempt failed, [[true]] otherwise
       * [[Nothing]] if not dev branch
   right: !Item
