@@ -20,9 +20,24 @@ groups:
 syntax:
 - call: !Unary userAction
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: mainKeyArray
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: comboKeyArray
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: isDoubleTap
+        type: Anything
+        default: null
+        desc: null
+        since: null
     desc: |-
-      of [[Array]]s in format [mainKeyArray, comboKeyArray, isDoubleTap]:
       * mainKeyArray: [[Array]] with [dikCode, device, deviceId]
       ** dikCode: [[Number]]
       ** device: [[String]]
