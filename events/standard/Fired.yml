@@ -1,0 +1,42 @@
+id: Fired
+desc: |-
+  Triggered when the unit fires a weapon.
+  This EH will not trigger if a unit fires out of a vehicle. For those cases an EH has to be attached to that particular vehicle.
+  When "Manual Fire" is used, the ''gunner'' is [[objNull]] if gunner is not present or the ''gunner'' is not the one who fires.
+  To check if "Manual Fire" is on, use [[isManualFire]]. The actual shot instigator could be retrieved with [[getShotParents]] command.
+  {{Feature|warning|
+  '''Special multiplayer behaviour:''' When added to a remote unit or vehicle, this EH will only fire if said entity is within range of the camera.
+  That range is determined by the fired ammo's highest visibleFire and audibleFire config value.
+  In case of units, muzzle attachment coefficients are applied too.
+  }}
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: weapon
+  desc: fired weapon
+  type: String
+- name: muzzle
+  desc: muzzle that was used
+  type: String
+- name: mode
+  desc: current mode of the fired weapon
+  type: String
+- name: ammo
+  desc: ammo used
+  type: String
+- name: magazine
+  desc: magazine name which was used
+  type: String
+- name: projectile
+  desc: object of the projectile that was shot out
+  type: Object
+- name: gunner
+  desc: gunner whose weapons are firing.
+  type: Object
+  since:
+    arma3: '1.66'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Fired\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_mode\", \"_ammo\", \"_magazine\", \"_projectile\", \"_gunner\"];\n}];"
