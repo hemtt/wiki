@@ -7,11 +7,13 @@ groups:
 syntax:
 - call: !Unary position
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: position
     desc: position where to force generator is created.
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
