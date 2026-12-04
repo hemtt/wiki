@@ -1,0 +1,17 @@
+id: PylonChanged
+desc: 'Triggers when an aircraft''s pylon changes magazine type:'
+params:
+- name: vehicle
+  type: Object
+- name: pylonIndex
+  type: Number
+- name: oldMagazine
+  type: String
+- name: newMagazine
+  type: String
+since:
+  arma3: '2.20'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "vehicle player addEventHandler [\"PylonChanged\", {\n\tparams [\"_vehicle\", \"_pylonIndex\", \"_oldMagazine\", \"_newMagazine\"];\n}];"
