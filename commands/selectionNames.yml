@@ -30,17 +30,20 @@ syntax:
     type: Object
   right: !Item
     name: LOD
-    desc: |-
-      or [[Number]]
-      * [[String]] - LOD name; can be one of:
-      ** "Memory"
-      ** "Geometry"
-      ** "FireGeometry"
-      ** "LandContact"
-      ** "HitPoints"
-      ** {{GVI|arma3|2.06|size= 0.75}} "ViewGeometry"
-      * [[Number]] - LOD resolution; command searches for a LOD with the similar [[LOD resolutions|resolution]]
-    type: String
+    type: !OneOf
+    - type: String
+      desc: |-
+        LOD name; can be one of:
+        * "Memory"
+        * "Geometry"
+        * "FireGeometry"
+        * "LandContact"
+        * "HitPoints"
+        * {{GVI|arma3|2.06|size= 0.75}} "ViewGeometry"
+      since: null
+    - type: Number
+      desc: LOD resolution; command searches for a LOD with the similar [[LOD resolutions|resolution]]
+      since: null
   since:
     arma3: '2.00'
 argument_loc: Unspecified
