@@ -5,7 +5,59 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Param `TIindex` not found in pool: [ParamItem { name: "camera", desc: Some("the camera itself (see [[camCreate]])"), typ: Object, optional: false, default: None, since: None }, ParamItem { name: "r2tInfos", desc: Some("of [[Array]]s with [r2tName, r2tEffectName, ppEffectType, TIindex]"), typ: Unknown("Unknown simple type: array"), optional: false, default: None, since: None }, ParamItem { name: "isPrimary", desc: Some("whether or not this camera is the current main one"), typ: Boolean, optional: false, default: None, since: None }, ParamItem { name: "effectName", desc: Some("see [[cameraEffect]] for possible values"), typ: String, optional: true, default: None, since: None }, ParamItem { name: "viewMode", desc: Some("0 = normal, 1 = NVG, 2 = TI, 3 = NVG + TI"), typ: Number, optional: true, default: None, since: None }, ParamItem { name: "TIIndex", desc: Some("see [[setCamUseTI]] for possible values"), typ: Number, optional: true, default: None, since: None }]'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: camera
+        type: Object
+        default: null
+        desc: the camera itself (see [[camCreate]])
+        since: null
+      - name: r2tInfos
+        type: !ArrayUnsized
+          value: !ArraySized
+          - name: r2tName
+            type: Anything
+            default: null
+            desc: null
+            since: null
+          - name: r2tEffectName
+            type: Anything
+            default: null
+            desc: null
+            since: null
+          - name: ppEffectType
+            type: Anything
+            default: null
+            desc: null
+            since: null
+          - name: TIIndex
+            type: Anything
+            default: null
+            desc: null
+            since: null
+        default: null
+        desc: null
+        since: null
+      - name: isPrimary
+        type: Boolean
+        default: null
+        desc: whether or not this camera is the current main one
+        since: null
+      - name: effectName
+        type: String
+        default: null
+        desc: see [[cameraEffect]] for possible values
+        since: null
+      - name: viewMode
+        type: Number
+        default: null
+        desc: 0 = normal, 1 = NVG, 2 = TI, 3 = NVG + TI
+        since: null
+      - name: TIIndex
+        type: Number
+        default: null
+        desc: see [[setCamUseTI]] for possible values
+        since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
