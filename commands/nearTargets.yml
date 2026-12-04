@@ -7,9 +7,39 @@ syntax:
   - unit
   - range
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: position
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: type
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: side
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: subjectiveCost
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: object
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: positionAccuracy
+        type: Anything
+        default: null
+        desc: null
+        since: null
     desc: |-
-      of [[Array]]s in format [position, type, side, subjectiveCost, object, positionAccuracy]:
       * position: [[Position#Introduction|Position3D]] - perceived position including judgment and memory errors
       * type: [[String]] - perceived, gives only what was recognized
       * side: [[Side]] - perceived side
