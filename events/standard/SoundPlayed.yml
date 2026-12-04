@@ -1,0 +1,33 @@
+id: SoundPlayed
+desc: |-
+  Triggered when player is making noises when injured or fatigued for example. The number param passed to the EH code points to the sound origin:
+  {{Columns|3|
+  # Breath
+  # Breath Injured
+  # Breath Scuba
+  # Injured
+  # Pulsation
+  # Hit Scream
+  # Burning
+  # Drowning
+  # Drown
+  # Gasping
+  # Stabilizing
+  # Healing
+  # Healing With Medikit
+  # Recovered
+  # Breath Held
+  }}
+params:
+- name: unit
+  desc: unit to which the event handler is assigned
+  type: Object
+- name: soundID
+  desc: sound origin
+  type: Number
+since:
+  arma3: '0.56'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SoundPlayed\", {\n\tparams [\"_unit\", \"_soundID\"];\n}];"
