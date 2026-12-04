@@ -9,9 +9,23 @@ syntax:
   right: !Array
   - !Item
     name: args
-    desc: 'Arguments - 0: Unit <OBJECT> - 1: Target <OBJECT> - 2: Timeout <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Arguments
+    type: !ArraySized
+    - name: unit
+      type: Object
+      default: null
+      desc: Unit
+      since: null
+    - name: target
+      type: Object
+      default: null
+      desc: Target
+      since: null
+    - name: timeout
+      type: Number
+      default: null
+      desc: Timeout
+      since: null
   - !Item
     name: idPFH
     desc: PFEH Id

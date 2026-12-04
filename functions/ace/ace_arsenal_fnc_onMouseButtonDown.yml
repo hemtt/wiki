@@ -13,8 +13,27 @@ syntax:
     type: Anything
   - !Item
     name: args
-    desc: 'Args - 0: Not used - 1: Mouse button <NUMBER> - 2: Mouse X position <NUMBER> - 3: Mouse Y position <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Args
+    type: !ArraySized
+    - name: notUsed
+      type: Anything
+      default: null
+      desc: Not used
+      since: null
+    - name: mouseButton
+      type: Number
+      default: null
+      desc: Mouse button
+      since: null
+    - name: mouseXPosition
+      type: Number
+      default: null
+      desc: Mouse X position
+      since: null
+    - name: mouseYPosition
+      type: Number
+      default: null
+      desc: Mouse Y position
+      since: null
 public: false
 source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_onMouseButtonDown.sqf

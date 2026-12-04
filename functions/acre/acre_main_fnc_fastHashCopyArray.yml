@@ -10,12 +10,19 @@ syntax:
   right: !Array
   - !Item
     name: acre2Hash
-    desc: ACRE 2 Hash to be copied <HASH>/
-    type: !ArrayUnsized
-      value: Anything
+    desc: ACRE 2 Hash to be copied
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
 examples:
 - |-
   [["foo1", "foo2"]] call acre_main_fnc_fastHashCopyArray
   [acreHash] call acre_sys_core_fnc_fastHashCopyArray
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/main/fnc_fastHashCopyArray.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/main/fnc_fastHashCopyArray.sqf

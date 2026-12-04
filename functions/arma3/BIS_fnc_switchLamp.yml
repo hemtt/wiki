@@ -28,5 +28,7 @@ examples:
   { [_x, false] call BIS_fnc_switchLamp; } forEach _lampsIn200m;
   </sqf>
 - "<sqf>\n// simulates a damaged street light\naLamp spawn {\n\tparams [\n\t\t[\"_lamp\", objNull, [objNull]]\n\t];\n\twhile { player distance _lamp < 200 } do\n\t{\n\t\t[_lamp, selectRandom [true, false]] call BIS_fnc_switchLamp;\n\t\tsleep 0.1 + random 0.5;\n\t};\n};\n</sqf>"
+see_also:
+- switchLight
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_switchLamp

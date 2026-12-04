@@ -10,17 +10,17 @@ syntax:
     name: args
     desc: Arguments
     type: !ArraySized
-    - name: element0
+    - name: unit
       type: Object
       default: null
       desc: Unit that does the repairing
       since: null
-    - name: element1
+    - name: vehicle
       type: Object
       default: null
       desc: Vehicle to repair
       since: null
-    - name: element2
+    - name: selectedHitpoint
       type: !OneOf
       - type: String
         desc: null
@@ -31,24 +31,24 @@ syntax:
       default: null
       desc: Selected hitpoint or hitpointIndex
       since: null
-    - name: element3
+    - name: repairActionClassname
       type: String
       default: null
       desc: Repair Action Classname
       since: null
-    - name: element4
+    - name: items
       type: !ArrayUnsized
         value: Anything
       default: null
       desc: Items
       since: null
-    - name: element5
+    - name: user
       type: !ArrayUnsized
         value: Anything
       default: null
       desc: User of Items
       since: null
-    - name: element6
+    - name: claimedRepairObjects
       type: !ArrayUnsized
         value: Anything
       default: null

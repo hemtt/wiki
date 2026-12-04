@@ -24,9 +24,18 @@ syntax:
     default: '0'
   - !Item
     name: item
-    desc: 'Item - 0: Explosive <OBJECT> (default: objNull) - 1: Fuse time <NUMBER> (default: 0)'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Item
+    type: !ArraySized
+    - name: explosive
+      type: Object
+      default: objNull
+      desc: Explosive
+      since: null
+    - name: fuseTime
+      type: Number
+      default: '0'
+      desc: Fuse time
+      since: null
     optional: true
     default: '[]'
   - !Item

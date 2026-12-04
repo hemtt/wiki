@@ -19,9 +19,25 @@ syntax:
     type: Config
   - !Item
     name: args
-    desc: 'Args for configExtreme - 0: Stat limits <ARRAY of BOOLs> - 1: Bar limits <ARRAY of NUMBERs> - 2: Evaluate as a logarithmic number <BOOL>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Args for configExtreme
+    type: !ArraySized
+    - name: statLimits
+      type: !ArrayUnsized
+        value: Boolean
+      default: null
+      desc: Stat limits
+      since: null
+    - name: barLimits
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Bar limits
+      since: null
+    - name: evaluate
+      type: Boolean
+      default: null
+      desc: Evaluate as a logarithmic number
+      since: null
 examples:
 - '["ACE_maxZeroing", _config, [[0, 2500], [0.01, 1], false]] call ace_arsenal_fnc_statBarStatement_default'
 public: true

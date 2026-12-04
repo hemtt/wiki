@@ -12,9 +12,18 @@ syntax:
   right: !Array
   - !Item
     name: args
-    desc: 'Arguments - 0: Medic <OBJECT> - 1: Patient <OBJECT>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Arguments
+    type: !ArraySized
+    - name: medic
+      type: Object
+      default: null
+      desc: Medic
+      since: null
+    - name: patient
+      type: Object
+      default: null
+      desc: Patient
+      since: null
   - !Item
     name: restingPlaceClass
     desc: Resting Place Classname

@@ -13,9 +13,33 @@ syntax:
     type: String
   - !Item
     name: args
-    desc: 'Args - 0: Menu display <DISPLAY> - 1: Key being pressed <NUMBER> - 2: Shift state <BOOL> - 3: Ctrl state <BOOL> - 4: Alt state <BOOL>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Args
+    type: !ArraySized
+    - name: menuDisplay
+      type: Display
+      default: null
+      desc: Menu display
+      since: null
+    - name: keyBeingPressed
+      type: Number
+      default: null
+      desc: Key being pressed
+      since: null
+    - name: shiftState
+      type: Boolean
+      default: null
+      desc: Shift state
+      since: null
+    - name: ctrlState
+      type: Boolean
+      default: null
+      desc: Ctrl state
+      since: null
+    - name: altState
+      type: Boolean
+      default: null
+      desc: Alt state
+      since: null
 examples:
 - '["", [displayNull, 5, false, false, false]] call ace_medical_gui_fnc_onKeyDown'
 public: false

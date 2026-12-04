@@ -59,6 +59,9 @@ since:
 examples:
 - <sqf>["Hold that key!", 2, { alive player }] spawn BIS_fnc_keyHold;</sqf>
 - "Function can be called in [[Scheduler#Scheduled_Environment|scheduled environment]] to return values and be used for further code execution.\n<sqf>\n0 spawn {\n\tprivate _success = [\"Hold that key!\", 2, { alive player }] call BIS_fnc_keyHold;\n\tif (_success) then { hint \"Function executed\" } else { hint \"Function interrupted\" };\n};\n</sqf>"
+see_also:
+- BIS_fnc_holdActionAdd
+- BIS_fnc_holdKey
 public: true
 scheduled: true
 source: https://community.bistudio.com/wiki/BIS_fnc_keyHold

@@ -20,8 +20,19 @@ syntax:
     type: Config
   - !Item
     name: args
-    desc: 'Stat limits - 0: Hit min/max <ARRAY of NUMBERs> - 1: Initial speed min/max <ARRAY of NUMBERs>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Stat limits
+    type: !ArraySized
+    - name: hitMinMax
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Hit min/max
+      since: null
+    - name: initialSpeedMin
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Initial speed min/max
+      since: null
 public: false
 source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_statBarStatement_impact.sqf

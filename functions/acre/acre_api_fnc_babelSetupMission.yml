@@ -5,22 +5,33 @@ desc: |-
 syntax:
 - call: !Unary
   - flag
-  - languageDisplayName
+  - furtherSides
   ret:
-    type: Boolean
-    desc: Setup successful
+    type: Nothing
   right: !Array
   - !Item
     name: flag
-    desc: Side
-    type: Side
-  - !Item
-    name: languageDisplayName
-    desc: Language display name
-    type: String
+    desc: Side and languages
+    type: !ArraySized
+    - name: side
+      type: Side
+      default: null
+      desc: Side
+      since: null
+    - name: languageDisplayName
+      type: String
+      default: null
+      desc: Language display name
+      since: null
+  - !Infinite
+    - !Item
+      name: furtherSides
+      desc: Further sides and languages
+      type: !ArrayUnsized
+        value: Anything
 examples:
 - |-
   [ [west, "English", "French"], [east, "Russian"], [civilian, "French"] ] call acre_api_fnc_babelSetupMission;
   [ [west, "English", "French"], [east, "Russian", "French" ] ] call acre_api_fnc_babelSetupMission;
 public: true
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_babelSetupMission.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/api/fnc_babelSetupMission.sqf

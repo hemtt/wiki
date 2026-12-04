@@ -1,11 +1,31 @@
 name: ace_map_gestures_fnc_getProximityPlayers
 desc: Returns all players in a given range and in the units vehicle.
 syntax:
-- call: Nular
+- call: !Unary
+  - position
+  - range
   ret:
     type: !ArrayUnsized
       value: Object
     desc: Players in proximity
+  right: !Array
+  - !Item
+    name: position
+    desc: Object or position AGL
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: range
+    desc: Range
+    type: Number
+    optional: true
+    default: ace_map_gestures_maxRange
 examples:
 - '[[[player, 6]]] call ace_map_gestures_fnc_getProximityPlayers'
 public: false

@@ -24,7 +24,13 @@ syntax:
   - !Item
     name: channelReference
     desc: Channel number
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
   - !Item
     name: fieldName
     desc: Field name
@@ -36,4 +42,4 @@ syntax:
 examples:
 - '["ACRE_PRC148", "default", 5, "label", "COY"] call acre_api_fnc_setPresetChannelField;'
 public: true
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setPresetChannelField.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/api/fnc_setPresetChannelField.sqf

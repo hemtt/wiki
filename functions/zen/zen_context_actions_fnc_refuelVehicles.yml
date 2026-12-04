@@ -1,9 +1,16 @@
 name: zen_context_actions_fnc_refuelVehicles
 desc: Refuels vehicles from the objects list.
 syntax:
-- call: Nular
+- call: !Unary
+  - objects
   ret:
     type: Nothing
+  right: !Array
+  - !Infinite
+    - !Item
+      name: objects
+      desc: Objects
+      type: Object
 examples:
 - '[_object] call zen_context_actions_fnc_refuelVehicles'
 public: false

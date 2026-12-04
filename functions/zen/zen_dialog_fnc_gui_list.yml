@@ -20,13 +20,39 @@ syntax:
     name: settings
     desc: Settings
     type: !ArraySized
-    - name: element0
+    - name: entries
       type: !ArrayUnsized
-        value: Anything
+        value: !ArraySized
+        - name: value
+          type: Anything
+          default: null
+          desc: Value
+          since: null
+        - name: text
+          type: String
+          default: null
+          desc: Text
+          since: null
+        - name: tooltip
+          type: String
+          default: null
+          desc: Tooltip
+          since: null
+        - name: picture
+          type: String
+          default: null
+          desc: Picture
+          since: null
+        - name: textColor
+          type: !ArrayUnsized
+            value: Anything
+          default: null
+          desc: Text Color
+          since: null
       default: null
-      desc: 'Entries N: [Value <ANY>, Text <STRING>, Tooltip <STRING>, Picture <STRING>, Text Color <ARRAY>] <ARRAY>'
+      desc: Entries
       since: null
-    - name: element1
+    - name: height
       type: Number
       default: null
       desc: Height

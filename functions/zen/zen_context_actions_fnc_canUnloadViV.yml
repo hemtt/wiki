@@ -1,10 +1,17 @@
 name: zen_context_actions_fnc_canUnloadViV
 desc: Checks if the given objects list contains Vehicle-in-Vehicle cargo or carriers that can be unloaded.
 syntax:
-- call: Nular
+- call: !Unary
+  - objects
   ret:
     type: Boolean
     desc: Can Unload Vehicles
+  right: !Array
+  - !Infinite
+    - !Item
+      name: objects
+      desc: Objects
+      type: Object
 examples:
 - '[_object] call zen_context_actions_fnc_canUnloadViV'
 public: false

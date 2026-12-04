@@ -7,8 +7,14 @@ syntax:
   - radioType
   - array
   ret:
-    type: String
-    desc: Radio ID
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: Radio ID (or nil if not found)
   right: !Array
   - !Item
     name: radioType
@@ -32,4 +38,4 @@ examples:
   _radioId = ["ACRE_PRC152"] call acre_api_fnc_getRadioByType
   _radioId = ["ACRE_PRC152", _unit] call acre_api_fnc_getRadioByType
 public: true
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getRadioByType.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/api/fnc_getRadioByType.sqf

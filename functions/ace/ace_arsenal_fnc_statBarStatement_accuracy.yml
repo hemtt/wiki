@@ -14,8 +14,19 @@ syntax:
     type: Config
   - !Item
     name: args
-    desc: 'Args - 0: Stat limits <ARRAY of NUMBERs> - 1: Bar limits <ARRAY of NUMBERs>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Args
+    type: !ArraySized
+    - name: statLimits
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Stat limits
+      since: null
+    - name: barLimits
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Bar limits
+      since: null
 public: false
 source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_statBarStatement_accuracy.sqf

@@ -62,5 +62,9 @@ since:
 examples:
 - <sqf>private _vDirUp = [[vectorDirVisual uav, vectorUpVisual uav], 0, 0, 90] call BIS_fnc_transformVectorDirAndUp;</sqf>
 - "Create UAV object and make it pitch with mouse up/down and roll with mouse left/right:\n<sqf>\nuav = \"B_UAV_05_F\" createVehicle [0,0,0];\nuav attachTo [player, [0,30,10]];\nfindDisplay 46 displayAddEventHandler [\"MouseMoving\", \n{\n\tuav setVectorDirAndUp\n\t(\n\t\t[\n\t\t\t[vectorDirVisual uav, vectorUpVisual uav],\n\t\t\tgetDirVisual uav,\n\t\t\t_this select 2,\n\t\t\t_this select 1\n\t\t]\n\t\tcall BIS_fnc_transformVectorDirAndUp\n\t);\n}];\n</sqf>"
+see_also:
+- vectorDir
+- vectorUp
+- setVectorDirAndUp
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_transformVectorDirAndUp

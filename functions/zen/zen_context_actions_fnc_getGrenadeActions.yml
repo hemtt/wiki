@@ -1,11 +1,18 @@
 name: zen_context_actions_fnc_getGrenadeActions
 desc: Returns children actions for grenades in unit inventories.
 syntax:
-- call: Nular
+- call: !Unary
+  - name
   ret:
     type: !ArrayUnsized
       value: Anything
     desc: Actions
+  right: !Array
+  - !Infinite
+    - !Item
+      name: name
+      desc: Objects
+      type: Object
 examples:
 - '[_object] call zen_context_actions_fnc_getGrenadeActions'
 public: false

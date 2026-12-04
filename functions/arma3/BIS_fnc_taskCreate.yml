@@ -134,5 +134,7 @@ examples:
   </sqf>
 - "in [[Description.ext]]\n<syntaxhighlight lang=\"cpp\">\nclass CfgTaskTypes\n{\n\tclass my_CfgTaskType\n\t{\n\t\tdisplayname = \"Tank\";\n\t\ticon = \"Tank_MCO.paa\";\n\t\ticon3D = \"Tank_MCO.paa\";\n\t};\n};\n</syntaxhighlight>\nSQF:\n<sqf>[east, [\"taskType_\"], [\"Setting taskType\", \"The simple way\", \"marker2\"], objNull, 1, 3, true, \"my_CfgTaskType\"] call BIS_fnc_taskCreate; // task with a custom icon</sqf>"
 - "in [[Stringtable.xml]]\n<syntaxhighlight lang=\"xml\">\n<Key ID=\"STR_CITY_TASK\">\n\t<English>Clear %1 of enemies</English>\n\t\n</Key>\n</syntaxhighlight>\n\nSQF:\n<sqf>\n[\n\t_side,\n\t_taskID,\n\t[\n\t\t// format array, string to be localised, parameters for format %1, %2 ...\n\t\t[ \"STR_CITY_TASK\", _cityName ],\n\t\t[ \"STR_CITY_TASK\", _cityName ],\n\t\t\"\"\n\t]\n] call BIS_fnc_taskCreate;</sqf>"
+see_also:
+- 'Arma 3: Task Framework'
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_taskCreate

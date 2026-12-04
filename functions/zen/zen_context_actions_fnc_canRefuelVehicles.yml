@@ -1,10 +1,17 @@
 name: zen_context_actions_fnc_canRefuelVehicles
 desc: Checks if the given objects list contains vehicles that can be refueled.
 syntax:
-- call: Nular
+- call: !Unary
+  - objects
   ret:
     type: Boolean
     desc: Can Refuel Vehicles
+  right: !Array
+  - !Infinite
+    - !Item
+      name: objects
+      desc: Objects
+      type: Object
 examples:
 - '[_object] call zen_context_actions_fnc_canRefuelVehicles'
 public: false

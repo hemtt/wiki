@@ -30,12 +30,16 @@ syntax:
     type: Code
   - !Item
     name: onTransition
-    desc: 'code that gets executed once transition happens (Default: {})'
+    desc: code that gets executed once transition happens
     type: Code
+    optional: true
+    default: '{}'
   - !Item
     name: name
-    desc: 'name for this specific transition (Default: "NONAME")'
+    desc: name for this specific transition
     type: String
+    optional: true
+    default: '"NONAME"'
 examples:
 - |-
   [_stateMachine, "initial", "end", {true}, {

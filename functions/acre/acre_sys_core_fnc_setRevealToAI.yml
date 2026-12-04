@@ -6,8 +6,14 @@ syntax:
 - call: !Unary
   - var
   ret:
-    type: Number
-    desc: Reveal factor for revealing players to AI
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    desc: Reveal factor for revealing players to AI (or false on headless)
   right: !Array
   - !Item
     name: var
@@ -16,4 +22,4 @@ syntax:
 examples:
 - _status = [0.5] call acre_sys_core_fnc_setRevealToAI
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_setRevealToAI.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/sys_core/fnc_setRevealToAI.sqf

@@ -14,10 +14,24 @@ syntax:
     type: Number
   - !Item
     name: modifier
-    desc: Modifier keys _shift   - Shift pressed? <BOOL> _control - Control pressed? <BOOL> _alt     - Alt pressed? <BOOL>
+    desc: Modifier keys
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: shift
+        type: Boolean
+        default: null
+        desc: Shift pressed?
+        since: null
+      - name: control
+        type: Boolean
+        default: null
+        desc: Control pressed?
+        since: null
+      - name: alt
+        type: Boolean
+        default: null
+        desc: Alt pressed?
+        since: null
       desc: null
       since: null
     - type: Boolean

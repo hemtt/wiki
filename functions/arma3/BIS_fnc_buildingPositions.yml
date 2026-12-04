@@ -1,13 +1,22 @@
 name: BIS_fnc_buildingPositions
 desc: Get all available positions within a building or structure.
 syntax:
-- call: !Unary param
+- call: !Unary
+  - building
+  - maxPositions
   ret:
     type: !ArrayUnsized
       value: Anything
-  right: !Item
-    name: param
+  right: !Array
+  - !Item
+    name: building
+    desc: building or structure
     type: Object
+  - !Item
+    name: maxPositions
+    desc: maximum number of positions to return
+    type: Number
+    optional: true
 groups:
 - Positions
 since:
@@ -15,5 +24,8 @@ since:
 examples:
 - <sqf>[_building] call BIS_fnc_buildingPositions;</sqf>
 - <sqf>[_building, _maxNumberOfPositions] call BIS_fnc_buildingPositions;</sqf>
+see_also:
+- buildingPos
+- buildingExit
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_buildingPositions

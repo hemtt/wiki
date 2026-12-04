@@ -12,9 +12,28 @@ syntax:
   right: !Array
   - !Item
     name: args
-    desc: 'Arguments - 0: Marker name <STRING> - 1: Chat channel number <NUMBER> - 2: Marker owner <OBJECT> - 3: Local origin <BOOL>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Arguments
+    type: !ArraySized
+    - name: markerName
+      type: String
+      default: null
+      desc: Marker name
+      since: null
+    - name: chatChannelNumber
+      type: Number
+      default: null
+      desc: Chat channel number
+      since: null
+    - name: markerOwner
+      type: Object
+      default: null
+      desc: Marker owner
+      since: null
+    - name: localOrigin
+      type: Boolean
+      default: null
+      desc: Local origin
+      since: null
   - !Item
     name: deleted
     desc: Deleted

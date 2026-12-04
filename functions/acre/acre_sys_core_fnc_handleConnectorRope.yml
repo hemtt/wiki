@@ -35,7 +35,8 @@ syntax:
   - !Item
     name: fromPoint
     desc: Relative position offset for where the rope starts from
-    type: Position
+    type: !ArrayUnsized
+      value: Anything
     optional: true
     default: '[0,0,0]'
 examples:
@@ -43,4 +44,4 @@ examples:
   [true, _vehicle, _player, _infantryPhonePosition] call acre_sys_intercom_fnc_handleConnectorRope
   [false] call acre_sys_intercom_fnc_handleConnectorRope
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_handleConnectorRope.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/sys_core/fnc_handleConnectorRope.sqf

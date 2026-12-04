@@ -13,8 +13,12 @@ syntax:
     type: Anything
   - !Item
     name: args
-    desc: 'Arguments - 0: Loadouts display <DISPLAY>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Arguments
+    type: !ArraySized
+    - name: loadoutsDisplay
+      type: Display
+      default: null
+      desc: Loadouts display
+      since: null
 public: false
 source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_onLoadoutsOpen.sqf

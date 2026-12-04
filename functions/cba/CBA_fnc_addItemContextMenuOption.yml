@@ -4,8 +4,10 @@ syntax:
 - call: !Unary
   - item
   - slots
+  - displayName
   - color
   - icon
+  - condition
   - statement
   - consume
   - params
@@ -21,7 +23,7 @@ syntax:
     type: String
   - !Item
     name: slots
-    desc: 'Relevant slots Values: ALL GROUND CARGO CONTAINER UNIFORM_CONTAINER VEST_CONTAINER BACKPACK_CONTAINER CLOTHES UNIFORM VEST BACKPACK HEADGEAR GOGGLES WEAPON RIFLE LAUNCHER PISTOL BINOCULAR SILENCER RIFLE_SILENCER LAUNCHER_SILENCER PISTOL_SILENCER BIPOD RIFLE_BIPOD LAUNCHER_BIPOD PISTOL_BIPOD OPTIC RIFLE_OPTIC LAUNCHER_OPTIC PISTOL_OPTIC POINTER RIFLE_POINTER LAUNCHER_POINTER PISTOL_POINTER MAGAZINE RIFLE_MAGAZINE RIFLE_MAGAZINE_GL LAUNCHER_MAGAZINE PISTOL_MAGAZINE ASSIGNED_ITEM MAP GPS RADIO COMPASS WATCH HMD _displayName            String keys are automatically translated. <STRING, ARRAY>'
+    desc: 'Relevant slots Values: ALL GROUND CARGO CONTAINER UNIFORM_CONTAINER VEST_CONTAINER BACKPACK_CONTAINER CLOTHES UNIFORM VEST BACKPACK HEADGEAR GOGGLES WEAPON RIFLE LAUNCHER PISTOL BINOCULAR SILENCER RIFLE_SILENCER LAUNCHER_SILENCER PISTOL_SILENCER BIPOD RIFLE_BIPOD LAUNCHER_BIPOD PISTOL_BIPOD OPTIC RIFLE_OPTIC LAUNCHER_OPTIC PISTOL_OPTIC POINTER RIFLE_POINTER LAUNCHER_POINTER PISTOL_POINTER MAGAZINE RIFLE_MAGAZINE RIFLE_MAGAZINE_GL LAUNCHER_MAGAZINE PISTOL_MAGAZINE ASSIGNED_ITEM MAP GPS RADIO COMPASS WATCH HMD'
     type: !OneOf
     - type: !ArrayUnsized
         value: Anything
@@ -31,15 +33,57 @@ syntax:
       desc: null
       since: null
   - !Item
+    name: displayName
+    desc: String keys are automatically translated.
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArraySized
+      - name: displayName
+        type: String
+        default: null
+        desc: Option display name
+        since: null
+      - name: tooltip
+        type: String
+        default: null
+        desc: Option tooltip
+        since: null
+      desc: null
+      since: null
+  - !Item
     name: color
-    desc: 'Option text color. Default alpha is 1. (default: [] = default color) <ARRAY>'
-    type: Anything
+    desc: Option text color. Default alpha is 1.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[] = default color'
   - !Item
     name: icon
-    desc: Path to icon. _condition              <CODE, ARRAY>
+    desc: Path to icon.
     type: String
     optional: true
     default: '"" = no icon'
+  - !Item
+    name: condition
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: !ArraySized
+      - name: conditionEnable
+        type: Code
+        default: '{true}'
+        desc: Menu option is enabled and executed only if this condition reports 'true'
+        since: null
+      - name: conditionShow
+        type: Code
+        default: '{true}'
+        desc: 'Menu option is shown only if this condition reports ''true''. - Passed arguments: params ["_unit", "_container", "_item", "_slot", "_params", "_id"];'
+        since: null
+      desc: null
+      since: null
   - !Item
     name: statement
     desc: 'Option statement Return true to keep context menu opened. - Passed arguments: params ["_unit", "_container", "_item", "_slot", "_params", "_id"];'
@@ -48,20 +92,28 @@ syntax:
     default: '{}'
   - !Item
     name: consume
-    desc: 'Remove the item before executing the statement code. (default: false) <BOOLEAN> - This does NOT work for the following slots: GROUND CARGO'
-    type: Anything
+    desc: 'Remove the item before executing the statement code. - This does NOT work for the following slots: GROUND CARGO'
+    type: Boolean
+    optional: true
+    default: 'false'
   - !Item
     name: params
-    desc: 'Arguments passed as ''_this select 4'' to condition and statement (optional, default: []) <ANY>'
+    desc: Arguments passed as '_this select 4' to condition and statement
     type: Anything
+    optional: true
+    default: '[]'
   - !Item
     name: id
-    desc: 'ID of the option. Can be used to remove an option. If none provided, generic ID will be generated. An already existing ID will overwrite the previous settings. (optional, default: "") <STRING>'
-    type: Anything
+    desc: ID of the option. Can be used to remove an option. If none provided, generic ID will be generated. An already existing ID will overwrite the previous settings.
+    type: String
+    optional: true
+    default: '""'
   - !Item
     name: allowInheritance
-    desc: 'if true, then option will be available for all items that inherit from the given _item class. Does nothing if _item is a type or wildcard (optional, default: true) <BOOLEAN>'
-    type: Anything
+    desc: if true, then option will be available for all items that inherit from the given _item class. Does nothing if _item is a type or wildcard
+    type: Boolean
+    optional: true
+    default: 'true'
 examples:
 - |-
   ["#All", "ALL", ">DEBUG ACTION<", nil, nil, {true}, {

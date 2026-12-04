@@ -28,5 +28,11 @@ since:
 examples:
 - "Event handlers of the ship's base class:\n<syntaxhighlight lang=\"cpp\">\nclass EventHandlers\n{\n\tinit = \"_this call BIS_fnc_Destroyer01Init\";\n\tAttributesChanged3DEN = \"_this call BIS_fnc_Destroyer01EdenInit\";\n\tDragged3DEN = \"_this call BIS_fnc_Destroyer01PosUpdate\";\n\tRegisteredToWorld3DEN = \"_this call BIS_fnc_Destroyer01EdenInit\";\n\tUnregisteredFromWorld3DEN = \"_this call BIS_fnc_Destroyer01EdenDelete\";\n};\n</syntaxhighlight>"
 - "Get the parts created by the function (server only):\n<sqf>\nprivate _parts = myDestroyer getVariable [\"bis_carrierParts\", []];\n{\n\t_x params [\"_part\", \"_memoryPoint\"];\n\tsystemChat format [\"%1 at %2\", typeOf _part, _memoryPoint];\n} forEach _parts;\n</sqf>"
+see_also:
+- BIS_fnc_destroyer01EdenInit
+- BIS_fnc_destroyer01PosUpdate
+- BIS_fnc_destroyer01EdenDelete
+- BIS_fnc_destroyer01GetShipPart
+- BIS_fnc_carrier01Init
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_destroyer01Init

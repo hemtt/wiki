@@ -34,7 +34,7 @@ syntax:
       desc: null
       since: null
   - !Item
-    name: '''expected'''
+    name: expected
     desc: expected type.
     type: Anything
     optional: true
@@ -70,5 +70,7 @@ examples:
   // show error and abort if input is neither of type ARRAY nor array in format [SCALAR, ARRAY, <ANYTHING>, OBJECT]:
   if !(_this isEqualTypeParams [0, [], nil, objNull]) exitWith { [_this, "isEqualTypeParams", [0, [], nil, objNull]] call BIS_fnc_errorParamsType; };
   </sqf>
+see_also:
+- BIS_fnc_error
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_errorParamsType

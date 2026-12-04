@@ -22,9 +22,23 @@ syntax:
     default: '{}'
   - !Item
     name: mods
-    desc: 'Array containing modifiers For Numbers: - 0: Show Delta change <BOOL> (default: true) - 1: Slider Min Value <NUMBER> (default: 0) - 2: Slider Max Value <NUMBER> (default: 0) For Anything else: + 0: Number of structured text lines <NUMBER> (default: 1)'
-    type: !ArrayUnsized
-      value: Anything
+    desc: 'Array containing modifiers For Numbers:'
+    type: !ArraySized
+    - name: showDeltaChange
+      type: Boolean
+      default: 'true'
+      desc: Show Delta change
+      since: null
+    - name: sliderMinValue
+      type: Number
+      default: '0'
+      desc: Slider Min Value
+      since: null
+    - name: sliderMaxValue
+      type: Number
+      default: '0'
+      desc: 'Slider Max Value For Anything else: + 0: Number of structured text lines <NUMBER>'
+      since: null
     optional: true
     default: '[]'
 examples:

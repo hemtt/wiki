@@ -1,12 +1,21 @@
 name: BIS_fnc_isBuildingEnterable
 desc: Check whether a building or structure has available positions defined within model.
 syntax:
-- call: !Unary param
+- call: !Unary
+  - building
+  - minPositions
   ret:
     type: Boolean
-  right: !Item
-    name: param
+  right: !Array
+  - !Item
+    name: building
+    desc: building or structure
+    type: Object
+  - !Item
+    name: minPositions
+    desc: minimum number of positions the building must have
     type: Number
+    optional: true
 groups:
 - Object Manipulation
 since:

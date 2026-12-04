@@ -14,9 +14,20 @@ syntax:
   right: !Array
   - !Item
     name: tabs
-    desc: 'Tabs to add sort to - 0: Left Tab Indexes <ARRAY of NUMBERs> - 1: Right Tab Indexes <ARRAY of NUMBERs>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Tabs to add sort to
+    type: !ArraySized
+    - name: leftTabIndexes
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Left Tab Indexes
+      since: null
+    - name: rightTabIndexes
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Right Tab Indexes
+      since: null
   - !Item
     name: class
     desc: Sort class (a unique string for each algorithm)

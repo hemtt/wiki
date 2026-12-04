@@ -12,8 +12,10 @@ syntax:
   right: !Array
   - !Item
     name: item
-    desc: 'Item classname Can be base class. Can be item type as reported by BIS_fnc_itemType: ["Equipment","Headgear"] -> "#Equipment" and/or "##Headgear" Wildcard: #All (optional, default: "")'
+    desc: 'Item classname Can be base class. Can be item type as reported by BIS_fnc_itemType: ["Equipment","Headgear"] -> "#Equipment" and/or "##Headgear" Wildcard: #All'
     type: String
+    optional: true
+    default: '""'
 examples:
 - '[""] call CBA_fnc_getItemContextMenuOptionIDs;'
 public: true

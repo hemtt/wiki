@@ -1,9 +1,16 @@
 name: zen_attached_objects_fnc_attach
 desc: Attaches the given objects to a parent object selected by Zeus.
 syntax:
-- call: Nular
+- call: !Unary
+  - successful
   ret:
     type: Nothing
+  right: !Array
+  - !Infinite
+    - !Item
+      name: successful
+      desc: Object
+      type: Object
 examples:
 - '[_object] call zen_attached_objects_fnc_attach'
 public: false

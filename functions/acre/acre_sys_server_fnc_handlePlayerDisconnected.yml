@@ -4,9 +4,9 @@ syntax:
 - call: !Unary
   - uniqueDirectplayId
   - steamPlayerId
-  - profileNameOf
+  - profileName
   - didJip
-  - ownerIdOf
+  - ownerId
   ret:
     type: Nothing
   right: !Array
@@ -19,7 +19,7 @@ syntax:
     desc: Steam player ID
     type: String
   - !Item
-    name: profileNameOf
+    name: profileName
     desc: Profile name of leaving player
     type: String
   - !Item
@@ -27,10 +27,10 @@ syntax:
     desc: Did JIP
     type: Boolean
   - !Item
-    name: ownerIdOf
+    name: ownerId
     desc: Owner ID of leaving client
     type: Number
 examples:
 - '[] call acre_sys_server_fnc_handlePlayerDisconnected'
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_handlePlayerDisconnected.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/sys_server/fnc_handlePlayerDisconnected.sqf

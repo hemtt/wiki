@@ -2,7 +2,7 @@ name: ace_rearm_fnc_getTurretConfigMagazines
 desc: Returns all magazines a turret of a vehicle object can hold according to config.
 syntax:
 - call: !Unary
-  - vehicleObjectOr
+  - vehicleObject
   - turretPath
   ret:
     type: !ArrayUnsized
@@ -10,7 +10,7 @@ syntax:
     desc: Magazine classes in TurretPath
   right: !Array
   - !Item
-    name: vehicleObjectOr
+    name: vehicleObject
     desc: Vehicle object or typeOf
     type: !OneOf
     - type: Object

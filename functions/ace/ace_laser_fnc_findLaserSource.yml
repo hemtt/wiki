@@ -40,9 +40,13 @@ syntax:
     type: Number
   - !Item
     name: methodArgs
-    desc: 'Method Args - 0: Laser Source selection on Vehicle <STRING>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Method Args
+    type: !ArraySized
+    - name: laserSourceSelection
+      type: String
+      default: null
+      desc: Laser Source selection on Vehicle
+      since: null
 examples:
 - '[player, x,x,x,x,x, ["pilot"]] call ace_laser_fnc_findLaserSource;'
 public: false

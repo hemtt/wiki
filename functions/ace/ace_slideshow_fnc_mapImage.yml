@@ -29,9 +29,30 @@ syntax:
     default: '1.25'
   - !Item
     name: markers
-    desc: 'Markers - 0: Position 2D/3D <ARRAY> (default: [0, 0, 0]) - 1: Text <STRING> (default: "") - 2: Marker Type or Icon Name <STRING> (default: "mil_dot") - 3: Color <ARRAY> (default: [1, 0, 0, 1])'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Markers
+    type: !ArraySized
+    - name: position2d3d
+      type: !ArrayUnsized
+        value: Anything
+      default: '[0, 0, 0]'
+      desc: Position 2D/3D
+      since: null
+    - name: text
+      type: String
+      default: '""'
+      desc: Text
+      since: null
+    - name: markerType
+      type: String
+      default: '"mil_dot"'
+      desc: Marker Type or Icon Name
+      since: null
+    - name: color
+      type: !ArrayUnsized
+        value: Anything
+      default: '[1, 0, 0, 1]'
+      desc: Color
+      since: null
     optional: true
     default: '[]'
   - !Item

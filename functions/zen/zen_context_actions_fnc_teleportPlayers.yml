@@ -1,9 +1,16 @@
 name: zen_context_actions_fnc_teleportPlayers
 desc: Allows Zeus to select a position or vehicle to teleport players to.
 syntax:
-- call: Nular
+- call: !Unary
+  - successful
   ret:
     type: Nothing
+  right: !Array
+  - !Infinite
+    - !Item
+      name: successful
+      desc: Objects
+      type: Object
 examples:
 - '[_object] call zen_context_actions_fnc_teleportPlayers'
 public: false

@@ -3,10 +3,10 @@ desc: Handles the event of turning the kHz radio knob.
 syntax:
 - call: !Unary
   - unused
-  - leftOrRight
+  - left
   - unused
   - unused
-  - isShiftPressed
+  - arg4
   ret:
     type: Nothing
   right: !Array
@@ -15,7 +15,7 @@ syntax:
     desc: Unused
     type: Anything
   - !Item
-    name: leftOrRight
+    name: left
     desc: Left or right click identifier
     type: Number
   - !Item
@@ -27,10 +27,10 @@ syntax:
     desc: Unused
     type: Anything
   - !Item
-    name: isShiftPressed
+    name: arg4
     desc: Is shift pressed
     type: Boolean
 examples:
 - '["", 1, "", "", true] call acre_sys_prc77_fnc_onkHzTuneKnobPress'
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/functions/fnc_onkHzTuneKnobPress.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/sys_prc77/functions/fnc_onkHzTuneKnobPress.sqf

@@ -18,9 +18,28 @@ syntax:
     type: String
   - !Item
     name: woundParams
-    desc: 'Wound to add - 0: Wound Type (case-sensitive) <STRING> - 1: Amount <NUMBER> - 2: Size (0, 1 or 2) <NUMBER> - 3: Wound Damage <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Wound to add
+    type: !ArraySized
+    - name: woundType
+      type: String
+      default: null
+      desc: Wound Type (case-sensitive)
+      since: null
+    - name: amount
+      type: Number
+      default: null
+      desc: Amount
+      since: null
+    - name: size
+      type: Number
+      default: null
+      desc: Size (0, 1 or 2)
+      since: null
+    - name: woundDamage
+      type: Number
+      default: null
+      desc: Wound Damage
+      since: null
 examples:
 - '[player, "body", ["Avulsion", 1, 2, 1]] call ace_medical_fnc_addWound'
 public: true

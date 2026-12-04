@@ -3,9 +3,16 @@ desc: Returns the channel number that the currently active radio is on.
 syntax:
 - call: Nular
   ret:
-    type: Number
-    desc: Channel number. Returns -1 if no active radio or the channel can't be found.
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    desc: Channel number (or array for PRC77). Returns -1 if no active radio or the channel can't be found.
 examples:
 - '[] call acre_api_fnc_getCurrentRadioChannelNumber;'
 public: true
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getCurrentRadioChannelNumber.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/api/fnc_getCurrentRadioChannelNumber.sqf

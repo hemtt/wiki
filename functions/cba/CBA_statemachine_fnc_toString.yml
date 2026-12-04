@@ -15,12 +15,16 @@ syntax:
     type: Location
   - !Item
     name: outputList
-    desc: 'output list over which the state machine runs (Default: false)'
+    desc: output list over which the state machine runs
     type: Boolean
+    optional: true
+    default: 'false'
   - !Item
     name: outputCode
-    desc: 'output code details such as the onState value (Default: false)'
+    desc: output code details such as the onState value
     type: Boolean
+    optional: true
+    default: 'false'
 examples:
 - _output = [_stateMachine, true] call CBA_statemachine_fnc_toString;
 public: true

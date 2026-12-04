@@ -27,9 +27,18 @@ syntax:
     default: 'false'
   - !Item
     name: magazines
-    desc: 'Magazines that should be added to the weapon - 0: Magazine classname <STRING> - 1: Ammo count <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Magazines that should be added to the weapon
+    type: !ArraySized
+    - name: magazineClassname
+      type: String
+      default: null
+      desc: Magazine classname
+      since: null
+    - name: ammoCount
+      type: Number
+      default: null
+      desc: Ammo count
+      since: null
     optional: true
     default: '[]'
 examples:

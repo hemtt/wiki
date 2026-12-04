@@ -15,8 +15,22 @@ syntax:
     type: Anything
   - !Item
     name: args
-    desc: 'Arguments - 0: Mouse area control <CONTROL> - 1: Mouse X position <NUMBER> - 2: Mouse Y position <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Arguments
+    type: !ArraySized
+    - name: mouseAreaControl
+      type: Control
+      default: null
+      desc: Mouse area control
+      since: null
+    - name: mouseXPosition
+      type: Number
+      default: null
+      desc: Mouse X position
+      since: null
+    - name: mouseYPosition
+      type: Number
+      default: null
+      desc: Mouse Y position
+      since: null
 public: false
 source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_handleMouse.sqf

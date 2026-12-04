@@ -18,9 +18,23 @@ syntax:
     type: Object
   - !Item
     name: actionParams
-    desc: 'Action params - 0: Weapon <STRING> - 1: New Attachment <STRING> - 2: Old Attachment <STRING>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Action params
+    type: !ArraySized
+    - name: weapon
+      type: String
+      default: null
+      desc: Weapon
+      since: null
+    - name: newAttachment
+      type: String
+      default: null
+      desc: New Attachment
+      since: null
+    - name: oldAttachment
+      type: String
+      default: null
+      desc: Old Attachment
+      since: null
 examples:
 - '[player, player, [currentWeapon player, "acc_flashlight", ""]] call ace_interaction_fnc_switchWeaponAttachment'
 public: false

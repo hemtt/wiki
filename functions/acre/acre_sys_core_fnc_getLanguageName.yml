@@ -9,9 +9,15 @@ syntax:
   right: !Array
   - !Item
     name: languageKey
-    desc: Language key
-    type: String
+    desc: Language key or index
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
 examples:
 - '["en"] call acre_sys_core_fnc_getLanguageName'
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_getLanguageName.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/sys_core/fnc_getLanguageName.sqf

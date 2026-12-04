@@ -4,17 +4,25 @@ desc: |-
   If multiple args are given, they get formatted.
 syntax:
 - call: !Unary
-  - messageN
+  - message
+  - anything
   ret:
     type: Nothing
   right: !Array
   - !Item
-    name: messageN
-    desc: 'Message N: Anything <ANY> (default: nil)'
+    name: message
+    desc: Message
     type: String
+  - !Infinite
+    - !Item
+      name: anything
+      desc: Anything
+      type: Anything
+      optional: true
+      default: nil
 examples:
 - |-
   ["something"] call acre_sys_zeus_fnc_showMessage
   ["something %1 in %2", "strange", getPos neighborhood] call acre_sys_zeus_fnc_showMessage
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_zeus/fnc_showMessage.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/sys_zeus/fnc_showMessage.sqf

@@ -20,9 +20,19 @@ syntax:
     type: Object
   - !Item
     name: actionParams
-    desc: 'Child action parameters - 0: Current variant <CONFIG> - 1: Array of configs possible variants <ARRAY>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Child action parameters
+    type: !ArraySized
+    - name: currentVariant
+      type: Config
+      default: null
+      desc: Current variant
+      since: null
+    - name: array
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Array of configs possible variants
+      since: null
 examples:
 - '[player, nil, [configFile >> "CfgWeapons" >> "U_B_CTRG_1", [configFile >> "CfgWeapons" >> "U_B_CTRG_3"]]] call ace_wardrobe_fnc_addActionsChildren'
 public: false

@@ -14,8 +14,10 @@ syntax:
     type: String
   - !Item
     name: id
-    desc: 'ID of the option. Can be used to remove an option. If none provided, generic ID will be generated. An already existing ID will overwrite the previous settings. (optional, default: "") <STRING>'
-    type: Anything
+    desc: ID of the option. Can be used to remove an option. If none provided, generic ID will be generated. An already existing ID will overwrite the previous settings.
+    type: String
+    optional: true
+    default: '""'
 examples:
 - '["#All", "Tag_myOption_3"] call CBA_fnc_removeItemContextMenuOption;'
 public: true

@@ -1,9 +1,17 @@
 name: zen_ai_fnc_unGarrison
 desc: Un-garrisons given units from their buildings.
 syntax:
-- call: Nular
+- call: !Unary
+  - units
   ret:
     type: Nothing
+  right: !Array
+  - !Infinite
+    - !Item
+      name: units
+      desc: Units
+      type: !ArrayUnsized
+        value: Anything
 examples:
 - '[unit1, unit2] call zen_ai_fnc_unGarrison'
 public: false

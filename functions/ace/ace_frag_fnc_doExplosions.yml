@@ -9,9 +9,19 @@ syntax:
   right: !Array
   - !Item
     name: args
-    desc: 'PFH Args - 0: Explosions to create <ARRAY> - 1: Index of next explosion <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: PFH Args
+    type: !ArraySized
+    - name: explosions
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Explosions to create
+      since: null
+    - name: index
+      type: Number
+      default: null
+      desc: Index of next explosion
+      since: null
   - !Item
     name: pfhID
     desc: PFH ID

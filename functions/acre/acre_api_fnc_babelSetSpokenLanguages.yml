@@ -1,11 +1,23 @@
 name: acre_api_fnc_babelSetSpokenLanguages
 desc: Sets the languages that the local player can speak.
 syntax:
-- call: Nular
+- call: !Unary
+  - languageId
+  - furtherLanguageIds
   ret:
     type: Boolean
     desc: Setup successful
+  right: !Array
+  - !Item
+    name: languageId
+    desc: Language ID
+    type: String
+  - !Infinite
+    - !Item
+      name: furtherLanguageIds
+      desc: Further language IDs
+      type: String
 examples:
 - '["en"] call acre_api_fnc_babelSetSpokenLanguages;'
 public: true
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_babelSetSpokenLanguages.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/api/fnc_babelSetSpokenLanguages.sqf

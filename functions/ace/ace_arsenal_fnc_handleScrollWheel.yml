@@ -13,8 +13,17 @@ syntax:
     type: Anything
   - !Item
     name: args
-    desc: 'onMouseZChanged EH return - 0: Not used - 1: Mousewheel Z position <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: onMouseZChanged EH return
+    type: !ArraySized
+    - name: notUsed
+      type: Anything
+      default: null
+      desc: Not used
+      since: null
+    - name: mousewheelZPosition
+      type: Number
+      default: null
+      desc: Mousewheel Z position
+      since: null
 public: false
 source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_handleScrollWheel.sqf

@@ -4,14 +4,22 @@ desc: |-
   If multiple args are given, they get formatted.
 syntax:
 - call: !Unary
-  - messageN
+  - message
+  - anything
   ret:
     type: Nothing
   right: !Array
   - !Item
-    name: messageN
-    desc: 'Message N: Anything <ANY> (default: nil)'
+    name: message
+    desc: Message
     type: String
+  - !Infinite
+    - !Item
+      name: anything
+      desc: Anything
+      type: Anything
+      optional: true
+      default: nil
 examples:
 - |-
   ["something"] call ace_zeus_fnc_showMessage

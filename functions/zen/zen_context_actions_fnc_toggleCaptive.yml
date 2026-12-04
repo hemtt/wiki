@@ -1,9 +1,16 @@
 name: zen_context_actions_fnc_toggleCaptive
 desc: Toggles the ACE Captives handcuffed state of the given units.
 syntax:
-- call: Nular
+- call: !Unary
+  - objects
   ret:
     type: Nothing
+  right: !Array
+  - !Infinite
+    - !Item
+      name: objects
+      desc: Objects
+      type: Object
 examples:
 - '[_object] call zen_context_actions_fnc_toggleCaptive'
 public: false

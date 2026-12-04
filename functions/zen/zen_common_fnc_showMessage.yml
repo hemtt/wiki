@@ -4,14 +4,22 @@ desc: |-
   Handles localization and formatting multiple arguments.
 syntax:
 - call: !Unary
-  - messageN
+  - message
+  - anything
   ret:
     type: Nothing
   right: !Array
   - !Item
-    name: messageN
-    desc: 'Message N: Anything <ANY> (default: nil)'
+    name: message
+    desc: Message
     type: String
+  - !Infinite
+    - !Item
+      name: anything
+      desc: Anything
+      type: Anything
+      optional: true
+      default: nil
 examples:
 - '["Message: %1", _hint] call zen_common_fnc_showMessage'
 public: true

@@ -98,27 +98,27 @@ syntax:
       desc: null
       since: null
   - !Item
-    name: '''priority'''
+    name: priority
     desc: priority. When a current task is completed, system select a next one with the larges priority >{{=}} 0
     type: Number
     optional: true
   - !Item
-    name: '''showNotification'''
+    name: showNotification
     desc: true to show notification (default), false to disable it
     type: Boolean
     optional: true
   - !Item
-    name: '''isGlobal'''
+    name: isGlobal
     desc: true to set task globally (default), false to set it only locally
     type: Boolean
     optional: true
   - !Item
-    name: '''type'''
+    name: type
     desc: task type from CfgTaskTypes, if not defined, type "" is being used
     type: String
     optional: true
   - !Item
-    name: '''visibleIn3D'''
+    name: visibleIn3D
     desc: 'true to make task always visible in 3D (default: false)'
     type: Boolean
     optional: true
@@ -130,5 +130,7 @@ since:
   arma3: '1.00'
 examples:
 - <sqf>["Task_01", true, ["Protect the respawn point.","Respawn Point West","respawn_west"], [MHQ,false], "ASSIGNED", 5, true, true, "Defend", true] call BIS_fnc_setTask;</sqf>
+see_also:
+- 'Arma 3: Task Framework'
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_setTask

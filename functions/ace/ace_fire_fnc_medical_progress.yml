@@ -9,9 +9,18 @@ syntax:
   right: !Array
   - !Item
     name: args
-    desc: 'Arguments - 0: Medic (not used) <OBJECT> - 1: Patient <OBJECT>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Arguments
+    type: !ArraySized
+    - name: medic
+      type: Object
+      default: null
+      desc: Medic (not used)
+      since: null
+    - name: patient
+      type: Object
+      default: null
+      desc: Patient
+      since: null
 examples:
 - '[[player, cursorObject]] call ace_fire_fnc_medical_progress'
 public: false

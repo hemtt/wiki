@@ -108,5 +108,9 @@ since:
 examples:
 - "<sqf>\n[\"Init\", [[BIS_vip1, BIS_vip2, BIS_vipCar]]] call BIS_fnc_moduleFriendlyFire;\t// BIS_vip1, BIS_vip2, BIS_vipCar and its crew are checked\n[\"AddUnits\", [[BIS_vip3]]] call BIS_fnc_moduleFriendlyFire;\t\t\t\t\t\t// BIS_vip3 is checked too\n[\"ChangePriority\", [BIS_vipCar, 1]] call BIS_fnc_moduleFriendlyFire;\t\t\t// one hit on BIS_vipCar is friendly fire\n[\"RemoveUnits\", [[BIS_vip1]]] call BIS_fnc_moduleFriendlyFire;\t\t\t\t\t// BIS_vip1 is no longer checked\n</sqf>"
 - <sqf>["Init", []] call BIS_fnc_moduleFriendlyFire; // only the renegade state is checked</sqf>
+see_also:
+- BIS_fnc_endMission
+- rating
+- addRating
 public: true
 source: https://community.bistudio.com/wiki/BIS_fnc_moduleFriendlyFire

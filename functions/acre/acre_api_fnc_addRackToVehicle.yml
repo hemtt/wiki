@@ -23,17 +23,17 @@ syntax:
     name: rackConfiguration
     desc: Rack configuration
     type: !ArraySized
-    - name: element0
+    - name: baseClassname
       type: String
       default: '""'
       desc: Base classname of the rack (Without ID)
       since: null
-    - name: element1
+    - name: rackname
       type: String
       default: '""'
       desc: Rackname - this is diplayed to the user. Ideally short
       since: null
-    - name: element2
+    - name: rackShortName
       type: String
       default: '""'
       desc: Rack short name - displayed in GUI information. Max 4 characters
@@ -43,30 +43,30 @@ syntax:
       default: 'false'
       desc: Is mounted radio removable
       since: null
-    - name: element4
+    - name: access
       type: !ArrayUnsized
         value: Anything
       default: '["inside"]'
       desc: Access - Determines who can use the rack
       since: null
-    - name: element5
+    - name: disabledPositions
       type: !ArrayUnsized
         value: Anything
       default: '[]'
       desc: Disabled positions - Blacklist rack use positions
       since: null
-    - name: element6
+    - name: baseClassname
       type: String
       default: '""'
       desc: Base classname of the mounted radio (Without ID). Empty string for no radio
       since: null
-    - name: element7
+    - name: components
       type: !ArrayUnsized
         value: Anything
       default: '[]'
       desc: Components
       since: null
-    - name: element8
+    - name: connectedIntercoms
       type: !ArrayUnsized
         value: Anything
       default: '[]'
@@ -87,4 +87,4 @@ syntax:
 examples:
 - '[cursorTarget, ["ACRE_VRC103", "Upper Dash", "Dash", false, ["external"], [], "ACRE_PRC117F", [], ["intercom_1"]], false] call acre_api_fnc_addRackToVehicle'
 public: true
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_addRackToVehicle.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/api/fnc_addRackToVehicle.sqf

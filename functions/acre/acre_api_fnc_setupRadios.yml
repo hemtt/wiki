@@ -3,20 +3,38 @@ desc: When run locally, it will set the currently carried radios to the selected
 syntax:
 - call: !Unary
   - settings
-  - radioChannelOr
+  - furtherRadioSettings
   ret:
     type: Boolean
     desc: Successful
   right: !Array
   - !Item
     name: settings
-    desc: Radio Type (Base Class)
-    type: String
-  - !Item
-    name: radioChannelOr
-    desc: Radio Channel or [Channel, Block] or Frequency (MHz or [MHz, KHz]) <INTEGER> or
-    type: !ArrayUnsized
-      value: Anything
+    desc: Radio setting
+    type: !ArraySized
+    - name: radioType
+      type: String
+      default: null
+      desc: Radio Type (Base Class)
+      since: null
+    - name: radioChannel
+      type: !OneOf
+      - type: Number
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
+      default: null
+      desc: Radio Channel or [Channel, Block] or Frequency (MHz or [MHz, KHz])
+      since: null
+  - !Infinite
+    - !Item
+      name: furtherRadioSettings
+      desc: Further radio settings
+      type: !ArrayUnsized
+        value: Anything
 examples:
 - |-
   _success = [ ["ACRE_PRC343", [2,3]], ["ACRE_PRC152", 3], ["ACRE_PRC77", [31,15]] ] call acre_api_fnc_setupRadios;
@@ -28,4 +46,4 @@ examples:
   _success = [ ["ACRE_SEM52SL", 8], ["ACRE_SEM70", [34,075]] ] call acre_api_fnc_setupRadios;
   // Will set SEM52SL to Ch8 and SEM70 to 34.075 MHz
 public: true
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setupRadios.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/api/fnc_setupRadios.sqf

@@ -14,32 +14,32 @@ syntax:
   right: !Array
   - !Item
     name: className
-    desc: _className        - The classname of objects you wish to add the eventhandler too. Can be a base class.
+    desc: The classname of objects you wish to add the eventhandler too. Can be a base class.
     type: String
   - !Item
     name: eventName
-    desc: _eventName        - The type of the eventhandler. E.g. "init", "fired", "killed" etc.
+    desc: The type of the eventhandler. E.g. "init", "fired", "killed" etc.
     type: String
   - !Item
     name: eventFunc
-    desc: _eventFunc        - Function to execute when event happens.
+    desc: Function to execute when event happens.
     type: Code
   - !Item
     name: allowInheritance
-    desc: _allowInheritance - Allow event for objects that only inherit from the given classname?
+    desc: Allow event for objects that only inherit from the given classname?
     type: Boolean
     optional: true
     default: 'true'
   - !Item
     name: excludedClasses
-    desc: _excludedClasses  - Exclude these classes from this event including their children
+    desc: Exclude these classes from this event including their children
     type: !ArrayUnsized
       value: Anything
     optional: true
     default: '[]'
   - !Item
     name: applyInitRetroactively
-    desc: _applyInitRetroactively - Apply "init" event type on existing units that have already been initilized. (
+    desc: Apply "init" event type on existing units that have already been initilized. (
     type: Boolean
     optional: true
     default: 'false'

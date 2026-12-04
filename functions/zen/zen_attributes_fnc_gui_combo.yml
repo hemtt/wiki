@@ -20,11 +20,40 @@ syntax:
     name: valueInfo
     desc: Value Info
     type: !ArraySized
-    - name: element0
+    - name: entries
       type: !ArrayUnsized
-        value: Anything
+        value: !ArraySized
+        - name: value
+          type: Anything
+          default: null
+          desc: Value
+          since: null
+        - name: text
+          type: !OneOf
+          - type: String
+            desc: null
+            since: null
+          - type: !ArrayUnsized
+              value: Anything
+            desc: null
+            since: null
+          default: null
+          desc: Text and Tooltip
+          since: null
+        - name: picture
+          type: !OneOf
+          - type: String
+            desc: null
+            since: null
+          - type: !ArrayUnsized
+              value: Anything
+            desc: null
+            since: null
+          default: null
+          desc: Picture and Color
+          since: null
       default: null
-      desc: 'Entries N: [Value <ANY>, Text and Tooltip <STRING|ARRAY>, Picture and Color <STRING|ARRAY>] <ARRAY>'
+      desc: Entries
       since: null
 examples:
 - '[_controlsGroup, _defaultValue, _valueInfo] call zen_attributes_fnc_gui_combo'

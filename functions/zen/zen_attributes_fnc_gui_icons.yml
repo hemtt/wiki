@@ -20,13 +20,54 @@ syntax:
     name: valueInfo
     desc: Value Info
     type: !ArraySized
-    - name: element0
+    - name: icons
       type: !ArrayUnsized
-        value: Anything
+        value: !ArraySized
+        - name: value
+          type: Anything
+          default: null
+          desc: Value
+          since: null
+        - name: icon
+          type: String
+          default: null
+          desc: Icon
+          since: null
+        - name: tooltip
+          type: String
+          default: null
+          desc: Tooltip
+          since: null
+        - name: xPosition
+          type: Number
+          default: null
+          desc: X Position
+          since: null
+        - name: yPosition
+          type: Number
+          default: null
+          desc: Y Position
+          since: null
+        - name: size
+          type: Number
+          default: null
+          desc: Size
+          since: null
+        - name: color
+          type: !ArrayUnsized
+            value: Anything
+          default: null
+          desc: Color
+          since: null
+        - name: condition
+          type: Code
+          default: null
+          desc: Condition
+          since: null
       default: null
-      desc: 'Icons N: [Value <ANY>, Icon <STRING>, Tooltip <STRING>, X Position <NUMBER>, Y Position <NUMBER>, Size <NUMBER>, Color <ARRAY>, Condition <CODE>] <ARRAY>'
+      desc: Icons
       since: null
-    - name: element1
+    - name: height
       type: Number
       default: null
       desc: Height

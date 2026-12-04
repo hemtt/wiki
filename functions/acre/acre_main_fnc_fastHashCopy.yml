@@ -10,11 +10,18 @@ syntax:
   right: !Array
   - !Item
     name: acre2Hash
-    desc: ACRE 2 Hash <HASH>/
-    type: Object
+    desc: ACRE 2 Hash
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
 examples:
 - |-
   new_acreHash = [acreHash] call acre_main_fnc_fastHashCopy
   new_acreHash = [player] call acre_main_fnc_fastHashCopy
 public: false
-source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/main/fnc_fastHashCopy.sqf
+source: https://github.com/idi-systems/acre2/blob/797476361d689eb6a1a8f03c84ddb37078c775cb/addons/main/fnc_fastHashCopy.sqf

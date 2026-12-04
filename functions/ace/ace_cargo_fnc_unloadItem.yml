@@ -37,9 +37,19 @@ syntax:
     default: objNull
   - !Item
     name: deploy
-    desc: 'Deploy parameters - 0: Position AGL <ARRAY> - 1: Direction <NUMBER>'
-    type: !ArrayUnsized
-      value: Anything
+    desc: Deploy parameters
+    type: !ArraySized
+    - name: positionAgl
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Position AGL
+      since: null
+    - name: direction
+      type: Number
+      default: null
+      desc: Direction
+      since: null
     optional: true
     default: '[]'
   - !Item
