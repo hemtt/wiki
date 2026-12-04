@@ -25,17 +25,17 @@ syntax:
     type: Position3dASL
   - !Item
     name: ignoreObj1
-    desc: '- object to ignore'
+    desc: object to ignore
     type: Object
     optional: true
   - !Item
     name: ignoreObj2
-    desc: '- object to ignore'
+    desc: object to ignore
     type: Object
     optional: true
   - !Item
     name: sortByDistance
-    desc: '- [[true]]: furthest object first, closest object last; [[false]]: unsorted'
+    desc: '[[true]]: furthest object first, closest object last; [[false]]: unsorted'
     type: Boolean
     optional: true
   - !Item
@@ -63,7 +63,8 @@ syntax:
 - call: !Unary
   - - elementN
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: !ArrayUnsized
+      value: Anything
     desc: each result is an [[Array]] of intersecting objects for the Nth element
   right: !Array
   - !Array
@@ -84,22 +85,22 @@ syntax:
         - name: ignoreObj1
           type: Object
           default: null
-          desc: '- object to ignore'
+          desc: object to ignore
           since: null
         - name: ignoreObj2
           type: Object
           default: null
-          desc: '- object to ignore'
+          desc: object to ignore
           since: null
         - name: sortByDistance
           type: Boolean
           default: null
-          desc: '- [[true]]: furthest object first, closest object last; [[false]]: unsorted'
+          desc: '[[true]]: furthest object first, closest object last; [[false]]: unsorted'
           since: null
         - name: flags
           type: Number
           default: null
-          desc: ''
+          desc: null
           since: null
   since:
     arma3: '2.20'
