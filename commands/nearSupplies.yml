@@ -7,12 +7,20 @@ syntax:
   - origin
   - radius
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s
+    type: !ArrayUnsized
+      value: Object
   left: !Item
     name: origin
-    desc: or [[Position#PositionAGL|PositionAGL]] or [[Position#Introduction|Position2D]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position3dAGL
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
   right: !Item
     name: radius
     type: Number
@@ -21,12 +29,20 @@ syntax:
   - - typeName
     - radius
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s
+    type: !ArrayUnsized
+      value: Object
   left: !Item
     name: origin
-    desc: or [[Position#PositionAGL|PositionAGL]] or [[Position#Introduction|Position2D]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position3dAGL
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: typeName
