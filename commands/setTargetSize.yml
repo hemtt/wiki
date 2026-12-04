@@ -11,7 +11,8 @@ syntax:
     - irTargetSize
     - radarTargetSize
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: with previous [visualTargetSize, irTargetSize, radarTargetSize] values
   left: !Item
     name: vehicle
