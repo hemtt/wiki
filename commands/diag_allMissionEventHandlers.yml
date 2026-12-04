@@ -1,4 +1,4 @@
-name: diag_allMissionEventHandlers
+name: diag allMissionEventHandlers
 desc: Returns an array with all [[addMissionEventHandler|mission event handlers]].
 groups:
 - Diagnostic
@@ -6,7 +6,8 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: in format ["EH1name", EH1count, "EH2name", EH2count, ...]
 argument_loc: Unspecified
 effect_loc: Local
