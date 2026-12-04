@@ -12,8 +12,13 @@ syntax:
   right: !Array
   - !Item
     name: idc
-    desc: or [[Control]]
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
   - !Array
     - !Item
       name: row
