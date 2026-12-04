@@ -1,0 +1,33 @@
+id: HitPart
+desc: Triggered when the projectile hits any surface.
+params:
+- name: projectile
+  type: Object
+- name: hitEntity
+  type: Object
+- name: projectileOwner
+  type: Object
+- name: pos
+  type: Position3dASL
+- name: velocity
+  type: Vector3d
+- name: normal
+  type: Vector3d
+- name: components
+  desc: the selections that were hit, in the FireGeometry LOD.
+  type: !ArrayUnsized
+    value: String
+- name: radius
+  desc: radius (size) of the hitPoint
+  type: Number
+- name: surfaceType
+  type: String
+- name: instigator
+  desc: shot instigator
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"HitPart\", {\n\tparams [\"_projectile\", \"_hitEntity\", \"_projectileOwner\", \"_pos\", \"_velocity\", \"_normal\", \"_components\", \"_radius\" ,\"_surfaceType\", \"_instigator\"];\n}];"
