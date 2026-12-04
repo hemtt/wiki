@@ -9,10 +9,16 @@ syntax:
   - unit
   - skillName
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      trait's value
-      * [[Nothing]] - if ''unit'' is invalid, e.g an empty vehicle
+    type: !OneOf
+    - type: Boolean
+      desc: trait's value
+      since: null
+    - type: Number
+      desc: trait's value
+      since: null
+    - type: Nothing
+      desc: if ''unit'' is invalid, e.g an empty vehicle
+      since: null
   left: !Item
     name: unit
     type: Object
