@@ -16,7 +16,8 @@ syntax:
   right: !Item
     name: loadout
     desc: '[[Unit Loadout Array]]'
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 - call: !Binary
   - unit
   - - loadout
@@ -30,7 +31,8 @@ syntax:
   - !Item
     name: loadout
     desc: '[[Unit Loadout Array]]'
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: fullMagazines
     desc: partially emptied magazines will be refilled when the loadout is applied
