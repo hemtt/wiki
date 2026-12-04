@@ -1,0 +1,23 @@
+id: Penetrated
+desc: This event fires as many times as the projectile penetrates a surface.
+params:
+- name: projectile
+  type: Object
+- name: hitObject
+  type: Object
+- name: surfaceType
+  desc: see [[surfaceType]]
+  type: String
+- name: entryPoint
+  desc: the projectile's entry point
+  type: Position3dASL
+- name: exitPoint
+  desc: the projectile's exit point
+  type: Position3dASL
+- name: exitVector
+  desc: speed/angle exit vector (see [[vectorMagnitude]] to obtain the speed, in metre per second)
+  type: Vector3d
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"Penetrated\", {\n\tparams [\"_projectile\", \"_hitObject\", \"_surfaceType\", \"_entryPoint\", \"_exitPoint\", \"_exitVector\"];\n}];"
