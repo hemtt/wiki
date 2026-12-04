@@ -6,8 +6,18 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: 'format [all_types_array, all_counts_array]. Eg: [["a", "b"], [3, 2]]'
+    type: !ArraySized
+    - name: all_types_array
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: all_counts_array
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: '. Eg: [["a", "b"], [3, 2]]'
   right: !Item
     name: object
     desc: object to check
