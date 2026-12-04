@@ -6,9 +6,11 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: |-
-      of [[Array]]s in format:
+      in format:
       * [[String]]: magazine class name
       * [[Number]]: magazine ammo count
   right: !Item
@@ -19,9 +21,11 @@ syntax:
   - vehicle
   - includeEmpty
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: |-
-      of [[Array]]s in format:
+      in format:
       * [[String]]: magazine class name
       * [[Number]]: magazine ammo count
   right: !Array
