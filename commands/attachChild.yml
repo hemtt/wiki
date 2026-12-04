@@ -37,19 +37,23 @@ syntax:
   - !Item
     name: localFrameParent
     desc: the Position and orientation, in parent's model-space of where the joint will be placed.<br>
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: localFrameChild
     desc: the position and orientation, in child's model-space of where the joint will be placed.
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: miscFlags
     desc: '[(collisionEnabled, breakForce)]'
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: jointDescription
     desc: this specifies the behavior/limits of the joint.<br>
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 argument_loc: Local
 effect_loc: Global
 server_exec: false
