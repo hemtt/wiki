@@ -1,0 +1,27 @@
+id: Hit
+desc: |-
+  Triggered when the unit is hit/damaged.
+
+  Is ''not'' always triggered when unit is killed by a hit.
+  Most of the time only the [[#Killed|killed]] event handler is triggered when a unit dies from a hit.
+  The hit EH will not necessarily fire if only minor damage occurred (e.g. firing a bullet at a tank), even though the damage increased.
+  Does not fire when a unit is set to allowDamage false.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: source
+  desc: object that caused the damage – contains ''unit'' in case of collisions
+  type: Object
+- name: damage
+  desc: level of damage caused by the hit
+  type: Number
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Hit\", {\n\tparams [\"_unit\", \"_source\", \"_damage\", \"_instigator\"];\n}];"
