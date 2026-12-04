@@ -10,13 +10,22 @@ syntax:
   - precision
   - sourcesCount
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: 'with [[position: [[Position#Introduction|Position2D]], expressionResult: [[Number]]], ...]'
   right: !Array
   - !Item
     name: position
-    desc: ', [[Position#Introduction|Position3D]] or [[Position#Introduction|Position2D]]'
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
   - !Item
     name: radius
     type: Number
