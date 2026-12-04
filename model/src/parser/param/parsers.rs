@@ -153,8 +153,11 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
 
                 i = nested_i;
 
-                // Try to parse as array_with
+                // Try to parse as array_with, or as a type with an array option
+                // ("[[Position]] or [[Array]] with [a, b]") typed by the lines below
                 if let Ok(Some(item)) = try_array_with(&nested_source) {
+                    params.push(item);
+                } else if let Some(item) = typed_array_option(&nested_source) {
                     params.push(item);
                 } else {
                     return Err(format!(
@@ -908,7 +911,12 @@ pub fn try_typed_bullets(source: &str) -> Result<Option<ParamItem>, String> {
                     "x: [[Array]] with {list}\n{}",
                     nested
                         .iter()
-                        .map(|n| format!("* {n}"))
+                        // a deeper line (`***` in the page) stays one level under its element
+                        .map(|n| if n.starts_with('*') {
+                            format!("*{n}")
+                        } else {
+                            format!("* {n}")
+                        })
                         .collect::<Vec<_>>()
                         .join("\n")
                 );
@@ -1095,6 +1103,34 @@ pub fn try_oneof_types(source: &str) -> Result<Option<ParamItem>, String> {
         optional: false,
         since: None,
     }))
+}
+
+/// `name: [[Position]] or [[Array]] with [a, b] - desc` followed by `* a: ...`
+/// lines: the element's own type, with its array option typed by those lines.
+fn typed_array_option(source: &str) -> Option<ParamItem> {
+    let (first, rest) = source.split_once('\n')?;
+    let mut item = try_simple_line(first).ok().flatten()?;
+    let names = |value: &Value| match value {
+        Value::ArraySized(elements) => {
+            Some(elements.iter().map(|e| e.name.clone()).collect::<Vec<_>>())
+        }
+        _ => None,
+    };
+    let typed = |names: &[String]| {
+        let inner = format!("x: [[Array]] with [{}]\n{rest}", names.join(", "));
+        try_array_with(&inner).ok().flatten().map(|i| i.typ)
+    };
+    match &mut item.typ {
+        Value::OneOf(options) => {
+            let option = options
+                .iter_mut()
+                .find(|o| matches!(o.typ, Value::ArraySized(_)))?;
+            option.typ = typed(&names(&option.typ)?)?;
+        }
+        value @ Value::ArraySized(_) => *value = typed(&names(value)?)?,
+        _ => return None,
+    }
+    Some(item)
 }
 
 #[cfg(test)]

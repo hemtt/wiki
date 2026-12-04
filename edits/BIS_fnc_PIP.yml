@@ -1,9 +1,11 @@
 page: BIS fnc PIP
-summary: Write the attachTo form as an array type
+summary: Type the attachTo form of the camera position, so position and target keep their types
 minor: true
 base_revid: 376142
 changes:
 - find: |
     ** position: [[Array]] in format [[Position#Introduction|Position3D]] or [[attachTo]] [object, position]
   replace: |
-    ** position: [[Array]] in format [[Position#Introduction|Position3D]] or [[Array]] with [object, position] (as used by [[attachTo]])
+    ** position: [[Position#Introduction|Position3D]] or [[Array]] with [object, offset] - a position, or an object and an offset from it as used by [[attachTo]]
+    *** object: [[Object]] - object to follow
+    *** offset: [[Position#PositionRelative|PositionRelative]] - offset from the object

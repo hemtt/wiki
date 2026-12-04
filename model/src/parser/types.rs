@@ -243,6 +243,23 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
             return Ok((value, rest));
         }
     }
+    // the type in the description: "[[Array]] - [[Unit Loadout Array]]",
+    // "[[Array]] - in format [[Vector3D]]": an array type, linked
+    if let Some(desc) = after.strip_prefix("- ") {
+        let link = ["in format ", "format ", ""]
+            .iter()
+            .find_map(|p| desc.strip_prefix(p).filter(|d| d.starts_with("[[")));
+        // "[[Position]] [[Object]] or [[Group]]": several types, not this one
+        if let Some(link) = link
+            && let Ok(Some((value, tail))) = parse_term(link)
+            && is_array_type(&value)
+            && !tail.trim_start().starts_with("[[")
+            && !tail.trim_start().starts_with("or ")
+            && !tail.trim_start().starts_with(',')
+        {
+            return Ok((value, after));
+        }
+    }
     // the shape in the description: "[[Array]] - [silencer, optics, bipod]",
     // "[[Array]] - position in format [x, y, z] ...": the type takes the
     // shape, the description keeps its text
@@ -333,6 +350,32 @@ pub(crate) fn value_from_names(arg: &Arg) -> Value {
             value: Box::new(value_from_names(&Arg::Array(items.clone()))),
         },
     }
+}
+
+/// Types that are arrays of a known shape (what a bare `[[Array]]` can be).
+const fn is_array_type(value: &Value) -> bool {
+    matches!(
+        value,
+        Value::Position
+            | Value::Position2d
+            | Value::Position3d
+            | Value::Position3dASL
+            | Value::Position3dASLW
+            | Value::Position3dATL
+            | Value::Position3dAGL
+            | Value::Position3dAGLS
+            | Value::Position3dRelative
+            | Value::Position3dWorld
+            | Value::Vector2d
+            | Value::Vector3d
+            | Value::ArrayColorRgb
+            | Value::ArrayColorRgba
+            | Value::ArrayDate
+            | Value::UnitLoadoutArray
+            | Value::ParticleArray
+            | Value::TurretPath
+            | Value::Waypoint
+    )
 }
 
 /// A type, the version it was added in, and the text after it.
@@ -622,6 +665,27 @@ mod tests {
         assert!(matches!(value, Value::ArrayUnsized { .. }));
         let (value, _) = prefix("[[Array]] - [] if entity is null, otherwise [a, b]");
         assert!(matches!(value, Value::ArrayUnsized { .. }));
+    }
+
+    #[test]
+    fn type_link_in_description() {
+        assert_eq!(
+            prefix("[[Array]] - [[Unit Loadout Array]]").0,
+            Value::UnitLoadoutArray
+        );
+        assert_eq!(
+            prefix("[[Array]] - in format [[Vector3D]]").0,
+            Value::Vector3d
+        );
+        // not an array type: stays an array
+        assert!(matches!(
+            prefix("[[Array]] - [[Object]]s to check").0,
+            Value::ArrayUnsized { .. }
+        ));
+        assert!(matches!(
+            prefix("[[Array]] - [[Position]] [[Object]] or [[Group]]").0,
+            Value::ArrayUnsized { .. }
+        ));
     }
 
     #[test]
