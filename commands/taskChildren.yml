@@ -5,8 +5,8 @@ groups:
 syntax:
 - call: !Unary task
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Task]]s
+    type: !ArrayUnsized
+      value: Task
   right: !Item
     name: task
     type: Task
