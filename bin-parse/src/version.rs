@@ -1,38 +1,30 @@
 use std::path::PathBuf;
 
+use arma3_wiki_api::Wiki;
 use arma3_wiki_model::Version;
 use regex::Regex;
-use reqwest::Client;
 
-use crate::WafSkip;
-
-pub async fn version(client: &Client) -> Option<Version> {
-    let regex = Regex::new(r"(?m)(\d\.\d\d)\|").expect("Failed to compile regex");
-    let request = client
-        .bi_get("https://community.bistudio.com/wiki?title=Template:GVI&action=raw")
-        .send()
-        .await
-        .expect("Failed to send request");
-    assert!(request.status().is_success(), "Failed to fetch version");
-    let text = request.text().await.expect("Failed to read response text");
+/// The current Arma 3 version from `Template:GVI`, if it changed since the
+/// last run (recorded in `dist/version.txt`).
+pub async fn version(wiki: &Wiki) -> Result<Option<Version>, String> {
+    let regex = Regex::new(r"(?m)(\d\.\d\d)\|").expect("valid regex");
+    let text = wiki.page("Template:GVI").await?.content;
     let mut versions = regex
         .captures_iter(&text)
         .map(|cap| cap[1].to_string())
         .collect::<Vec<_>>();
-    assert!(versions.len() == 1, "Expected 1 version, got {versions:?}");
-    let version_string = versions.pop().expect("No version found");
-    let version = Version::parse(&version_string).expect("Failed to parse version");
-    let path = PathBuf::from("dist/version.txt");
-    if path.exists() {
-        let old_version = fs_err::read_to_string(&path).expect("Failed to read old version");
-        if old_version == version_string {
-            println!("Version unchanged: {version}");
-            return None;
-        }
-    } else {
-        let _ = fs_err::create_dir_all(path.parent().expect("Failed to get parent directory"));
+    if versions.len() != 1 {
+        return Err(format!("expected 1 version in Template:GVI, got {versions:?}"));
     }
-    fs_err::write(path, &version_string).expect("Failed to write new version");
-    println!("New version: {version}");
-    Some(version)
+    let version_string = versions.pop().expect("checked length");
+    let version = Version::parse(&version_string)?;
+    let path = PathBuf::from("dist/version.txt");
+    if fs_err::read_to_string(&path).is_ok_and(|old| old == version_string) {
+        eprintln!("version unchanged: {version}");
+        return Ok(None);
+    }
+    fs_err::create_dir_all("dist").map_err(|e| e.to_string())?;
+    fs_err::write(path, &version_string).map_err(|e| e.to_string())?;
+    eprintln!("new version: {version}");
+    Ok(Some(version))
 }

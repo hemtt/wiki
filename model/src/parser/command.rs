@@ -27,18 +27,13 @@ impl CommandParser for Command {
         if source.contains("<!--") {
             Err("Found a comment that was not closed".to_string())?;
         }
-        source = source.replace("<nowiki>", "");
-        source = source.replace("</nowiki>", "");
-        source = source.replace("<nowiki/>", "");
-        source = source.replace("\r\n", "\n");
+        let source = unescape_nowiki(&super::fixups::apply(name, source.replace("\r\n", "\n")));
 
         #[allow(clippy::needless_collect)]
         // needed because I don't want to deal with args on syntax()
-        let blocks = source
-            .split("\n|")
-            .filter(|l| {
-                !l.is_empty() && !l.starts_with('{') && !l.starts_with('}') && l.contains('=')
-            })
+        let blocks = split_blocks(&source)
+            .into_iter()
+            .filter(|l| l.contains('='))
             .map(|l| {
                 let (key, value) = l.split_once('=').expect("Invalid line without '='");
                 let key = key.trim();
@@ -157,21 +152,142 @@ impl CommandParser for Command {
                         //     value.to_string()
                         // };
                         // // ==== End Of Special Cases ====
-                        let syntax = Syntax::parse(command.name(), value, &mut blocks)?;
-                        command.add_syntax(syntax);
+                        if let Some(other) = super::syntax::see_other(value) {
+                            // filled in from the other page by the caller
+                            errors.push(ParseError::Syntax(format!("Invalid call: see [[{other}]]")));
+                        }
+                        if let Some(syntax) = Syntax::parse(command.name(), value, &mut blocks)? {
+                            command.add_syntax(syntax);
+                        }
                     } else if key.starts_with('x') {
                         command.add_example(value.trim().trim_start_matches('\n').to_string());
                     } else if key == "sortKey" {
                         // ignore
                     } else {
-                        println!("Unknown key: {key}");
                         return Err(format!("Unknown key in command '{name}': {key}"));
                     }
                 }
             }
         }
-        Ok((command, errors))
+        Ok((strip_nowiki_marks(command)?, errors))
     }
+}
+
+/// Remove every [`NOWIKI_MARK`] from the command's text.
+fn strip_nowiki_marks(command: Command) -> Result<Command, String> {
+    fn walk(value: &mut serde_json::Value) {
+        match value {
+            serde_json::Value::String(s) if s.contains(NOWIKI_MARK) => {
+                *s = s.replace(NOWIKI_MARK, "");
+            }
+            serde_json::Value::Array(items) => items.iter_mut().for_each(walk),
+            serde_json::Value::Object(map) => map.values_mut().for_each(walk),
+            _ => {}
+        }
+    }
+    let mut json = serde_json::to_value(&command).map_err(|e| e.to_string())?;
+    walk(&mut json);
+    serde_json::from_value(json).map_err(|e| e.to_string())
+}
+
+/// Separates brackets that `<nowiki>` kept from forming a link (`[<nowiki/>[`).
+/// It is whitespace, so array parsing skips it, and it is removed from the
+/// final output so the text matches the wiki.
+pub const NOWIKI_MARK: char = '\u{205F}';
+
+/// Remove `<nowiki>` markup while keeping what it escapes from looking like
+/// wiki syntax: `[<nowiki/>[` and `[[` inside `<nowiki>...</nowiki>` get a
+/// [`NOWIKI_MARK`] between the brackets, so they are not mistaken for links.
+fn unescape_nowiki(source: &str) -> String {
+    let mut out = String::with_capacity(source.len());
+    let mut rest = source;
+    loop {
+        // ASCII lowercase keeps byte offsets identical to `rest`
+        let lower = rest.to_ascii_lowercase();
+        let Some(start) = lower.find("<nowiki") else {
+            out.push_str(rest);
+            break;
+        };
+        out.push_str(&rest[..start]);
+        let tag_end = lower[start..].find('>').map_or(rest.len(), |i| start + i + 1);
+        let self_closing = lower[start..tag_end].ends_with("/>");
+        rest = &rest[tag_end..];
+        if self_closing {
+            // "[<nowiki/>[" -> "[ [", "]<nowiki/>]" -> "] ]"
+            if (out.ends_with('[') && rest.starts_with('['))
+                || (out.ends_with(']') && rest.starts_with(']'))
+            {
+                out.push(NOWIKI_MARK);
+            }
+            continue;
+        }
+        let lower = rest.to_ascii_lowercase();
+        let close = lower.find("</nowiki>").unwrap_or(rest.len());
+        out.push_str(
+            &rest[..close]
+                .replace("[[", &format!("[{NOWIKI_MARK}["))
+                .replace("]]", &format!("]{NOWIKI_MARK}]")),
+        );
+        rest = rest.get(close + "</nowiki>".len()..).unwrap_or("");
+    }
+    out
+}
+
+/// Split the page into `|key= value` blocks of the `{{RV}}` (and
+/// `{{TabView}}`) templates.
+///
+/// Only splits at `\n|` directly inside those templates, so tables and other
+/// templates inside a value (which also start lines with `|`) stay intact.
+/// Stops at the end of the first top-level template: notes after it are not
+/// part of the command.
+fn split_blocks(source: &str) -> Vec<&str> {
+    const SPLIT_IN: &[&str] = &["RV", "TabView"];
+    let bytes = source.as_bytes();
+    let mut blocks = Vec::new();
+    let mut templates: Vec<&str> = Vec::new();
+    let mut table_depth = 0i32;
+    let mut start: Option<usize> = None;
+    let mut i = 0;
+    while i < bytes.len() {
+        let at = |s: &str| bytes[i..].starts_with(s.as_bytes());
+        if at("{{") {
+            let name_end = source[i + 2..]
+                .find(['|', '}', '\n'])
+                .map_or(source.len(), |e| i + 2 + e);
+            templates.push(source[i + 2..name_end].trim());
+            i += 2;
+            continue;
+        }
+        if at("}}") {
+            templates.pop();
+            if templates.is_empty() && start.is_some() {
+                blocks.push(&source[start.unwrap_or_default()..i]);
+                return blocks;
+            }
+            i += 2;
+            continue;
+        }
+        let line_start = i == 0 || bytes[i - 1] == b'\n';
+        if line_start && at("{|") {
+            table_depth += 1;
+        } else if line_start && at("|}") {
+            table_depth -= 1;
+        } else if line_start
+            && bytes[i] == b'|'
+            && table_depth == 0
+            && templates.last().is_some_and(|t| SPLIT_IN.contains(t))
+        {
+            if let Some(s) = start {
+                blocks.push(&source[s..i - 1]);
+            }
+            start = Some(i + 1);
+        }
+        i += 1;
+    }
+    if let Some(s) = start {
+        blocks.push(&source[s..]);
+    }
+    blocks
 }
 
 fn get_cmd_name(name: &str) -> &str {

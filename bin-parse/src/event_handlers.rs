@@ -4,7 +4,19 @@ use arma3_wiki_github::report::Report;
 use arma3_wiki_model::{EventHandler, EventHandlerNamespace, ParsedEventHandler};
 use reqwest::Client;
 
-use crate::WafSkip;
+// Not wired into the CLI yet. Kept compiling with a local copy of the
+// request helper it was written against.
+trait WafSkip {
+    fn bi_get(&self, url: &str) -> reqwest::RequestBuilder;
+}
+
+impl WafSkip for Client {
+    fn bi_get(&self, url: &str) -> reqwest::RequestBuilder {
+        self.get(url)
+            .header("User-Agent", "HEMTT Wiki Bot")
+            .header("bi-waf-skip", arma3_wiki_api::waf_token().unwrap_or_default())
+    }
+}
 
 #[allow(clippy::too_many_lines, clippy::cognitive_complexity)]
 pub async fn event_handlers(

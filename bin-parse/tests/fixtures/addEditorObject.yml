@@ -1,0 +1,58 @@
+name: addEditorObject
+desc: "Add an object to the editor and assign arguments. Create script is,called with _new equal to true. Returns the ID of the new EditorObject.,Subtype class is optional. \n{{Feature|informative|Some Old Editor Command}}"
+groups:
+- Game 2 Editor
+syntax:
+- call: !Binary
+  - map
+  - - type
+    - - - nameN
+        - valueN
+    - subtype class
+  ret:
+    type: String
+  left: !Item
+    name: map
+    type: Control
+  right: !Item
+    name: '[type,[nameN,valueN,...],subtype class]'
+    type: !ArraySized
+    - name: type
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArrayUnsized
+        value: !ArraySized
+        - name: nameN
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: valueN
+          type: Anything
+          default: null
+          desc: null
+          since: null
+      default: null
+      desc: null
+      since: null
+    - name: subtype class
+      type: Anything
+      default: null
+      desc: null
+      since: null
+argument_loc: Unspecified
+effect_loc: Unspecified
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- '-'
+see_also:
+- Game
+- '2'
+- Editor

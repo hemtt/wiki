@@ -47,3 +47,23 @@ impl Call {
         matches!(self, Self::Binary(_, _))
     }
 }
+
+impl Arg {
+    /// A canonical text form, used to match a syntax argument to a parameter
+    /// documented under the same literal (`|p2= [type,class]: [[Array]]`).
+    #[must_use]
+    pub fn to_text(&self) -> String {
+        match self {
+            Self::Item(name) => name.trim().to_string(),
+            Self::Array(items) => format!(
+                "[{}]",
+                items.iter().map(Self::to_text).collect::<Vec<_>>().join(",")
+            ),
+            Self::InfiniteItem(item) => format!("{},...", item.to_text()),
+            Self::InfiniteFlat(items) => format!(
+                "{},...",
+                items.iter().map(Self::to_text).collect::<Vec<_>>().join(",")
+            ),
+        }
+    }
+}

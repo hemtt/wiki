@@ -1,0 +1,20 @@
+[package]
+name = "arma3-wiki-edit"
+version = "0.1.0"
+authors = ["Brett Mayson"]
+edition = "2024"
+description = "Queue, review and submit edits to BI wiki pages"
+
+[lints]
+workspace = true
+
+[dependencies]
+arma3-wiki-api = { path = "../api" }
+arma3-wiki-parse = { path = "../bin-parse" }
+
+clap = { workspace = true }
+console = "0.16.6"
+dialoguer = "0.12.0"
+fs-err = { workspace = true }
+regex = "1.13.1"
+tokio = { workspace = true, features = ["full"] }

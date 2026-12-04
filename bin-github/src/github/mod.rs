@@ -52,7 +52,9 @@ impl GitHub {
         command!(["checkout", "dist"]);
         command!([
             "add",
-            format!("commands/{}.yml", urlencoding::encode(command)).as_str()
+            // `command` is the page key, already URL-encoded: use it as the
+            // file name the way arma3-wiki-parse does (only `/` is escaped)
+            format!("commands/{}.yml", command.replace('/', "%2F")).as_str()
         ]);
         command!([
             "commit",

@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::{Call, Locality, Param, ParamItem, Return, Since, Syntax};
+use crate::{Call, Locality, OneOfValue, Param, ParamItem, Return, Since, Syntax, Value};
 
 use super::{block_type, debold};
 
@@ -9,8 +9,12 @@ impl Syntax {
         command: &str,
         source: &str,
         blocks: &mut std::iter::Peekable<std::vec::IntoIter<(&str, &str)>>,
-    ) -> Result<Self, String> {
-        let call = Call::parse(source)?;
+    ) -> Result<Option<Self>, String> {
+        let (source, trailing) = split_trailing(&clean_syntax_line(source));
+        // `[[private]] _x = value`: the assignment forms of local/private are
+        // language syntax, not command calls. Skip them, with their blocks.
+        let skip = remove_links(&source).contains(" = ") || see_other(&source).is_some();
+        let call = if skip { Call::Nular } else { Call::parse(&source)? };
         let mut params = HashMap::new();
         let mut ret = None;
         let mut since = None;
@@ -22,9 +26,20 @@ impl Syntax {
             }
             let _ = key;
             let (key, block) = blocks.next().expect("Expected block");
+            if skip {
+                continue;
+            }
             match block_type(key) {
+                // an unused placeholder left from the page template
+                ("p", _, "") if block.trim().is_empty() => {}
                 ("p", id, "") => {
-                    let (item, parse_errs) = ParamItem::parse(command, &debold(block))?;
+                    if let Some(item) = same_type_as(block, &params) {
+                        params.insert(id, item);
+                        continue;
+                    }
+                    let block = type_table(block).unwrap_or_else(|| block.to_string());
+                    let (item, parse_errs) =
+                        ParamItem::parse(command, &debold(&remove_tables(&block)))?;
                     assert!(
                         parse_errs.is_empty(),
                         "Parameter parsing errors: {parse_errs:?}"
@@ -72,7 +87,17 @@ impl Syntax {
                 }
             }
         }
-        let param_pool = params.values().cloned().collect::<Vec<ParamItem>>();
+        if skip {
+            return Ok(None);
+        }
+        if let Some(trailing) = &trailing {
+            merge_trailing(&mut params, trailing)?;
+        }
+        let param_pool = params
+            .values()
+            .cloned()
+            .map(literal_array_param)
+            .collect::<Vec<ParamItem>>();
         let (right, left) = if call.is_nular() {
             (None, None)
         } else if call.is_unary() {
@@ -86,7 +111,7 @@ impl Syntax {
                 Some(Param::from_pool_and_call(&call, true, &param_pool)?),
             )
         };
-        Ok(Self {
+        Ok(Some(Self {
             call,
             ret: ret.ok_or_else(|| format!("Missing return type for command {command}"))?,
             left,
@@ -94,8 +119,303 @@ impl Syntax {
             since,
             effect,
             server_exec,
-        })
+        }))
     }
+}
+
+/// The call part of a syntax line: drops everything from a `<br>` on, and
+/// any templates (`{{Feature|obsolete|...}}`).
+fn clean_syntax_line(source: &str) -> String {
+    let source = source
+        .to_ascii_lowercase()
+        .find("<br")
+        .map_or(source, |i| &source[..i]);
+    let mut out = String::with_capacity(source.len());
+    let mut depth = 0usize;
+    let mut chars = source.char_indices().peekable();
+    while let Some((i, c)) = chars.next() {
+        if source[i..].starts_with("{{") && !out.ends_with("[[") && !inside_link(&out) {
+            depth += 1;
+            chars.next();
+            continue;
+        }
+        if depth > 0 && source[i..].starts_with("}}") {
+            depth -= 1;
+            chars.next();
+            continue;
+        }
+        if depth == 0 {
+            out.push(c);
+        }
+    }
+    out.trim().to_string()
+}
+
+/// `|p2= [type,class]: [[Array]]` documents a whole array argument under its
+/// literal. Name it by the literal's canonical text (see [`crate::Arg::to_text`])
+/// and give it the element names.
+fn literal_array_param(mut item: ParamItem) -> ParamItem {
+    if !item.name.starts_with('[') {
+        return item;
+    }
+    if let Some(arg) = Call::parse_params(&item.name) {
+        item.name = arg.to_text();
+        if matches!(&item.typ, crate::Value::ArrayUnsized { value } if **value == crate::Value::Anything)
+        {
+            item.typ = super::types::value_from_names(&arg);
+        }
+    }
+    item
+}
+
+/// The operator pages (`a == b`, `a != b`) list the accepted types in a
+/// table with an "Introduced in" row (or column) of version markers, each
+/// spanning the "Possible Type" cells added in that version:
+///
+/// ```text
+/// |p1= a:
+/// {{{!}} class="wikitable"
+/// ! Introduced in
+/// ! colspan="5" {{!}} {{GVI|ofp|1.00}}
+/// ...
+/// ! Possible Type
+/// {{!}} [[Number]]
+/// ```
+///
+/// Rewrite such a block as a type list (`a: [[Number]], ... or {{GVI|..}} [[X]]`)
+/// followed by whatever came after the table. Types from the first version
+/// get no marker. The table itself is left alone on the wiki.
+fn type_table(block: &str) -> Option<String> {
+    let (name, rest) = block.split_once(':')?;
+    let rest = rest.trim_start();
+    let is_table_start = |l: &str| {
+        let l = l.trim();
+        l.starts_with("{|") || l.starts_with("{{{!}}") || l.starts_with("<table")
+    };
+    let is_table_end = |l: &str| {
+        let l = l.trim();
+        l.starts_with("|}") || l.starts_with("{{!}}}") || l.starts_with("</table")
+    };
+    let mut lines = rest.lines();
+    if !lines.next().is_some_and(is_table_start) {
+        return None;
+    }
+    let mut table = Vec::new();
+    for line in lines.by_ref() {
+        if is_table_end(line) {
+            break;
+        }
+        table.push(line);
+    }
+    if !table.iter().any(|l| l.contains("Possible Type")) {
+        return None;
+    }
+    let mut versions: Vec<(String, usize)> = Vec::new();
+    let mut types: Vec<String> = Vec::new();
+    for line in &table {
+        if let Some(start) = line.find("{{GVI|") {
+            let end = line[start..].find("}}")? + start;
+            let span = ["colspan=\"", "rowspan=\""]
+                .iter()
+                .find_map(|attr| {
+                    let at = line.find(attr)? + attr.len();
+                    line[at..].split('"').next()?.parse().ok()
+                })
+                .unwrap_or(1);
+            versions.push((line[start + 2..end].to_string(), span));
+            // a `<td rowspan>` version cell can share its row with a type
+            let after = strip_tags(&line[end + 2..]);
+            if !after.is_empty() {
+                types.push(after);
+            }
+            continue;
+        }
+        let trimmed = line.trim();
+        if trimmed.starts_with('!') || trimmed.contains("<th") {
+            continue;
+        }
+        if trimmed.contains("[[") {
+            let mut rest = trimmed;
+            while let Some(open) = rest.find("[[") {
+                let close = rest[open..].find("]]")? + open;
+                types.push(rest[open + 2..close].to_string());
+                rest = &rest[close + 2..];
+            }
+        } else {
+            let cell = strip_tags(trimmed);
+            if !cell.is_empty() && !cell.starts_with("{{!}}") && !cell.starts_with('|') {
+                types.push(cell);
+            }
+        }
+    }
+    if versions.iter().map(|(_, n)| n).sum::<usize>() != types.len() {
+        return None;
+    }
+    let mut items = Vec::new();
+    let mut types = types.into_iter();
+    for (i, (gvi, span)) in versions.iter().enumerate() {
+        for typ in types.by_ref().take(*span) {
+            let typ = typ.split('|').next().unwrap_or(&typ).trim().to_string();
+            items.push(if i == 0 {
+                format!("[[{typ}]]")
+            } else {
+                format!("{{{{{gvi}|size= 0.75}}}} [[{typ}]]")
+            });
+        }
+    }
+    let last = items.pop()?;
+    let list = if items.is_empty() {
+        last
+    } else {
+        format!("{} or {last}", items.join(", "))
+    };
+    let after: Vec<&str> = lines.collect();
+    Some(format!("{name}: {list}\n{}", after.join("\n")))
+}
+
+/// The text of a line of HTML table cells, without the tags.
+fn strip_tags(line: &str) -> String {
+    let mut out = String::new();
+    let mut in_tag = false;
+    for c in line.chars() {
+        match c {
+            '<' => in_tag = true,
+            '>' => in_tag = false,
+            _ if !in_tag => out.push(c),
+            _ => {}
+        }
+    }
+    out.trim().to_string()
+}
+
+/// `|p2= b: identical to ''a''<nowiki/>'s type`: the same type as an earlier
+/// parameter (`a != b`, `a == b`).
+fn same_type_as(block: &str, params: &HashMap<i16, ParamItem>) -> Option<ParamItem> {
+    let (name, rest) = block.split_once(':')?;
+    let rest = rest.trim().strip_prefix("identical to ''")?;
+    let (other, tail) = rest.split_once("''")?;
+    if !tail.trim_end().ends_with("'s type") {
+        return None;
+    }
+    let mut item = params.values().find(|p| p.name == other)?.clone();
+    item.name = name.trim().to_string();
+    item.desc = Some(format!("same type as ''{other}''"));
+    item.optional = false;
+    item.default = None;
+    Some(item)
+}
+
+/// `[receiver, ..., argumentArray1, argumentArray2, ..., forceRadio]`
+/// (`kbTell`): one more element after a repeated one. The model has no
+/// place for it, so take it out of the call; [`merge_trailing`] then lets
+/// the repeated element be it as well.
+fn split_trailing(source: &str) -> (String, Option<String>) {
+    let Some(dots) = source.find(", ...,") else {
+        return (source.to_string(), None);
+    };
+    let after = &source[dots + ", ...,".len()..];
+    let Some(close) = after.find(']') else {
+        return (source.to_string(), None);
+    };
+    let name = after[..close].trim();
+    if name.is_empty() || !name.chars().all(|c| c.is_alphanumeric() || c == '_') {
+        return (source.to_string(), None);
+    }
+    (
+        format!("{}, ...{}", &source[..dots], &after[close..]),
+        Some(name.to_string()),
+    )
+}
+
+/// Fold the trailing parameter (see [`split_trailing`]) into the repeated
+/// parameter before it: its type becomes either, and its description says
+/// which one goes last.
+fn merge_trailing(params: &mut HashMap<i16, ParamItem>, trailing: &str) -> Result<(), String> {
+    let (&last_id, _) = params
+        .iter()
+        .find(|(_, p)| p.name == trailing)
+        .ok_or_else(|| format!("No p line for `{trailing}`, after `...` in the syntax line"))?;
+    let last = params.remove(&last_id).expect("found above");
+    let repeated = params
+        .values_mut()
+        .filter(|p| p.name.ends_with('N'))
+        .max_by_key(|p| p.name.len())
+        .ok_or_else(|| format!("No repeated (`nameN`) parameter before `{trailing}`"))?;
+    let flatten = |item: &ParamItem| match &item.typ {
+        Value::OneOf(values) => values.clone(),
+        typ => vec![OneOfValue {
+            typ: typ.clone(),
+            desc: item.desc.clone(),
+            since: None,
+        }],
+    };
+    let mut values = flatten(repeated);
+    values.extend(flatten(&last).into_iter().map(|mut v| {
+        v.desc = Some(match v.desc.filter(|d| !d.is_empty()) {
+            Some(desc) => format!("{trailing}, as the last element: {desc}"),
+            None => format!("{trailing}, as the last element"),
+        });
+        v
+    }));
+    repeated.typ = Value::OneOf(values);
+    repeated.optional = true;
+    let note = format!("The last element can instead be {trailing}.");
+    repeated.desc = Some(match repeated.desc.take().filter(|d| !d.trim().is_empty()) {
+        Some(desc) => format!("{desc}\n{note}"),
+        None => note,
+    });
+    Ok(())
+}
+
+/// Remove tables (`{| ... |}` and `{{{!}} ... {{!}}}`) that come before the
+/// parameter's `name:`, e.g. a version support table floated beside it.
+/// Tables after the name can hold the parameter's values, so they stay.
+fn remove_tables(source: &str) -> String {
+    let mut depth = 0usize;
+    let mut lines = source.lines().peekable();
+    while let Some(line) = lines.peek() {
+        let trimmed = line.trim();
+        if trimmed.starts_with("{|") || trimmed.starts_with("{{{!}}") {
+            depth += 1;
+        } else if depth > 0 && (trimmed.starts_with("|}") || trimmed.starts_with("{{!}}}")) {
+            depth -= 1;
+        } else if depth == 0 && !trimmed.is_empty() {
+            break;
+        }
+        lines.next();
+    }
+    lines.collect::<Vec<_>>().join("\n")
+}
+
+/// `see [[remoteExec]]`: the page documents its syntax on another page.
+#[must_use]
+pub fn see_other(source: &str) -> Option<&str> {
+    source
+        .trim()
+        .strip_prefix("see [[")?
+        .strip_suffix("]]")
+        .map(|target| target.split('|').next().unwrap_or(target))
+}
+
+/// Whether `text` ends inside an unclosed `[[...`.
+fn inside_link(text: &str) -> bool {
+    text.rfind("[[").is_some_and(|open| !text[open..].contains("]]"))
+}
+
+fn remove_links(source: &str) -> String {
+    let mut out = String::new();
+    let mut rest = source;
+    while let Some(start) = rest.find("[[") {
+        out.push_str(&rest[..start]);
+        match rest[start..].find("]]") {
+            Some(end) => rest = &rest[start + end + 2..],
+            None => {
+                rest = "";
+            }
+        }
+    }
+    out.push_str(rest);
+    out
 }
 
 fn should_parse(block_type: (&str, i16, &str)) -> bool {

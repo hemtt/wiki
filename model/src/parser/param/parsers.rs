@@ -16,32 +16,11 @@ pub fn try_simple_line(source: &str) -> Result<Option<ParamItem>, String> {
         return Ok(None);
     };
 
-    // Try to split on " - " for description
-    let (type_part, desc) = if let Some((type_part, description_part)) =
-        type_and_description.split_once(" - ")
-    {
-        (type_part, Some(description_part.trim().to_string()))
-    } else {
-        // If no dash, try to extract type from beginning (things in [[ ]])
-        // and treat the rest as description
-        let trimmed = type_and_description.trim();
-        trimmed.find("]]").map_or((trimmed, None), |end_bracket| {
-            let potential_type = &trimmed[..end_bracket + 2];
-            let potential_desc = trimmed[end_bracket + 2..].trim();
-
-            // Verify this is a valid type by trying to parse it
-            if Value::parse_or_unknown(potential_type, 0).is_ok() && !potential_desc.is_empty() {
-                (potential_type, Some(potential_desc.to_string()))
-            } else {
-                (trimmed, None)
-            }
-        })
-    };
-    let typ = Value::parse_or_unknown(type_part.trim(), 0)?;
+    let (typ, desc) = type_and_description_of(type_and_description);
     let name = name_part.trim().to_string();
     let (default, optional, desc) = desc.map_or((None, false, None), |desc| {
         if let Some((default, desc)) = try_optional(&desc) {
-            (default, true, Some(desc))
+            (default, true, (!desc.is_empty()).then_some(desc))
         } else {
             (None, false, Some(desc))
         }
@@ -54,6 +33,29 @@ pub fn try_simple_line(source: &str) -> Result<Option<ParamItem>, String> {
         optional,
         since,
     }))
+}
+
+/// Split `[[Type]] - description` (or `[[Type]] description`) into the type
+/// and the description. Unknown types become [`Value::Unknown`].
+pub fn type_and_description_of(source: &str) -> (Value, Option<String>) {
+    let clean = |rest: &str| {
+        let rest = rest
+            .trim()
+            .trim_start_matches(['-', ':', ',', ';'])
+            .trim();
+        (!rest.is_empty()).then(|| rest.to_string())
+    };
+    match crate::parser::types::parse_prefix(source) {
+        Ok(Some((value, rest))) => (value, clean(rest)),
+        Ok(None) => (
+            Value::Unknown(format!("Not a type: '{}'", source.trim())),
+            None,
+        ),
+        Err(e) => (
+            Value::Unknown(e),
+            source.split_once(" - ").and_then(|(_, d)| clean(d)),
+        ),
+    }
 }
 
 pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
@@ -98,8 +100,19 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
     let lines_vec: Vec<&str> = lines.collect();
     let mut i = 0;
 
+    // depth inside other templates ({{Feature|informative|...}}): their
+    // bullets are notes, not elements
+    let mut note_depth = 0usize;
     while i < lines_vec.len() {
         let line = lines_vec[i].trim();
+
+        if note_depth > 0 || (line.starts_with("{{") && !line.starts_with("{{Columns|")) {
+            let opens = line.matches("{{").count();
+            let closes = line.matches("}}").count();
+            note_depth = (note_depth + opens).saturating_sub(closes);
+            i += 1;
+            continue;
+        }
 
         // Handle {{Columns|...| opening
         if line.contains("{{Columns|") {
@@ -174,6 +187,11 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
                 i += 1;
             }
         } else {
+            // plain prose after the element list ends it; what follows is
+            // notes. (Indented ":" lines and tables continue an element.)
+            if !params.is_empty() && line.starts_with(|c: char| c.is_alphanumeric()) {
+                break;
+            }
             i += 1;
         }
     }
@@ -738,6 +756,167 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
     }))
 }
 
+/// Try parsing a list of type alternatives, each with its own description:
+///
+/// ```text
+/// name: [[Number]] or [[String]]      <- optional header: a type, or prose ending in "one of:"
+/// * [[Number]] - layer number
+/// * {{GVI|arma3|2.10}} [[String]] - layer name
+/// ** more detail about the string
+/// ```
+///
+/// A bullet `[[Array]] with [a, b]` followed by `** a: [[Type]]` lines is
+/// parsed as that array.
+pub fn try_typed_bullets(source: &str) -> Result<Option<ParamItem>, String> {
+    use crate::parser::types::{parse_prefix, parse_prefix_with_since};
+    let Some((name_part, body)) = source.split_once(':') else {
+        return Ok(None);
+    };
+    let mut lines = body.lines();
+    let header = lines.next().unwrap_or_default().trim();
+    let mut header_types: Vec<Value> = Vec::new();
+    let header_desc = if header.is_empty() {
+        None
+    } else if let Ok(Some((header_type, rest))) = parse_prefix(header) {
+        // a bare type (the bullets repeat it, with descriptions)
+        if !rest.trim().trim_end_matches(':').trim().is_empty() {
+            return Ok(None);
+        }
+        header_types = match header_type {
+            Value::OneOf(values) => values.into_iter().map(|v| v.typ).collect(),
+            other => vec![other],
+        };
+        None
+    } else if header.to_lowercase().trim_end_matches(':').trim_end().ends_with("one of") {
+        Some(header.trim_end_matches(':').trim().to_string())
+    } else if header.starts_with('*') {
+        // the first bullet is on the header line: "|r1=* [[Array]] ..."
+        return try_typed_bullets(&format!("{name_part}:\n{header}\n{}", lines.collect::<Vec<_>>().join("\n")));
+    } else {
+        return Ok(None);
+    };
+
+    // (bullet text, nested detail lines)
+    let mut bullets: Vec<(String, Vec<String>)> = Vec::new();
+    for line in lines {
+        let line = line.trim();
+        if line.is_empty() || line.starts_with("{{Columns") || line == "}}" {
+            continue;
+        }
+        if let Some(nested) = line.strip_prefix("**") {
+            let Some(last) = bullets.last_mut() else {
+                return Ok(None);
+            };
+            last.1.push(nested.trim().to_string());
+        } else if let Some(bullet) = line.strip_prefix('*') {
+            bullets.push((bullet.trim().to_string(), Vec::new()));
+        } else {
+            // prose between bullets: not this format
+            return Ok(None);
+        }
+    }
+    if bullets.is_empty() {
+        return Ok(None);
+    }
+
+    let mut values = Vec::new();
+    for (index, (bullet, nested)) in bullets.iter().enumerate() {
+        let Ok(Some((value, since, rest))) = parse_prefix_with_since(bullet) else {
+            return Ok(None);
+        };
+        // The header can be more precise than the bullet: "[[Array]] of
+        // [[Object]]s" in the header, "* [[Array]] - ..." in the bullet.
+        let value = match header_types.get(index) {
+            Some(header) if header_types.len() == bullets.len() && is_vaguer(&value, header) => {
+                header.clone()
+            }
+            _ => value,
+        };
+        // "[[Array]] with [a, b]" + "** a: [[Type]]" lines
+        let value = if matches!(value, Value::ArraySized(_)) && !nested.is_empty() {
+            // the [a, b] list after "[[Array]] with/format"
+            let list = bullet
+                .find("]]")
+                .and_then(|i| bullet[i..].find('[').map(|j| i + j))
+                .and_then(|start| balanced_brackets(&bullet[start..]));
+            list.and_then(|list| {
+                let inner = format!(
+                    "x: [[Array]] with {list}\n{}",
+                    nested.iter().map(|n| format!("* {n}")).collect::<Vec<_>>().join("\n")
+                );
+                try_array_with(&inner).ok().flatten()
+            })
+            .map_or(value, |item| item.typ)
+        } else {
+            value
+        };
+        let mut desc = rest.trim().trim_start_matches(['-', ':']).trim().to_string();
+        for n in nested {
+            if !desc.is_empty() {
+                desc.push('\n');
+            }
+            desc.push_str("* ");
+            desc.push_str(n);
+        }
+        let desc = (!desc.is_empty()).then_some(desc);
+        // "* [[Object]] or [[NetObject]] - ...": both share the description
+        match value {
+            Value::OneOf(inner) => values.extend(inner.into_iter().map(|v| OneOfValue {
+                typ: v.typ,
+                desc: desc.clone(),
+                since: v.since.or_else(|| since.clone()),
+            })),
+            value => values.push(OneOfValue {
+                typ: value,
+                desc,
+                since,
+            }),
+        }
+    }
+    let (typ, desc) = if values.len() == 1 && values[0].since.is_none() {
+        let only = values.remove(0);
+        (only.typ, only.desc.or(header_desc))
+    } else {
+        (Value::OneOf(values), header_desc)
+    };
+    Ok(Some(ParamItem {
+        name: name_part.trim().to_string(),
+        typ,
+        desc,
+        default: None,
+        optional: false,
+        since: None,
+    }))
+}
+
+/// The leading `[...]` of `source`, brackets balanced.
+fn balanced_brackets(source: &str) -> Option<&str> {
+    let mut depth = 0usize;
+    for (i, c) in source.char_indices() {
+        match c {
+            '[' => depth += 1,
+            ']' => {
+                depth = depth.checked_sub(1)?;
+                if depth == 0 {
+                    return Some(&source[..=i]);
+                }
+            }
+            _ => {}
+        }
+    }
+    None
+}
+
+/// Whether `a` says less than `b` about the same kind of value.
+fn is_vaguer(a: &Value, b: &Value) -> bool {
+    match (a, b) {
+        (Value::ArrayUnsized { value }, Value::ArrayUnsized { .. } | Value::ArraySized(_)) => {
+            **value == Value::Anything && a != b
+        }
+        _ => false,
+    }
+}
+
 /// Try parsing a OneOf type parameter with explicit type descriptions
 /// Format: name: [[Type1]] or [[Type2]] or ... :
 /// * [[Type1]] - description1
@@ -784,6 +963,10 @@ pub fn try_oneof_types(source: &str) -> Result<Option<ParamItem>, String> {
                 (line_content, None)
             };
 
+            // every bullet must name a type, otherwise this is a description
+            if !matches!(crate::parser::types::parse_prefix(type_part), Ok(Some(_))) {
+                return Ok(None);
+            }
             type_descs.push((type_part.trim().to_string(), desc));
         }
     }

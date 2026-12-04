@@ -1,0 +1,26 @@
+{{RV|type=command
+
+|game1= arma3
+|version1= 1.00
+
+|gr1= Variables
+
+|descr= A non-existent [[NetObject]]. To compare non-existent objects use [[isNull]] or [[isEqualTo]]:
+<sqf>
+netObjNull == netObjNull;			// false
+netObjNull != netObjNull;			// true
+isNull netObjNull;				    // true
+netObjNull isEqualTo netObjNull;	// true
+typeName netObjNull;                // "NetObject"
+netObjNull isEqualType netObjNull;  // true
+</sqf>. 
+{{Feature|informative| This command always returned [[false]] prior to Arma 3 2.24}}
+
+|s1= [[netObjNull]]
+
+|r1= [[NetObject]] - null net object. Before Arma 3 2.24 [[Boolean]], always returned [[false]]
+
+|x1= <sqf>str netObjNull; // <NULL-NetObject></sqf>
+
+|seealso= [[objNull]]
+}}

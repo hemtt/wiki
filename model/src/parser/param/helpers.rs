@@ -142,28 +142,46 @@ pub fn extract_string_enum_value_with_desc(text: &str) -> Option<(String, Option
 /// (Optional, default 5) The number of items.  -> Some((Some(Number(5)), "The number of items."))
 /// (Optional) The name of the item.            -> Some((None, "The name of the item."))
 pub fn try_optional(source: &str) -> Option<(Option<String>, String)> {
-    let source_lower = source.trim().to_lowercase();
-    if source_lower.starts_with("(optional") {
-        if let Some(default_start) = source_lower.find("default ") {
-            let default_end = source_lower[default_start..]
-                .find(')')
-                .map_or(source_lower.len(), |i| default_start + i);
-            let default_str = source_lower[default_start + 8..default_end]
+    let trimmed = source.trim();
+    if !trimmed
+        .get(..9)
+        .is_some_and(|p| p.eq_ignore_ascii_case("(optional"))
+    {
+        return None;
+    }
+    // The marker ends at the parenthesis matching the opening one.
+    let mut depth = 0usize;
+    let close = trimmed.char_indices().find_map(|(i, c)| {
+        match c {
+            '(' => depth += 1,
+            ')' => {
+                depth = depth.saturating_sub(1);
+                if depth == 0 {
+                    return Some(i);
+                }
+            }
+            _ => {}
+        }
+        None
+    });
+    let (inner, desc) = close.map_or((&trimmed[1..], ""), |i| (&trimmed[1..i], &trimmed[i + 1..]));
+    let lower = inner.to_lowercase();
+    let default = lower
+        .find("default")
+        .filter(|&p| !lower[..p].trim_end().ends_with("no"))
+        .map(|p| {
+            inner[p + "default".len()..]
+                .trim_start_matches([':', ' '])
                 .trim()
                 .trim_start_matches("[[")
-                .trim_end_matches("]]");
-            return Some((
-                Some(default_str.to_string()),
-                source[default_end + 1..].trim().to_string(),
-            ));
-        }
-        // If no default, find closing ) and skip past it
-        if let Some(close_paren) = source_lower.find(')') {
-            return Some((None, source[close_paren + 1..].trim().to_string()));
-        }
-        return Some((None, source.trim().to_string()));
-    }
-    None
+                .trim_end_matches("]]")
+                .to_string()
+        })
+        .filter(|d| !d.is_empty());
+    Some((
+        default,
+        desc.trim().trim_start_matches(['-', ':', ',']).trim().to_string(),
+    ))
 }
 
 #[cfg(test)]
@@ -192,6 +210,24 @@ mod tests {
         assert_eq!(
             optional_value,
             (Some("10".to_string()), "The number of items.".to_string())
+        );
+
+        // "Default" after the marker belongs to the description
+        assert_eq!(
+            try_optional("(Optional) max search radius. Default - unlimited range."),
+            Some((None, "max search radius. Default - unlimited range.".to_string()))
+        );
+        assert_eq!(
+            try_optional("(Optional, default [[objNull]]) the object"),
+            Some((Some("objNull".to_string()), "the object".to_string()))
+        );
+        assert_eq!(
+            try_optional("(Optional, Default: 0) the value"),
+            Some((Some("0".to_string()), "the value".to_string()))
+        );
+        assert_eq!(
+            try_optional("(Optional, default 5"),
+            Some((Some("5".to_string()), String::new()))
         );
 
         let line_without_default = "(Optional) The name of the item.";

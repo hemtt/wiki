@@ -47,8 +47,27 @@ impl Param {
             Arg::Item(name) => Ok(Self::Item(
                 pool.iter()
                     .find(|param| &param.name == name)
+                    .or_else(|| {
+                        // "argument1, argument2, ..." documented once as "argumentN"
+                        let stem = name.trim_end_matches(|c: char| c.is_ascii_digit());
+                        (stem.len() < name.len())
+                            .then(|| pool.iter().find(|p| p.name == format!("{stem}N")))
+                            .flatten()
+                    })
                     .cloned()
-                    .ok_or_else(|| format!("Param `{name}` not found in pool: {:?}", pool))?,
+                    .ok_or_else(|| {
+                        let names = pool.iter().map(|p| format!("`{}`", p.name)).collect::<Vec<_>>();
+                        format!(
+                            "Param `{name}` from the syntax line has no p line; p lines are: {}",
+                            if names.is_empty() { "(none)".to_string() } else { names.join(", ") }
+                        )
+                    })?,
+            )),
+            Arg::Array(_) if pool.iter().any(|p| p.name == arg.to_text()) => Ok(Self::Item(
+                pool.iter()
+                    .find(|p| p.name == arg.to_text())
+                    .cloned()
+                    .expect("checked above"),
             )),
             Arg::Array(arg_list) => Ok(Self::Array(
                 arg_list
@@ -138,6 +157,17 @@ impl Param {
                                 .collect(),
                         )),
                     }
+                }
+            }
+        }
+    }
+
+    pub fn collect_unknowns(&self, out: &mut Vec<String>) {
+        match self {
+            Self::Item(item) => item.typ().collect_unknowns(out),
+            Self::Array(items) | Self::Infinite(items) => {
+                for item in items {
+                    item.collect_unknowns(out);
                 }
             }
         }

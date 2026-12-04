@@ -1,0 +1,90 @@
+name: lnbAddArray
+desc: Adds list of rows of strings.
+groups:
+- GUI Control - ListNBox
+syntax:
+- call: !Unary
+  - ctrl
+  - arrayOfTextAndValues
+  ret:
+    type: Number
+    desc: index
+  right: !Array
+  - !Item
+    name: ctrl
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since:
+        arma3: '2.22'
+  - !Item
+    name: arrayOfTextAndValues
+    desc: |-
+      * text: [[String]]
+      * value: [[Number]]
+      * data: [[String]]
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: ''
+        type: !ArraySized
+        - name: text
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
+      - name: ''
+        type: !ArraySized
+        - name: value
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
+      - name: ''
+        type: !ArraySized
+        - name: data
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
+argument_loc: Local
+effect_loc: Local
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- "<sqf>\nlnbAddArray [\n\t102,\n\t[\n\t\t[\n\t\t\t[\"#1\"],\n\t\t\t[1],\n\t\t\t[\"#1\"]\n\t\t],\n\t\t[\n\t\t\t[\"#2\"],\n\t\t\t[2],\n\t\t\t[\"#2\"]\n\t\t]\n\t]\n];\n</sqf>"
+see_also:
+- lnbAddColumn
+- lnbAddRow
+- lnbClear
+- lnbColor
+- lnbCurSelRow
+- lnbData
+- lnbDeleteColumn
+- lnbDeleteRow
+- lnbGetColumnsPosition
+- lnbPicture
+- lnbSetColor
+- lnbSetColumnsPos
+- lnbSetCurSelRow
+- lnbSetData
+- lnbSetPicture
+- lnbSetText
+- lnbSetValue
+- lnbSize
+- lnbText
+- lnbValue

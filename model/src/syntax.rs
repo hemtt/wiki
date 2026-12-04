@@ -106,6 +106,16 @@ impl Syntax {
         self.since = since;
     }
 
+    pub fn collect_unknowns(&self, out: &mut Vec<String>) {
+        self.ret.typ().collect_unknowns(out);
+        if let Some(left) = &self.left {
+            left.collect_unknowns(out);
+        }
+        if let Some(right) = &self.right {
+            right.collect_unknowns(out);
+        }
+    }
+
     pub fn has_unknown_type(&self) -> bool {
         self.ret.typ().is_unknown()
             || self

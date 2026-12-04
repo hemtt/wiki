@@ -189,6 +189,16 @@ impl Command {
         self.see_also.push(see_also);
     }
 
+    /// The messages of every unknown type in this command's syntaxes.
+    #[must_use]
+    pub fn unknown_types(&self) -> Vec<String> {
+        let mut out = Vec::new();
+        for syntax in &self.syntax {
+            syntax.collect_unknowns(&mut out);
+        }
+        out
+    }
+
     pub fn has_unknown_type(&self) -> bool {
         self.syntax.iter().any(|s| s.has_unknown_type())
     }

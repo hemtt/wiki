@@ -1,0 +1,19 @@
+[package]
+name = "arma3-wiki-api"
+version = "0.1.0"
+authors = ["Brett Mayson"]
+edition = "2024"
+description = "Shared client for the BI community wiki: WAF bypass, batched MediaWiki API access, page cache and editing"
+
+[lints]
+workspace = true
+
+[dependencies]
+fs-err = { workspace = true }
+reqwest = { version = "0.13.5", features = ["cookies", "json", "form", "query"] }
+serde = { workspace = true, features = ["derive"] }
+serde_json = { workspace = true }
+serde_yaml = { workspace = true }
+similar = "3.2.0"
+tokio = { workspace = true, features = ["full"] }
+urlencoding = { workspace = true }

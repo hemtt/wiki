@@ -67,6 +67,8 @@ pub enum Value {
     IfType,
     Location,
     Namespace,
+    /// Returned by `netObjNull` since Arma 3 2.24
+    NetObject,
     Nothing,
     Number,
     NumberEnum(Vec<NumberEnumValue>),
@@ -146,6 +148,7 @@ impl std::fmt::Display for Value {
             Self::IfType => write!(f, "If Type"),
             Self::Location => write!(f, "Location"),
             Self::Namespace => write!(f, "Namespace"),
+            Self::NetObject => write!(f, "NetObject"),
             Self::Nothing => write!(f, "Nothing"),
             Self::Number => write!(f, "Number"),
             Self::NumberEnum(values) => {
@@ -206,7 +209,29 @@ impl std::fmt::Display for Value {
 }
 
 impl Value {
+    /// Whether this value, or any value nested in it, is [`Value::Unknown`].
     pub fn is_unknown(&self) -> bool {
-        matches!(self, Self::Unknown(_))
+        let mut found = Vec::new();
+        self.collect_unknowns(&mut found);
+        !found.is_empty()
+    }
+
+    /// Collect the messages of every [`Value::Unknown`] in this value.
+    pub fn collect_unknowns(&self, out: &mut Vec<String>) {
+        match self {
+            Self::Unknown(message) => out.push(message.clone()),
+            Self::ArrayUnsized { value } => value.collect_unknowns(out),
+            Self::ArraySized(elements) => {
+                for element in elements {
+                    element.typ.collect_unknowns(out);
+                }
+            }
+            Self::OneOf(values) => {
+                for value in values {
+                    value.typ.collect_unknowns(out);
+                }
+            }
+            _ => {}
+        }
     }
 }

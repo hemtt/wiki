@@ -861,12 +861,8 @@ fn or_array_of() {
         ParamItem::parse("test", line).expect("Failed to parse or array of line");
     assert!(errors.is_empty());
     assert_eq!(param_item.name, "thenCode");
-    assert_eq!(
-        param_item.desc.as_deref(),
-        Some(
-            "code block to execute if ''ifType''<nowiki/>'s condition is [[true]]\n[[Array]] of [[Code]] - array of two [[Code]] elements in format [thenCode, elseCode]; see {{Link|#Example 3}}"
-        )
-    );
+    // the descriptions belong to each alternative
+    assert_eq!(param_item.desc.as_deref(), None);
     assert_eq!(
         param_item.typ,
         Value::OneOf(vec![

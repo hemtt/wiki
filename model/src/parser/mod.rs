@@ -2,8 +2,10 @@ use crate::Since;
 
 pub mod call;
 pub mod command;
+pub mod fixups;
 pub mod param;
 pub mod syntax;
+pub mod types;
 pub mod value;
 
 #[derive(Debug, PartialEq, Eq)]
