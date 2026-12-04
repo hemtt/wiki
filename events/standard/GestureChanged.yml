@@ -1,0 +1,15 @@
+id: GestureChanged
+desc: Triggered every time a new gesture is played.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: gesture
+  desc: name of the gesture that has started playing
+  type: String
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GestureChanged\", {\n\tparams [\"_unit\", \"_gesture\"];\n}];"
