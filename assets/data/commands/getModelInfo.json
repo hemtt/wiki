@@ -1,0 +1,53 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns object's model info. Model path is suitable for use with [[createSimpleObject]] command.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_modelInfo = getModelInfo player; // [\"b_soldier_03.p3d\", \"a3\\characters_f\\blufor\\b_soldier_03.p3d\", true, [0,0,0]]</sqf>",
+    "<sqf>_modelInfo = getModelInfo cursorObject;</sqf>",
+    "Get Z ASL using placing point:\n<sqf>_zASL = (heli modelToWorldWorld (getModelInfo heli select 3)) select 2;</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "getModelInfo",
+  "name": "getModelInfo",
+  "problem_notes": [],
+  "see_also": [
+    "cursorObject",
+    "cursorTarget",
+    "createSimpleObject",
+    "getObjectType",
+    "getObjectTextures",
+    "objectParent",
+    "setVelocityTransformation",
+    "getUnitFreefallInfo",
+    "getEntityInfo",
+    "getMass"
+  ],
+  "since": {
+    "arma3": "1.50"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "object"
+      },
+      "ret": {
+        "desc": "array in format [modelName, modelPath, hasSkeleton, placingPoint, mass]\n* modelName: [[String]] - For example \"car.p3d\"\n* modelPath: [[String]] - Full path to model. For example: \"a3\\data\\models\\car.p3d\"\n* hasSkeleton: [[Boolean]] - Returns whether the model has a skeleton (which usually means it's also animated)\n* {{GVI|arma3|2.08}} placingPoint: [[Vector3D]] - Placing point of the model in model coordinates. Placing point is always in format [0,0,z].\n* {{GVI|arma3|2.18}} mass: [[Number]] - Mass defined in the p3d model",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "object",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

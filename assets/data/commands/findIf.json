@@ -1,0 +1,55 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Searches for an element within array for which the code evaluates to true. Returns the zero-based index on success or -1 if not found.<br>\nCode on the right side of the command is evaluated for each element of the array, processed element can be referenced in code as [[Magic Variables#x|_x]].\n{{Feature|informative|\n[[findIf]] terminates as soon as it finds an element that fulfills the condition, thus it is more efficient than [[count]] in scenarios where a check for presence / absence of at least one element should be done (See {{Link|#Example 2}}).\n}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _firstDead = [unit1, unit2, unit3] findIf { not alive _x }; // return index of the first dead unit</sqf>",
+    "<sqf>\n// two ways how to 'wait for all units to be dead':\nwaitUntil { [unit1, unit2, unit3] findIf { alive _x } == -1 };\t// fast, terminates as soon as it finds a living unit\nwaitUntil { { alive _x } count [unit1, unit2, unit3] == 0 };\t// slow, always goes through all array elements\n</sqf>"
+  ],
+  "groups": [
+    "Arrays"
+  ],
+  "id": "findIf",
+  "name": "findIf",
+  "problem_notes": [],
+  "see_also": [
+    "find",
+    "count"
+  ],
+  "since": {
+    "arma3": "1.82"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "array",
+          "code"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "array to search in",
+          "name": "array",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "ret": {
+        "desc": "zero-based position of the first array element for which the code evaluate to true, -1 if not found",
+        "type": "Number"
+      },
+      "right": {
+        "Item": {
+          "desc": "code defining an element to find, processed element can be referenced within the code as [[Magic Variables#x|_x]]",
+          "name": "code",
+          "type": "Code"
+        }
+      }
+    }
+  ]
+}

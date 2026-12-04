@@ -37,9 +37,25 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Array]] of [[Object]]s",
           "name": "units",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": {
+                  "ArrayUnsized": {
+                    "value": "Object"
+                  }
+                }
+              }
+            ]
+          }
         }
       },
       "ret": {
@@ -47,9 +63,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Object]]",
           "name": "target",
-          "type": "Position"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              }
+            ]
+          }
         }
       }
     }

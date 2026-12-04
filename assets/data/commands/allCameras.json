@@ -1,0 +1,115 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Return a list of all existing cameras.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\n{\n\tparams [\"_camera\", \"_r2tInfos\", \"_isPrimary\", \"_ppEffectName\", \"_viewMode\", \"_TIindex\"];\n\t{\n\t\tparams[\"_r2tName\", \"_ppEffectName\", \"_ppEffectType\", \"_TIindex\"];\n\t} forEach _r2tInfos;\n} forEach allCameras;\n</sqf>",
+    "<sqf>\nprivate _allCamerasInfo = allCameras;\n{\n\tparams [\"_camera\", \"\", \"_isPrimary\"];\n\tif (!_isPrimary) then { camDestroy _camera };\n} forEach _allCamerasInfo;\n</sqf>"
+  ],
+  "groups": [
+    "Camera Control"
+  ],
+  "id": "allCameras",
+  "name": "allCameras",
+  "problem_notes": [],
+  "see_also": [
+    "camCreate",
+    "camDestroy"
+  ],
+  "since": {
+    "arma3": "2.18"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": "Nular",
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": "the camera itself (see [[camCreate]])",
+                  "name": "camera",
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "r2tInfos",
+                  "since": null,
+                  "type": {
+                    "ArrayUnsized": {
+                      "value": {
+                        "ArraySized": [
+                          {
+                            "default": null,
+                            "desc": null,
+                            "name": "r2tName",
+                            "since": null,
+                            "type": "Anything"
+                          },
+                          {
+                            "default": null,
+                            "desc": null,
+                            "name": "r2tEffectName",
+                            "since": null,
+                            "type": "Anything"
+                          },
+                          {
+                            "default": null,
+                            "desc": null,
+                            "name": "ppEffectType",
+                            "since": null,
+                            "type": "Anything"
+                          },
+                          {
+                            "default": null,
+                            "desc": null,
+                            "name": "TIIndex",
+                            "since": null,
+                            "type": "Anything"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                },
+                {
+                  "default": null,
+                  "desc": "whether or not this camera is the current main one",
+                  "name": "isPrimary",
+                  "since": null,
+                  "type": "Boolean"
+                },
+                {
+                  "default": null,
+                  "desc": "see [[cameraEffect]] for possible values",
+                  "name": "effectName",
+                  "since": null,
+                  "type": "String"
+                },
+                {
+                  "default": null,
+                  "desc": "0 = normal, 1 = NVG, 2 = TI, 3 = NVG + TI",
+                  "name": "viewMode",
+                  "since": null,
+                  "type": "Number"
+                },
+                {
+                  "default": null,
+                  "desc": "see [[setCamUseTI]] for possible values",
+                  "name": "TIIndex",
+                  "since": null,
+                  "type": "Number"
+                }
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

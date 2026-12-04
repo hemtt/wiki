@@ -44,9 +44,30 @@
       },
       "right": {
         "Item": {
-          "desc": "or {{GVI|arma3|1.50|size= 0.75}} [[Boolean]] or {{GVI|arma3|2.24|size= 0.75}} [[Anything]]",
           "name": "value",
-          "type": "String"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "1.50"
+                },
+                "type": "Boolean"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.24"
+                },
+                "type": "Anything"
+              }
+            ]
+          }
         }
       }
     }

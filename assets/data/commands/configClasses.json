@@ -1,0 +1,134 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns an array of config entries which meet criteria in condition code. Command iterates through all available config sub classes of the given config class. Current looked at config is stored in _x variable (similar to alternative [[count]] command implementation). Condition has to return [[true]] in order for the looked at config to be added to the resulting array. Slightly faster than [[configProperties]], but doesn't account for config properties or inherited entries.\n{{Feature|important| \n* The condition code passed to [[configClasses]] should only be used for '''simple filter expressions''' and nothing more\n* Do not use {{hl|\"[[isClass]] [[Magic Variables#x|_x]]\"}} in the condition. The engine does this check already<br><br>\n* {{arma3}} v2.02 brought specific engine optimisations for the following conditions:\n** {{hl|\"[[true]]\"}} \n** {{hl|\"[[getNumber]] ([[Magic Variables#x|_x]] >> 'scope') > 0\"}}}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "collect all CfgVehicles configs:\n<sqf>_configs = \"true\" configClasses (configFile >> \"CfgVehicles\");</sqf>",
+    "Return all classes that can transport 10 and more soldiers:\n<sqf>_transporters = \"getNumber (_x >> 'transportSoldier') >= 10\" configClasses (configFile >> \"CfgVehicles\");</sqf>",
+    "Return all classes that inherit from 'RscText':\n<sqf>hint str (\"inheritsFrom _x == (configFile >> 'RscText')\" configClasses configFile);</sqf>",
+    "Return children:\n<sqf>configClasses [configFile >> \"CfgGroups\", 0, true, true, true]\n//Returns [\"West\",\"East\",\"Indep\",\"Empty\"]</sqf>"
+  ],
+  "groups": [
+    "Config"
+  ],
+  "id": "configClasses",
+  "name": "configClasses",
+  "problem_notes": [],
+  "see_also": [
+    "Config",
+    "configFile",
+    "missionConfigFile",
+    "configProperties",
+    "configHierarchy",
+    "BIS_fnc_returnChildren"
+  ],
+  "since": {
+    "arma3": "1.24"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "condition",
+          "config"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "condition",
+          "type": "String"
+        }
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": "Config"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "config",
+          "type": "Config"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          "config",
+          "depth",
+          "includeInherited",
+          "allSubclasses",
+          "classNames"
+        ]
+      },
+      "ret": {
+        "desc": "which represent class names.",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "OneOf": [
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "Config"
+                },
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "String"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "target config",
+              "name": "config",
+              "type": "Config"
+            }
+          },
+          {
+            "Item": {
+              "desc": "how many levels of subclasses to go deep",
+              "name": "depth",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "[[true]] to look through inherited classes",
+              "name": "includeInherited",
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "desc": "[[true]] to return all subclasses, [[false]] - to return only the last tier.",
+              "name": "allSubclasses",
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "when [[true]] class names [[String]]s are returned, when [[false]] - [[Config]]s are returned.",
+              "name": "classNames",
+              "optional": true,
+              "type": "Boolean"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.22"
+      }
+    }
+  ]
+}

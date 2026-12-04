@@ -1,0 +1,72 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns an array containing the names and values of environmental 3D sound controllers, variables that can be used in simple expressions when configuring sounds.\n{{Feature|important|\n* Controller names are case sensitive\n* Wind param difference:\n** {{hl|wind}} is for '''3D''' controller\n** {{hl|wind'''y'''}} is for '''2D''' controller ([[getAllEnvSoundControllers]])\n}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\ngetAllEnv3DSoundControllers _thatTreeOverThere;\n/*\n\treturns e.g\n\t[\n\t\t[\"rain\",0],\n\t\t[\"night\",0],\n\t\t[\"wind\",0.161588],\n\t\t...\n\t]\n*/\n</sqf>"
+  ],
+  "groups": [
+    "Sounds"
+  ],
+  "id": "getAllEnv3DSoundControllers",
+  "name": "getAllEnv3DSoundControllers",
+  "problem_notes": [],
+  "see_also": [
+    "getAllEnvSoundControllers",
+    "getEnv3DSoundController",
+    "allEnv3DSoundSources",
+    "selectBestPlaces",
+    "getSoundController",
+    "getSoundControllerResult",
+    "getEnvSoundController",
+    "getAllSoundControllers",
+    "getCustomSoundController",
+    "setCustomSoundController",
+    "getCustomSoundControllerCount",
+    "Arma",
+    "3:",
+    "Sound"
+  ],
+  "since": {
+    "arma3": "2.08"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "object"
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": "controller name",
+                  "name": "controller",
+                  "since": null,
+                  "type": "String"
+                },
+                {
+                  "default": null,
+                  "desc": "controller value",
+                  "name": "value",
+                  "since": null,
+                  "type": "Number"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "environmental sound source like a tree or a house, see [[allEnv3DSoundSources]]",
+          "name": "object",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

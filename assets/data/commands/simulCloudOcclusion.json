@@ -1,0 +1,72 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns clouds occlusion between two given points.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nprivate _posPlayer = getPos player;\nprivate _posAbovePlayer = +_posPlayer; _posAbovePlayer set [2,200];\nsimulCloudOcclusion [_posPlayer, _posAbovePlayer];\n</sqf>"
+  ],
+  "groups": [
+    "Environment"
+  ],
+  "id": "simulCloudOcclusion",
+  "name": "simulCloudOcclusion",
+  "problem_notes": [
+    "{{Feature|Eden Editor|SimulWeather seems to be disabled in [[:Category:Eden Editor|Eden Editor]] and scenario preview.}}"
+  ],
+  "see_also": [
+    "setSimulWeatherLayers",
+    "simulCloudDensity",
+    "simulInClouds"
+  ],
+  "since": {
+    "arma3": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "pos1",
+          "pos2"
+        ]
+      },
+      "ret": {
+        "type": {
+          "OneOf": [
+            {
+              "desc": "(0 - no clouds, 1 - full clouds)",
+              "since": null,
+              "type": "Number"
+            },
+            {
+              "desc": "If arguments are incorrect",
+              "since": null,
+              "type": "Nothing"
+            },
+            {
+              "desc": "Returns [[false]] if simulWeather is disabled",
+              "since": null,
+              "type": "Boolean"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "pos1",
+              "type": "Position"
+            }
+          },
+          {
+            "Item": {
+              "name": "pos2",
+              "type": "Position"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

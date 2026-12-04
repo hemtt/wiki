@@ -1,0 +1,48 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Outputs the provided SQF code's end code.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nprivate _result = diag_testScriptSimpleVM { leader _x == _x && { alive _x && { not captive _x } } };\nhint str _result;\n/*\n[\"Success\", 360, \"\n0000:const any\n0010:unary leader (variants 3)\n0060:const any\n0070:binary == (variants 2)\n00C8:jmpIfFalse 0160\n00D8:const any\n00E8:unary alive (variants 1)\n0108:jmpIfFalse 0160\n0118:const any\n0128:unary captive (variants 1)\n0148:unary not (variants 1)\n0160:ret(implicit)\n\"]\n*/\n</sqf>"
+  ],
+  "groups": [
+    "Diagnostic",
+    "Performance Profiling"
+  ],
+  "id": "diag_testScriptSimpleVM",
+  "name": "diag testScriptSimpleVM",
+  "problem_notes": [],
+  "see_also": [
+    "Arma",
+    "3:",
+    "Diagnostics",
+    "Exe",
+    "Performance",
+    "Profiling"
+  ],
+  "since": {
+    "arma3": "2.16"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "code"
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "the code to process",
+          "name": "code",
+          "type": "Code"
+        }
+      }
+    }
+  ]
+}

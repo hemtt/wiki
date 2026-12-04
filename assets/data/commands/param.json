@@ -1,0 +1,200 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Extracts a single value with given index from input argument, similar to [[BIS_fnc_param]].  When used without argument, as shown in main syntax, internal variable [[Magic Variables#this|_this]], which is usually available inside functions and event handlers, is used as argument. If input argument is not an array, it will be converted to 1 element array.\n<br><br>\nIf extracted item of input with given index is undefined, of the wrong type or of the wrong length (if the item is an array), default value is used instead. Since Arma 3 v1.54, onscreen errors are displayed for when the input is of the wrong type or size.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\n[1, 2, 3] call \n{\n\tprivate _one = param [0, 1];\n\tprivate _two = param [1, 2];\n\tprivate _three = param [2, 3];\n\t// ...\n};\n</sqf>",
+    "<sqf>\n[123] call \n{\n\tprivate _val = param [0];\n};\n\n// Below would produce the same result as above\n123 call \n{\n\tprivate _val = param [0];\n};\n</sqf>",
+    "<sqf>\n_z = position player param [2, 0];\nif (_z > 10) then \n{\n\thint \"YOU ARE FLYING!\";\n};\n</sqf>",
+    "<sqf>\nfnc = \n{\n\tprivate _pos = param [0, [0,0,0], [objNull, []], [2,3]];\n\tprivate _rad = param [1, 0, [0]];\n\t_pos nearObjects _rad;\n};\n\n[position player, 25] call fnc; // ok\n[player, 25] call fnc; // ok\n[25, player] call fnc; // default values are used\n</sqf>"
+  ],
+  "groups": [
+    "Variables",
+    "Arrays"
+  ],
+  "id": "param",
+  "name": "param",
+  "problem_notes": [],
+  "see_also": [
+    "params",
+    "select",
+    "set",
+    "resize",
+    "reverse",
+    "in",
+    "find",
+    "findIf",
+    "toArray",
+    "toString",
+    "forEach",
+    "count",
+    "deleteAt",
+    "deleteRange",
+    "append",
+    "sort",
+    "arrayIntersect",
+    "splitString",
+    "joinString",
+    "isEqualTypeAll",
+    "isEqualType",
+    "isEqualTypeParams",
+    "isEqualTypeArray",
+    "isEqualTypeAny",
+    "typeName",
+    "BIS_fnc_param"
+  ],
+  "since": {
+    "arma3": "1.48"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "index",
+          "defaultValue",
+          "expectedDataTypes",
+          "expectedArrayCount"
+        ]
+      },
+      "ret": {
+        "desc": "extracted value on success or default value otherwise. [[Nothing]] if syntax error occurred.",
+        "type": "Anything"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "index of required item in the input array.",
+              "name": "index",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "a default value to return if input is undefined, of the wrong type or of the wrong length (if the item is an array).",
+              "name": "defaultValue",
+              "optional": true,
+              "type": "Anything"
+            }
+          },
+          {
+            "Item": {
+              "desc": "of direct [[:Category: Data Types| Data Types]] - (Optional) checks if passed value is one of listed [[:Category: Data Types| Data Types]]. If not, default value is used instead. Empty array [] means every data type is accepted.",
+              "name": "expectedDataTypes",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
+              "name": "expectedArrayCount",
+              "optional": true,
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": {
+                      "ArrayUnsized": {
+                        "value": "Anything"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "argument",
+          [
+            "index",
+            "defaultValue",
+            "expectedDataTypes",
+            "expectedArrayCount"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "a usual array of params is expected. If a non-array value is passed, it will be converted to 1 element array",
+          "name": "argument",
+          "type": "Anything"
+        }
+      },
+      "ret": {
+        "desc": "extracted value on success or default value otherwise. [[Nothing]] if syntax error occurred.",
+        "type": "Anything"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "index of required item in the input array.",
+              "name": "index",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "a default value to return if input is undefined, of the wrong type or of the wrong length (if the item is an array).",
+              "name": "defaultValue",
+              "optional": true,
+              "type": "Anything"
+            }
+          },
+          {
+            "Item": {
+              "desc": "of direct [[:Category: Data Types| Data Types]] - (Optional) checks if passed value is one of listed [[:Category: Data Types| Data Types]]. If not, default value is used instead. Empty array [] means every data type is accepted.",
+              "name": "expectedDataTypes",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
+              "name": "expectedArrayCount",
+              "optional": true,
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": {
+                      "ArrayUnsized": {
+                        "value": "Anything"
+                      }
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -38,7 +38,7 @@
                 },
                 {
                   "default": null,
-                  "desc": ": Entitiy the connection leads to",
+                  "desc": "Entitiy the connection leads to",
                   "name": "to",
                   "since": null,
                   "type": "EdenEntity"
@@ -50,9 +50,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Eden ID]]",
           "name": "entity",
-          "type": "EdenEntity"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "EdenEntity"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "EdenID"
+              }
+            ]
+          }
         }
       }
     }

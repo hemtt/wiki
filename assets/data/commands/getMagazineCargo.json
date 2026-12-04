@@ -1,0 +1,57 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns all magazines types and count from the cargo space",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_content = getMagazineCargo carName;</sqf>",
+    "<sqf>_content = getMagazineCargo ammoBoxName;</sqf>",
+    "<sqf>hint str getMagazineCargo unitBackpack cursorTarget;</sqf>"
+  ],
+  "groups": [
+    "Vehicle Inventory",
+    "Containers"
+  ],
+  "id": "getMagazineCargo",
+  "name": "getMagazineCargo",
+  "problem_notes": [],
+  "see_also": [
+    "magazinesAmmoCargo",
+    "magazineCargo",
+    "addMagazineCargo",
+    "addMagazineCargoGlobal",
+    "clearMagazineCargo",
+    "clearMagazineCargoGlobal"
+  ],
+  "since": {
+    "arma2oa": "1.54",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "object"
+      },
+      "ret": {
+        "desc": "[[\"5MagsType1\",\"10MagsType2\"],[5,10]]",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArrayUnsized": {
+                "value": "Anything"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "vehicle or ammo box",
+          "name": "object",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

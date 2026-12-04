@@ -37,9 +37,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Code]]",
           "name": "commandset",
-          "type": "String"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Code"
+              }
+            ]
+          }
         }
       }
     }

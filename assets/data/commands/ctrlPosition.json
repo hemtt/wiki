@@ -1,0 +1,56 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns the current position of 2D control as {{hl|[x, y, w, h]}} array. For 3D control it returns relative {{hl|[x, z, y]}}.<br>\nIf the control is within a [[CT_CONTROLS_GROUP]], the returned position will be relative to the group's position.<br>\nIf the control is a [[CT_CONTROLS_TABLE]] header or row the returned position is relative to the table's position.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_pos = ctrlPosition _control;</sqf>"
+  ],
+  "groups": [
+    "GUI Control - Positioning"
+  ],
+  "id": "ctrlPosition",
+  "name": "ctrlPosition",
+  "problem_notes": [],
+  "see_also": [
+    "ctrlCreate",
+    "ctrlDelete",
+    "ctrlModel",
+    "ctrlSetModel",
+    "ctrlSetPosition",
+    "ctrlClassName",
+    "displayCtrl",
+    "ctrlModelScale",
+    "ctrlSetModelScale",
+    "ctrlModelDirAndUp",
+    "ctrlSetModelDirAndUp"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "controlName"
+      },
+      "ret": {
+        "desc": "format {{hl|[x, y, w, h]}} (2D) or {{hl|[x, z, y]}} (3D)",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "controlName",
+          "type": "Control"
+        }
+      }
+    }
+  ]
+}

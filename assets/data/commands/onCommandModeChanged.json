@@ -44,9 +44,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[String]]",
           "name": "code",
-          "type": "Code"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Code"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              }
+            ]
+          }
         }
       }
     }

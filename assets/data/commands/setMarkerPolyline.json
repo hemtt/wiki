@@ -1,0 +1,52 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Sets a polyline marker's path.\n{{Feature|informative|\n'''Multiplayer optimisation:''' Global marker commands always broadcast the ''entire'' marker state over the network.\nAs such, the number of network messages exchanged when creating or editing a marker can be reduced by performing all but the last operation using local marker commands, then using a global marker command for the last change (and subsequent global broadcast of all changes applied to the marker).\n}}",
+  "effect_loc": "Global",
+  "examples": [
+    "Changes {{hl|\"marker_1\"}} into a polyline and draws a sine curve on [[player]]'s position:\n<sqf>\n// createMarker [\"marker_1\", [0,0,0]];\n\"marker_1\" setMarkerShape \"polyline\";\nprivate _return = [] ;\n\nfor \"_i\" from 0 to 100 step 0.1 do\n{\n\t_return pushBack (_i + getPosASL player # 0);\n\t_return pushBack ((sin (_i * 10)) * 10 + getPosASL player # 1);\n} ;\n\n\"marker_1\" setMarkerPolyline _return;\n</sqf>"
+  ],
+  "groups": [
+    "Markers"
+  ],
+  "id": "setMarkerPolyline",
+  "name": "setMarkerPolyline",
+  "problem_notes": [],
+  "see_also": [
+    "markerPolyline",
+    "setMarkerPolylineLocal"
+  ],
+  "since": {
+    "arma3": "2.02"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "marker",
+          "path"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "marker",
+          "type": "String"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "of pairs [[Number]], [[Number]] - {{hl|[x1, y1, x2, y2, ... xn, yn]}}",
+          "name": "path",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

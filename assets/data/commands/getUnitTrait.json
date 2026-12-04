@@ -1,0 +1,66 @@
+{
+  "argument_loc": "Global",
+  "description": "Gets the current value of a trait of the given unit.\n{{Feature|informative|For the default values see {{Link|setUnitTrait}}.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>player getUnitTrait \"Medic\";</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "getUnitTrait",
+  "name": "getUnitTrait",
+  "problem_notes": [],
+  "see_also": [
+    "setUnitTrait",
+    "getAllUnitTraits"
+  ],
+  "since": {
+    "arma3": "1.58"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "unit",
+          "skillName"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "unit",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": {
+          "OneOf": [
+            {
+              "desc": "trait's value",
+              "since": null,
+              "type": "Boolean"
+            },
+            {
+              "desc": "trait's value",
+              "since": null,
+              "type": "Number"
+            },
+            {
+              "desc": "if ''unit'' is invalid, e.g an empty vehicle",
+              "since": null,
+              "type": "Nothing"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "name of the skill",
+          "name": "skillName",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

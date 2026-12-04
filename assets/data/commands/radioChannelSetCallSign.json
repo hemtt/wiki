@@ -1,0 +1,73 @@
+{
+  "argument_loc": "Global",
+  "description": "Set the custom radio chat channel's callsign / VoN callsign.",
+  "effect_loc": "Global",
+  "examples": [
+    "<sqf>4 radioChannelSetCallSign \"(%UNIT_ID) %UNIT_RANK %UNIT_NAME%UNIT_GRP_LEADER\"; // (1) Sgt Ben Kelly, group leader</sqf>",
+    "<sqf>4 radioChannelSetCallSign [\"%UNIT_VEH_POSITION, %UNIT_VEH_NAME\", \"%UNIT_NAME%UNIT_GRP_LEADER\"];</sqf>"
+  ],
+  "groups": [
+    "Radio and Chat",
+    "Custom Radio and Chat"
+  ],
+  "id": "radioChannelSetCallSign",
+  "name": "radioChannelSetCallSign",
+  "problem_notes": [],
+  "see_also": [
+    "radioChannelAdd",
+    "radioChannelCreate",
+    "radioChannelRemove",
+    "radioChannelSetLabel"
+  ],
+  "since": {
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "customChannelID",
+          "callSign"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "[[Channel IDs|custom channel ID]] returned by [[radioChannelCreate]] command",
+          "name": "customChannelID",
+          "type": "Number"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "custom chat callsign or [callSign, callSignVoN]. Available parameters: <spoiler>",
+          "name": "callSign",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.22"
+                },
+                "type": {
+                  "ArrayUnsized": {
+                    "value": "Anything"
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

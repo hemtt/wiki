@@ -1,0 +1,54 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Terminates the given sound. If sound object provided, such as [[say3D]] and there is .lip file playback attached, this playback will also terminate.",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf>stopSound 10;</sqf>"
+  ],
+  "groups": [
+    "Sounds"
+  ],
+  "id": "stopSound",
+  "name": "stopSound",
+  "problem_notes": [],
+  "see_also": [
+    "playSoundUI",
+    "playSound3D",
+    "soundParams"
+  ],
+  "since": {
+    "arma3": "2.12"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "sound"
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "name": "sound",
+          "type": {
+            "OneOf": [
+              {
+                "desc": "id returned by [[playSoundUI]] and [[playSound3D]] commands{{Feature|important|Sound ids are local.}}",
+                "since": null,
+                "type": "Number"
+              },
+              {
+                "desc": "sound object such as [[say3D]], in which case the particular sound is stopped, or entity such as soldier, then all [[say3D]] sounds current and queued are stopped. Note that passing [[NetObject]], when [[say3D]] is executed with 'isGlobal' option, will cause error. To stop global sound one needs to destroy the source, i.e. kill the speaking unit.",
+                "since": {
+                  "arma3": "2.24"
+                },
+                "type": "Object"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

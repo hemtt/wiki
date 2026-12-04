@@ -1,0 +1,43 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns all values stored in the given [[HashMap]]. The order of the returned Array corresponds to the order of the Array returned by the [[keys]] command.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _values = values _myHashMap;</sqf>"
+  ],
+  "groups": [
+    "HashMap"
+  ],
+  "id": "values",
+  "name": "values",
+  "problem_notes": [],
+  "see_also": [
+    "keys",
+    "toArray"
+  ],
+  "since": {
+    "arma3": "2.04"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "hashmap"
+      },
+      "ret": {
+        "desc": "all values stored in ''hashmap''",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "hashmap",
+          "type": "HashMapUnknown"
+        }
+      }
+    }
+  ]
+}

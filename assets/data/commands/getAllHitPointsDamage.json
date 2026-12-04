@@ -32,31 +32,11 @@
         "Unary": "entity"
       },
       "ret": {
-        "desc": "hitpointNames: [[Array]] of [[String]]s\nselectionNames: [[Array]] of [[String]]s\ndamageValues: [[Array]] of [[Number]]s in range 0..1 - where 0 = no damage, 1 = full damage",
+        "desc": "[] if entity is null or has no shape, otherwise [hitpointNames, selectionNames, damageValues]:\n* hitpointNames: [[Array]] of [[String]]s\n* selectionNames: [[Array]] of [[String]]s\n* damageValues: [[Array]] of [[Number]]s in range 0..1 - where 0 = no damage, 1 = full damage",
         "type": {
-          "OneOf": [
-            {
-              "desc": null,
-              "since": null,
-              "type": {
-                "Unknown": "Exceeded maximum recursion depth while parsing Value"
-              }
-            },
-            {
-              "desc": null,
-              "since": null,
-              "type": {
-                "Unknown": "Exceeded maximum recursion depth while parsing Value"
-              }
-            },
-            {
-              "desc": "where 0 = no damage, 1 = full damage",
-              "since": null,
-              "type": {
-                "Unknown": "Exceeded maximum recursion depth while parsing Value"
-              }
-            }
-          ]
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
         }
       },
       "right": {

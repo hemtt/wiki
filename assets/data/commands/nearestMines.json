@@ -1,0 +1,122 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns a list of nearest mines of the given types to the given position or object, within the specified distance.\nIf more than one mine are found they will be ordered by proximity by default, the closest one will be first in the array. The sorting can be turned off.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>nearestMines [player, [\"MineBase\"], 20];</sqf>",
+    "<sqf>nearestMines [position player, [\"DirectionalBombBase\"], 500, true];</sqf>",
+    "<sqf>nearestMines [[2716,2949,0], [\"APERSTripMine_Wire_Ammo\", \"APERSMine_Range_Ammo\"], 100, false, true];</sqf>",
+    "Return every mine in 50 metres radius around player sorted by distance:\n<sqf>nearestMines [player, [], 50];</sqf>"
+  ],
+  "groups": [
+    "Object Detection"
+  ],
+  "id": "nearestMines",
+  "name": "nearestMines",
+  "problem_notes": [],
+  "see_also": [
+    "nearestTerrainObjects",
+    "findNearestEnemy",
+    "nearestBuilding",
+    "nearestObject",
+    "nearObjects",
+    "nearestLocation",
+    "nearEntities",
+    "nearTargets",
+    "nearSupplies",
+    "nearestLocationWithDubbing",
+    "nearObjectsReady",
+    "nearRoads",
+    "nearestObjects"
+  ],
+  "since": {
+    "arma3": "2.10"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "position",
+          "types",
+          "radius",
+          "sort",
+          "2Dmode"
+        ]
+      },
+      "ret": {
+        "desc": "found mines as array of [[Object]]s",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "search position centre",
+              "name": "position",
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3dAGL"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position2d"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "list of class name of the objects to search for (uses [[isKindOf]] comparison instead of direct class name == comparison). Use an empty array <sqf inline>[]</sqf> to search for all classes",
+              "name": "types",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "search range",
+              "name": "radius",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "[[true]] to sort the results closest first, [[false]] to turn off sorting",
+              "name": "sort",
+              "optional": true,
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "[[true]] for 2D distance, [[false]] for 3D distance comparison",
+              "name": "2Dmode",
+              "optional": true,
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,108 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Adds a magazine to a person. Infantry units can only carry a specific number of magazines, once the magazine slots are filled (or uniform/vest/bagpack are full in {{arma3}}), any further [[addMagazine]] commands are ignored.\nIf class of magazine does not exist, an error message is printed in {{Link|Crash Files|.rpt}}:\n<sqf>player addMagazine \"dasdsa\"; // .rpt: Given magazine[dasdsa] not found</sqf>\n{{Feature|informative|Use [[addMagazine]] ''before'' [[addWeapon]] for the weapon to be loaded with the magazine automatically.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>player addMagazine \"30Rnd_556x45_STANAG\";</sqf>",
+    "<sqf>player addMagazine [\"30Rnd_556x45_STANAG\", 15];\t\t\t// since {{Name|arma2oa|short}} 1.62</sqf>",
+    "<sqf>nonLocalUnit addMagazine [\"30Rnd_556x45_STANAG\", 15];\t// global argument since {{arma3}}</sqf>",
+    "<sqf>player addMagazine [\"30Rnd_556x45_STANAG\", 9999];\t\t// will give a 30 rounds magazine anyway</sqf>"
+  ],
+  "groups": [
+    "Unit Inventory"
+  ],
+  "id": "addMagazine",
+  "name": "addMagazine",
+  "problem_notes": [],
+  "see_also": [
+    "addMagazineGlobal",
+    "addMagazines",
+    "addMagazineCargo",
+    "addMagazineCargoGlobal",
+    "addMagazinePool",
+    "addMagazineTurret",
+    "removeMagazine",
+    "removeMagazines",
+    "addWeapon",
+    "loadMagazine"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofp": "1.00",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "unitName",
+          "magazineName"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "person to add the magazines to",
+          "name": "unitName",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "magazine name. See the topic [[:Category:Weapons]] for reference about possible values.",
+          "name": "magazineName",
+          "type": "String"
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "unitName",
+          [
+            "magazineName",
+            "ammoCount"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "person to add the magazines to",
+          "name": "unitName",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "magazine name. See the topic [[:Category:Weapons]] for reference about possible values.",
+              "name": "magazineName",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "ammo quantity to be added to magazine. If it goes beyond maximum magazine capacity, the magazine will be given full and not overloaded.",
+              "name": "ammoCount",
+              "type": "Number"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma2oa": "1.62"
+      }
+    }
+  ]
+}

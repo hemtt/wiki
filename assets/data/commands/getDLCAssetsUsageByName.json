@@ -1,0 +1,47 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns an array with the session and global time the asset has been used.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_dlcAssetUsage = getDLCAssetsUsageByName \"C_IDAP_Heli_Transport_02_F\";</sqf>"
+  ],
+  "groups": [
+    "DLC"
+  ],
+  "id": "getDLCAssetsUsageByName",
+  "name": "getDLCAssetsUsageByName",
+  "problem_notes": [],
+  "see_also": [
+    "getDLCs",
+    "getObjectDLC",
+    "getPersonUsedDLCs",
+    "getMissionDLCs",
+    "getDLCAssetsUsage",
+    "getAssetDLCInfo"
+  ],
+  "since": {
+    "arma3": "1.16"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "assetName"
+      },
+      "ret": {
+        "desc": "array in format: [sessionTime, totalTime].",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "assetName",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

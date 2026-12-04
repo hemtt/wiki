@@ -1,0 +1,54 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns [[vectorDir]] and [[vectorUp]] of the model used in 3D-[[Arma: GUI Configuration|Dialogs]]. Returns [[],[]] if control is null.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_vectorDirAndUp = ctrlModelDirAndUp _control3D;</sqf>"
+  ],
+  "groups": [
+    "GUI Control - Object"
+  ],
+  "id": "ctrlModelDirAndUp",
+  "name": "ctrlModelDirAndUp",
+  "problem_notes": [],
+  "see_also": [
+    "ctrlModelVectorSide",
+    "ctrlCreate",
+    "ctrlDelete",
+    "ctrlSetModelDirAndUp",
+    "ctrlModel",
+    "ctrlSetModel",
+    "ctrlSetModelScale",
+    "ctrlModelScale",
+    "ctrlPosition",
+    "ctrlSetPosition",
+    "ctrlClassName",
+    "displayCtrl"
+  ],
+  "since": {
+    "arma3": "1.32"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "control"
+      },
+      "ret": {
+        "desc": "format [[[vectorDir]], [[vectorUp]]] or [[],[]]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Vector3d"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "3D control",
+          "name": "control",
+          "type": "Control"
+        }
+      }
+    }
+  ]
+}

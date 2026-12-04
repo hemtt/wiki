@@ -1,0 +1,49 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns an array of the sensors in the given vehicle's config (configFile >> \"CfgVehicles\" >> ''vehicle'' >> \"Components\" >> \"SensorsManagerComponent\" >> \"Components\").",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nprivate _sensors = listVehicleSensors _v44blackfish;\nhint str _sensors;\n/*\n\te.g for a V44 Blackfish:\n\t[\n\t\t[\"IRSensorComponent\", \"IRSensorComponent\"],\n\t\t[\"VisualSensorComponent\", \"VisualSensorComponent\"],\n\t\t[\"ActiveRadarSensorComponent\", \"ActiveRadarSensorComponent\"],\n\t\t[\"PassiveRadarSensorComponent\", \"PassiveRadarSensorComponent\"],\n\t\t[\"LaserSensorComponent\", \"LaserSensorComponent\"],\n\t\t[\"NVSensorComponent\", \"NVSensorComponent\"]\n\t]\n*/\n</sqf>"
+  ],
+  "groups": [
+    "Sensors"
+  ],
+  "id": "listVehicleSensors",
+  "name": "listVehicleSensors",
+  "problem_notes": [],
+  "see_also": [
+    "listRemoteTargets",
+    "enableVehicleSensor",
+    "isVehicleRadarOn",
+    "isVehicleSensorEnabled"
+  ],
+  "since": {
+    "arma3": "1.72"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "vehicle"
+      },
+      "ret": {
+        "desc": "format [className, componentType] (use ''className'' for [[enableVehicleSensor]] / [[isVehicleSensorEnabled]])",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArrayUnsized": {
+                "value": "String"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "vehicle",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

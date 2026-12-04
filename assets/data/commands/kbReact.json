@@ -1,0 +1,96 @@
+{
+  "argument_loc": "Global",
+  "description": "Pass a non-verbal communication to the receiver. This command does '''as if''' the sentence was said and triggers the reaction scripts (AI FSM or player's conversation EH). See [[Conversations]] for more details.",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf>\n// will trigger AS IF unit1 said the sentence (via kbTell)\n// unit2's FSM will react accordingly.\nunit1 kbReact [unit2, \"topicName\", \"speech1\"];\n</sqf>"
+  ],
+  "groups": [
+    "Conversations"
+  ],
+  "id": "kbReact",
+  "name": "kbReact",
+  "problem_notes": [],
+  "see_also": [
+    "Conversations",
+    "kbAddTopic",
+    "kbHasTopic",
+    "kbTell",
+    "kbWasSaid",
+    "kbRemoveTopic",
+    "kbAddDatabase",
+    "kbAddDatabaseTargets",
+    "FSM",
+    "FSM",
+    "Editor"
+  ],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "person",
+          [
+            "receiver",
+            "topicName",
+            "sentenceID",
+            "argumentArrayN"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "person",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "receiver",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "name": "topicName",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "name": "sentenceID",
+              "type": "String"
+            }
+          },
+          {
+            "Infinite": [
+              {
+                "Item": {
+                  "desc": "in format [argumentName, argumentValue, argumentText, argumentSpeech]:\n* argumentName: [[String]]\n* argumentValue: [[Code]]\n* argumentText: [[String]]\n* argumentSpeech: [[Array]] of [[String]]s - each string is an already defined word in config.",
+                  "name": "argumentArrayN",
+                  "optional": true,
+                  "type": {
+                    "ArrayUnsized": {
+                      "value": "Anything"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

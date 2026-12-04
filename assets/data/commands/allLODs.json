@@ -67,9 +67,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[String]]\n* [[Object]] - object\n* [[String]] - model path (see [[getModelInfo]])",
           "name": "objectOrModel",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": "object",
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": "model path (see [[getModelInfo]])",
+                "since": null,
+                "type": "String"
+              }
+            ]
+          }
         }
       }
     }

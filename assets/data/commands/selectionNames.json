@@ -73,9 +73,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Number]]\n* [[String]] - LOD name; can be one of:\n** \"Memory\"\n** \"Geometry\"\n** \"FireGeometry\"\n** \"LandContact\"\n** \"HitPoints\"\n** {{GVI|arma3|2.06|size= 0.75}} \"ViewGeometry\"\n* [[Number]] - LOD resolution; command searches for a LOD with the similar [[LOD resolutions|resolution]]",
           "name": "LOD",
-          "type": "String"
+          "type": {
+            "OneOf": [
+              {
+                "desc": "LOD name; can be one of:\n* \"Memory\"\n* \"Geometry\"\n* \"FireGeometry\"\n* \"LandContact\"\n* \"HitPoints\"\n* {{GVI|arma3|2.06|size= 0.75}} \"ViewGeometry\"",
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": "LOD resolution; command searches for a LOD with the similar [[LOD resolutions|resolution]]",
+                "since": null,
+                "type": "Number"
+              }
+            ]
+          }
         }
       },
       "since": {

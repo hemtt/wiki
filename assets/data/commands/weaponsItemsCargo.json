@@ -1,0 +1,94 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns an array with subarrays contains class names and also names of connected items of all the vehicle's cargo weapons in [[weaponsItems]] format. If weapon has no magazine, an empty array [] is returned instead of magazine info. If the argument is a vehicle with weapons, vehicles cargo is searched, unlike with [[weaponsItems]] command, which will return vehicle's weapons instead.\n{{Feature|informative|\nSince {{arma3}} v1.96 the returned array always contains secondary muzzle magazine info and is consistent with [[getUnitLoadout]] format for weapon items.\n}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>weaponsItemsCargo vehicle player;</sqf>",
+    "<sqf>weaponsItemsCargo _weaponholder;</sqf>"
+  ],
+  "groups": [
+    "Containers",
+    "Vehicle Inventory"
+  ],
+  "id": "weaponsItemsCargo",
+  "name": "weaponsItemsCargo",
+  "problem_notes": [],
+  "see_also": [
+    "weaponsItems",
+    "primaryWeaponItems",
+    "secondaryWeaponItems",
+    "handgunItems",
+    "addPrimaryWeaponItem",
+    "addSecondaryWeaponItem",
+    "addHandgunItem",
+    "primaryWeapon",
+    "secondaryWeapon",
+    "handgunWeapon",
+    "weaponAccessories",
+    "weaponAccessoriesCargo",
+    "addWeaponWithAttachmentsCargoGlobal"
+  ],
+  "since": {
+    "arma3": "1.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "vehicle"
+      },
+      "ret": {
+        "desc": "see [[weaponsItems]]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "ammobox or vehicle",
+          "name": "vehicle",
+          "type": "Object"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          "vehicle",
+          "extended"
+        ]
+      },
+      "ret": {
+        "desc": "see [[weaponsItems]]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "ammobox or vehicle",
+              "name": "vehicle",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "desc": "[[true]] to include muzzle information",
+              "name": "extended",
+              "type": "Boolean"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.14"
+      }
+    }
+  ]
+}

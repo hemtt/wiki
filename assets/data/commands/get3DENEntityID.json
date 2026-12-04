@@ -29,9 +29,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Eden ID]]",
           "name": "entity",
-          "type": "EdenEntity"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "EdenEntity"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "EdenID"
+              }
+            ]
+          }
         }
       }
     }

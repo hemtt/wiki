@@ -30,14 +30,45 @@
         "Unary": "expression"
       },
       "ret": {
-        "desc": "or [[HashMap]]",
-        "type": "Code"
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "Code"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "HashMapUnknown"
+            }
+          ]
+        }
       },
       "right": {
         "Item": {
-          "desc": ", {{GVI|arma3|2.14|size= 0.75}} [[Code]] or [[HashMap]]",
           "name": "expression",
-          "type": "String"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.14"
+                },
+                "type": "Code"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "HashMapUnknown"
+              }
+            ]
+          }
         }
       }
     }

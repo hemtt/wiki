@@ -1,0 +1,162 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "{{{!}} class=\"float-right valign-top\"\n{{!}} [[File:bellcurve.jpg|thumb|120px|[[#Syntax 2|Syntax&nbsp;2]]'s distribution]]\n{{!}}  [[File:rv-random rescaled bates distribution graph.png|thumb|120px|[[#Syntax 2|Syntax&nbsp;2]]'s distribution if ''mid'' is off-centre]]\n{{!}}}\n{{{!}} class=\"valign-top\"\n! style=\"padding-right: 1em; white-space: nowrap\" {{!}} {{Link|#Syntax 1}}\n{{!}} generates a random floating point value\n{{!}}-\n! style=\"padding-right: 1em; white-space: nowrap\" {{!}} {{Link|#Syntax 2}}\n{{!}} generates a {{Link|https://en.wikipedia.org/wiki/Normal_distribution|Gaussian Distribution}}<ref>Technically, it is a rescaled {{Link|https://en.wikipedia.org/wiki/Bates_distribution}} with n = 4.\nThe distribution is split in two at its midpoint and scaled linearly such that its maximum lies at the specified midpoint.</ref>. It uses the same method as [[setTriggerTimeout]] command and is quite useful for e.g spawning loot, making more valuable items more rare\n{{!}}-\n! style=\"padding-right: 1em; white-space: nowrap\" {{!}} {{Link|#Syntax 3}}\n{{!}} generates a {{Link|https://en.wikipedia.org/wiki/Random_seed|seed-based}} random number\n{{!}}-\n! style=\"padding-right: 1em; white-space: nowrap\" {{!}} {{Link|#Syntax 4}}\n{{!}} generates a {{Link|https://en.wikipedia.org/wiki/Random_seed|seed-based}} random noise ('''not''' Perlin) texture based on provided seed and returning the value at supplied coordinates\n{{!}}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_rNumber = random 1;</sqf>",
+    "<sqf>_rNumber = random -10;</sqf>",
+    "Generate a random position inside a circle (see also [[Example Code: Random Area Distribution]])\n<sqf>_center getPos [_radius * sqrt random 1, random 360];</sqf>",
+    "Select a random value from an array:\n<sqf>\n_array = [\"apples\", \"pears\", \"bananas\", \"M16\"];\n\n_random = _array select floor random count _array;\t// before {{arma2}}\n_random = _array call BIS_fnc_selectRandom;\t\t\t// since {{arma2}}\n_random = selectRandom _array;\t\t\t\t\t\t// since {{arma3}} v1.56\n</sqf>",
+    "Visualisation of {{Link|#Syntax 4}} (warning, it takes a bit to execute and draw):<br>\n[[File:A3 random syntax4.png|thumb|right|Result]]\n<sqf>\nprivate _parent = call BIS_fnc_displayMission;\nif (is3DEN) then { _parent = findDisplay 313 };\nprivate _display = _parent createDisplay \"RscDisplayEmpty\";\nprivate _background = _disp ctrlCreate [\"RscBackground\", -1];\n\nprivate _coef = 0.1;\n\nfor \"_x\" from 1 to 100 do\n{\n\tfor \"_y\" from 1 to 100 do\n\t{\n\t\tprivate _random = 0 random [_x * _coef, _y * _coef];\n\t\tprivate _dot = _display ctrlCreate [\"RscBackground\", -1];\n\n\t\t_dot ctrlSetPosition [0.5 + pixelW * _x, 0.5 + pixelH * _y, pixelW, pixelH];\n\t\t_dot ctrlSetBackgroundColor [_random, _random, _random, 1];\n\t\t_dot ctrlCommit 0;\n\t};\n};\n</sqf>"
+  ],
+  "groups": [
+    "Math"
+  ],
+  "id": "random",
+  "name": "random",
+  "problem_notes": [],
+  "see_also": [
+    "selectRandom",
+    "selectRandomWeighted",
+    "Example",
+    "Code:",
+    "Random",
+    "Area",
+    "Distribution"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofp": "1.00",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "x"
+      },
+      "ret": {
+        "desc": "from 0 (included) to ''x'', excluded",
+        "type": "Number"
+      },
+      "right": {
+        "Item": {
+          "name": "x",
+          "type": "Number"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          "min",
+          "mid",
+          "max"
+        ]
+      },
+      "ret": {
+        "desc": "in range from ''min'' to ''max'', weighted by ''mid'' - can be higher than max (maximum value is {{hl|min + max - mid}})",
+        "type": "Number"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "min",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "name": "mid",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "name": "max",
+              "type": "Number"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "1.56"
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "seed",
+          "x"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "an integer. Any float value will be truncated (e.g -0.9, -0.1, 0.1 or 0.9 will be read as 0)",
+          "name": "seed",
+          "type": "Number"
+        }
+      },
+      "ret": {
+        "desc": "from 0 (included) to ''x'' (included)",
+        "type": "Number"
+      },
+      "right": {
+        "Item": {
+          "name": "x",
+          "type": "Number"
+        }
+      },
+      "since": {
+        "arma3": "1.68"
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "seed",
+          [
+            "x",
+            "y"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "seed",
+          "type": "Number"
+        }
+      },
+      "ret": {
+        "desc": "from 0 (included) to 1 (excluded)",
+        "type": "Number"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "x texture position",
+              "name": "x",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "y texture position",
+              "name": "y",
+              "type": "Number"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "1.68"
+      }
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "argument_loc": "Global",
+  "description": "Same as [[createSoundSource]] but with local effect - the created sound is not transferred to other clients.",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf>\ncreateSoundSource\t\t[\"LittleDog\", position player, [], 0]; // global\ncreateSoundSourceLocal\t[\"LittleDog\", position player, [], 0]; // local\n</sqf>"
+  ],
+  "groups": [
+    "Sounds"
+  ],
+  "id": "createSoundSourceLocal",
+  "name": "createSoundSourceLocal",
+  "problem_notes": [],
+  "see_also": [
+    "createSoundSource",
+    "Description.ext",
+    "CfgSFX"
+  ],
+  "since": {
+    "arma3": "2.18"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "type",
+          "position",
+          "markers",
+          "placement"
+        ]
+      },
+      "ret": {
+        "type": "Object"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "[[CfgVehicles]] class",
+              "name": "type",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "desired placement position",
+              "name": "position",
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3dAGL"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position2d"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "if the markers array contains any markers, the position is randomly picked from array of given markers plus desired placement position.",
+              "name": "markers",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "the sound is placed inside a circle with given position as center and placement as its radius",
+              "name": "placement",
+              "type": "Number"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Obtains the provided entity's parent.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _parent = get3DENParent _myObject;</sqf>"
+  ],
+  "groups": [
+    "Eden Editor"
+  ],
+  "id": "get3DENParent",
+  "name": "get3DENParent",
+  "problem_notes": [],
+  "see_also": [
+    "create3DENEntity",
+    "delete3DENEntities"
+  ],
+  "since": {
+    "arma3": "2.18"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "entity"
+      },
+      "ret": {
+        "desc": "Returns [[Eden Entity]] or the [[Eden ID]] representing it. -1 for system layers such as ''BLUFOR'', ''OPFOR'' etc.",
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "Object"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Number"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "[[Eden Entity]]",
+          "name": "entity",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": {
+                  "ArrayUnsized": {
+                    "value": "Anything"
+                  }
+                }
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Number"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns current state for NVG and TI equipment availability.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>equipmentDisabled tank1 params [\"_nvg\", \"_ti\"];</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "equipmentDisabled",
+  "name": "equipmentDisabled",
+  "problem_notes": [],
+  "see_also": [
+    "disableNVGEquipment",
+    "disableTIEquipment"
+  ],
+  "since": {
+    "arma3": "2.12"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "vehicle"
+      },
+      "ret": {
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "NVG",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "TI",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "vehicle",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

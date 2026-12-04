@@ -1,0 +1,189 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns current vision mode of unit's weapon. Vision mode could be one of:\n* 0 - normal vision\n* 1 - night vision\n* 2 - thermal vision\nAlternative syntaxes additionally return FLIR index (see [[setCamUseTI]]) of the thermal vision mode (See also [[Arma_3:_Event_Handlers#VisionModeChanged | \"VisionModeChanged\"]] entity event handler)",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_visionMode = currentVisionMode gunner _tank;</sqf>",
+    "<sqf>\nif (currentVisionMode player == 1) then\n{\n\thint \"nightvision active\";\n};\n</sqf>",
+    "<sqf>\nprivate _detailedVisionMode = currentVisionMode [gunner _tank];\n_detailedVisionMode params [\"_mode\", \"_flirIndex\"];\n</sqf>",
+    "<sqf>private _detailedGunnerVisionMode = _tank currentVisionMode [0];</sqf>",
+    "<sqf>private _detailedWeaponVisionMode = player currentVisionMode \"\";</sqf>"
+  ],
+  "groups": [
+    "Weapons"
+  ],
+  "id": "currentVisionMode",
+  "name": "currentVisionMode",
+  "problem_notes": [],
+  "see_also": [
+    "disableNVGEquipment",
+    "disableTIEquipment",
+    "camUseNVG",
+    "setCamUseTI",
+    "currentMagazine",
+    "currentWeapon",
+    "currentMuzzle",
+    "currentWeaponMode",
+    "currentZeroing",
+    "magazinesTurret",
+    "weaponsTurret"
+  ],
+  "since": {
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "entity"
+      },
+      "ret": {
+        "desc": "vision mode (0 on error, e.g on [[objNull]])",
+        "type": "Number"
+      },
+      "right": {
+        "Item": {
+          "desc": "unit or vehicle. Unit query returns current vision mode of the unit. Vehicle query returns driver seat vision mode",
+          "name": "entity",
+          "type": "Object"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          "entity"
+        ]
+      },
+      "ret": {
+        "desc": "where:\n* visionMode: [[Number]]\n* flirIndex: [[Number]]",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "visionMode",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "flirIndex",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "unit or vehicle. Unit query returns current vision mode of the unit. Vehicle query returns driver seat vision mode",
+              "name": "entity",
+              "type": "Object"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.08"
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "vehicle",
+          "turretPath"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "vehicle with vision modes",
+          "name": "vehicle",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "where:\n* visionMode: [[Number]]\n* flirIndex: [[Number]]",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "visionMode",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "flirIndex",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "path to vehicle's turret. Use [-1] for driver turret, [] for default primary gunner turret",
+          "name": "turretPath",
+          "type": "TurretPath"
+        }
+      },
+      "since": {
+        "arma3": "2.08"
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "unit",
+          "weapon"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "soldier",
+          "name": "unit",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "where:\n* visionMode: [[Number]]\n* flirIndex: [[Number]]",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "visionMode",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "flirIndex",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "unit's weapon. Use \"\" for current weapon",
+          "name": "weapon",
+          "type": "String"
+        }
+      },
+      "since": {
+        "arma3": "2.08"
+      }
+    }
+  ]
+}

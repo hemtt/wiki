@@ -1,0 +1,392 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns a list of intersections with surfaces and ground from ''begPosASL'' to ''endPosASL''. Doesn't return intersection with sea surface. Works underwater, unlike [[lineIntersects]]. Hardcoded max distance: 5000m.\n{{Feature|important|\n* if ''begPosASL'' is under the ground and ''endPosASL'' is above it, the command will only return intersection with the ground, this is an engine limitation and none of the intersectXXX commands will work when initiated from under the ground.\n* only a single LOD is checked for intersection. LOD2 will only be checked if LOD1 is unavailable.\n}}\nSince {{GVI|arma3|2.20|size= 0.75}}, there is an alternative syntax that does multiple checks in parallel, faster than multiple calls.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_intersections = lineIntersectsSurfaces [eyePos player, aimPos chopper, player, chopper, true, -1];</sqf>",
+    "<sqf>\narrow = \"Sign_Arrow_F\" createVehicle [0,0,0];\nonEachFrame {\n\t_ins = lineIntersectsSurfaces [\n\t\tAGLToASL positionCameraToWorld [0,0,0], \n\t\tAGLToASL positionCameraToWorld [0,0,1000], \n\t\tplayer\n\t];\n\tif (count _ins == 0) exitWith { arrow setPosASL [0,0,0] };\n\tarrow setPosASL (_ins select 0 select 0);\n\tarrow setVectorUp (_ins select 0 select 1);\n\thintSilent str _ins;\n};\n</sqf>",
+    "This should detect glass windows and wire fences (since {{arma3}} v1.52):\n<sqf>\nwirefence = \"Land_New_WiredFence_5m_F\" createVehicle position player;\narrow = \"Sign_Arrow_F\" createVehicle [0,0,0];\nonEachFrame {\n\t_ins = lineIntersectsSurfaces [\n\t\tAGLToASL positionCameraToWorld [0,0,0], \n\t\tAGLToASL positionCameraToWorld [0,0,1000], \n\t\tplayer,\n\t\tobjNull,\n\t\ttrue,\n\t\t1,\n\t\t\"GEOM\",\n\t\t\"NONE\"\n\t];\n\tif (count _ins == 0) exitWith { arrow setPosASL [0,0,0] };\n\tarrow setPosASL (_ins select 0 select 0);\n\tarrow setVectorUp (_ins select 0 select 1);\n\thintSilent str _ins;\n};\n</sqf>",
+    "Alternative syntax to check intersections in parallel. Will draw a redline to the first intersecting object between the player and unit:\n<sqf>\nprivate _handle = addMissionEventHandler [\"Draw3D\", {\n\tprivate _enemies = units opfor;\n\tprivate _enemyDataArray = _enemies apply { [eyePos player, eyePos _x, player, _x] };\n\t\n\tprivate _intersections = lineIntersectsSurfaces [_enemyDataArray];\n\t{\n\t\t// No intersections found, draw green '+' icon at unit\n\t\tif (_x isEqualTo []) then {\n\t\t\tdrawIcon3D [\n\t\t\t\t\"\\a3\\ui_f\\data\\gui\\cfg\\cursors\\add_gs.paa\",\n\t\t\t\t[0, 1, 0, 1],\n\t\t\t\tASLToAGL (eyePos (_enemies#_forEachIndex)),\n\t\t\t\t0.5, 0.5, 0,\n\t\t\t\tstr (_enemies#_forEachIndex)\n\t\t\t];\n\t\t} else {\n\t\t\tprivate _firstIntersection = _x#0;\n\t\t\t// Draw red line and '+' icon to first intersecting object\n\t\t\tdrawIcon3D [\n\t\t\t\t\"\\a3\\ui_f\\data\\gui\\cfg\\cursors\\add_gs.paa\",\n\t\t\t\t[1, 0, 0, 1],\n\t\t\t\tASLToAGL (_firstIntersection#0),\n\t\t\t\t0.5, 0.5, 0,\n\t\t\t\tstr (_enemies#_forEachIndex) + \"- Blocked by \" + str (_firstIntersection#2)\n\t\t\t];\n\t\t\tdrawLine3D [\n\t\t\t\tASLToAGL (eyePos player),\n\t\t\t\tASLToAGL (_firstIntersection#0),\n\t\t\t\t[1, 0, 0, 1],\n\t\t\t\t5\n\t\t\t];\n\t\t};\n\t} forEach _intersections;\n}];\n</sqf>"
+  ],
+  "groups": [
+    "Math - Geometry"
+  ],
+  "id": "lineIntersectsSurfaces",
+  "name": "lineIntersectsSurfaces",
+  "problem_notes": [],
+  "see_also": [
+    "lineIntersectsObjs",
+    "lineIntersectsWith",
+    "lineIntersects",
+    "terrainIntersectASL",
+    "terrainIntersectAtASL",
+    "terrainIntersect",
+    "intersect",
+    "cursorObject",
+    "cursorTarget",
+    "checkVisibility"
+  ],
+  "since": {
+    "arma3": "1.50"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "begPosASL",
+          "endPosASL",
+          "ignoreObj1",
+          "ignoreObj2",
+          "sortMode",
+          "maxResults",
+          "LOD1",
+          "LOD2",
+          "returnUnique"
+        ]
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": "the actual position where line intersects surface",
+                  "name": "intersectPosASL",
+                  "since": null,
+                  "type": "Position3dASL"
+                },
+                {
+                  "default": null,
+                  "desc": "a normal to the intersected surface (see [[surfaceNormal]])",
+                  "name": "surfaceNormal",
+                  "since": null,
+                  "type": "Vector"
+                },
+                {
+                  "default": null,
+                  "desc": "the object the surface belongs to (could be proxy object) - [[objNull]] if terrain",
+                  "name": "intersectObject",
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "default": null,
+                  "desc": "the object proxy object belongs to (not always the same as intersect object) - [[objNull]] if terrain",
+                  "name": "parentObject",
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "default": null,
+                  "desc": "Names of the intersected selections (bones, see [[selectionNames]]). Returns {{hl|[]}} if there is no intersection with a selection.",
+                  "name": "selectionNames",
+                  "since": {
+                    "arma3": "2.10"
+                  },
+                  "type": {
+                    "ArrayUnsized": {
+                      "value": "String"
+                    }
+                  }
+                },
+                {
+                  "default": null,
+                  "desc": "path to intersected surface properties (.bisurf) file. Returns {{hl|\"\"}} if surface has no special properties. Terrain surface properties begin with {{hl|#}}, and the surface properties are defined in {{hl|CfgSurfaces}}. For example, if it returns {{hl|#GdtVRsurface01}}, properties are defined in: <sqf inline>configFile >> \"CfgSurfaces\" >> \"GdtVRsurface01\"</sqf>",
+                  "name": "pathToBisurf",
+                  "since": {
+                    "arma3": "2.10"
+                  },
+                  "type": "String"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "virtual line start",
+              "name": "begPosASL",
+              "type": "Position3dASL"
+            }
+          },
+          {
+            "Item": {
+              "desc": "virtual line end",
+              "name": "endPosASL",
+              "type": "Position3dASL"
+            }
+          },
+          {
+            "Item": {
+              "default": "objNull",
+              "desc": "first object to ignore",
+              "name": "ignoreObj1",
+              "optional": true,
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "default": "objNull",
+              "desc": "second object to ignore",
+              "name": "ignoreObj2",
+              "optional": true,
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "[[true]]: closest to furthest, [[false]]: furthest to closest",
+              "name": "sortMode",
+              "optional": true,
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "1",
+              "desc": "max results to return. -1 to return every result",
+              "name": "maxResults",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "(Optional, default \"VIEW\") primary [[LOD]] to look for intersection.",
+              "name": "LOD1",
+              "since": {
+                "arma3": "1.52"
+              },
+              "type": {
+                "StringEnum": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "FIRE"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "VIEW"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "GEOM"
+                  },
+                  {
+                    "desc": "(\"I\" stands for Indirect, ''almost'' identical to \"FIRE\")",
+                    "since": null,
+                    "value": "IFIRE"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "NONE"
+                  },
+                  {
+                    "desc": "PhysX geometry LOD",
+                    "since": {
+                      "arma3": "2.02"
+                    },
+                    "value": "PHYSX"
+                  },
+                  {
+                    "desc": "only works from the top",
+                    "since": {
+                      "arma3": "2.08"
+                    },
+                    "value": "ROADWAY"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "default": "\"FIRE\"",
+              "desc": "secondary [[LOD]] to look for intersection. See ''LOD1'' for possible values",
+              "name": "LOD2",
+              "optional": true,
+              "since": {
+                "arma3": "1.52"
+              },
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "when [[false]], all intersections in the same object are included, otherwise only the first one",
+              "name": "returnUnique",
+              "optional": true,
+              "since": {
+                "arma3": "1.70"
+              },
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          [
+            "elementN"
+          ]
+        ]
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": "the actual position where line intersects surface",
+                  "name": "intersectPosASL",
+                  "since": null,
+                  "type": "Position3dASL"
+                },
+                {
+                  "default": null,
+                  "desc": "a normal to the intersected surface (see [[surfaceNormal]])",
+                  "name": "surfaceNormal",
+                  "since": null,
+                  "type": "Vector"
+                },
+                {
+                  "default": null,
+                  "desc": "the object the surface belongs to (could be proxy object) - [[objNull]] if terrain",
+                  "name": "intersectObject",
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "default": null,
+                  "desc": "the object proxy object belongs to (not always the same as intersect object) - [[objNull]] if terrain",
+                  "name": "parentObject",
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "default": null,
+                  "desc": "Names of the intersected selections (bones, see [[selectionNames]]). Returns {{hl|[]}} if there is no intersection with a selection.",
+                  "name": "selectionNames",
+                  "since": null,
+                  "type": {
+                    "ArrayUnsized": {
+                      "value": "String"
+                    }
+                  }
+                },
+                {
+                  "default": null,
+                  "desc": "path to intersected surface properties (.bisurf) file. Returns {{hl|\"\"}} if surface has no special properties. Terrain surface properties begin with {{hl|#}}, and the surface properties are defined in {{hl|CfgSurfaces}}. For example, if it returns {{hl|#GdtVRsurface01}}, properties are defined in: <sqf inline>configFile >> \"CfgSurfaces\" >> \"GdtVRsurface01\"</sqf>",
+                  "name": "pathToBisurf",
+                  "since": null,
+                  "type": "String"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Array": [
+              {
+                "Infinite": [
+                  {
+                    "Item": {
+                      "name": "elementN",
+                      "type": {
+                        "ArraySized": [
+                          {
+                            "default": null,
+                            "desc": "virtual line start",
+                            "name": "begPosASL",
+                            "since": null,
+                            "type": "Position3dASL"
+                          },
+                          {
+                            "default": null,
+                            "desc": "virtual line end",
+                            "name": "endPosASL",
+                            "since": null,
+                            "type": "Position3dASL"
+                          },
+                          {
+                            "default": "objNull",
+                            "desc": "first object to ignore",
+                            "name": "ignoreObj1",
+                            "since": null,
+                            "type": "Object"
+                          },
+                          {
+                            "default": "objNull",
+                            "desc": "second object to ignore",
+                            "name": "ignoreObj2",
+                            "since": null,
+                            "type": "Object"
+                          },
+                          {
+                            "default": "true",
+                            "desc": "[[true]]: closest to furthest, [[false]]: furthest to closest",
+                            "name": "sortMode",
+                            "since": null,
+                            "type": "Boolean"
+                          },
+                          {
+                            "default": "1",
+                            "desc": "max results to return. -1 to return every result",
+                            "name": "maxResults",
+                            "since": null,
+                            "type": "Number"
+                          },
+                          {
+                            "default": "\"VIEW\"",
+                            "desc": "primary [[LOD]] to look for intersection. Can be one of:",
+                            "name": "LOD1",
+                            "since": null,
+                            "type": "String"
+                          },
+                          {
+                            "default": "\"FIRE\"",
+                            "desc": "secondary [[LOD]] to look for intersection. See ''LOD1'' for possible values",
+                            "name": "LOD2",
+                            "since": null,
+                            "type": "String"
+                          },
+                          {
+                            "default": "true",
+                            "desc": "when [[false]], all intersections in the same object are included, otherwise only the first one",
+                            "name": "returnUnique",
+                            "since": null,
+                            "type": "Boolean"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.20"
+      }
+    }
+  ]
+}

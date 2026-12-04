@@ -1,0 +1,64 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns all weapons types and count from the cargo space",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_content = getWeaponCargo carName;</sqf>",
+    "<sqf>_content = getWeaponCargo ammoBoxName;</sqf>"
+  ],
+  "groups": [
+    "Vehicle Inventory",
+    "Containers"
+  ],
+  "id": "getWeaponCargo",
+  "name": "getWeaponCargo",
+  "problem_notes": [],
+  "see_also": [
+    "weaponCargo",
+    "addWeaponCargo",
+    "addWeaponCargoGlobal",
+    "clearWeaponCargo",
+    "clearWeaponCargoGlobal"
+  ],
+  "since": {
+    "arma2oa": "1.54",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "object"
+      },
+      "ret": {
+        "desc": ". Eg: [[\"a\", \"b\"], [3, 2]]",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "all_types_array",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "all_counts_array",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "object to check",
+          "name": "object",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

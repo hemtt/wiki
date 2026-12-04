@@ -31,9 +31,39 @@
       },
       "right": {
         "Item": {
-          "desc": ", [[String]], {{GVI|arma3|2.14|size= 0.75}} [[Array]] or [[HashMap]]\n* [[Code]]\n* [[String]] - the name of the variable holding [[Code]]\n* {{GVI|arma3|2.14|size= 0.75}} [[Array]] - an array that is a [[HashMapKey]], a trigger's <sqf inline>thisList</sqf> array, made final with [[compileFinal]] etc.\n* {{GVI|arma3|2.14|size= 0.75}} [[HashMap]] - a hashmap made final with [[compileFinal]]",
           "name": "variable",
-          "type": "Code"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Code"
+              },
+              {
+                "desc": "the name of the variable holding [[Code]]",
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": "an array that is a [[HashMapKey]], a trigger's <sqf inline>thisList</sqf> array, made final with [[compileFinal]] etc.",
+                "since": {
+                  "arma3": "2.14"
+                },
+                "type": {
+                  "ArrayUnsized": {
+                    "value": "Anything"
+                  }
+                }
+              },
+              {
+                "desc": "a hashmap made final with [[compileFinal]]",
+                "since": {
+                  "arma3": "2.14"
+                },
+                "type": "HashMapUnknown"
+              }
+            ]
+          }
         }
       }
     }

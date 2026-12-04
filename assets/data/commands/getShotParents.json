@@ -1,0 +1,44 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns shot information for the given projectile.\nIf shot was fired by a soldier on foot or in FFV position in vehicle, the soldier is returned for the vehicle.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_shotParents = getShotParents myProjectile;</sqf>",
+    "<sqf>batmobile addEventHandler [\"Fired\", { systemChat str getShotParents (_this select 6) }];</sqf>"
+  ],
+  "groups": [
+    "Weapons"
+  ],
+  "id": "getShotParents",
+  "name": "getShotParents",
+  "problem_notes": [],
+  "see_also": [
+    "setShotParents"
+  ],
+  "since": {
+    "arma3": "1.62"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "projectile"
+      },
+      "ret": {
+        "desc": "[vehicle, instigator] - Where vehicle is the vehicle the shot was fired from, and the instigator is the person who pulled the trigger",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "the actual projectile shot",
+          "name": "projectile",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

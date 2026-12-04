@@ -1,0 +1,327 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns given list of [[Object]]s and/or [[Position]]s that are in the given area, area defined by a trigger, marker, location or array.\n\n{{Feature|important| By default all positions given as [[Array]] or as objects are treated as [[PositionAGL]]. Since {{GVI|arma3|2.20|size= 0.75}} there is an option to force them to [[PositionWorld]] format.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>vehicles inAreaArray myTrigger;</sqf>",
+    "<sqf>allUnits inAreaArray \"myMarker\";</sqf>",
+    "<sqf>allPlayers inAreaArray myLocation;</sqf>",
+    "<sqf>allDead inAreaArray [[100, 100, 0], 20, 30, 45, false, 10];</sqf>"
+  ],
+  "groups": [
+    "Triggers",
+    "Markers",
+    "Locations",
+    "Positions"
+  ],
+  "id": "inAreaArray",
+  "name": "inAreaArray",
+  "problem_notes": [],
+  "see_also": [
+    "inAreaArrayIndexes",
+    "inArea",
+    "triggerArea"
+  ],
+  "since": {
+    "arma3": "1.66"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "positions",
+          "area"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "positions",
+          "type": {
+            "ArrayUnsized": {
+              "value": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "OneOf": [
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "Position"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "trigger\nlocation\nmarker name",
+          "name": "area",
+          "type": {
+            "OneOf": [
+              {
+                "desc": "trigger",
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": "location",
+                "since": null,
+                "type": "Location"
+              },
+              {
+                "desc": "marker name",
+                "since": null,
+                "type": "String"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "positions",
+          [
+            "centre",
+            "a",
+            "b",
+            "angle",
+            "isRectangle",
+            "c",
+            "usePosWorld"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "Places to check. [[Position]]s must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D (see note in description)",
+          "name": "positions",
+          "type": {
+            "ArrayUnsized": {
+              "value": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "OneOf": [
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "Position"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "centre",
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position2d"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3dAGL"
+                  },
+                  {
+                    "desc": null,
+                    "since": {
+                      "arma3": "2.14"
+                    },
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Group"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "x axis (x / 2)",
+              "name": "a",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "y axis (y / 2)",
+              "name": "b",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "0",
+              "desc": "rotation angle",
+              "name": "angle",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "[[true]] if rectangle, [[false]] if ellipse",
+              "name": "isRectangle",
+              "optional": true,
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "-1: unlimited",
+              "desc": "z axis (z / 2)",
+              "name": "c",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "set to [[true]] to treat all positions as [[PositionWorld]]",
+              "name": "usePosWorld",
+              "optional": true,
+              "since": {
+                "arma3": "2.20"
+              },
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "positions",
+          [
+            "posN"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "places to check.",
+          "name": "positions",
+          "type": {
+            "ArrayUnsized": {
+              "value": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "OneOf": [
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "Object"
+                },
+                {
+                  "desc": null,
+                  "since": null,
+                  "type": "Position"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Infinite": [
+              {
+                "Item": {
+                  "desc": "polygon vertices in 2d or 3d format (see [[inPolygon]])",
+                  "name": "posN",
+                  "type": "Position"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.20"
+      }
+    }
+  ]
+}

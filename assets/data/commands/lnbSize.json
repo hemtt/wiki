@@ -1,0 +1,92 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns size of [[CT_LISTNBOX]]. This command supports [[CT_TOOLBOX]] control since Arma 3 v2.06. For [[CT_COMBO]] or [[CT_LISTBOX]] see [[lbSize]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>lnbSize _control;</sqf>",
+    "<sqf>lnbSize _someIDC;</sqf>"
+  ],
+  "groups": [
+    "GUI Control - ListNBox"
+  ],
+  "id": "lnbSize",
+  "name": "lnbSize",
+  "problem_notes": [],
+  "see_also": [
+    "lnbAddArray",
+    "lnbAddColumn",
+    "lnbAddRow",
+    "lnbClear",
+    "lnbColor",
+    "lnbCurSelRow",
+    "lnbData",
+    "lnbDeleteColumn",
+    "lnbDeleteRow",
+    "lnbGetColumnsPosition",
+    "lnbPicture",
+    "lnbSetColor",
+    "lnbSetColumnsPos",
+    "lnbSetCurSelRow",
+    "lnbSetData",
+    "lnbSetPicture",
+    "lnbSetText",
+    "lnbSetValue",
+    "lnbText",
+    "lnbValue"
+  ],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "controlOrIDC"
+      },
+      "ret": {
+        "desc": "* rows: [[Number]] - Number of rows\n* columns: [[Number]] - Number of columns",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "rows",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "columns",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "control or control's IDC",
+          "name": "controlOrIDC",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Control"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Number"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

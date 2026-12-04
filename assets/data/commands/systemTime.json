@@ -1,0 +1,33 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns system time.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _currentTime = systemTime;</sqf>",
+    "<sqf>systemTime apply {if (_x < 10) then {\"0\" + str _x} else {str _x"
+  ],
+  "groups": [
+    "Time"
+  ],
+  "id": "systemTime",
+  "name": "systemTime",
+  "problem_notes": [],
+  "see_also": [],
+  "since": {
+    "arma3": "2.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": "Nular",
+      "ret": {
+        "desc": "in format [year, month, day, hour, minute, second, millisecond]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Number"
+          }
+        }
+      }
+    }
+  ]
+}

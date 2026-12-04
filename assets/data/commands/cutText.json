@@ -1,0 +1,229 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Displays a text message in the center of the screen. The text can be displayed on multiple lines by using \"\\n\" new line characters: <sqf inline>cutText [\"line1\\nline2\\nline3\", \"PLAIN\"];</sqf>\n\n{{Feature|arma3|For greater efficiency and ease of modability it is recommended to use named layers through the alternative syntax.}}",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf>\ncutText [\"\", \"BLACK OUT\"];\ncutText [\"Hello World!\", \"PLAIN\", 2];\n</sqf>",
+    "<sqf>2 cutText [\"Hello World!\", \"PLAIN\", 2]; // returns nothing</sqf>",
+    "<sqf>\nprivate _layer1 = \"normal\" cutText [\"In The Centre\", \"PLAIN\"];\nprivate _layer2 = \"down\" cutText [\"At The Bottom\", \"PLAIN DOWN\"];\n</sqf>",
+    "<sqf>cutText [\"<t color='#ff0000' size='5'>RED ALERT!</t><br/>***********\", \"PLAIN\", -1, true, true];</sqf>"
+  ],
+  "groups": [
+    "GUI Control"
+  ],
+  "id": "cutText",
+  "name": "cutText",
+  "problem_notes": [],
+  "see_also": [
+    "allCutLayers",
+    "titleText",
+    "cutRsc",
+    "cutObj",
+    "cutFadeOut",
+    "allActiveTitleEffects",
+    "activeTitleEffectParams"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofp": "1.00",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "text",
+          "type",
+          "speed",
+          "showInMap",
+          "isStructuredText",
+          "drawOverHUD"
+        ]
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "text to be displayed",
+              "name": "text",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "one of \"PLAIN\", \"PLAIN DOWN\", \"BLACK\", \"BLACK FADED\", \"BLACK OUT\", \"BLACK IN\", \"WHITE OUT\" and \"WHITE IN\". See [[Title Effect Type]]s for more information about these values.",
+              "name": "type",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "default": "1",
+              "desc": "time in seconds to fade in resource. If 0 or less, default value is used",
+              "name": "speed",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "[[false]] to hide the text when the map is opened",
+              "name": "showInMap",
+              "optional": true,
+              "since": {
+                "arma3": "0.50"
+              },
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "[[true]] to switch support for [[Structured Text]] formatting - see {{Link|#Example 4}}",
+              "name": "isStructuredText",
+              "optional": true,
+              "since": {
+                "arma3": "1.74"
+              },
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "[[false]] to show the text under in-game HUD",
+              "name": "drawOverHUD",
+              "optional": true,
+              "since": {
+                "arma3": "2.16"
+              },
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "layer",
+          [
+            "text",
+            "type",
+            "speed",
+            "showInMap",
+            "isStructuredText",
+            "drawOverHUD"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "layer",
+          "type": {
+            "OneOf": [
+              {
+                "desc": "layer number on which the effect is shown, where 0 is the back most. Layer number is rounded to the nearest integer and also cannot be negative. Layer 99.5 will be treated as layer 100.",
+                "since": null,
+                "type": "Number"
+              },
+              {
+                "desc": "layer name on which the effect is shown. Layer names are CaSe SeNsItIvE.",
+                "since": null,
+                "type": "String"
+              }
+            ]
+          }
+        }
+      },
+      "ret": {
+        "type": {
+          "OneOf": [
+            {
+              "desc": "when ''layer'' is a [[Number]]",
+              "since": null,
+              "type": "Nothing"
+            },
+            {
+              "desc": "when ''layer is a [[String]]",
+              "since": null,
+              "type": "Number"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "text to be displayed",
+              "name": "text",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "one of \"PLAIN\", \"PLAIN DOWN\", \"BLACK\", \"BLACK FADED\", \"BLACK OUT\", \"BLACK IN\", \"WHITE OUT\" and \"WHITE IN\". See [[Title Effect Type]]s for more information about these values.",
+              "name": "type",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "default": "-1",
+              "desc": "time in seconds to fade in resource. If 0 or less, default value is used",
+              "name": "speed",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "[[false]] to hide the text when the map is opened",
+              "name": "showInMap",
+              "optional": true,
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "[[true]] to switch support for [[Structured Text]] formatting - see {{Link|#Example 4}}",
+              "name": "isStructuredText",
+              "optional": true,
+              "since": {
+                "arma3": "1.74"
+              },
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "[[false]] to show the text under in-game HUD",
+              "name": "drawOverHUD",
+              "optional": true,
+              "since": {
+                "arma3": "2.16"
+              },
+              "type": "Boolean"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "1.58"
+      }
+    }
+  ]
+}

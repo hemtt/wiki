@@ -34,8 +34,21 @@
         }
       },
       "ret": {
-        "desc": ", or [[Nothing]] if ''key'' is not found",
-        "type": "Anything"
+        "desc": "if ''key'' is not found",
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Nothing"
+            }
+          ]
+        }
       },
       "right": {
         "Item": {

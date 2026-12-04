@@ -1,0 +1,152 @@
+{
+  "argument_loc": "Global",
+  "description": "Checks for object intersection with a virtual line between two positions. Since {{GVI|arma3|2.20|size= 0.75}}, there is an alternative syntax that does multiple checks in parallel, faster than multiple calls.\n{{Feature|informative|\n* Does not work under water.\n* Max hardcoded distance is 1000m.\n}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _hasStraightLineToChopper = lineIntersects [eyePos player, aimPos chopper, player, chopper];</sqf>",
+    "Alternative syntax to check intersections in parallel:\n<sqf>\nprivate _enemies = units opfor;\nprivate _enemyDataArray = _enemies apply { [eyePos player, aimPos _x, player, _x] };\nprivate _result = lineIntersects [_enemyDataArray];\n</sqf>"
+  ],
+  "groups": [
+    "Math - Geometry"
+  ],
+  "id": "lineIntersects",
+  "name": "lineIntersects",
+  "problem_notes": [],
+  "see_also": [
+    "lineIntersectsSurfaces",
+    "lineIntersectsObjs",
+    "lineIntersectsWith",
+    "terrainIntersect",
+    "terrainIntersectASL",
+    "terrainIntersectAtASL",
+    "intersect",
+    "cursorObject",
+    "cursorTarget",
+    "checkVisibility"
+  ],
+  "since": {
+    "arma2oa": "1.62",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "begPos",
+          "endPos",
+          "objIgnore1",
+          "objIgnore2"
+        ]
+      },
+      "ret": {
+        "desc": "[[true]] if an intersection happens with an object (not with terrain)",
+        "type": "Boolean"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "begPos",
+              "type": "Position3dASL"
+            }
+          },
+          {
+            "Item": {
+              "name": "endPos",
+              "type": "Position3dASL"
+            }
+          },
+          {
+            "Item": {
+              "default": "objNull",
+              "desc": "object to ignore. When testing intersections from an object/unit/vehicle, pass that object here to prevent intersections inside of the object",
+              "name": "objIgnore1",
+              "optional": true,
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "default": "objNull",
+              "desc": "another object to ignore. When testing intersections of a line between two objects, pass the second object here to prevent intersections inside of it being reported",
+              "name": "objIgnore2",
+              "optional": true,
+              "type": "Object"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          [
+            "elementN"
+          ]
+        ]
+      },
+      "ret": {
+        "desc": "[[true]] if an intersection happens with an object (not with terrain) for the Nth element",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Array": [
+              {
+                "Infinite": [
+                  {
+                    "Item": {
+                      "name": "elementN",
+                      "type": {
+                        "ArraySized": [
+                          {
+                            "default": null,
+                            "desc": null,
+                            "name": "begPos",
+                            "since": null,
+                            "type": "Position3dASL"
+                          },
+                          {
+                            "default": null,
+                            "desc": null,
+                            "name": "endPos",
+                            "since": null,
+                            "type": "Position3dASL"
+                          },
+                          {
+                            "default": "objNull",
+                            "desc": "object to ignore. When testing intersections from an object/unit/vehicle, pass that object here to prevent intersections inside of the object",
+                            "name": "objIgnore1",
+                            "since": null,
+                            "type": "Object"
+                          },
+                          {
+                            "default": "objNull",
+                            "desc": "another object to ignore. When testing intersections of a line between two objects, pass the second object here to prevent intersections inside of it being reported",
+                            "name": "objIgnore2",
+                            "since": null,
+                            "type": "Object"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.20"
+      }
+    }
+  ]
+}

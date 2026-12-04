@@ -76,9 +76,26 @@
           },
           {
             "Item": {
-              "desc": ", [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]",
               "name": "position",
-              "type": "Object"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position2d"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3d"
+                  }
+                ]
+              }
             }
           },
           {
@@ -105,7 +122,6 @@
           {
             "Item": {
               "default": "\"\"",
-              "desc": "",
               "name": "text",
               "optional": true,
               "type": "String"
@@ -113,30 +129,21 @@
           },
           {
             "Item": {
-              "desc": "0 ([[false]]): no shadow\n1: shadow (for text)\n2 ([[true]]): outline (works for text and for icon only if icon angle is 0)",
+              "default": "false",
+              "desc": "can be one of:\n* 0 ([[false]]): no shadow\n* 1: shadow (for text)\n* 2 ([[true]]): outline (works for text and for icon only if icon angle is 0)",
               "name": "shadow",
+              "optional": true,
               "type": {
                 "OneOf": [
                   {
                     "desc": null,
                     "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
+                    "type": "Number"
                   },
                   {
                     "desc": null,
                     "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
-                  },
-                  {
-                    "desc": null,
-                    "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
+                    "type": "Boolean"
                   }
                 ]
               }

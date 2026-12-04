@@ -1,0 +1,74 @@
+{
+  "argument_loc": "Local",
+  "description": "Sets or gets the combat pace for the local player. If the right-hand array is empty, the command will simply return the current combat pace mode without making any changes to combat pace.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _isCombatPaceToggled = player combatPace [] == \"Toggle\"; // current combat pace is toggled</sqf>",
+    "<sqf>private _isInCombatPace = player combatPace [] != \"None\"; // either using timer or toggled combat pace</sqf>",
+    "<sqf>player combatPace [false]; // disables combat pace (both short and toggle)</sqf>",
+    "<sqf>player combatPace [true]; // enables combat pace toggle and disables timer mode</sqf>",
+    "<sqf>player combatPace [true, 1]; // disables combat pace toggle, enables timer mode for 1 second</sqf>",
+    "<sqf>player combatPace [player combatPace [] != \"Toggle\"]; // toggle combat pace (enable<->disable)</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "combatPace",
+  "name": "combatPace",
+  "problem_notes": [],
+  "see_also": [
+    "forceWalk",
+    "getSpeed",
+    "isWalking",
+    "isForcedWalk"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "soldier",
+          [
+            "enable",
+            "duration"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "The local player unit.",
+          "name": "soldier",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "previous combat pace. Possible values: \"None\", \"Timer\", \"Toggle\"",
+        "type": "String"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "Whether to enable or disable combat pace. This param is optional, i.e. the right-hand array can be completely empty (see [[#Example 1]]).",
+              "name": "enable",
+              "optional": true,
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "-1",
+              "desc": "Duration of combat pace in seconds (maximum 5 seconds). If duration < 0, combat pace will be toggled. If duration >= 0, short combat pace will be used. duration == 0 means use the default short combat pace duration in config, similar to when the player presses the fire button and weapon is raised. Note that the combat pace modes are mutually exclusive (enabling one disables the other)",
+              "name": "duration",
+              "optional": true,
+              "type": "Number"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

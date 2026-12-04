@@ -1,0 +1,54 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Send the command to the list of clients.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>sendAUMessage [[dpnid1, dpnid2], \"ConnectTo: 192.168.1.66\"];</sqf>"
+  ],
+  "groups": [
+    "Multiplayer"
+  ],
+  "id": "sendAUMessage",
+  "name": "sendAUMessage",
+  "problem_notes": [],
+  "see_also": [
+    "sendUDPMessage"
+  ],
+  "since": {
+    "arma3": "0.50"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "clientList",
+          "command"
+        ]
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "clientList",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "name": "command",
+              "type": "String"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

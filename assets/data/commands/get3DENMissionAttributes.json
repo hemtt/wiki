@@ -1,0 +1,53 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Retrieve all attributes and their values from the specified section/category (category is optional).",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _result = \"Multiplayer\" get3DENMissionAttributes \"\";</sqf>"
+  ],
+  "groups": [
+    "Eden Editor"
+  ],
+  "id": "get3DENMissionAttributes",
+  "name": "get3DENMissionAttributes",
+  "problem_notes": [],
+  "see_also": [
+    "set3DENMissionAttributes",
+    "get3DENMissionAttribute",
+    "get3DENAttributes"
+  ],
+  "since": {
+    "arma3": "2.18"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "section",
+          "category"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "section",
+          "type": "String"
+        }
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "Category name or {{hl|\"\"}} to return all attributes",
+          "name": "category",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,224 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Aggregate candidates.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_aggregation = [player, sideEnemy, \"\", [], 0] targetsAggregate (player targetsQuery [objNull, sideUnknown, \"\", [], 0]);\n/*\n\treturns e.g\n\t[\n\t\t[\n\t\t\t[\"COUNT0\", 1],\n\t\t\t[\"SIDE0\", WEST],\n\t\t\t[\"UNIT0\", \"B_Soldier_F\"],\n\t\t\t[\"PLACE0\", [[<null>,<null>], 0, <null>]],\n\t\t\t[\"TIME0\", [-0.9, -0.9]],\n\t\t\t[\"UCOUNT0\", 1],\n\t\t\t[\"UTYPE0\", ...\n\t\t]\n\t]\n*/\n</sqf>\nwith e.g\n* one Orca Helicopter\n* one T-100 Varsuk tank\n* one T-140K Angara tank\n* one MBT-52 Kuma tank (independent, set as enemy to blufor)\n<sqf>\n/*\n\t[\n\t\t[[\"COUNT0\",1],[\"SIDE0\",EAST],[\"UNIT0\",\"O_Heli_Light_02_dynamicLoadout_F\"],[\"PLACE0\",[[<null>,<null>],0,<null>]],[\"TIME0\",[-0.982,-0.982]],[\"UCOUNT0\",1],[\"UTYPE0\",\"O_Heli_Light_02_dynamicLoadout_F\"]],\n\t\t[[\"COUNT1\",1],[\"SIDE1\",GUER],[\"UNIT1\",\"I_MBT_03_cannon_F\"],[\"PLACE1\",[[<null>,<null>],0,<null>]],[\"TIME1\",[-0.982,-0.982]],[\"UCOUNT1\",1],[\"UTYPE1\",\"I_MBT_03_cannon_F\"]],\n\t\t[[\"COUNT2\",2],[\"SIDE2\",EAST],[\"UNIT2\",\"*Tank_F\"],[\"PLACE2\",[[<null>,<null>],4.34554,<null>]],[\"TIME2\",[-0.982,-0.982]],[\"UCOUNT2\",2],[\"UTYPE2\",\"*O_MBT_02_cannon_F\"]]]\n\t[\n\t\t[[\"COUNT0\",1],[\"SIDE0\",EAST],[\"UNIT0\",\"O_Heli_Light_02_dynamicLoadout_F\"],[\"PLACE0\",[[<null>,<null>],0,<null>]],[\"TIME0\",[-1,-1]],[\"UCOUNT0\",1],[\"UTYPE0\",\"O_Heli_Light_02_dynamicLoadout_F\"]],\n\t\t[[\"COUNT1\",1],[\"SIDE1\",GUER],[\"UNIT1\",\"I_MBT_03_cannon_F\"],[\"PLACE1\",[[<null>,<null>],0,<null>]],[\"TIME1\",[-1,-1]],[\"UCOUNT1\",1],[\"UTYPE1\",\"I_MBT_03_cannon_F\"]],\n\t\t[[\"COUNT2\",2],[\"SIDE2\",EAST],[\"UNIT2\",\"*Tank_F\"],[\"PLACE2\",[[<null>,<null>],4.34565,<null>]],[\"TIME2\",[-1,-1]],[\"UCOUNT2\",2],[\"UTYPE2\",\"*O_MBT_02_cannon_F\"]]\n\t]\n*/\n</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "targetsAggregate",
+  "name": "targetsAggregate",
+  "problem_notes": [],
+  "see_also": [
+    "targets",
+    "targetsQuery",
+    "nearTargets",
+    "targetKnowledge",
+    "knowsAbout",
+    "reveal",
+    "forgetTarget",
+    "setTargetAge",
+    "getHideFrom"
+  ],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          [
+            "speaker",
+            "side",
+            "classname",
+            "position",
+            "timeMax"
+          ],
+          "candidates"
+        ]
+      },
+      "left": {
+        "Array": [
+          {
+            "Item": {
+              "name": "speaker",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "desc": "if provided, a target with a side matching ''side'' will see it replaced by {{hl|\"$\"}}",
+              "name": "side",
+              "type": "Side"
+            }
+          },
+          {
+            "Item": {
+              "desc": "{{hl|CfgVehicles}} classname - if provided, a target with a type matching ''classname'' will see it replaced by {{hl|\"$\"}}",
+              "name": "classname",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "(Z-value is ignored) - centre of a hardcoded 200m radius",
+              "name": "position",
+              "type": "Position"
+            }
+          },
+          {
+            "Item": {
+              "desc": "max age of the target",
+              "name": "timeMax",
+              "type": "Number"
+            }
+          }
+        ]
+      },
+      "ret": {
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": "[[[format]] [\"COUNT%1\", index], count on index]",
+              "name": "countInfo",
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "default": null,
+              "desc": "[[[format]] [\"SIDE%1\", index], side or string] if string then $ == \"equal to queried\"",
+              "name": "sideInfo",
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "default": null,
+              "desc": "[[[format]] [\"UNIT%1\", index], string]  $ == \"equal to queried\", otherwise the \"type\" of the unit? Should be CfgVehicles config type I think",
+              "name": "unitInfo",
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "default": null,
+              "desc": "[[[format]] [\"PLACE%1\", index], [[centerX, centerY], radius]]",
+              "name": "placeInfo",
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "default": null,
+              "desc": "[[[format]] [\"TIME%1\", index], string or array] if string then $ == \"equal to queried\", otherwise [timeMin, timeMax]",
+              "name": "timeInfo",
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "default": null,
+              "desc": "[[[format]] [\"UCOUNT%1\", index], scalar count]",
+              "name": "uCountInfo",
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "default": null,
+              "desc": "[[[format]] [\"UTYPE%1\", index], string name] a classname? Will be format [\"*%1\", classname] if count &gt; 1",
+              "name": "uTypeInfo",
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "candidates",
+          "type": {
+            "ArrayUnsized": {
+              "value": {
+                "ArraySized": [
+                  {
+                    "default": null,
+                    "desc": "a coefficient, which reflects how close the returned result to the query filter. Range: 0..1, 1 being the best match",
+                    "name": "accuracy",
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "default": null,
+                    "desc": "the actual target object",
+                    "name": "target",
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "default": null,
+                    "desc": "side of the target",
+                    "name": "targetSide",
+                    "since": null,
+                    "type": "Side"
+                  },
+                  {
+                    "default": null,
+                    "desc": "target [[typeOf]]",
+                    "name": "targetType",
+                    "since": null,
+                    "type": "String"
+                  },
+                  {
+                    "default": null,
+                    "desc": "[x,y] of the target",
+                    "name": "targetPosition",
+                    "since": null,
+                    "type": "Position2d"
+                  },
+                  {
+                    "default": null,
+                    "desc": "the actual target age in seconds (can be negative)",
+                    "name": "targetAge",
+                    "since": null,
+                    "type": "Number"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

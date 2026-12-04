@@ -1,0 +1,90 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Make a unit perform an action. See [[:Category:Actions]] for action names and syntaxes.\n{{Feature|arma3|\nSince {{arma3}} 2.18 it is possible to use [[actionNow]] to perform some actions immediately without any animation.\nHowever, note that some actions do require animations (for example, opening inventory while on foot), otherwise they will get cancelled.\n}}\n{{Feature|informative|\n* in singleplayer, when user Alt-Tabs the simulation is paused and so the action will also halt until user returns to the game. For example, <sqf inline>player action [\"GetInDriver\", car];</sqf> executed while user is Alt-Tabbed will result in the user seeing the action happening when he returns to the game screen. This does not happen in Multiplayer.\n* the alternative syntax creates a temporary Logic entity in place of ''unit''.\n}}",
+  "effect_loc": "Global",
+  "examples": [
+    "<sqf>player action [\"SitDown\", player];</sqf>",
+    "<sqf>_soldier action [\"Eject\", vehicle _soldier];</sqf>",
+    "<sqf>\nplayer action [\"UseWeapon\", player, player, 7]; // plays pick up animation before throwing grenade\naction [\"UseWeapon\", player, player, 7]; // normal grenade throw\n</sqf>"
+  ],
+  "groups": [
+    "Interaction"
+  ],
+  "id": "action",
+  "name": "action",
+  "problem_notes": [],
+  "see_also": [
+    "actionNow",
+    "actionIDs",
+    "actionParams",
+    "addAction",
+    "setUserActionText",
+    "inGameUISetEventHandler",
+    "showHUD",
+    "inputAction",
+    "removeAction",
+    "removeAllActions",
+    "weaponsInfo",
+    "shownAction"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofp": "1.00",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "unit",
+          "actionArray"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "unit",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "name": "actionArray",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": "actionArray"
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "name": "actionArray",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "since": {
+        "arma3": "2.10"
+      }
+    }
+  ]
+}

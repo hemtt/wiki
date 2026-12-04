@@ -1,0 +1,223 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Inserts multiple values into [[Array]]/[[String]]/[[HashMap]].<br>\nThe [[String]] variant also supports [[forceUnicode]]. In the event of a [[HashMap]], values, if they already exist, are replaced.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\n\"Test\" insert [0, \"Radio\"];\t\t// returns \"RadioTest\"\n\"Test\" insert [2, \"Radio\"];\t\t// returns \"TeRadiost\"\n\"Test\" insert [-1, \"Radio\"];\t// returns \"TestRadio\"\n</sqf>",
+    "<sqf>\nprivate _array = [\"a\", \"b\", \"c\"];\n_array insert [0, [\"w\"]]; // _array is now [\"w\", \"a\", \"b\", \"c\"]\n\nprivate _array = [\"a\", \"b\", \"c\"];\n_array insert [-1, [\"w\"]]; // _array is now [\"a\", \"b\", \"c\", \"w\"]\n\nprivate _array = [\"a\", \"b\", \"c\"];\n_array insert [-2, [\"w\"]]; // _array is now [\"a\", \"b\", \"w\", \"c\"] // Arma 3 v2.14\n</sqf>",
+    "<sqf>\n// Notice how the size of the right array changes depending on the format of keysAndValues format\nprivate _map = createHashMap;\n_map insert [false, [\"one\", 1]];\n\nprivate _map = createHashMap;\n_map insert [true, [\"one\"], [1]];\n</sqf>"
+  ],
+  "groups": [
+    "HashMap",
+    "Arrays",
+    "Strings"
+  ],
+  "id": "insert",
+  "name": "insert",
+  "problem_notes": [],
+  "see_also": [
+    "HashMap",
+    "pushBack",
+    "pushBackUnique",
+    "append",
+    "+",
+    "merge"
+  ],
+  "since": {
+    "arma3": "2.02"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "array",
+          [
+            "index",
+            "valuesToInsert",
+            "onlyIfUnique"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "array",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "index at which the values will be inserted, -1 for append, {{GVI|arma3|2.14|size= 0.75}} -2 for inserting at the second-to-last position, -3 before that, etc.",
+              "name": "index",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "values to insert at the specified index",
+              "name": "valuesToInsert",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "only insert if the value is unique in the array, like [[pushBackUnique]]",
+              "name": "onlyIfUnique",
+              "optional": true,
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "string",
+          [
+            "index",
+            "substring"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "string",
+          "type": "String"
+        }
+      },
+      "ret": {
+        "desc": "the new string",
+        "type": "String"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "index at which the values will be inserted, -1 for append",
+              "name": "index",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "string to insert",
+              "name": "substring",
+              "type": "String"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "hashMap",
+          [
+            [
+              "keyN",
+              "valueN"
+            ]
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "hashMap",
+          "type": "HashMapUnknown"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Infinite": [
+              {
+                "Item": {
+                  "name": "keyN",
+                  "type": "HashMapKey"
+                }
+              },
+              {
+                "Item": {
+                  "name": "valueN",
+                  "type": "Anything"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.04"
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "hashMap",
+          [
+            "splitArray",
+            [
+              "keysAndValues"
+            ]
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "hashMap",
+          "type": "HashMapUnknown"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "determines ''keysAndValues'' format (see ''keysAndValuess description)",
+              "name": "splitArray",
+              "type": "Boolean"
+            }
+          },
+          {
+            "Array": [
+              {
+                "Item": {
+                  "desc": "in format depending on ''splitArrays value:\n* [[true]] - {{hl|[[key1, key2, ...], [value1, value2, ...]]}}\n* [[false]] - {{hl|[[key1, value1], [key2, value2], ...]}} (same as {{Link|#Syntax 3}}, see {{Link|#Example 3}} for the correct format)",
+                  "name": "keysAndValues",
+                  "type": {
+                    "ArrayUnsized": {
+                      "value": "Anything"
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.04"
+      }
+    }
+  ]
+}

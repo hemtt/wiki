@@ -1,0 +1,59 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns all entities within the specific [[Eden Editor: Layer|Eden Editor layer]] and its sub-layers.\nTo be used when the scenario is running, not in the editor workspace.\nUseful to disable/enable whole parts of the scenario if layers are used during mission design.\n{{Feature|informative|Default layers are not returned.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _base = getMissionLayerEntities \"Base\";</sqf>",
+    "delete all objects within that layer after the player is over 800m away from _someObject:\n<sqf>\nwaitUntil { sleep 1; (player distance _someObject) > 800 };\nprivate _simpleObjects = (getMissionLayerEntities \"Simple Objects\") select 0;\n{\n\tdeleteVehicle _x;\n} forEach _simpleObjects;\n</sqf>",
+    "<sqf>private _layer1337Entities = getMissionLayerEntities 1337;</sqf>",
+    "<sqf>getMissionLayerEntities 42 params [[\"_objects\", []], [\"_markers\", []], [\"_groups\", []]];</sqf>"
+  ],
+  "groups": [
+    "Eden Editor",
+    "Mission Information"
+  ],
+  "id": "getMissionLayerEntities",
+  "name": "getMissionLayerEntities",
+  "problem_notes": [],
+  "see_also": [
+    "get3DENLayerEntities"
+  ],
+  "since": {
+    "arma3": "1.56"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "layerName"
+      },
+      "ret": {
+        "desc": "with [objects, markers, {{GVI|arma3|2.14|size= 0.75}} groups] (or empty array if the layer does not exist)",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "layerName",
+          "type": {
+            "OneOf": [
+              {
+                "desc": "case-insensitive; layer name in the editor. If multiple layers with the same name are present in the scenario, the first found one is used",
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": "layer ID in the editor",
+                "since": null,
+                "type": "Number"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

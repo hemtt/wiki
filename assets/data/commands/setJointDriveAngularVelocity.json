@@ -1,0 +1,68 @@
+{
+  "argument_loc": "Local",
+  "description": "{{Wiki|WIP}} Requires that a swing+twist or SLERP \"drive\" has been configured in [[attachChild]].\nSets the joints target angular velocity (orientation relative to the joint's own orientation).\nThe drive will then behave like a spring (springParameters are configured in the drive), trying to accelerate the child object to the desired velocity.",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf></sqf>",
+    "<sqf></sqf>",
+    "<sqf></sqf>",
+    "<sqf></sqf>",
+    "<sqf></sqf>"
+  ],
+  "groups": [
+    "PhysX"
+  ],
+  "id": "setJointDriveAngularVelocity",
+  "name": "setJointDriveAngularVelocity",
+  "problem_notes": [],
+  "see_also": [
+    "attachChild",
+    "setJointDrivePosition",
+    "setJointDriveOrientation",
+    "setJointDriveLinearVelocity"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "joint",
+          "velocity"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "The parent vehicle that has a joint to a child, or the joint itself to be manipulated",
+          "name": "joint",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "NetObject"
+              }
+            ]
+          }
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "relative velocity vector",
+          "name": "velocity",
+          "type": "Vector3d"
+        }
+      }
+    }
+  ]
+}

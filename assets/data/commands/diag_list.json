@@ -1,0 +1,45 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns an array of all diagnostic modes available in the game.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>diag_list \"toggle\";</sqf>",
+    "<sqf>diag_list \"drawMode\";</sqf>"
+  ],
+  "groups": [
+    "Diagnostic"
+  ],
+  "id": "diag_list",
+  "name": "diag list",
+  "problem_notes": [],
+  "see_also": [
+    "diag_toggle",
+    "diag_enable"
+  ],
+  "since": {
+    "arma3": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "mode"
+      },
+      "ret": {
+        "desc": "[\"Force\", \"Animation\", \"Mines\", \"HitPoints\", \"AnimSrcUnit\", \"AnimSrcTarget\", \"Suspension\", \"EPEForce\", \"EPEVehicle\", \"ParticleNames\", \"Particles\", \"SurfaceUnder\", \"AISkill\", \"AIDriving\", \"AIAiming\", \"AIBrain\", \"AIDynamicError\", \"AISuppression\"] {{GVI|arma3|1.66}}",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "can be {{hl|\"toggle\"}} or {{hl|\"drawMode\"}}",
+          "name": "mode",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

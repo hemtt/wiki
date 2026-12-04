@@ -1,0 +1,109 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Create a new AI task (subtask of parentTask). Type is name of registered task type.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    ""
+  ],
+  "groups": [
+    "Briefing",
+    "Teams"
+  ],
+  "id": "sendTask",
+  "name": "sendTask",
+  "problem_notes": [],
+  "see_also": [],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "sender",
+          [
+            "receiver",
+            "taskType",
+            "priority",
+            [
+              "nameN",
+              "valueN"
+            ]
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "sender",
+          "type": "TeamMember"
+        }
+      },
+      "ret": {
+        "type": "Task"
+      },
+      "right": {
+        "Item": {
+          "desc": "''taskType'' is [type] or [type, parentTask]",
+          "name": "[receiver,taskType,priority,nameN,valueN,...]",
+          "type": {
+            "ArraySized": [
+              {
+                "default": null,
+                "desc": null,
+                "name": "receiver",
+                "since": null,
+                "type": "Anything"
+              },
+              {
+                "default": null,
+                "desc": null,
+                "name": "taskType",
+                "since": null,
+                "type": "Anything"
+              },
+              {
+                "default": null,
+                "desc": null,
+                "name": "priority",
+                "since": null,
+                "type": "Anything"
+              },
+              {
+                "default": null,
+                "desc": null,
+                "name": "",
+                "since": null,
+                "type": {
+                  "ArrayUnsized": {
+                    "value": {
+                      "ArraySized": [
+                        {
+                          "default": null,
+                          "desc": null,
+                          "name": "nameN",
+                          "since": null,
+                          "type": "Anything"
+                        },
+                        {
+                          "default": null,
+                          "desc": null,
+                          "name": "valueN",
+                          "since": null,
+                          "type": "Anything"
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

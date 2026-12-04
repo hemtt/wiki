@@ -1,0 +1,153 @@
+{
+  "argument_loc": "Local",
+  "description": "Make the person tell to the receiver the sentence. See [[Conversations]] for more details.",
+  "effect_loc": "Global",
+  "examples": [
+    "<sqf>player kbTell [BIS_HQ, \"myTopic\", \"playerSentence1\"];</sqf>",
+    "<sqf>\nplayer kbTell [\n\tBIS_HQ,\t\t\t\t\t\t\t\t\t\t// to\n\t\"Airstrike\",\t\t\t\t\t\t\t\t// topic\n\t\"AirstrikeRequest\",\t\t\t\t\t\t\t// sentence\n\t[\"Team\", {}, \"Anvil\", [\"Anvil\"]],\t\t\t// argument 1\n\t[\"Location\", {}, \"Strelka\", [\"Strelka\"]],\t// argument 2\n\ttrue];\t\t\t\t\t\t\t\t\t\t// use radio\n</sqf>\nin given .bikb:\n<syntaxhighlight lang=\"cpp\">\nclass AirstrikeRequest \n{\n\ttext = \"%team requesting close air support at grid %location \";\n\tspeech[] = { %Team, RequestingCloseAirSupportAtGrid, %Location };\n\tclass Arguments \n\t{\n\t\tclass Team\t\t{ type = \"simple\"; };\n\t\tclass Location\t{ type = \"simple\"; };\n\t};\n};\n</syntaxhighlight>",
+    "<sqf>\nplayer kbTell [\n\tBIS_HQ,\t\t\t\t\t\t\t\t\t\t// to\n\t\"Airstrike\",\t\t\t\t\t\t\t\t// topic\n\t\"AirstrikeRequest\",\t\t\t\t\t\t\t// sentence\n\t[\"argumentName\", argumentValue],\t\t\t// argument 1\n\ttrue];\t\t\t\t\t\t\t\t\t\t// use radio\n</sqf>"
+  ],
+  "groups": [
+    "Conversations"
+  ],
+  "id": "kbTell",
+  "name": "kbTell",
+  "problem_notes": [
+    "Two units cannot talk on the same channel at the same time, this can lead to weird effects for non-local listeners; make sure not to use the same channel at the same time in multiplayer. [[radioChannelCreate|Custom channels]] are considered as one channel for this matter."
+  ],
+  "see_also": [
+    "Conversations",
+    "kbAddTopic",
+    "kbHasTopic",
+    "kbReact",
+    "kbRemoveTopic",
+    "kbAddDatabase",
+    "kbAddDatabaseTargets",
+    "FSM",
+    "FSM",
+    "Editor"
+  ],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "person",
+          [
+            "receiver",
+            "topicName",
+            "sentenceClass",
+            "argumentArrayN"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "person",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "receiver",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "name": "topicName",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "name": "sentenceClass",
+              "type": "String"
+            }
+          },
+          {
+            "Infinite": [
+              {
+                "Item": {
+                  "desc": "an argument for the sentence\nThe last element can instead be forceRadio.",
+                  "name": "argumentArrayN",
+                  "optional": true,
+                  "type": {
+                    "OneOf": [
+                      {
+                        "desc": "an argument for the sentence",
+                        "since": null,
+                        "type": {
+                          "ArraySized": [
+                            {
+                              "default": null,
+                              "desc": null,
+                              "name": "argumentName",
+                              "since": null,
+                              "type": "String"
+                            },
+                            {
+                              "default": null,
+                              "desc": null,
+                              "name": "argumentValue",
+                              "since": null,
+                              "type": "Code"
+                            },
+                            {
+                              "default": null,
+                              "desc": null,
+                              "name": "argumentText",
+                              "since": null,
+                              "type": "String"
+                            },
+                            {
+                              "default": null,
+                              "desc": "each string is an already defined word in config.",
+                              "name": "argumentSpeech",
+                              "since": null,
+                              "type": {
+                                "ArrayUnsized": {
+                                  "value": "String"
+                                }
+                              }
+                            }
+                          ]
+                        }
+                      },
+                      {
+                        "desc": "forceRadio, as the last element: true/false to force use of radio",
+                        "since": null,
+                        "type": "Boolean"
+                      },
+                      {
+                        "desc": "forceRadio, as the last element: 1-10 to force use of custom radio channel",
+                        "since": null,
+                        "type": "Number"
+                      },
+                      {
+                        "desc": "forceRadio, as the last element: name of radio channel to use, from: 'GLOBAL', 'SIDE', 'GROUP', 'VEHICLE', 'DIRECT', 'COMMAND'",
+                        "since": null,
+                        "type": "String"
+                      }
+                    ]
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

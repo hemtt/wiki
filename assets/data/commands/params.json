@@ -52,9 +52,73 @@
             "Infinite": [
               {
                 "Item": {
-                  "desc": "or [[Array]]\n* [[String]]:name of the [[private]] variable (must begin with underscore _, e.g. \"_myVar\", or can be an empty string \"\", in which case the element is skipped)\n* [[Array]] with [variableName, defaultValue, expectedDataTypes, expectedArrayCount]\n** variableName: [[String]] - name of a [[private]] variable (must begin with underscore _, e.g. \"_myVar\")\n** defaultValue: [[Anything]] - default value to return if input element is undefined, of the wrong type or of the wrong size (if array).\n** expectedDataTypes: [[Array]] of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.\n** expectedArrayCount: [[Number]] or [[Array]] - (Optional) a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
                   "name": "elementN",
-                  "type": "String"
+                  "type": {
+                    "OneOf": [
+                      {
+                        "desc": "name of the [[private]] variable (must begin with underscore _, e.g. \"_myVar\", or can be an empty string \"\", in which case the element is skipped)",
+                        "since": null,
+                        "type": "String"
+                      },
+                      {
+                        "desc": "* variableName: [[String]] - name of a [[private]] variable (must begin with underscore _, e.g. \"_myVar\")\n* defaultValue: [[Anything]] - default value to return if input element is undefined, of the wrong type or of the wrong size (if array).\n* expectedDataTypes: [[Array]] of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.\n* expectedArrayCount: [[Number]] or [[Array]] - (Optional) a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
+                        "since": null,
+                        "type": {
+                          "ArraySized": [
+                            {
+                              "default": null,
+                              "desc": "name of a [[private]] variable (must begin with underscore _, e.g. \"_myVar\")",
+                              "name": "variableName",
+                              "since": null,
+                              "type": "String"
+                            },
+                            {
+                              "default": null,
+                              "desc": "default value to return if input element is undefined, of the wrong type or of the wrong size (if array).",
+                              "name": "defaultValue",
+                              "since": null,
+                              "type": "Anything"
+                            },
+                            {
+                              "default": null,
+                              "desc": "of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.",
+                              "name": "expectedDataTypes",
+                              "since": null,
+                              "type": {
+                                "ArrayUnsized": {
+                                  "value": "Anything"
+                                }
+                              }
+                            },
+                            {
+                              "default": null,
+                              "desc": "a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
+                              "name": "expectedArrayCount",
+                              "since": null,
+                              "type": {
+                                "OneOf": [
+                                  {
+                                    "desc": null,
+                                    "since": null,
+                                    "type": "Number"
+                                  },
+                                  {
+                                    "desc": null,
+                                    "since": null,
+                                    "type": {
+                                      "ArrayUnsized": {
+                                        "value": "Anything"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
                 }
               }
             ]
@@ -88,9 +152,73 @@
             "Infinite": [
               {
                 "Item": {
-                  "desc": "or [[Array]]\n* [[String]]:name of the [[private]] variable (must begin with underscore _, e.g. \"_myVar\", or can be an empty string \"\", in which case the element is skipped)\n* [[Array]] with [variableName, defaultValue, expectedDataTypes, expectedArrayCount]\n** variableName: [[String]] - name of a [[private]] variable (must begin with underscore _, e.g. \"_myVar\")\n** defaultValue: [[Anything]] - default value to return if input element is undefined, of the wrong type or of the wrong size (if array).\n** expectedDataTypes: [[Array]] of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.\n** expectedArrayCount: [[Number]] or [[Array]] - (Optional) a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
                   "name": "elementN",
-                  "type": "String"
+                  "type": {
+                    "OneOf": [
+                      {
+                        "desc": "name of the [[private]] variable (must begin with underscore _, e.g. \"_myVar\", or can be an empty string \"\", in which case the element is skipped)",
+                        "since": null,
+                        "type": "String"
+                      },
+                      {
+                        "desc": "* variableName: [[String]] - name of a [[private]] variable (must begin with underscore _, e.g. \"_myVar\")\n* defaultValue: [[Anything]] - default value to return if input element is undefined, of the wrong type or of the wrong size (if array).\n* expectedDataTypes: [[Array]] of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.\n* expectedArrayCount: [[Number]] or [[Array]] - (Optional) a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
+                        "since": null,
+                        "type": {
+                          "ArraySized": [
+                            {
+                              "default": null,
+                              "desc": "name of a [[private]] variable (must begin with underscore _, e.g. \"_myVar\")",
+                              "name": "variableName",
+                              "since": null,
+                              "type": "String"
+                            },
+                            {
+                              "default": null,
+                              "desc": "default value to return if input element is undefined, of the wrong type or of the wrong size (if array).",
+                              "name": "defaultValue",
+                              "since": null,
+                              "type": "Anything"
+                            },
+                            {
+                              "default": null,
+                              "desc": "of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.",
+                              "name": "expectedDataTypes",
+                              "since": null,
+                              "type": {
+                                "ArrayUnsized": {
+                                  "value": "Anything"
+                                }
+                              }
+                            },
+                            {
+                              "default": null,
+                              "desc": "a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.",
+                              "name": "expectedArrayCount",
+                              "since": null,
+                              "type": {
+                                "OneOf": [
+                                  {
+                                    "desc": null,
+                                    "since": null,
+                                    "type": "Number"
+                                  },
+                                  {
+                                    "desc": null,
+                                    "since": null,
+                                    "type": {
+                                      "ArrayUnsized": {
+                                        "value": "Anything"
+                                      }
+                                    }
+                                  }
+                                ]
+                              }
+                            }
+                          ]
+                        }
+                      }
+                    ]
+                  }
                 }
               }
             ]

@@ -1,0 +1,98 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Cross product of two 3D vectors. \n<br>In layman's terms, if you have a polygon (surface) defined by 3 points, you can find a normal to it (just like terrain [[surfaceNormal]]). To invert direction of the normal, swap arguments around.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_vector = [1,1,1] vectorCrossProduct [2,2,2];</sqf>",
+    "<sqf>_vectorUp = [0,1,0] vectorCrossProduct [-1,0,0]; //[0,-0,1]</sqf>",
+    "<sqf>_vectorSide = (vectorDir player) vectorCrossProduct (vectorUp player);</sqf>"
+  ],
+  "groups": [
+    "Math - Vectors"
+  ],
+  "id": "vectorCrossProduct",
+  "name": "vectorCrossProduct",
+  "problem_notes": [],
+  "see_also": [
+    "vectorAdd",
+    "vectorDiff",
+    "vectorDotProduct",
+    "vectorCos",
+    "vectorMagnitude",
+    "vectorMagnitudeSqr",
+    "vectorMultiply",
+    "vectorDistance",
+    "vectorDistanceSqr",
+    "vectorDir",
+    "vectorUp",
+    "setVectorDir",
+    "setVectorUp",
+    "setVectorDirAndUp",
+    "vectorNormalized",
+    "vectorFromTo",
+    "matrixMultiply",
+    "matrixTranspose"
+  ],
+  "since": {
+    "arma3": "1.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "vector1",
+          "vector2"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "since Arma 3 v2.00, z coordinate is defaulted to 0 if not provided",
+          "name": "vector1",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Vector3d"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Vector2d"
+              }
+            ]
+          }
+        }
+      },
+      "ret": {
+        "desc": "vector [x, y, z]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "since Arma 3 v2.00, z coordinate is defaulted to 0 if not provided",
+          "name": "vector2",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Vector3d"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Vector2d"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

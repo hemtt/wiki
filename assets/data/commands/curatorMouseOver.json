@@ -1,0 +1,38 @@
+{
+  "argument_loc": "Local",
+  "description": "Returns [[curatorEditableObjects|Curator Editable Object]] under curator mouse pointer.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_mouseOver = curatorMouseOver; // Possible return value: [\"OBJECT\", 3594ab00# 164218: apc_wheeled_01_cannon_f.p3d]</sqf>"
+  ],
+  "groups": [
+    "Curator"
+  ],
+  "id": "curatorMouseOver",
+  "name": "curatorMouseOver",
+  "problem_notes": [],
+  "see_also": [
+    "Arma",
+    "3:",
+    "Curator",
+    "curatorEditableObjects",
+    "curatorSelected"
+  ],
+  "since": {
+    "arma3": "1.16"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": "Nular",
+      "ret": {
+        "desc": "* [] - when not in curator mode\n* [\"\"] - if no curator editable object under the pointer in curator mode\n* [[[typeName]], [[curatorEditableObjects|Curator Editable Object]]] - if there is curator editable object under the pointer in curator mode",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      }
+    }
+  ]
+}

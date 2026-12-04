@@ -1,0 +1,72 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns slider step value for line and page movement of [[CT_SLIDER]] or [[CT_XSLIDER]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>sliderSpeed _ctrlSlider params [\"_min\", \"_max\", \"_step\"];</sqf>"
+  ],
+  "groups": [
+    "GUI Control"
+  ],
+  "id": "sliderSpeed",
+  "name": "sliderSpeed",
+  "problem_notes": [],
+  "see_also": [
+    "sliderPosition",
+    "sliderRange",
+    "sliderSetPosition",
+    "sliderSetRange",
+    "sliderSetSpeed"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofp": "1.85",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "idc"
+      },
+      "ret": {
+        "desc": "format [minSpeed, maxSpeed, {{GVI|arma3|2.08|size= 0.75}} step]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "idc of the control",
+          "name": "idc",
+          "type": "Number"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": "control"
+      },
+      "ret": {
+        "desc": "format [minSpeed, maxSpeed, {{GVI|arma3|2.08|size= 0.75}} step]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "control",
+          "type": "Control"
+        }
+      }
+    }
+  ]
+}

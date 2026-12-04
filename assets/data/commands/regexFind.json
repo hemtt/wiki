@@ -1,0 +1,74 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Searches in a string with a regular expression.\n{{Feature|informative|See [[Arma 3: Regular Expressions]].}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\"wooKie boOkie cookie\" regexFind [\".ookie/gio\"]; // [[[\"wooKie\", 0]], [[\"boOkie\", 7]], [[\"cookie\", 14]]]</sqf>",
+    "<sqf>\"wooKie boOkie cookie\" regexFind [\".ookie/i\"]; // [[[\"wooKie\",0]]]</sqf>",
+    "<sqf>\"wooKie boOkie cookie\" regexFind [\".ookie/\"]; // [[[\"cookie\", 14]]]</sqf>",
+    "Multiline example:\n<sqf>\n\"co1kie2\nco2kie\" regexFind [\"^co.kie$\"]; // [[[\"co2kie\",9]]]</sqf>",
+    "<sqf>\n\"I'm a cookie clicker\" regexFind [\"c(.*?)k(.*?)e/i\"]; // [[[\"cookie\",6], [\"oo\", 7], [\"i\", 10]]]\n</sqf>",
+    "<sqf>\"I'm a cookie clicker\" regexFind [\"c(.*?)k(.*?)e\"]; // [[[\"cookie\", 6], [\"oo\", 7], [\"i\", 10]], [[\"clicke\", 13], [\"lic\", 14], [\"\", 18]]]</sqf>"
+  ],
+  "groups": [
+    "Strings - Regular Expression"
+  ],
+  "id": "regexFind",
+  "name": "regexFind",
+  "problem_notes": [],
+  "see_also": [
+    "regexMatch",
+    "regexReplace"
+  ],
+  "since": {
+    "arma3": "2.06"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "haystack",
+          [
+            "pattern",
+            "startOffset"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "haystack",
+          "type": "String"
+        }
+      },
+      "ret": {
+        "desc": "of nested arrays. Each lowest level array in format:\n* 0: [[String]] - match\n* 1: [[Number]]  - offset of given match relative to ''haystack'' beginning (the provided ''offset'' is ignored)",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "format [[Arma 3: Regular Expressions|regex pattern]]",
+              "name": "pattern",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "default": "0",
+              "desc": "has to be in range from 0 to <sqf inline>count haystack</sqf> (''haystacks length)",
+              "name": "startOffset",
+              "optional": true,
+              "type": "Number"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

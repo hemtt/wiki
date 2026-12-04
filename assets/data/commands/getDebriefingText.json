@@ -1,0 +1,48 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "A getter for [[setDebriefingText]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _debriefingTextDeath = getDebriefingText \"endDeath\";</sqf>"
+  ],
+  "groups": [
+    "Briefing"
+  ],
+  "id": "getDebriefingText",
+  "name": "getDebriefingText",
+  "problem_notes": [],
+  "see_also": [
+    "setDebriefingText",
+    "disableDebriefingStats",
+    "enableDebriefingStats",
+    "endMission",
+    "failMission",
+    "missionEnd"
+  ],
+  "since": {
+    "arma3": "2.06"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "end"
+      },
+      "ret": {
+        "desc": "format:\n* [text, title] if old syntax of [[setDebriefingText]] was used)\n* [text, title, subtitle, picture, background] if [[setDebriefingText]]'s alternative syntax was used\n* empty array if [[setDebriefingText]] was not used",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "end type",
+          "name": "end",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

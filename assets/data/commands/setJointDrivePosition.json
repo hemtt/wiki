@@ -1,0 +1,72 @@
+{
+  "argument_loc": "Local",
+  "description": "{{Wiki|WIP}} Requires that a linear \"drive\" has been configured in [[attachChild]].\nSets the joints target position (relative to the joint's own position).\nThe drive will then behave like a spring (springParameters are configured in the drive), trying to pull the child object to the desired position.",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf></sqf>",
+    "<sqf></sqf>",
+    "<sqf></sqf>",
+    "<sqf></sqf>",
+    "<sqf></sqf>"
+  ],
+  "groups": [
+    "PhysX"
+  ],
+  "id": "setJointDrivePosition",
+  "name": "setJointDrivePosition",
+  "problem_notes": [],
+  "see_also": [
+    "attachChild",
+    "setJointDriveOrientation",
+    "setJointDriveLinearVelocity",
+    "setJointDriveAngularVelocity"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "joint",
+          "pos"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "The parent vehicle that has a joint to a child, or the joint itself to be manipulated",
+          "name": "joint",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "NetObject"
+              }
+            ]
+          }
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "target position in XYZ relative to the joint",
+          "name": "pos",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

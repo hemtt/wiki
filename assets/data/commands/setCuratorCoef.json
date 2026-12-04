@@ -86,9 +86,21 @@
           },
           {
             "Item": {
-              "desc": "or [[Boolean]]",
               "name": "coef",
-              "type": "Number"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Boolean"
+                  }
+                ]
+              }
             }
           }
         ]

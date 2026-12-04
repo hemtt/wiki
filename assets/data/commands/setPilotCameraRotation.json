@@ -1,0 +1,57 @@
+{
+  "argument_loc": "Local",
+  "description": "Sets rotation (relative to the centered camera position) of the object airplane or helicopter [[A3_Targeting_config_reference#class_pilotCamera|pilotCamera]] .",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>vehicle player setPilotCameraRotation [rad 90, rad 45];</sqf>"
+  ],
+  "groups": [
+    "Pilot Camera"
+  ],
+  "id": "setPilotCameraRotation",
+  "name": "setPilotCameraRotation",
+  "problem_notes": [],
+  "see_also": [
+    "hasPilotCamera",
+    "getPilotCameraPosition",
+    "getPilotCameraDirection",
+    "getPilotCameraRotation",
+    "getPilotCameraTarget",
+    "setPilotCameraDirection",
+    "setPilotCameraTarget"
+  ],
+  "since": {
+    "arma3": "1.64"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "object",
+          "rotation"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "object",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "[x,y] - format [yaw (turn), pitch (elevation)]. Values are in radians, positive values are left yaw and down pitch from the center.",
+          "name": "rotation",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

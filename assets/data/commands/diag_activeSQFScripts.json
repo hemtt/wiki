@@ -1,0 +1,49 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns information about active [[SQF Syntax|SQF]] scripts. To see number of all scripts currently in the scheduler use [[diag_activeScripts]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>0 spawn { hint str diag_activeSQFScripts; }; // displays [[\"<spawn> hint str diag_activeSQFScripts;\", \"\", true, 1]]</sqf>",
+    "<sqf>\n0 spawn {\n\thint str diag_activeSQFScripts; // displays [[\"<spawn> hint str diag_activeSQFScripts;\", \"\", true, 2]]\n};\n</sqf>",
+    "<sqf>\n0 spawn {\n\tscriptName \"aScript\";\n\thint str diag_activeSQFScripts; // displays [[\"aScript\", \"\", true, 3]]\n};\n</sqf>"
+  ],
+  "groups": [
+    "Diagnostic"
+  ],
+  "id": "diag_activeSQFScripts",
+  "name": "diag activeSQFScripts",
+  "problem_notes": [],
+  "see_also": [
+    "diag_log",
+    "diag_fps",
+    "diag_fpsmin",
+    "diag_frameNo",
+    "diag_tickTime",
+    "diag_activeSQSScripts",
+    "diag_activeMissionFSMs",
+    "diag_activeScripts",
+    "execVM",
+    "spawn"
+  ],
+  "since": {
+    "arma3": "1.44"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": "Nular",
+      "ret": {
+        "desc": "to format [[scriptName, fileName, isRunning, currentLine], ...]:\n* scriptName: [[String]] - Returns:\n** Script name set with [[scriptName]]\n** File name if script name is empty\n** <spawn> + first 100 characters if script name and file name are both empty\n* filePath: [[String]] - path of the parent script\n* isRunning: [[Boolean]]\n* currentLine: [[Number]] - line currently executing",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArrayUnsized": {
+                "value": "Anything"
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

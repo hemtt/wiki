@@ -1,0 +1,68 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns the value of the given entity's [[Eden_Editor:_Entity_Attributes|attribute]] in [[:Category:Eden Editor|Eden Editor]].<br><br>\nAn attribute is identified by its {{hl|property}} ({{hl|data}} when it is engine-drive attribute) value in config. For the list of all attributes with their properties, see [[Eden_Editor:_Setting_Attributes#Attributes|Setting Attributes]].\n\n{{Feature|important|Attributes are available only within the Eden Editor workspace. You cannot access them in scenario preview or exported scenario!}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\n// returns variable name of the object under cursor\nsystemChat str ((get3DENMouseOver select 1) get3DENAttribute \"name\");\n</sqf>"
+  ],
+  "groups": [
+    "Eden Editor"
+  ],
+  "id": "get3DENAttribute",
+  "name": "get3DENAttribute",
+  "problem_notes": [],
+  "see_also": [
+    "set3DENAttribute",
+    "set3DENAttributes",
+    "set3DENMissionAttributes",
+    "get3DENMissionAttribute",
+    "clear3DENAttribute"
+  ],
+  "since": {
+    "arma3": "1.56"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "entity",
+          "attribute"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "entity",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "EdenEntity"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "EdenID"
+              }
+            ]
+          }
+        }
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "attribute property",
+          "name": "attribute",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns array with all items assigned to the given weapon in given cargo container.\n{{Feature|warning|This is unofficial documentation. All Information here is as it exists in the Engine. It might not reflect the reality.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "-"
+  ],
+  "groups": [
+    "Vehicle Inventory",
+    "Containers",
+    "Unit Inventory"
+  ],
+  "id": "weaponAccessoriesCargo",
+  "name": "weaponAccessoriesCargo",
+  "problem_notes": [],
+  "see_also": [
+    "weaponAccessories",
+    "primaryWeaponItems",
+    "handgunItems",
+    "secondaryWeaponItems",
+    "weaponsItems",
+    "weaponsItemsCargo",
+    "removeWeaponAttachmentCargo",
+    "removeWeaponCargo"
+  ],
+  "since": {
+    "arma3": "1.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "container",
+          [
+            "weaponId",
+            "creatorId"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "cargo container",
+          "name": "container",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "[silencer, laserpointer/flashlight, optics, bipod]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "weaponId",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "name": "creatorId",
+              "type": "Number"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

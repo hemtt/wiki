@@ -1,0 +1,135 @@
+{
+  "argument_loc": "Global",
+  "description": "Retrieves list of given unit targets matching specified filter. If the filter is not specified, all targets are returned.\n{{Feature|informative|If a unit is provided, the unit itself will be excluded from results. If a group is provided, its units will be excluded (even if renegades).}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _targets = _unit targets [false, 300, [east, sideEnemy]]; // all targets of east or renegade side in 300m</sqf>",
+    "<sqf>private _targets = _unit targets [true, 300]; // enemy targets in 300m</sqf>",
+    "<sqf>private _targets = _unit targets []; // all targets</sqf>"
+  ],
+  "groups": [
+    "Object Detection"
+  ],
+  "id": "targets",
+  "name": "targets",
+  "problem_notes": [],
+  "see_also": [
+    "targetsQuery",
+    "nearTargets",
+    "targetsAggregate",
+    "targetKnowledge",
+    "knowsAbout",
+    "reveal",
+    "forgetTarget",
+    "setTargetAge",
+    "getHideFrom",
+    "side"
+  ],
+  "since": {
+    "arma3": "1.70"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "unitOrGroup",
+          [
+            "enemyOnly",
+            "maxDistance",
+            "sides",
+            "maxAge",
+            "alternateCenter"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "unit or group which target knowledge is retrieved",
+          "name": "unitOrGroup",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.12"
+                },
+                "type": "Group"
+              }
+            ]
+          }
+        }
+      },
+      "ret": {
+        "desc": "''unitOrGroups targets matching the criteria",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "default": "false",
+              "desc": "[[true]] to include only enemy targets, [[false]] to include all targets",
+              "name": "enemyOnly",
+              "optional": true,
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "-1",
+              "desc": "maximum 2D distance based on target's expected position; use 0 to ignore the filter",
+              "name": "maxDistance",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "{{hl|[]}}",
+              "desc": "array of accepted sides; use {{hl|[]}} to ignore the side filter",
+              "name": "sides",
+              "optional": true,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Side"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "default": "0",
+              "desc": "max. target age, targets that are known to unit for longer than maxAge are ignored; use 0 to ignore the maxAge filter",
+              "name": "maxAge",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "''unitOrGroups position",
+              "desc": "alternate (2D or 3D) position used for 2D distance check",
+              "name": "alternateCenter",
+              "optional": true,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -43,9 +43,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Number]]",
           "name": "fontOrSize",
-          "type": "String"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Number"
+              }
+            ]
+          }
         }
       }
     }

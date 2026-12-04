@@ -1,0 +1,129 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Enables or disables menu entry on given path.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>findDisplay 313 displayCtrl 120 menuEnable [0]; // old syntax, do not use</sqf>",
+    "<sqf>findDisplay 313 displayCtrl 120 menuEnable [[0, 0, 1], false]; // since {{arma3}} v2.06</sqf>"
+  ],
+  "groups": [
+    "GUI Control - Menu"
+  ],
+  "id": "menuEnable",
+  "name": "menuEnable",
+  "problem_notes": [],
+  "see_also": [
+    "menuEnabled"
+  ],
+  "since": {
+    "arma3": "1.56"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "idc",
+          "path",
+          "enable"
+        ]
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "idc",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "name": "path",
+              "type": "TreeViewPath"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "disabled if [[false]]",
+              "name": "enable",
+              "optional": true,
+              "since": {
+                "arma3": "2.06"
+              },
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "control",
+          [
+            "path",
+            "enable"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "control",
+          "type": "Control"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "path",
+              "type": "TreeViewPath"
+            }
+          },
+          {
+            "Item": {
+              "default": "true",
+              "desc": "disabled if [[false]]",
+              "name": "enable",
+              "optional": true,
+              "since": {
+                "arma3": "2.06"
+              },
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "control",
+          "path"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "control",
+          "type": "Control"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "name": "path",
+          "type": "TreeViewPath"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns objects intersecting with the virtual line from ''begPos'' to ''endPos''. By default, the resulting array of intersecting objects is unsorted (see ''[[#Syntax|sortByDistance]]'').\n{{Feature|informative|\n* Does not work under water.\n* Max hardcoded distance is 1000m.\n}}\nSince {{GVI|arma3|2.20|size= 0.75}}, there is an alternative syntax that does multiple checks in parallel, faster than multiple calls.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_objects = lineIntersectsWith [eyePos player, AGLToASL screenToWorld [0.5, 0.5]];</sqf>",
+    "Sort by distance:\n<sqf>_objects = lineIntersectsWith [eyePos player, AGLToASL screenToWorld [0.5, 0.5], objNull, objNull, true];</sqf>",
+    "Ignore objects:\n<sqf>_objects = lineIntersectsWith [eyePos player, aimPos chopper, player, chopper];</sqf>",
+    "Alternative syntax to check intersections in parallel:\n<sqf>\nprivate _enemies = units opfor;\nprivate _enemyDataArray = _enemies apply { [eyePos player, aimPos _x, player, _x, true] };\nprivate _result = lineIntersectsWith [_enemyDataArray];\n</sqf>"
+  ],
+  "groups": [
+    "Math - Geometry"
+  ],
+  "id": "lineIntersectsWith",
+  "name": "lineIntersectsWith",
+  "problem_notes": [],
+  "see_also": [
+    "lineIntersectsSurfaces",
+    "lineIntersectsObjs",
+    "lineIntersects",
+    "terrainIntersect",
+    "terrainIntersectASL",
+    "terrainIntersectAtASL",
+    "intersect",
+    "cursorObject",
+    "cursorTarget",
+    "checkVisibility"
+  ],
+  "since": {
+    "arma2oa": "1.62",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "begPos",
+          "endPos",
+          "objIgnore1",
+          "objIgnore2",
+          "sortByDistance"
+        ]
+      },
+      "ret": {
+        "desc": "intersecting objects",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Object"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "virtual line start",
+              "name": "begPos",
+              "type": "Position3dASL"
+            }
+          },
+          {
+            "Item": {
+              "desc": "virtual line end",
+              "name": "endPos",
+              "type": "Position3dASL"
+            }
+          },
+          {
+            "Item": {
+              "desc": "object to ignore. When testing intersections from an object/unit/vehicle, pass that object here to prevent intersections inside of the object.",
+              "name": "objIgnore1",
+              "optional": true,
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "desc": "another object to ignore. When testing intersections of a line between two objects, pass the second object here to prevent intersections inside of it being reported",
+              "name": "objIgnore2",
+              "optional": true,
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "desc": "[[true]]: sort by descending distance (furthermost object first, closest object last); [[false]]: unsorted",
+              "name": "sortByDistance",
+              "optional": true,
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          [
+            "elementN"
+          ]
+        ]
+      },
+      "ret": {
+        "desc": "each result is an [[Array]] of intersecting objects for the Nth element",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Array": [
+              {
+                "Infinite": [
+                  {
+                    "Item": {
+                      "name": "elementN",
+                      "type": {
+                        "ArraySized": [
+                          {
+                            "default": null,
+                            "desc": "virtual line start",
+                            "name": "begPos",
+                            "since": null,
+                            "type": "Position3dASL"
+                          },
+                          {
+                            "default": null,
+                            "desc": "virtual line end",
+                            "name": "endPos",
+                            "since": null,
+                            "type": "Position3dASL"
+                          },
+                          {
+                            "default": null,
+                            "desc": "object to ignore. When testing intersections from an object/unit/vehicle, pass that object here to prevent intersections inside of the object.",
+                            "name": "objIgnore1",
+                            "since": null,
+                            "type": "Object"
+                          },
+                          {
+                            "default": null,
+                            "desc": "another object to ignore. When testing intersections of a line between two objects, pass the second object here to prevent intersections inside of it being reported",
+                            "name": "objIgnore2",
+                            "since": null,
+                            "type": "Object"
+                          },
+                          {
+                            "default": null,
+                            "desc": "[[true]]: sort by descending distance (furthermost object first, closest object last); [[false]]: unsorted",
+                            "name": "sortByDistance",
+                            "since": null,
+                            "type": "Boolean"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                ]
+              }
+            ]
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.20"
+      }
+    }
+  ]
+}

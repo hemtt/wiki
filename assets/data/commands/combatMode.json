@@ -50,9 +50,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Object]]\n* [[Group]]\n* [[Object]] of type [[Object|Unit]] - if the argument is unit [[Object]], unit's current group is used.",
           "name": "group",
-          "type": "Group"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              },
+              {
+                "desc": "of type [[Object|Unit]] - if the argument is unit [[Object]], unit's current group is used.",
+                "since": null,
+                "type": "Object"
+              }
+            ]
+          }
         }
       }
     }

@@ -1,0 +1,85 @@
+{
+  "argument_loc": "Global",
+  "description": "Gets all custom materials associated with the object.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_materials = getObjectMaterials car;</sqf>",
+    "<sqf>player setObjectMaterial [\"insignia\", \"A3\\Structures_F\\Data\\Windows\\window_set.rvmat\"];\nplayer getObjectMaterials [\"insignia\", 0, 1, player, \"dskjhkjhsad\"]; \n// [\"a3\\structures_f\\data\\windows\\window_set.rvmat\",\"\",\"a3\\structures_f\\data\\windows\\window_set.rvmat\",<null>,<null>]</sqf>",
+    "<sqf>player setObjectMaterial [0, \"a3\\structures_f\\data\\windows\\window_set.rvmat\"];\ngetObjectMaterials player; // [\"a3\\structures_f\\data\\windows\\window_set.rvmat\",\"\"]\nplayer getObjectMaterials []; // [\"\",\"\"]</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "getObjectMaterials",
+  "name": "getObjectMaterials",
+  "problem_notes": [],
+  "see_also": [
+    "setObjectMaterial",
+    "setObjectTextureGlobal",
+    "getObjectTextures",
+    "setObjectTexture",
+    "setObjectMaterialGlobal"
+  ],
+  "since": {
+    "arma3": "1.38"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "obj"
+      },
+      "ret": {
+        "desc": "array of materials",
+        "type": {
+          "ArrayUnsized": {
+            "value": "String"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "obj",
+          "type": "Object"
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "obj",
+          "sels"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "entity",
+          "name": "obj",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "array of materials in order of 'sels'. Non existing materials filled with [[nil]]s.",
+        "type": {
+          "ArrayUnsized": {
+            "value": "String"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "array of index(es) and/or selection(s). If array is empty [] - default object materials are returned (see example 3)",
+          "name": "sels",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "since": {
+        "arma3": "2.20"
+      }
+    }
+  ]
+}

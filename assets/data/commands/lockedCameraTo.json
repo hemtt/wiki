@@ -1,0 +1,66 @@
+{
+  "argument_loc": "Local",
+  "description": "Return the turret lock target.\n{{Feature|informative|The command is local to the '''turret''', not the vehicle.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>vehicle player lockedCameraTo [];</sqf>"
+  ],
+  "groups": [
+    "Camera Control"
+  ],
+  "id": "lockedCameraTo",
+  "name": "lockedCameraTo",
+  "problem_notes": [],
+  "see_also": [
+    "lockCameraTo"
+  ],
+  "since": {
+    "arma3": "2.08"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "vehicle",
+          "turretPath"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "vehicle",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "Can be one of",
+        "type": {
+          "OneOf": [
+            {
+              "desc": "not locked",
+              "since": null,
+              "type": "Nothing"
+            },
+            {
+              "desc": "if locked to an object",
+              "since": null,
+              "type": "Object"
+            },
+            {
+              "desc": "if locked to a position",
+              "since": null,
+              "type": "Position3dASL"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": ". Use an empty array to select the gunner's turret by default",
+          "name": "turretPath",
+          "type": "TurretPath"
+        }
+      }
+    }
+  ]
+}

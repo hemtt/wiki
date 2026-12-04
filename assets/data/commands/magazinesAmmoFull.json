@@ -1,0 +1,96 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns array of arrays of all unit's or vehicle's magazines with extended information about them.\nThe magazines returned are for primary gunner. If you need magazines for all turrets, see [[magazinesAllTurrets]].\n{{Feature|important|This command does not return empty magazines from containers, only from the weapon. Use [[magazinesAmmoCargo]] instead.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\ntoFixed 0;\nmagazinesAmmoFull player;\n/*\n[\n\t[\"30Rnd_65x39_caseless_mag\",30,false,-1,\"Uniform\",10000003,0],\n\t[\"Chemlight_green\",1,true,0,\"ChemlightGreenMuzzle\",10000016,0],\n\t[\"30Rnd_65x39_caseless_mag\",30,false,-1,\"Vest\",10000008,0],\n\t[\"30Rnd_65x39_caseless_mag\",30,false,-1,\"Vest\",10000009,0],\n\t[\"30Rnd_65x39_caseless_mag\",30,false,-1,\"Vest\",10000010,0],\n\t[\"HandGrenade\",1,true,0,\"HandGrenadeMuzzle\",10000018,0],\n\t[\"HandGrenade\",1,false,-1,\"Vest\",10000019,0],\n\t[\"30Rnd_65x39_caseless_mag\",30,true,1,\"arifle_MX_ACO_pointer_F\",10000001,0],\n\t[\"16Rnd_9x21_Mag\",16,true,2,\"hgun_P07_F\",10000011,0]\n]\n*/</sqf>",
+    "<sqf>\ntoFixed 0;\nmagazinesAmmoFull Mi_48;\n/*\n[\n\t[\"250Rnd_30mm_HE_shells_Tracer_Green\",250,true,65536,\"HE\",10000043,0],\n\t[\"250Rnd_30mm_APDS_shells_Tracer_Green\",250,true,65536,\"AP\",10000044,0],\n\t[\"Laserbatteries\",1,true,65536,\"Laserdesignator_mounted\",10000045,0],\n\t[\"PylonRack_4Rnd_LG_scalpel\",4,false,-1,\"\",10000049,0],\n\t[\"PylonRack_19Rnd_Rocket_Skyfire\",19,false,-1,\"\",10000051,0],\n\t[\"PylonRack_19Rnd_Rocket_Skyfire\",19,false,-1,\"\",10000052,0],\n\t[\"PylonRack_4Rnd_LG_scalpel\",4,false,-1,\"\",10000053,0]\n]\n*/</sqf>"
+  ],
+  "groups": [
+    "Unit Inventory",
+    "Vehicle Inventory"
+  ],
+  "id": "magazinesAmmoFull",
+  "name": "magazinesAmmoFull",
+  "problem_notes": [],
+  "see_also": [
+    "magazinesAmmo",
+    "magazinesAmmoCargo",
+    "magazinesDetail",
+    "magazines",
+    "magazinesTurret"
+  ],
+  "since": {
+    "arma3": "0.76"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "entity"
+      },
+      "ret": {
+        "desc": "in format:\n* [[String]]: magazine class name\n* [[Number]]: magazine ammo count\n* [[Boolean]]: is magazine loaded\n* [[Number]]: magazine type:\n** -1 = n/a (default if magazine is not loaded)\n** 0 - grenade\n** 1 - primary weapon mag\n** 2 - handgun mag\n** 4 - secondary weapon mag\n** 4096 - binocular weapon mag\n** 65536 - vehicle mag\n* [[String]]: magazine location: \"Vest\", \"Uniform\", \"Backpack\", \"\" or [[currentMuzzle]] if the magazine is loaded\n* {{GVI|arma3|2.08|size= 0.75}} [[Number]]: magazine id, starts with 10000000; use <sqf inline>toFixed 0;</sqf> to see this number in a human readable format\n* {{GVI|arma3|2.08|size= 0.75}} [[Number]]: magazine creator",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArrayUnsized": {
+                "value": "Anything"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "unit or vehicle",
+          "name": "entity",
+          "type": "Object"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          "vehicle",
+          "includeEmpty"
+        ]
+      },
+      "ret": {
+        "desc": "same format as the {{Link|#Syntax|main syntax}} return value",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArrayUnsized": {
+                "value": "Anything"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "unit or vehicle",
+              "name": "vehicle",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "[[true]] to include empty magazines",
+              "name": "includeEmpty",
+              "optional": true,
+              "type": "Boolean"
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.00"
+      }
+    }
+  ]
+}

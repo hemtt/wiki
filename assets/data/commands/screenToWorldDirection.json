@@ -1,0 +1,75 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns the 3D vector in world corresponding to the given point on the screen (in UI coordinates), as if the vector was aiming from the camera to the screen position.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _vec = screenToWorldDirection [0.5, 0.5]; // a vector pointing to the front of the camera</sqf>"
+  ],
+  "groups": [
+    "Positions"
+  ],
+  "id": "screenToWorldDirection",
+  "name": "screenToWorldDirection",
+  "problem_notes": [],
+  "see_also": [
+    "SafeZone",
+    "worldToScreen",
+    "screenToWorld"
+  ],
+  "since": {
+    "arma3": "2.18"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "screen"
+      },
+      "ret": {
+        "desc": "world vector",
+        "type": "Vector3d"
+      },
+      "right": {
+        "Item": {
+          "desc": "screen position [x,y] (see [[SafeZone]] for more info)",
+          "name": "screen",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "camera",
+          "position"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "camera object",
+          "name": "camera",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "world vector",
+        "type": "Vector3d"
+      },
+      "right": {
+        "Item": {
+          "desc": "screen position [x,y] (see [[SafeZone]] for more info)",
+          "name": "position",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

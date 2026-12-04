@@ -56,9 +56,21 @@
           },
           {
             "Item": {
-              "desc": "or [[Position#PositionAGL|PositionAGL]]",
               "name": "position",
-              "type": "Object"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3dAGL"
+                  }
+                ]
+              }
             }
           },
           {

@@ -1,0 +1,52 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns a list of objects attached to the given object.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\n{ detach _x } forEach attachedObjects player;\n</sqf>",
+    "<sqf>\nif (count attachedObjects player == 0) then\n{\n\thint \"There are no objects attached to player\";\n};\n</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "attachedObjects",
+  "name": "attachedObjects",
+  "problem_notes": [],
+  "see_also": [
+    "attachObject",
+    "attachTo",
+    "attachedTo",
+    "waypointAttachVehicle",
+    "waypointAttachedVehicle",
+    "lightAttachObject",
+    "triggerAttachVehicle",
+    "attachedObject",
+    "detach"
+  ],
+  "since": {
+    "arma3": "1.14"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "obj"
+      },
+      "ret": {
+        "desc": "attached to the given object",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Object"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "given object",
+          "name": "obj",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

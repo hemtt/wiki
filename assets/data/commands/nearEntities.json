@@ -132,26 +132,22 @@
               "desc": "type(s) to search for. See [[isKindOf]]",
               "name": "type",
               "type": {
-                "ArrayUnsized": {
-                  "value": {
-                    "OneOf": [
-                      {
-                        "desc": null,
-                        "since": null,
-                        "type": "String"
-                      },
-                      {
-                        "desc": null,
-                        "since": null,
-                        "type": {
-                          "ArrayUnsized": {
-                            "value": "String"
-                          }
-                        }
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "String"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": {
+                      "ArrayUnsized": {
+                        "value": "String"
                       }
-                    ]
+                    }
                   }
-                }
+                ]
               }
             }
           },
@@ -179,7 +175,6 @@
       },
       "left": {
         "Item": {
-          "desc": "marker name\ntrigger\nformat [center, a, b, angle, isRectangular, c] or {{GVI|arma3|2.22|size= 0.75}} [center, a, b, angle, isRectangular, c, usePosWorld] (see [[inArea]])",
           "name": "area",
           "type": {
             "OneOf": [
@@ -194,10 +189,53 @@
                 "type": "Object"
               },
               {
-                "desc": "format [center, a, b, angle, isRectangular, c] or {{GVI|arma3|2.22|size= 0.75}} [center, a, b, angle, isRectangular, c, usePosWorld] (see [[inArea]])",
+                "desc": "or {{GVI|arma3|2.22|size= 0.75}} [center, a, b, angle, isRectangular, c, usePosWorld] (see [[inArea]])",
                 "since": null,
                 "type": {
-                  "Unknown": "Unknown simple type: array"
+                  "ArraySized": [
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "center",
+                      "since": null,
+                      "type": "Anything"
+                    },
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "a",
+                      "since": null,
+                      "type": "Anything"
+                    },
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "b",
+                      "since": null,
+                      "type": "Anything"
+                    },
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "angle",
+                      "since": null,
+                      "type": "Anything"
+                    },
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "isRectangular",
+                      "since": null,
+                      "type": "Anything"
+                    },
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "c",
+                      "since": null,
+                      "type": "Anything"
+                    }
+                  ]
                 }
               }
             ]

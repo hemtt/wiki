@@ -1,0 +1,227 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns whether one value is '''not''' equal to another. String comparison is case-'''in'''sensitive (e.g <sqf inline>\"STRINGtext\" != \"stringTEXT\" // returns false - strings are equivalent</sqf>).\n{{Feature|important|''a'' and ''b'' types '''must''' match: comparing e.g [[String]] with [[Number]] is invalid.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nif (_counter != 4) then\n{\n\thint \"The counter is not equal to the number 4\";\n};\n</sqf>",
+    "<sqf>\nif (vehicle player != player) then\n{\n\thint \"you are in a vehicle\";\n}\nelse\n{\n\thint \"you are on foot\";\n};\n</sqf>",
+    "<sqf>\nif (fuel truck1 != 1) then\n{\n\thint \"Truck1 has less than a full tank of fuel.\";\n};\n</sqf>",
+    "<sqf>if (alive _unit1 != alive _unit2) then { hint \"One of the units is dead while another is alive\" };</sqf>"
+  ],
+  "groups": [
+    "Variables",
+    "Math"
+  ],
+  "id": "a_!%3D_b",
+  "name": "!=",
+  "problem_notes": [],
+  "see_also": [
+    "==",
+    "Operators"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofp": "1.00",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "a",
+          "b"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "a",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Number"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Side"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "StructuredText"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "Config"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "Display"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "Control"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.08"
+                },
+                "type": "Location"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.00"
+                },
+                "type": "DiaryRecord"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.00"
+                },
+                "type": "Namespace"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.00"
+                },
+                "type": "Boolean"
+              }
+            ]
+          }
+        }
+      },
+      "ret": {
+        "desc": "[[true]] if ''a'' is different from ''b'', [[false]] otherwise",
+        "type": "Boolean"
+      },
+      "right": {
+        "Item": {
+          "desc": "same type as ''a''",
+          "name": "b",
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Number"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Side"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "StructuredText"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "Config"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "Display"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.00"
+                },
+                "type": "Control"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma1": "1.08"
+                },
+                "type": "Location"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.00"
+                },
+                "type": "DiaryRecord"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.00"
+                },
+                "type": "Namespace"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.00"
+                },
+                "type": "Boolean"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,59 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns density of clouds at given position.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>simulCloudDensity getPos player;</sqf>"
+  ],
+  "groups": [
+    "Environment"
+  ],
+  "id": "simulCloudDensity",
+  "name": "simulCloudDensity",
+  "problem_notes": [
+    "{{Feature|Eden Editor|SimulWeather seems to be disabled in [[:Category:Eden Editor|Eden Editor]] and scenario preview.}}"
+  ],
+  "see_also": [
+    "setSimulWeatherLayers",
+    "simulCloudOcclusion",
+    "simulInClouds"
+  ],
+  "since": {
+    "arma3": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "pos"
+      },
+      "ret": {
+        "type": {
+          "OneOf": [
+            {
+              "desc": "density (0-1)",
+              "since": null,
+              "type": "Number"
+            },
+            {
+              "desc": "If arguments are incorrect",
+              "since": null,
+              "type": "Nothing"
+            },
+            {
+              "desc": "Returns [[false]] if simulWeather is disabled",
+              "since": null,
+              "type": "Boolean"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "pos",
+          "type": "Position"
+        }
+      }
+    }
+  ]
+}

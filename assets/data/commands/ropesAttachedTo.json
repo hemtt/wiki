@@ -1,0 +1,60 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns the owners of all ropes attached to the cargo - the transports to which other entities are attached with [[ropes]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nr1 = ropeCreate [car1, [0,0,0], car3, [0,0,0], 10];\nr2 = ropeCreate [car2, [0,0,0], car3, [0,0,0], 10];\nropesAttachedTo car3; // [car1,car2]\n</sqf>"
+  ],
+  "groups": [
+    "Ropes and Sling Loading"
+  ],
+  "id": "ropesAttachedTo",
+  "name": "ropesAttachedTo",
+  "problem_notes": [],
+  "see_also": [
+    "ropeAttachedTo",
+    "ropes",
+    "canSlingLoad",
+    "enableRopeAttach",
+    "getSlingLoad",
+    "ropeAttachedObjects",
+    "ropeAttachTo",
+    "ropeDestroy",
+    "ropeLength",
+    "ropeUnwound",
+    "ropeCreate",
+    "ropeDetach",
+    "ropeAttachEnabled",
+    "ropeCut",
+    "ropeEndPosition",
+    "ropeUnwind",
+    "setSlingLoad",
+    "slingLoadAssistantShown"
+  ],
+  "since": {
+    "arma3": "2.10"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "cargo"
+      },
+      "ret": {
+        "desc": "which are transports from which the ropes originate, the ropes owners",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Object"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "entity attached to the ends of the ropes",
+          "name": "cargo",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

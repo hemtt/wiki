@@ -79,9 +79,21 @@
           },
           {
             "Item": {
-              "desc": "or [[Position]]",
               "name": "targetOrPosition",
-              "type": "Object"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position"
+                  }
+                ]
+              }
             }
           }
         ]

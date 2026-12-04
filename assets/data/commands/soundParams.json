@@ -1,0 +1,137 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns various params for the given sound. The sound has to be playing otherwise command returns empty array []. In case of [[say3D]], the sound is put in the queue so unless the sound is started instantly with 'playMode' 1 or 2, it will also return [].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _params = soundParams 10;</sqf>",
+    "Wait for sound to end:\n<sqf>\nprivate _sound = playSound3D [\"A3\\Sounds_F\\sfx\\blip1.wss\", player];\nwaitUntil { soundParams _sound isEqualTo [] };\n</sqf>"
+  ],
+  "groups": [
+    "Sounds"
+  ],
+  "id": "soundParams",
+  "name": "soundParams",
+  "problem_notes": [],
+  "see_also": [
+    "playSoundUI",
+    "playSound3D",
+    "stopSound"
+  ],
+  "since": {
+    "arma3": "2.12"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "sound"
+      },
+      "ret": {
+        "type": {
+          "OneOf": [
+            {
+              "desc": "when ''sound'' is not -1:\n* path: [[String]] - the path to the played sound file\n* curPos: [[Number]] - current play position in 0...1 range\n* length: [[Number]] - total sound duration in seconds\n* time: [[Number]] - time passed since the start of playback\n* volume: [[Number]] - playback volume\n* {{GVI|arma3|2.22|size= 0.75}} loop: [[Boolean]] - [[true]] if the sound is looping\n* {{GVI|arma3|2.24|size= 0.75}} source: [[Object]] - Source object to which [[say3D]] sound is attached or [[objNull]]",
+              "since": null,
+              "type": {
+                "ArraySized": [
+                  {
+                    "default": null,
+                    "desc": "the path to the played sound file",
+                    "name": "path",
+                    "since": null,
+                    "type": "String"
+                  },
+                  {
+                    "default": null,
+                    "desc": "current play position in 0...1 range",
+                    "name": "curPos",
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "default": null,
+                    "desc": "total sound duration in seconds",
+                    "name": "length",
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "default": null,
+                    "desc": "time passed since the start of playback",
+                    "name": "time",
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "default": null,
+                    "desc": "playback volume",
+                    "name": "volume",
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "default": null,
+                    "desc": "[[true]] if the sound is looping",
+                    "name": "loop",
+                    "since": {
+                      "arma3": "2.22"
+                    },
+                    "type": "Boolean"
+                  },
+                  {
+                    "default": null,
+                    "desc": "Source object to which [[say3D]] sound is attached or [[objNull]]",
+                    "name": "source",
+                    "since": {
+                      "arma3": "2.24"
+                    },
+                    "type": "Object"
+                  }
+                ]
+              }
+            },
+            {
+              "desc": "when ''sound'' is -1: [sid1, sid2, sid3..., sidn], where sid is sound id returned by [[playSoundUI]] and [[playSound3D]] but not [[say3D]]",
+              "since": {
+                "arma3": "2.22"
+              },
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Number"
+                }
+              }
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "sound",
+          "type": {
+            "OneOf": [
+              {
+                "desc": "id returned by [[playSoundUI]] and [[playSound3D]] commands, -1 to return all currently playing ids",
+                "since": null,
+                "type": "Number"
+              },
+              {
+                "desc": "sound returned by [[say3D]] command or the unit, in which case current [[say3D]] unit's sound params are returned",
+                "since": {
+                  "arma3": "2.24"
+                },
+                "type": "Object"
+              },
+              {
+                "desc": "sound returned by [[say3D]] command or the unit, in which case current [[say3D]] unit's sound params are returned",
+                "since": {
+                  "arma3": "2.24"
+                },
+                "type": "NetObject"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

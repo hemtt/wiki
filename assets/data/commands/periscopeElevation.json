@@ -1,0 +1,72 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns current periscope elevation value, see also [[elevatePeriscope]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_eddie periscopeElevation [0] params [\"_elevation\", \"_isLocked\"];</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation",
+    "Animations"
+  ],
+  "id": "periscopeElevation",
+  "name": "periscopeElevation",
+  "problem_notes": [],
+  "see_also": [
+    "elevatePeriscope",
+    "animationPhase",
+    "allTurrets",
+    "Arma",
+    "3:",
+    "Event",
+    "Handlers#PeriscopeElevationChanged|PeriscopeElevationChanged"
+  ],
+  "since": {
+    "arma3": "2.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "vehicle",
+          "turretPath"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "vehicle with periscope tech",
+          "name": "vehicle",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "* elevation: [[Number]] - current periscope elevation value. -1 in case of an invalid turret\n* isLocked: [[Boolean]] - whether or not user override is blocked",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "elevation",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "isLocked",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "turretPath",
+          "type": "TurretPath"
+        }
+      }
+    }
+  ]
+}

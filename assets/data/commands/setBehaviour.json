@@ -1,6 +1,6 @@
 {
   "argument_loc": "Local",
-  "description": "Sets individual unit behaviour '''on every unit in a group'''.\n{{Feature|important|This command doesn't set AI [[Group]] behaviour, see [[setCombatBehaviour]] or [[setBehaviourStrong]] for this.}}\n{{Feature|informative|See [[AI Behaviour]] for details of the effect of this command on AI units.}}\n<spoiler text=\"Comparison of Behaviour commands\">\n{| class=\"wikitable\" style=\"text-align: center\"\n! Command\n! Applies To",
+  "description": "Sets individual unit behaviour '''on every unit in a group'''.\n{{Feature|important|This command doesn't set AI [[Group]] behaviour, see [[setCombatBehaviour]] or [[setBehaviourStrong]] for this.}}\n{{Feature|informative|See [[AI Behaviour]] for details of the effect of this command on AI units.}}\n<spoiler text=\"Comparison of Behaviour commands\">\n{| class=\"wikitable\" style=\"text-align: center\"\n! Command\n! Applies To\n|-\n| [[setBehaviour]]\n| '''Every unit''' in the group, but '''not the group''' itself\n|-\n| [[setBehaviourStrong]]\n| '''Every unit''' in the group, and the '''group''' itself\n|-\n| [[setCombatBehaviour]]\n| If argument is [[Object]], only that '''unit''', and if argument is [[Group]], the '''group''' itself (not its units)\n|}\n</spoiler>",
   "effect_loc": "Global",
   "examples": [
     "<sqf>_group1 setBehaviour \"SAFE\";</sqf>"

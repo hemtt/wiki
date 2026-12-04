@@ -1,0 +1,59 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns the [[Position]] where object believes the enemy to be.\nIf there is no direct line of sight between the object and the enemy, this position is extrapolated based on the last known position and speed of the enemy.\nA returned position of [0,0,0] implies that object does not [[knowsAbout|know about]] enemy.\nIf enemy is null it is some position in front of the object or enemy position.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_pos = player getHideFrom _enemy;</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "getHideFrom",
+  "name": "getHideFrom",
+  "problem_notes": [],
+  "see_also": [
+    "findCover",
+    "setHideBehind",
+    "isHidden",
+    "knowsAbout",
+    "forgetTarget"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "object",
+          "enemy"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "object",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "[[ASLToATL]] representation of the believed [[aimPos]] of the enemy object",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "enemy",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

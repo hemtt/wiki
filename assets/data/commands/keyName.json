@@ -40,9 +40,23 @@
       },
       "right": {
         "Item": {
-          "desc": "or {{GVI|arma3|2.08|size= 0.75}} [[String]]",
           "name": "dikCode",
-          "type": "Number"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Number"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.08"
+                },
+                "type": "String"
+              }
+            ]
+          }
         }
       }
     }

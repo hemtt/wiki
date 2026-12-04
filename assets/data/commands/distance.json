@@ -39,9 +39,26 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Position#PositionAGL|PositionAGL]] or [[Position#Introduction|Position2D]]",
           "name": "param1",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position3dAGL"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              }
+            ]
+          }
         }
       },
       "ret": {
@@ -50,9 +67,26 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Position#PositionAGL|PositionAGL]] or [[Position#Introduction|Position2D]]",
           "name": "param2",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position3dAGL"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              }
+            ]
+          }
         }
       }
     },
@@ -65,9 +99,26 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Position]] or [[Position#Introduction|Position2D]]",
           "name": "location1",
-          "type": "Location"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Location"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              }
+            ]
+          }
         }
       },
       "ret": {
@@ -76,9 +127,26 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Position]] or [[Position#Introduction|Position2D]]",
           "name": "location2",
-          "type": "Location"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Location"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              }
+            ]
+          }
         }
       }
     },

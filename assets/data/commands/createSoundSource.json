@@ -1,0 +1,105 @@
+{
+  "argument_loc": "Global",
+  "description": "Creates a sound source of the given type (type is the name of the subclass of [[ArmA:_CfgVehicles|CfgVehicles]] which is pointing to the sound defined in [[CfgSFX]]).\nThe actual sound object created is of type {{hl|\"#dynamicsound\"}} and could be detected with [[allMissionObjects]].\nIf the markers array contains several marker names, the position of a random one is used, otherwise, the given position is used.\nThe sound source is placed inside a circle with this position as its center and placement as its radius. Some of the vanilla classes pre-configured in {{arma3}}:\n{{Columns|4|\n* {{hl|\"Sound_Alarm\"}}\n* {{hl|\"Sound_Alarm2\"}}\n* {{hl|\"Sound_BattlefieldExplosions\"}}\n* {{hl|\"Sound_BattlefieldFirefight\"}}\n* {{hl|\"Sound_Fire\"}}\n* {{hl|\"Sound_SmokeWreck1\"}}\n* {{hl|\"Sound_SparklesWreck1\"}}\n* {{hl|\"Sound_SparklesWreck2\"}}\n* {{hl|\"Sound_Stream\"}}\n}}\n\nSince {{GVI|arma3|1.70}} it is possible to define sounds for use with [[createSoundSource]] in [[Description.ext]].\nAs mentioned earlier, the sounds needed for this command should be defined inside [[CfgVehicles]] class, which itself references [[CfgSFX]] class.\nIf given class searched in main config and is not found, the search will continue in [[Description.ext|description.ext]] - see {{Link|#Example 3}}.<br>\n\n{{Feature|informative|A sound created by [[createSoundSource]] will always be looping.}}\n\n{{Feature|arma3|In earlier {{arma3}} versions, the sound created was greatly attenuated if the player was in first person view inside a vehicle at the moment of execution.}}",
+  "effect_loc": "Global",
+  "examples": [
+    "<sqf>_soundSource = createSoundSource [\"LittleDog\", position player, [], 0];</sqf>",
+    "<sqf>\n0 spawn \n{\n\t_alarm = createSoundSource [\"Sound_Alarm\", position player, [], 0]; // starts alarm\n\tsleep 10;\n\tdeleteVehicle _alarm; // stops alarm\n};\n</sqf>",
+    "{{GVI|arma3|1.70}} Here is an example of suitable mission config definition:\n<syntaxhighlight lang=\"cpp\">\n// description.ext\nclass CfgSFX\n{\n\tclass MyOwl\n\t{\n\t\tsound0[] = { \"@A3\\Sounds_F\\environment\\animals\\birds\\owl1\", db-10, 1.0, 1000, 0.2, 0, 15, 30 };\t// path to addon sound\n\t\tsound1[] = { \"@A3\\Sounds_F\\environment\\animals\\birds\\owl2\", db-10, 1.0, 1000, 0.2, 0, 15, 30 };\t// path to addon sound\n\t\tsound2[] = { \"@A3\\Sounds_F\\environment\\animals\\birds\\owl3\", db-10, 1.0, 1000, 0.2, 0, 15, 30 };\t// path to addon sound\n\t\tsounds[] = { \"sound0\", \"sound1\", \"sound2\" };\n\t\tempty[] = { \"\", 0, 0, 0, 0, 0, 0, 0 };\n\t};\n};\n\nclass CfgVehicles\n{\n\tclass MyOwlSound // class name to be used with createSoundSource\n\t{\n\t\tsound = \"MyOwl\"; // reference to CfgSFX class\n\t};\n};\n</syntaxhighlight>\n\n<sqf>private _owl = createSoundSource [\"MyOwlSound\", position player, [], 0];</sqf>"
+  ],
+  "groups": [
+    "Sounds"
+  ],
+  "id": "createSoundSource",
+  "name": "createSoundSource",
+  "problem_notes": [],
+  "see_also": [
+    "createSoundSourceLocal",
+    "playSound",
+    "playSound3D",
+    "sideRadio",
+    "say",
+    "say2D",
+    "say3D",
+    "playMusic",
+    "playSoundUI"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "type",
+          "position",
+          "markers",
+          "placement"
+        ]
+      },
+      "ret": {
+        "type": "Object"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "[[CfgVehicles]] class",
+              "name": "type",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "desired placement position",
+              "name": "position",
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3dAGL"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position2d"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "if the markers array contains any markers, the position is randomly picked from array of given markers plus desired placement position.",
+              "name": "markers",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "the sound is placed inside a circle with given position as center and placement as its radius",
+              "name": "placement",
+              "type": "Number"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

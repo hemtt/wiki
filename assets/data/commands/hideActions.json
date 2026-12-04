@@ -1,0 +1,90 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "{{Feature|important|This command is a work in progress and can evolve until release on stable branch.}}\nHides/unhides user UI actions given by their enum number (see [[shownAction]]).\n\n{{Feature|informative|This command hides actions for the current player ([[focusOn]]), a respawned player will have all actions unhidden so it must be reapplied.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>hideActions [true, [1, 2]]; //hide GetInCommander and GetInDriver actions</sqf>",
+    "<sqf>hideActions [\"UnhideSelected\", [1, 2]]; //unhide GetInCommander and GetInDriver actions</sqf>",
+    "<sqf>hideActions [1, [91]]; //hide all user added actions</sqf>",
+    "<sqf>hideActions [\"HideAllButSelected\", [91]]; //hide all engine actions leaving only user added</sqf>",
+    "<sqf>hideActions [3, []]; //hide all actions</sqf>",
+    "<sqf>hideActions [\"UnhideAllButSelected\", []]; //unhide all hidden actions</sqf>"
+  ],
+  "groups": [
+    "Interaction"
+  ],
+  "id": "hideActions",
+  "name": "hideActions",
+  "problem_notes": [],
+  "see_also": [
+    "hiddenActions",
+    "shownAction",
+    "visibleMap",
+    "shownGPS",
+    "shownWatch",
+    "shownCompass",
+    "shownUAVFeed",
+    "shownHUD",
+    "addAction",
+    "action",
+    "isActionMenuVisible",
+    "Arma_3:_Mission_Event_Handlers#ActionTargetChanged"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "mode",
+          "actions"
+        ]
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "mode of operation, could be one of:\n* 0 or \"UnhideSelected\" or [[false]] - only given actions (if previously hidden) would be unhidden\n* 1 or \"HideSelected\" or [[true]] - only given actions would be hidden\n* 2 or \"UnhideAllButSelected\" - all hidden actions will be unhidden except for the given actions\n* 3 or \"HideAllButSelected\" - all actions will be hidden except for the given actions",
+              "name": "mode",
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "String"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Boolean"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "(see [[shownAction]])",
+              "name": "actions",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Number"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

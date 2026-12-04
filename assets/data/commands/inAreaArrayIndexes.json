@@ -1,0 +1,240 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns indices of positions that are within the provided area.\n\n{{Feature|important|Unlike [[inAreaArray]], all positions sent to this command are treated as [[Position#PositionASL|PositionASL]] but the center as [[PositionAGL]].}}\n{{Feature|important|Since {{GVI|arma3|2.20|size= 0.75}} this command is fully compatible with [[inAreaArray]], i.e by default all positions given as [[Array]] or as objects are treated as [[PositionAGL]]. There is also an option to force them to [[PositionWorld]] format.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nprivate _players = call BIS_fnc_listPlayers;\nprivate _indices = _players inAreaArrayIndexes _marker;\n{\n\tprivate _player = _players select _x;\n\t[\"You are in the marker!\"] remoteExec [\"hint\", _player];\n} forEach _indices;\n</sqf>"
+  ],
+  "groups": [
+    "Triggers",
+    "Markers",
+    "Locations",
+    "Positions",
+    "Groups"
+  ],
+  "id": "inAreaArrayIndexes",
+  "name": "inAreaArrayIndexes",
+  "problem_notes": [],
+  "see_also": [
+    "inAreaArray",
+    "inArea",
+    "triggerArea"
+  ],
+  "since": {
+    "arma3": "2.14"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "positions",
+          "area"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "positions",
+          "type": {
+            "ArrayUnsized": {
+              "value": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      },
+      "ret": {
+        "desc": "indexes of matched positions in positions array",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Number"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "trigger\nlocation\nmarker name",
+          "name": "area",
+          "type": {
+            "OneOf": [
+              {
+                "desc": "trigger",
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": "location",
+                "since": null,
+                "type": "Location"
+              },
+              {
+                "desc": "marker name",
+                "since": null,
+                "type": "String"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "positions",
+          [
+            "centre",
+            "a",
+            "b",
+            "angle",
+            "isRectangle",
+            "c",
+            "usePosWorld"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "[[Object]]s and/or [[Position]]s to check (see note in description)",
+          "name": "positions",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "ret": {
+        "desc": "indexes of matched positions in positions array",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Number"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "[[Position]] [[Object]] or [[Group]] (see note in description)",
+              "name": "centre",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "x axis (x / 2)",
+              "name": "a",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "y axis (y / 2)",
+              "name": "b",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "0",
+              "desc": "rotation angle",
+              "name": "angle",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "[[true]] if rectangle, [[false]] if ellipse",
+              "name": "isRectangle",
+              "optional": true,
+              "type": "Boolean"
+            }
+          },
+          {
+            "Item": {
+              "default": "-1: unlimited",
+              "desc": "z axis (z / 2)",
+              "name": "c",
+              "optional": true,
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "set to [[true]] to treat all positions as [[PositionWorld]]",
+              "name": "usePosWorld",
+              "optional": true,
+              "since": {
+                "arma3": "2.20"
+              },
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "positions",
+          [
+            "posN"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "[[Object]]s and/or [[Position]]s to check.",
+          "name": "positions",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "ret": {
+        "desc": "indexes of matched positions in positions array",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Number"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Infinite": [
+              {
+                "Item": {
+                  "desc": "polygon vertices in 2d or 3d format (see [[inPolygon]])",
+                  "name": "posN",
+                  "type": "Position"
+                }
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

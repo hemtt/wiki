@@ -40,9 +40,21 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Waypoint]]",
           "name": "triggerOrWaypoint",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Waypoint"
+              }
+            ]
+          }
         }
       },
       "ret": {

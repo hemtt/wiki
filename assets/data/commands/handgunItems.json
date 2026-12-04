@@ -1,0 +1,51 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns array with all items assigned to the [[handgunWeapon]] except magazines. Use [[handgunMagazine]] command for the latter. This command is used for infantry weapons only.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nhandgunItems player;\n/*\n[\n\t\"muzzle_snds_L\",\t// silencer\n\t\"\",\t\t\t\t\t// laser\n\t\"\",\t\t\t\t\t// optics\n\t\"\"\t\t\t\t\t// bipod\n]\n*/\n</sqf>"
+  ],
+  "groups": [
+    "Unit Inventory"
+  ],
+  "id": "handgunItems",
+  "name": "handgunItems",
+  "problem_notes": [],
+  "see_also": [
+    "addHandgunItem",
+    "removeHandgunItem",
+    "removeAllHandgunItems",
+    "weaponAccessories",
+    "weaponAccessoriesCargo",
+    "primaryWeaponItems",
+    "secondaryWeaponItems",
+    "weaponsItems",
+    "binocularItems",
+    "weaponsItemsCargo"
+  ],
+  "since": {
+    "arma3": "0.50"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "unit"
+      },
+      "ret": {
+        "desc": "[silencer, laserpointer/flashlight, optics, bipod]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "unit",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

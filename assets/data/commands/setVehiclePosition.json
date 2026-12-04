@@ -1,0 +1,115 @@
+{
+  "argument_loc": "Global",
+  "description": "Moves the object to a given position (same as [[createVehicle]] placement algorithm). Uses either the position that's defined by the ''position'' param, or one of the marker positions from the markers array. The object is placed inside a circle with ''position'' as its center and ''placement'' as its radius. The type of placement could also be controlled with ''special''.<br><br>\nIf position is in water and the vehicle can float, it is placed on water surface, otherwise it is placed on the ground, even if the ground is under water. If roof surfaces support walking, units will be placed on roofs if such position is given.",
+  "effect_loc": "Global",
+  "examples": [
+    "<sqf>\n// place the player at either [1000,2000], or one of the three markers positions\nplayer setVehiclePosition [[1000,2000], [\"Pos1\",\"Pos2\",\"Pos3\"], 0, \"CAN_COLLIDE\"];\n</sqf>",
+    "<sqf>heli setVehiclePosition [player, [], 0, \"FLY\"];</sqf>",
+    "<sqf>\n_cam = \"camera\" camCreate [0,0,0];\n_cam setDir random 360;\n_cam setVehiclePosition [[5000,5000], [], 1000, \"NONE\"];\n_cam setPosWorld (getPosWorld _cam vectorAdd [0,0,1.8]);\n_cam cameraEffect [\"Internal\", \"Back\"];\n</sqf>",
+    "<sqf>\nprivate _tablePos = player getRelPos [3, 0];\nprivate _table = \"Land_CampingTable_F\" createVehicle [0,0,0];\nprivate _laptop = \"Land_Laptop_unfolded_F\" createVehicle [0,0,0];\n_table setPos _tablePos;\n_laptop setVehiclePosition [_tablePos vectorAdd [0.5, 0.2, 10], [], 0, \"CAN_COLLIDE\"];\n_laptop attachTo [_table];\n</sqf>"
+  ],
+  "groups": [
+    "Positions",
+    "Object Manipulation"
+  ],
+  "id": "setVehiclePosition",
+  "name": "setVehiclePosition",
+  "problem_notes": [],
+  "see_also": [
+    "setPos",
+    "createUnit",
+    "setPosASL",
+    "setPosWorld",
+    "setPosWorld",
+    "createVehicle",
+    "Position#setPosAGLS|setPosAGLS"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "object",
+          [
+            "position",
+            "markers",
+            "placement",
+            "special"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "object",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "[[true]] on success, [[false]] on failure",
+        "type": "Boolean"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "([[Position#PositionAGL|PositionAGL]] if boat or amphibious), [[Position#Introduction|Position2D]], or [[Object]] - desired placement position.",
+              "name": "position",
+              "type": "Position3dATL"
+            }
+          },
+          {
+            "Item": {
+              "desc": "if the markers array contains one or more marker names, the position is chosen randomly and could be one of the marker positions or just the supplied main position.",
+              "name": "markers",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "String"
+                }
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "the vehicle is randomly placed inside a circle with given position as center and placement as its radius",
+              "name": "placement",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "(Optional, default \"NONE\")",
+              "name": "special",
+              "type": {
+                "StringEnum": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "NONE"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "CAN_COLLIDE"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "FLY"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

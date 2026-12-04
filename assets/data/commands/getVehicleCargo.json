@@ -1,0 +1,56 @@
+{
+  "argument_loc": "Global",
+  "description": "Get a list of vehicles loaded as cargo inside this vehicle. The returned array is in the order the cargo vehicles were added to containing vehicle.",
+  "effect_loc": "Global",
+  "examples": [
+    "<sqf>_vehicleCargo = getVehicleCargo blackfish; // returns [] if empty</sqf>",
+    "<sqf>_vehicleCargo = getVehicleCargo blackfish; // returns [quad_3, quad_1, quad_2] as they were loaded in this order</sqf>"
+  ],
+  "groups": [
+    "Vehicle in Vehicle Transport"
+  ],
+  "id": "getVehicleCargo",
+  "name": "getVehicleCargo",
+  "problem_notes": [],
+  "see_also": [
+    "Arma",
+    "3:",
+    "Vehicle",
+    "in",
+    "Vehicle",
+    "Transport|Vehicle",
+    "in",
+    "Vehicle",
+    "Transport",
+    "canVehicleCargo",
+    "setVehicleCargo",
+    "enableVehicleCargo",
+    "isVehicleCargo",
+    "vehicleCargoEnabled"
+  ],
+  "since": {
+    "arma3": "1.62"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "storingVehicle"
+      },
+      "ret": {
+        "desc": "vehicles loaded in storingVehicle, in order of their loading",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "storingVehicle",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

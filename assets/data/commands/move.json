@@ -36,9 +36,21 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Group]]",
           "name": "group",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              }
+            ]
+          }
         }
       },
       "ret": {
@@ -46,9 +58,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Position#PositionATL|PositionATL]]",
           "name": "position",
-          "type": "Position2d"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position3dATL"
+              }
+            ]
+          }
         }
       }
     }

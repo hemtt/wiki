@@ -1,0 +1,117 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Converts the supplied [[String]] into an [[Array]] of [[Number]]s. The numbers in the created array are the decimal {{Link|https://en.wikipedia.org/wiki/Unicode|Unicode}} representations of characters.\n{{Feature|arma3|Since v2.04 this command can also handle [[HashMap]]s. See alternative syntax.}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>hint format [\"%1\", toArray \"AaŒ\"];// Returns \"[65,97,338]\"</sqf>",
+    "<sqf>toArray _hashMap params [\"_keys\", \"_values\"];</sqf>",
+    "<sqf>\nprivate _hashmap = [\"cow\", \"cat\", \"chicken\"] createHashMapFromArray [10000, 20000, 20000];\n_hashmap toArray true;\t// returns [[\"cow\", \"cat\", \"chicken\"], [10000, 20000, 20000]] - same as Syntax 2\n_hashmap toArray false;\t// returns [[\"cow\", 10000], [\"cat\", 20000], [\"chicken\", 20000]]\n</sqf>"
+  ],
+  "groups": [
+    "Arrays",
+    "HashMap",
+    "Strings"
+  ],
+  "id": "toArray",
+  "name": "toArray",
+  "problem_notes": [],
+  "see_also": [
+    "set",
+    "resize",
+    "reverse",
+    "select",
+    "in",
+    "find",
+    "toString",
+    "count",
+    "deleteAt",
+    "splitString",
+    "joinString",
+    "toUpperANSI]],",
+    "{{Link|http://www.utf8-chartable.de/|Unicode",
+    "Character",
+    "Table}}"
+  ],
+  "since": {
+    "arma1": "1.09",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "string"
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": "Number"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "string",
+          "type": "String"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": "hashMap"
+      },
+      "ret": {
+        "desc": "array in format [[key, key, ...], [value, value, ...]]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "hashMap",
+          "type": "HashMapUnknown"
+        }
+      },
+      "since": {
+        "arma3": "2.04"
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "hashMap",
+          "splitArrays"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "hashMap",
+          "type": "HashMapUnknown"
+        }
+      },
+      "ret": {
+        "desc": "array in either one of the following formats:\n* splitArrays: [[true]] - {{hl|[[key1, key2, ...], [value1, value2, ...]]}}\n* splitArrays: [[false]] - {{hl|[[key1, value1], [key2, value2], ...]}} This is very inefficient since the engine has to create many small arrays",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "see return value",
+          "name": "splitArrays",
+          "type": "Boolean"
+        }
+      },
+      "since": {
+        "arma3": "2.04"
+      }
+    }
+  ]
+}

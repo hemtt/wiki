@@ -37,57 +37,26 @@
         "Array": [
           {
             "Item": {
-              "desc": "this is the hashmap object's constructor\nthis is code happening when cloning is done on this hashmap object\nthis is the hashmap object's destructor. It will always be executed inside [[missionNamespace]].\ncode that is used to evaluate what is displayed when the [[str]] function is called on the object - must return [[String]]\n{{hl|\"#flags\"}}: [[Array]] of [[String]]s - case-''in''sensitive flags regarding this hashmap object\ndeclaration of base class for inheritance\ncan be used to give a object a \"type name\", on inheritance types will be merged into an [[Array]]",
+              "desc": "format [name, value]:\n* {{hl|\"#create\"}}: [[Code]] - this is the hashmap object's constructor\n* {{hl|\"#clone\"}}: [[Code]] - this is code happening when cloning is done on this hashmap object\n* {{hl|\"#delete\"}}: [[Code]] - this is the hashmap object's destructor. It will always be executed inside [[missionNamespace]].\n* {{hl|\"#str\"}}: [[Code]] - code that is used to evaluate what is displayed when the [[str]] function is called on the object - must return [[String]]\n* {{hl|\"#flags\"}}: [[Array]] of [[String]]s - case-''in''sensitive flags regarding this hashmap object\n** \"noCopy\": forbids copying, <sqf inline>+_hashMapObject</sqf> will throw an error\n** \"sealed\": prevents from adding and removing any keys - key values can still be edited\n** \"unscheduled\": all methods (including {{hl|#clone}} and {{hl|#create}}) will be executed in {{Link|Scheduler#Unscheduled Environment|unscheduled environment}}\n* {{hl|\"#base\"}}: [[Array]] or [[HashMap]] - declaration of base class for inheritance\n* {{hl|\"#type\"}}: [[String]] - can be used to give a object a \"type name\", on inheritance types will be merged into an [[Array]]",
               "name": "classDefinition",
               "type": {
                 "OneOf": [
                   {
-                    "desc": "this is the hashmap object's constructor",
+                    "desc": null,
                     "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
+                    "type": "HashMapUnknown"
                   },
                   {
-                    "desc": "this is code happening when cloning is done on this hashmap object",
+                    "desc": null,
                     "since": null,
                     "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
-                  },
-                  {
-                    "desc": "this is the hashmap object's destructor. It will always be executed inside [[missionNamespace]].",
-                    "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
-                  },
-                  {
-                    "desc": "code that is used to evaluate what is displayed when the [[str]] function is called on the object - must return [[String]]",
-                    "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
-                  },
-                  {
-                    "desc": "case-''in''sensitive flags regarding this hashmap object",
-                    "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
-                  },
-                  {
-                    "desc": "declaration of base class for inheritance",
-                    "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
-                    }
-                  },
-                  {
-                    "desc": "can be used to give a object a \"type name\", on inheritance types will be merged into an [[Array]]",
-                    "since": null,
-                    "type": {
-                      "Unknown": "Exceeded maximum recursion depth while parsing Value"
+                      "ArrayUnsized": {
+                        "value": {
+                          "ArrayUnsized": {
+                            "value": "Anything"
+                          }
+                        }
+                      }
                     }
                   }
                 ]
@@ -96,7 +65,7 @@
           },
           {
             "Item": {
-              "default": "nothing",
+              "default": "Nothing",
               "desc": "passed as <sqf inline>_this</sqf> argument to the \"#create\" method.",
               "name": "constructorArguments",
               "optional": true,

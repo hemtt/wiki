@@ -42,9 +42,21 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Number]]\n* [[String]] - effect name\n* [[Number]] - effect handle",
           "name": "effect",
-          "type": "String"
+          "type": {
+            "OneOf": [
+              {
+                "desc": "effect name",
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": "effect handle",
+                "since": null,
+                "type": "Number"
+              }
+            ]
+          }
         }
       },
       "ret": {

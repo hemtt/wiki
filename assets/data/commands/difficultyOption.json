@@ -1,0 +1,72 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Checks specific difficulty settings of the current user.\nDifficulty flag names can be found in the {{hl|CfgDifficultyPresets}} config class or in [[server.armaprofile|ArmA profile]] file under class {{hl|DifficultyPresets/xxx/Options}} (xxx being Recruit, Regular or Veteran).\nThis command replaces [[difficultyEnabled]] as many options have multiple values and former command only provided [[Boolean]] return.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>hint str (difficultyOption \"friendlyTags\");</sqf>",
+    "Remember last [[cameraView]] per vehicle:\n<sqf>\nplayer addEventHandler [\"GetOutMan\", {\n\tparams [\"_unit\", \"\", \"_vehicle\"];\n\t_unit setVariable [_vehicle call BIS_fnc_netId, cameraView];\n}];\nplayer addEventHandler [\"GetInMan\", {\n\tif (difficultyOption \"thirdPersonView\" == 2) then {\n\t\tparams [\"_unit\", \"\", \"_vehicle\"];\n\t\t_unit switchCamera (_unit getVariable [_vehicle call BIS_fnc_netId, \"INTERNAL\"]);\n\t};\n}];\n</sqf>"
+  ],
+  "groups": [
+    "Difficulty"
+  ],
+  "id": "difficultyOption",
+  "name": "difficultyOption",
+  "problem_notes": [],
+  "see_also": [
+    "difficulty",
+    "difficultyEnabledRTD",
+    "Arma",
+    "3:",
+    "Difficulty",
+    "Settings",
+    "missionDifficulty"
+  ],
+  "since": {
+    "arma3": "1.58"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "optionName"
+      },
+      "ret": {
+        "type": "Number"
+      },
+      "right": {
+        "Item": {
+          "desc": "difficulty option name; one of:\n* reducedDamage\n* groupIndicators\n* friendlyTags\n* enemyTags\n* detectedMines\n* commands\n* waypoints\n* weaponInfo\n* stanceIndicator\n* staminaBar\n* weaponCrosshair\n* visionAid\n* thirdPersonView\n* cameraShake\n* scoreTable\n* deathMessages\n* vonID\n* mapContent\n* autoReport\n* multipleSaves",
+          "name": "optionName",
+          "type": "String"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": "array"
+      },
+      "ret": {
+        "desc": "array of all options and current values in format [[\"Option1\", value1], ...[\"OptionN\", valueN]]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "any array, could be empty array []",
+          "name": "array",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "since": {
+        "arma3": "2.14"
+      }
+    }
+  ]
+}

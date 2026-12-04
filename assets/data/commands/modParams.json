@@ -1,0 +1,62 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns list of mod parameters according to given options, values are in same order as the given options.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_data = modParams [\"Kart\", [\"name\", \"logo\", \"picture\"]];</sqf>"
+  ],
+  "groups": [
+    "Mods and Addons"
+  ],
+  "id": "modParams",
+  "name": "modParams",
+  "problem_notes": [],
+  "see_also": [
+    "configSourceModList",
+    "configSourceMod"
+  ],
+  "since": {
+    "arma3": "1.62"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "modClass",
+          "options"
+        ]
+      },
+      "ret": {
+        "desc": "retrieved requested data on success or empty array {{hl|[]}}",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "mod classname",
+              "name": "modClass",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "can be: <spoiler>",
+              "name": "options",
+              "type": {
+                "ArrayUnsized": {
+                  "value": "String"
+                }
+              }
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

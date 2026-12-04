@@ -1,0 +1,120 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns array all info panels configured for given object or object and turret path.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>infoPanels [vehicle player, [0]];</sqf>"
+  ],
+  "groups": [
+    "Custom Panels"
+  ],
+  "id": "infoPanels",
+  "name": "infoPanels",
+  "problem_notes": [],
+  "see_also": [
+    "Arma",
+    "3:",
+    "Custom",
+    "Info",
+    "infoPanel",
+    "setInfoPanel",
+    "infoPanelComponents",
+    "enableInfoPanelComponent",
+    "infoPanelComponentEnabled",
+    "openGPS"
+  ],
+  "since": {
+    "arma3": "1.72"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "unit"
+      },
+      "ret": {
+        "desc": "* infoPanelId: [[String]] - name of the info panel class as defined in vehicle config\n* infopanelShortcutId: [[String]] - shortcut representation of ''infopanelId'', currently are supported only shortcuts \"left\" and \"right\"",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "infoPanelIdN",
+                  "since": null,
+                  "type": "Anything"
+                },
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "infoPanelShortcutIdN",
+                  "since": null,
+                  "type": "Anything"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "the concerned vehicle",
+          "name": "unit",
+          "type": "Object"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": [
+          "unit",
+          "turretPath"
+        ]
+      },
+      "ret": {
+        "desc": "* infoPanelId: [[String]] - name of the info panel class as defined in vehicle config\n* infopanelShortcutId: [[String]] - shortcut representation of ''infopanelId'', currently are supported only shortcuts \"left\" and \"right\"",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "infoPanelIdN",
+                  "since": null,
+                  "type": "Anything"
+                },
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "infoPanelShortcutIdN",
+                  "since": null,
+                  "type": "Anything"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "the concerned vehicle",
+              "name": "unit",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "desc": "turret index",
+              "name": "turretPath",
+              "type": "TurretPath"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

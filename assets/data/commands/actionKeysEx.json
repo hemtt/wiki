@@ -1,0 +1,70 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Gives a broken down version of [[actionKeys]] return. Returns an [[Array]] containing the breakdowns of the [[DIK_KeyCodes|dikCodes]] of keys, buttons and combos assigned to the given user action.<br>\nAction names can be found in config class ControllerSchemes or [[:Category:Key Actions|user action names]] or user profile (see {{Link|#Example 1}}).<br>\nIn addition, some of the actions are also listed here: [[inputAction/actions]]\n\nThe Key Device can be one of several types:\n{{Columns|3|\n* {{hl|\"KEYBOARD\"}}\n* {{hl|\"MOUSE_BUTTON\"}}\n* {{hl|\"MOUSE_AXIS\"}}\n* {{hl|\"JOYSTICK_BUTTON\"}}\n* {{hl|\"JOYSTICK_AXIS\"}}\n* {{hl|\"JOYSTICK_POV\"}}\n* {{hl|\"XINPUT\"}} - (Xbox) Controller Input\n* {{hl|\"TRACKER\"}} - Motion Tracking (TrackIR, Tobii etc)\n}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "To retrieve the following key's data, use the property name without 'key':\n<syntaxhighlight lang=\"cpp\">keyWatch[] = { 24 };</syntaxhighlight>\n<sqf>actionKeysEx \"Watch\"; // [[[24, \"KEYBOARD\"], [], false]]</sqf>",
+    "<sqf>private _result = actionKeysEx \"OpticsMode\"; // [[[129,\"MOUSE_BUTTON\"],[29,\"KEYBOARD\"],false],[[181,\"KEYBOARD\"],[],false]]</sqf>"
+  ],
+  "groups": [
+    "Interaction"
+  ],
+  "id": "actionKeysEx",
+  "name": "actionKeysEx",
+  "problem_notes": [],
+  "see_also": [
+    "actionKeys",
+    "actionKeysNames",
+    "actionKeysNamesArray"
+  ],
+  "since": {
+    "arma3": "2.10"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "userAction"
+      },
+      "ret": {
+        "desc": "* mainKeyArray: [[Array]] with [dikCode, device, deviceId]\n** dikCode: [[Number]]\n** device: [[String]]\n** deviceId: [[Number]] - only given if the device is a Joystick type\n* comboKeyArray: [[Array]] identical to ''mainKeyArray'' - filled only if the action key is a key combination\n** dikCode: [[Number]]\n** device: [[String]]\n** deviceId: [[Number]] - identical to ''mainKeyArrays ''deviceId'' as it is impossible to use two different Joystick devices in a key combination\n* isDoubleTap: [[Boolean]] - is the action key a double-tap. In case of a combination key this applies to the main key.",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "mainKeyArray",
+                  "since": null,
+                  "type": "Anything"
+                },
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "comboKeyArray",
+                  "since": null,
+                  "type": "Anything"
+                },
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "isDoubleTap",
+                  "since": null,
+                  "type": "Anything"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "user action name (see [[inputAction/actions]])",
+          "name": "userAction",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

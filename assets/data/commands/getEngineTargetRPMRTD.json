@@ -1,0 +1,45 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns RPM of all engines. {{Feature|afm}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _rpm = getEngineTargetRPMRTD _helicopter;</sqf>"
+  ],
+  "groups": [
+    "RTD"
+  ],
+  "id": "getEngineTargetRPMRTD",
+  "name": "getEngineTargetRPMRTD",
+  "problem_notes": [],
+  "see_also": [
+    "setWantedRPMRTD",
+    "rotorsRpmRTD",
+    "enginesRpmRTD"
+  ],
+  "since": {
+    "arma3": "1.34",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "helicopter"
+      },
+      "ret": {
+        "desc": "with the RPM of each engine",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Number"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "helicopter",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

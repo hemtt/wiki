@@ -1,0 +1,137 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Obtains custom radio channel's details. if 'customChannelID' is invalid, the return is either the first custom radio channel (customChannelID < firstCCChannel) or the last (customChannelID > lastCCChannel). 'inUse' [[true]] indicates if the channel was made available using [[radioChannelCreate]], [[false]] means it can be created.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nprivate _channelID = radioChannelCreate [[1, 0, 0.5, 0.8], \"Q-dance Radio\", \"%UNIT_NAME\", [u1, u2], false];\nradioChannelInfo _channelID; // returns [[1,0,0.5,0.8], \"Q-dance Radio\", \"%UNIT_NAME\", [u1, u2], false, true]\n</sqf>"
+  ],
+  "groups": [
+    "Radio and Chat",
+    "Custom Radio and Chat"
+  ],
+  "id": "radioChannelInfo",
+  "name": "radioChannelInfo",
+  "problem_notes": [],
+  "see_also": [
+    "radioChannelCreate",
+    "getPlayerChannel"
+  ],
+  "since": {
+    "arma3": "2.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "customChannelID"
+      },
+      "ret": {
+        "desc": "with [colour, label, callSign, units, sentenceType, inUse, {{GVI|arma3|2.22|size= 0.75}} callSignVoN] (see [[radioChannelCreate]])",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "[[Channel IDs|custom channel ID]] returned by [[radioChannelCreate]]",
+          "name": "customChannelID",
+          "type": "Number"
+        }
+      }
+    },
+    {
+      "call": {
+        "Unary": "option"
+      },
+      "ret": {
+        "desc": "(see [[radioChannelCreate]])",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "",
+                  "since": null,
+                  "type": {
+                    "ArraySized": [
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "colour",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "label",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "callSign",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "units",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "sentenceType",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "inUse",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "callSignVoN",
+                        "since": null,
+                        "type": "Anything"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "....",
+                  "since": null,
+                  "type": "Anything"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "[[true]] to return only channels in use, [[false]] to return all available channels",
+          "name": "option",
+          "type": "Boolean"
+        }
+      },
+      "since": {
+        "arma3": "2.22"
+      }
+    }
+  ]
+}

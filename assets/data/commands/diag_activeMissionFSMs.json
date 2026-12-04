@@ -1,0 +1,71 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns array with active Mission FSMs. To see number of all scripts currently in the scheduler use [[diag_activeScripts]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>{ systemChat str _x } forEach diag_activeMissionFSMs;</sqf>"
+  ],
+  "groups": [
+    "Diagnostic"
+  ],
+  "id": "diag_activeMissionFSMs",
+  "name": "diag activeMissionFSMs",
+  "problem_notes": [],
+  "see_also": [
+    "diag_activeSQSScripts",
+    "diag_activeSQFScripts",
+    "diag_log",
+    "diag_fps",
+    "diag_fpsmin",
+    "diag_frameno",
+    "diag_tickTime",
+    "diag_activeScripts"
+  ],
+  "since": {
+    "arma3": "1.44"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": "Nular",
+      "ret": {
+        "desc": "* name: [[String]]\n* state:\n* timeout:",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "",
+              "since": null,
+              "type": {
+                "ArraySized": [
+                  {
+                    "default": null,
+                    "desc": null,
+                    "name": "name",
+                    "since": null,
+                    "type": "Anything"
+                  },
+                  {
+                    "default": null,
+                    "desc": null,
+                    "name": "state",
+                    "since": null,
+                    "type": "Anything"
+                  },
+                  {
+                    "default": null,
+                    "desc": null,
+                    "name": "timeout",
+                    "since": null,
+                    "type": "Anything"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

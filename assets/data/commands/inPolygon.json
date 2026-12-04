@@ -32,9 +32,23 @@
       },
       "left": {
         "Item": {
-          "desc": "or {{GVI|arma3|2.14|size= 0.75}} [[Object]]",
           "name": "position",
-          "type": "Position3d"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position3d"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.14"
+                },
+                "type": "Object"
+              }
+            ]
+          }
         }
       },
       "ret": {

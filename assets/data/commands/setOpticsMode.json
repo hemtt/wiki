@@ -39,7 +39,6 @@
       },
       "right": {
         "Item": {
-          "desc": "class name defined in the optic's {{hl|OpticsModes}} config class\n0-based index of the optic mode with 0 being the default optic mode\n[[Array]] with [slotIndex, opticsModeIndexOrClassName]",
           "name": "mode",
           "type": {
             "OneOf": [
@@ -54,10 +53,25 @@
                 "type": "Number"
               },
               {
-                "desc": null,
+                "desc": "* slotIndex: [[Number]], can be one of:\n* * 0 - Current weapon\n* * 1 - Primary weapon\n* * 2 - Secondary weapon\n* * 3 - Handgun\n* opticsModeIndexOrClassName: [[String]] or [[Number]] as above",
                 "since": null,
                 "type": {
-                  "Unknown": "Exceeded maximum recursion depth while parsing Value"
+                  "ArraySized": [
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "slotIndex",
+                      "since": null,
+                      "type": "Anything"
+                    },
+                    {
+                      "default": null,
+                      "desc": null,
+                      "name": "opticsModeIndexOrClassName",
+                      "since": null,
+                      "type": "Anything"
+                    }
+                  ]
                 }
               }
             ]

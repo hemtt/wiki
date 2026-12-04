@@ -1,0 +1,51 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Get array with magazines from ammo box (or any general weapon holder container).",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>hint str magazineCargo uniformContainer cursorTarget;</sqf>"
+  ],
+  "groups": [
+    "Vehicle Inventory",
+    "Containers"
+  ],
+  "id": "magazineCargo",
+  "name": "magazineCargo",
+  "problem_notes": [],
+  "see_also": [
+    "magazinesAmmoCargo",
+    "getMagazineCargo",
+    "addMagazineCargo",
+    "addMagazineCargoGlobal",
+    "clearMagazineCargo",
+    "clearMagazineCargoGlobal",
+    "weaponCargo",
+    "itemCargo"
+  ],
+  "since": {
+    "arma3": "0.50"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "object"
+      },
+      "ret": {
+        "desc": "format: [\"MagType1\",\"MagType1\",\"MagType2\"...]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "vehicle or ammo box",
+          "name": "object",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

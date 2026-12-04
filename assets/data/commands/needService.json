@@ -1,0 +1,65 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns array with how much vehicle needs repairing, refueling and rearming.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>needService tank params [\"_needRepair\", \"_needRefuel\", \"_needRearm\"];</sqf>",
+    "<sqf>onEachFrame { hintSilent str needService vehicle player };</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "needService",
+  "name": "needService",
+  "problem_notes": [],
+  "see_also": [
+    "allowService",
+    "allowedService",
+    "needReload"
+  ],
+  "since": {
+    "arma3": "2.12"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "vehicle"
+      },
+      "ret": {
+        "desc": ". Values are in range 0..1: 0: no need, 1: maximum need",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "repair",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "refuel",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "rearm",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "vehicle",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

@@ -72,9 +72,27 @@
         "Array": [
           {
             "Item": {
-              "desc": "or [[Position#PositionAGL|PositionAGL]] or [[Position#PositionASL|PositionASL]] if ''radius'' is negative",
+              "desc": "if ''radius'' is negative",
               "name": "center",
-              "type": "Object"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3dAGL"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3dASL"
+                  }
+                ]
+              }
             }
           },
           {

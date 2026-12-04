@@ -28,8 +28,35 @@
         "Unary": "attribute"
       },
       "ret": {
-        "desc": ", [[String]], [[Boolean]] or [[Array]], depending on the attribute value type. [[nil|Nil]] when the attribute is undefined.",
-        "type": "Number"
+        "desc": "depending on the attribute value type. [[nil|Nil]] when the attribute is undefined.",
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "Number"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "String"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Boolean"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          ]
+        }
       },
       "right": {
         "Item": {
@@ -47,8 +74,35 @@
         ]
       },
       "ret": {
-        "desc": ", [[String]], [[Boolean]] or [[Array]], depending on the attribute value type. Default value when the attribute is undefined.",
-        "type": "Number"
+        "desc": "depending on the attribute value type. Default value when the attribute is undefined.",
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "Number"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "String"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Boolean"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            }
+          ]
+        }
       },
       "right": {
         "Array": [

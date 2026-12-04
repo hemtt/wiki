@@ -1,0 +1,62 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Converts given, formatted as simple array, [[String]] into a valid [[Array]]. Simple array is array consisting of [[Number]]s, [[String]]s, [[Boolean]]s and [[Array]]s of all of the above.\nThis command is almost '''4&times; faster''' than similar uncached [[call]] [[compile]] method. And because [[call]] [[compile]] is not required, it is also '''more secure''' and primarily intended for use with [[callExtension]] to parse the [[String]] output into [[Array]].\n\n{{Feature|informative|\nSince {{arma3}} v1.96 the command tolerates extra spaces and supports single quotes. The only recognised keywords (case '''in'''sensitive) are:\n{{Columns|2|\n* {{hl|true}} - translates into [[true]]\n* {{hl|false}} - translates into [[false]]\n* {{hl|nil}} - translates into [[nil]]\n* {{hl|null}} - translates into [[nil]]\n* {{hl|&lt;null&gt;}} - translates into [[nil]] (''not'' [[objNull]])\n* {{hl|any}} - translates into [[nil]]\n}}\n}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _arr = parseSimpleArray \"[1,2,3]\";</sqf>",
+    "<sqf>\nprivate _array1 = [1, \"2\", true, [4, \"five\", false]];\nprivate _array2 = parseSimpleArray \"[1,\"\"2\"\",true,[4,\"\"five\"\",false]]\";\n_array1 isEqualTo _array2; // true\n</sqf>",
+    "<sqf>\n_bool = true;\n_num = 123.45;\n_str = \"ok\";\n_arr = [1, false, \"cool\"];\n_res = parseSimpleArray format [\"[%1,%2,%3,%4]\", _bool, _num, str _str, str _arr];\n// note how _bool and _num do not need str, however if used anyway, the result in this case would be identical\nhint str _res;  // returns [true,123.45,\"ok\",[1,false,\"cool\"]]\n</sqf>"
+  ],
+  "groups": [
+    "Strings",
+    "Arrays"
+  ],
+  "id": "parseSimpleArray",
+  "name": "parseSimpleArray",
+  "problem_notes": [],
+  "see_also": [
+    "set",
+    "resize",
+    "pushBack",
+    "pushBackUnique",
+    "select",
+    "apply",
+    "reverse",
+    "count",
+    "find",
+    "in",
+    "forEach",
+    "deleteAt",
+    "deleteRange",
+    "append",
+    "sort",
+    "arrayIntersect",
+    "callExtension"
+  ],
+  "since": {
+    "arma3": "1.68"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "stringArray"
+      },
+      "ret": {
+        "desc": "valid array",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "string formatted as simple array",
+          "name": "stringArray",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

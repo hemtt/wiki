@@ -15,7 +15,7 @@
     "Performance Profiling"
   ],
   "id": "diag_captureSlowFrame",
-  "name": "diag_captureSlowFrame",
+  "name": "diag captureSlowFrame",
   "problem_notes": [],
   "see_also": [
     "Arma",
@@ -67,9 +67,24 @@
           },
           {
             "Item": {
-              "desc": "or {{GVI|arma3|2.20|size= 0.75}} [[String]]\n* [[Number]]: section duration in seconds. 0 captures always IF the section you gave as section filter appears inside the given frame. \"total\" always appears, while \"callExt\" might not always appear for example.\n* [[String]]: number with unit (s / ms / us / ns / fps, e.g \"30fps\" - see {{Link|https://en.wikipedia.org/wiki/Second#SI_multiples|SI prefixes}} for more unit information){{Feature|important|",
+              "desc": "* [[Number]]: section duration in seconds. 0 captures always IF the section you gave as section filter appears inside the given frame. \"total\" always appears, while \"callExt\" might not always appear for example.\n* [[String]]: number with unit (s / ms / us / ns / fps, e.g \"30fps\" - see {{Link|https://en.wikipedia.org/wiki/Second#SI_multiples|SI prefixes}} for more unit information){{Feature|important|",
               "name": "threshold",
-              "type": "Number"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "desc": null,
+                    "since": {
+                      "arma3": "2.20"
+                    },
+                    "type": "String"
+                  }
+                ]
+              }
             }
           },
           {

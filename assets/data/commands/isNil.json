@@ -70,9 +70,43 @@
       },
       "left": {
         "Item": {
-          "desc": ", [[Object]], [[Group]], [[HashMap]], {{GVI|arma3|2.20|size= 0.75}} [[Control]] and [[Display]]",
           "name": "namespace",
-          "type": "Namespace"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Namespace"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "HashMapUnknown"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "2.20"
+                },
+                "type": "Control"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Display"
+              }
+            ]
+          }
         }
       },
       "ret": {

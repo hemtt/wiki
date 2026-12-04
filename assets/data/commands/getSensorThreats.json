@@ -1,0 +1,79 @@
+{
+  "argument_loc": "Local",
+  "description": "Returns vehicle sensors' threats.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nprivate _dangers = getSensorThreats vehicle player;\n/*\n\treturns e.g\n\t[\n\t\t[164230: titan_missile_atl_fly.p3d, \"missile\", [\"visual\"]],\n\t\t[164233: titan_missile_atl_fly.p3d, \"threatmissile\", [\"radar\"]]\n\t]\n*/\n</sqf>"
+  ],
+  "groups": [
+    "Sensors"
+  ],
+  "id": "getSensorThreats",
+  "name": "getSensorThreats",
+  "problem_notes": [],
+  "see_also": [
+    "getSensorTargets",
+    "listVehicleSensors",
+    "listRemoteTargets"
+  ],
+  "since": {
+    "arma3": "2.06"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "vehicle"
+      },
+      "ret": {
+        "desc": "* object: [[Object]]\n* type: [[String]] - can be one of:\n** \"missile\"\n** \"marked\"\n** \"locked\"\n* sensors: [[Array]] of [[String]]s - values can be:\n** \"ir\"\n** \"laser\"\n** \"missile\"\n** \"radar\" (not \"activeradar\"/\"passiveradar\")\n** \"visual\"",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": null,
+                  "name": "",
+                  "since": null,
+                  "type": {
+                    "ArraySized": [
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "object",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "type",
+                        "since": null,
+                        "type": "Anything"
+                      },
+                      {
+                        "default": null,
+                        "desc": null,
+                        "name": "sensor",
+                        "since": null,
+                        "type": "Anything"
+                      }
+                    ]
+                  }
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "the sensors-equipped vehicle",
+          "name": "vehicle",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

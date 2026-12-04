@@ -1,0 +1,93 @@
+{
+  "argument_loc": "Local",
+  "description": "Sets one or multiple given properties of given control.",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf>_ctrl ctrlSetProperty [\"x\", 0.015];</sqf>",
+    "<sqf>_ctrl ctrlSetProperty #{\n\t\"x\": 0.015, \n\t\"colorBackground\": [1, 0.4, 1, 1]\n}</sqf>"
+  ],
+  "groups": [
+    "GUI Control"
+  ],
+  "id": "ctrlSetProperty",
+  "name": "ctrlSetProperty",
+  "problem_notes": [],
+  "see_also": [
+    "ctrlGetProperty",
+    ":Category:",
+    "Control",
+    "Types|Control",
+    "Types"
+  ],
+  "since": {
+    "arma3": "2.24"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "control",
+          "property"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "control",
+          "type": "Control"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "* name: [[String]] - Name of the property, case insensitive\n* value: [[Anything]]- Value depends on the property",
+          "name": "property",
+          "type": {
+            "ArraySized": [
+              {
+                "default": null,
+                "desc": null,
+                "name": "name",
+                "since": null,
+                "type": "Anything"
+              },
+              {
+                "default": null,
+                "desc": null,
+                "name": "value",
+                "since": null,
+                "type": "Anything"
+              }
+            ]
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "control",
+          "properties"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "control",
+          "type": "Control"
+        }
+      },
+      "ret": {
+        "type": "Nothing"
+      },
+      "right": {
+        "Item": {
+          "desc": "in format:\n* key: [[String]] - Name of the property, case insensitive\n* value: [[Anything]] - Value depends on the property",
+          "name": "properties",
+          "type": "HashMapUnknown"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns the aim direction and up vectors of a soldier in model space. It returns where the weapon aim is wanted from the [[eyePos]], not the actual weapon direction. For actual weapon direction, see [[weaponDirection]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>onEachFrame\n{\n    getAimDirectionAndUp [player] params [\"_dir\", \"_up\"];\n    private _dirWS = player vectorModelToWorld _dir;\n    private _upWS = player vectorModelToWorld _up;\n    private _eyePos = eyePos player;\n    drawLine3D [ASLtoAGL _eyePos, ASLtoAGL (_eyePos vectorAdd _dirWS), [1,0,0,1]];\n}\n</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation",
+    "Render Time Scope"
+  ],
+  "id": "getAimDirectionAndUp",
+  "name": "getAimDirectionAndUp",
+  "problem_notes": [],
+  "see_also": [
+    "weaponDirection",
+    "eyeDirection",
+    "positionCameraToWorld",
+    "eyePos"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "soldier",
+          "isRenderScope"
+        ]
+      },
+      "ret": {
+        "desc": "in soldier's model space",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "directionForward",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "directionUp",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "The soldier entity. The soldier must either be on foot or in a turret.",
+              "name": "soldier",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "default": "false",
+              "desc": "Whether to use render scope to get the vector. (render scope is smoother for visualizing the vector in 3D)",
+              "name": "isRenderScope",
+              "optional": true,
+              "type": "Boolean"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

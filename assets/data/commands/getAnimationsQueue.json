@@ -1,0 +1,58 @@
+{
+  "argument_loc": "Global",
+  "description": "Returns the primary and secondary animations queue of the entity. The primary queue contains the full motion path from current animation ([[animationState]]) to a target animation, while the secondary queue contains animations that are queued to be played after the target animation in primaryQueue is reached, e.g. due to using [[playMove]] or [[playAction]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>getAnimationsQueue player params [\"_primaryQueue\", \"_secondaryQueue\"];\nif (_secondaryQueue isNotEqualTo []) then { \n    private _targetAnim = _primaryQueue param [count _primaryQueue - 1, animationState player];\n    private _nextAnim = _secondaryQueue#0;\n    systemChat format [\"Will play '%1' after completing '%2'\", _nextAnim, _targetAnim]; \n};\n</sqf>",
+    "<sqf>player playMove _myMove; // push an animation state to the secondary queue\nplayer playAction \"WalkF\"; // an action that gets mapped to an animation state and pushed to queue\ngetAnimationsQueue player params [\"_primaryQueue\", \"_secondaryQueue\"];\n// _secondaryQueue will contain _myMove and the animation that the \"WalkF\" action maps to\n</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "getAnimationsQueue",
+  "name": "getAnimationsQueue",
+  "problem_notes": [],
+  "see_also": [
+    "animationState",
+    "getUnitMovesInfo"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "entity"
+      },
+      "ret": {
+        "desc": "where each queue is an [[Array]] of [[String]]s, the animation state names (all lower case).",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "primaryQueue",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "secondaryQueue",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "Man or animal object.",
+          "name": "entity",
+          "type": "Object"
+        }
+      }
+    }
+  ]
+}

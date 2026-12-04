@@ -40,9 +40,26 @@
       },
       "right": {
         "Item": {
-          "desc": ", [[Group]] or [[Team Member]]",
           "name": "target",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "TeamMember"
+              }
+            ]
+          }
         }
       }
     }

@@ -24,8 +24,21 @@
         "Unary": "extension"
       },
       "ret": {
-        "desc": "or [[Nothing]]\n* [[false]] if extension unloading attempt failed, [[true]] otherwise\n* [[Nothing]] if not dev branch",
-        "type": "Boolean"
+        "desc": "* [[false]] if extension unloading attempt failed, [[true]] otherwise\n* [[Nothing]] if not dev branch",
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "Boolean"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Nothing"
+            }
+          ]
+        }
       },
       "right": {
         "Item": {

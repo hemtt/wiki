@@ -1,0 +1,86 @@
+{
+  "argument_loc": "Global",
+  "description": "Gets all custom textures (hiddenSelectionsTextures) associated with the object. {{Feature|important|Prior to Arma 3 v2.20 it will return an empty [[Array]] when executed on [[Arma 3: Simple Objects|simple objects]].}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_textures = getObjectTextures player;</sqf>",
+    "<sqf>player setObjectTexture [\"clan\", \"\\a3\\missions_f_epa\\data\\img\\orbat\\b_111_texture_ca.paa\"];\nplayer getObjectTextures [\"clan\", 1, 0, player, \"dskjhkjhsad\"]; \n// [\"a3\\missions_f_epa\\data\\img\\orbat\\b_111_texture_ca.paa\",\"\",\"a3\\characters_f\\blufor\\data\\clothing1_co.paa\",<null>,<null>]</sqf>",
+    "<sqf>player setObjectTexture [0, \"\"];\nplayer getObjectTextures []; // [\"a3\\characters_f\\blufor\\data\\clothing1_co.paa\",\"\"]</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "getObjectTextures",
+  "name": "getObjectTextures",
+  "problem_notes": [],
+  "see_also": [
+    "setObjectTexture",
+    "setObjectTextureGlobal",
+    "getObjectMaterials",
+    "setObjectMaterial",
+    "setObjectMaterialGlobal",
+    "getModelInfo"
+  ],
+  "since": {
+    "arma3": "1.38"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "obj"
+      },
+      "ret": {
+        "desc": "array of textures",
+        "type": {
+          "ArrayUnsized": {
+            "value": "String"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "obj",
+          "type": "Object"
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "obj",
+          "sels"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "entity",
+          "name": "obj",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "array of textures in order of 'sels'. Non existing textures filled with [[nil]]s.",
+        "type": {
+          "ArrayUnsized": {
+            "value": "String"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "array of index(es) and/or selection(s). If array is empty [] - default object textures are returned (see example 3)",
+          "name": "sels",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      },
+      "since": {
+        "arma3": "2.20"
+      }
+    }
+  ]
+}

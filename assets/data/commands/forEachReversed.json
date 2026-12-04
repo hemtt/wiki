@@ -1,0 +1,66 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Executes the given command(s) on every item of an [[Array]] in reversed order, compared to [[forEach]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "This command lets you easily iterate through an array from last to first element without modifying the array itself with [[reverse]] or using [[for]] loop with negative [[step]].\n<sqf>\n// Will show numbers from 5 to 1 in the chat\n{ systemChat str _x } forEachReversed [1, 2, 3, 4, 5];\n</sqf>",
+    "Can be useful to walk through array while also deleting items from it, which you couldn't do with [[forEach]] as easily:\n<sqf>\nprivate _array = [1, 1, 2, 2, 1, 1, 2, 2];\n{\n\tif (_x == 2) then { _array deleteAt _forEachIndex };\n} forEachReversed _array;\n// _array will be [1,1,1,1] here\n</sqf>\n\nWill not work with [[forEach]] as you might expect it:\n<sqf>\nprivate _array = [1, 1, 2, 2, 1, 1, 2, 2];\n{\n\tif (_x == 2) then { _array deleteAt _forEachIndex };\n} forEach _array;\n// _array will be [1, 1, 2, 1, 1, 2] here\n</sqf>",
+    "Deleting items from array with more complex condition than just comparison.\n<sqf>\n{\n\tif (!alive _x) then { _vehicles deleteAt _forEachIndex };\n} forEachReversed _vehicles;\n</sqf>"
+  ],
+  "groups": [
+    "Program Flow",
+    "Arrays"
+  ],
+  "id": "forEachReversed",
+  "name": "forEachReversed",
+  "problem_notes": [],
+  "see_also": [
+    "Control",
+    "Structures",
+    "forEach",
+    "for",
+    "apply",
+    "while",
+    "select",
+    "findIf",
+    "count",
+    "deleteAt",
+    "reverse"
+  ],
+  "since": {
+    "arma3": "2.14"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "code",
+          "array"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "to execute on each array item - available variables:\n* {{hl|[[Magic Variables#x|_x]]}}: iterated item\n* {{hl|[[Magic Variables#forEachIndex|_forEachIndex]]}}: item's index",
+          "name": "code",
+          "type": "Code"
+        }
+      },
+      "ret": {
+        "desc": "will return the value of last executed statement",
+        "type": "Anything"
+      },
+      "right": {
+        "Item": {
+          "desc": "the array to iterate over",
+          "name": "array",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

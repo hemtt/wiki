@@ -24,8 +24,21 @@
         "Unary": "ID"
       },
       "ret": {
-        "desc": "or [[Number]]\n* If the ''ID'' points to an [[Eden Entity]] the entity is returned\n* If it points to a [[Eden Editor: Layer]] or [[Eden Editor: Comment]] the ''ID'' is returned\n* If no entity with given ''ID'' exists {{hl|-1}} is returned",
-        "type": "EdenEntity"
+        "desc": "* If the ''ID'' points to an [[Eden Entity]] the entity is returned\n* If it points to a [[Eden Editor: Layer]] or [[Eden Editor: Comment]] the ''ID'' is returned\n* If no entity with given ''ID'' exists {{hl|-1}} is returned",
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "EdenEntity"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Number"
+            }
+          ]
+        }
       },
       "right": {
         "Item": {

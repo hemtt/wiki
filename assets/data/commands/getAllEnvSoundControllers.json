@@ -1,0 +1,71 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns an array containing the names and values of environmental 2D sound controllers, variables that can be used in simple expressions when configuring sounds.\n{{Feature|important|\n* Controller names are case sensitive\n* Please note that the name for the wind param for '''2D''' controller is 'windy', 'wind' being the name for the '''3D''' controller [[getAllEnv3DSoundControllers]].\n}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\ngetAllEnvSoundControllers position player;\n/*\n\treturns e.g\n\t[\n\t\t[\"rain\",0],\n\t\t[\"night\",0],\n\t\t[\"windy\",0.161588],\n\t\t...\n\t]\n*/\n</sqf>"
+  ],
+  "groups": [
+    "Sounds"
+  ],
+  "id": "getAllEnvSoundControllers",
+  "name": "getAllEnvSoundControllers",
+  "problem_notes": [],
+  "see_also": [
+    "getAllEnv3DSoundControllers",
+    "getEnv3DSoundController",
+    "allEnv3DSoundSources",
+    "selectBestPlaces",
+    "getSoundController",
+    "getSoundControllerResult",
+    "getEnvSoundController",
+    "getAllSoundControllers",
+    "getCustomSoundController",
+    "setCustomSoundController",
+    "getCustomSoundControllerCount",
+    "Arma",
+    "3:",
+    "Sound"
+  ],
+  "since": {
+    "arma3": "1.64"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "position"
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArraySized": [
+                {
+                  "default": null,
+                  "desc": "controller name",
+                  "name": "controller",
+                  "since": null,
+                  "type": "String"
+                },
+                {
+                  "default": null,
+                  "desc": "controller value",
+                  "name": "value",
+                  "since": null,
+                  "type": "Number"
+                }
+              ]
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "position",
+          "type": "Position"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,96 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Generate a JSON string from the provided array values.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_json = gameValueToJson [[\"ID\", 42], [\"Message\", \"Hello there!\"], [\"HasHighGround\", true]];</sqf>\nresult:\n<syntaxhighlight lang=\"json\">\n{\n\t\"ID\": 42,\n\t\"Message\": \"Hello there!\",\n\t\"HasHighGround\": true\n}\n</syntaxhighlight>"
+  ],
+  "groups": [
+    "Argo"
+  ],
+  "id": "gameValueToJson",
+  "name": "gameValueToJson",
+  "problem_notes": [],
+  "see_also": [
+    "jsonToGameValue",
+    "toString",
+    "str",
+    "parseSimpleArray"
+  ],
+  "since": {
+    "argo": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "data"
+      },
+      "ret": {
+        "desc": "a JSON string or an empty string if ''data'' is not an array",
+        "type": "String"
+      },
+      "right": {
+        "Item": {
+          "name": "data",
+          "type": {
+            "ArrayUnsized": {
+              "value": {
+                "ArraySized": [
+                  {
+                    "default": null,
+                    "desc": null,
+                    "name": "",
+                    "since": null,
+                    "type": {
+                      "ArraySized": [
+                        {
+                          "default": null,
+                          "desc": null,
+                          "name": "key",
+                          "since": null,
+                          "type": "Anything"
+                        },
+                        {
+                          "default": null,
+                          "desc": null,
+                          "name": "value",
+                          "since": null,
+                          "type": "Anything"
+                        }
+                      ]
+                    }
+                  },
+                  {
+                    "default": null,
+                    "desc": null,
+                    "name": "",
+                    "since": null,
+                    "type": {
+                      "ArraySized": [
+                        {
+                          "default": null,
+                          "desc": null,
+                          "name": "key",
+                          "since": null,
+                          "type": "Anything"
+                        },
+                        {
+                          "default": null,
+                          "desc": null,
+                          "name": "value",
+                          "since": null,
+                          "type": "Anything"
+                        }
+                      ]
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Find the places with the maximum value of ''expression'' in the given area. Places can be on water. Results are sorted by value. Search pattern is randomised every command execution.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>myPlaces = selectBestPlaces [position player, 50, \"meadow + 2*hills\", 1, 5];</sqf>"
+  ],
+  "groups": [
+    "Mission Information"
+  ],
+  "id": "selectBestPlaces",
+  "name": "selectBestPlaces",
+  "problem_notes": [],
+  "see_also": [
+    "getEnvSoundController",
+    "getAllEnvSoundControllers",
+    "findEmptyPosition",
+    "isFlatEmpty",
+    "Ambient",
+    "Parameters"
+  ],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "position",
+          "radius",
+          "expression",
+          "precision",
+          "sourcesCount"
+        ]
+      },
+      "ret": {
+        "desc": "with [[position: [[Position#Introduction|Position2D]], expressionResult: [[Number]]], ...]",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "name": "position",
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position3d"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Position2d"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "name": "radius",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "arithmetic expression. [[Simple_Expression|Simple expression]] var names containing values from 0 to 1 depending on location (see also [[Ambient Parameters]]):\n* forest\n* trees\n* meadow\n* hills\n* houses\n* sea\n* coast\n* night\n* rain\n* windy\n* deadBody\n* waterDepth\n* camDepth",
+              "name": "expression",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "name": "precision",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "desc": "max results to return. The maximum possible is the number of random samples, which is n = (2 * radius / precision)^2",
+              "name": "sourcesCount",
+              "type": "Number"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

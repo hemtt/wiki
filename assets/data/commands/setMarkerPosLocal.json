@@ -49,9 +49,29 @@
       },
       "right": {
         "Item": {
-          "desc": ", [[Position#PositionAGL|PositionAGL]] or {{GVI|arma3|1.94|size= 0.75}} [[Object]]. In case of an object, the object's model [0,0,0] is used.",
+          "desc": ". In case of an object, the object's model [0,0,0] is used.",
           "name": "position",
-          "type": "Position2d"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position3dAGL"
+              },
+              {
+                "desc": null,
+                "since": {
+                  "arma3": "1.94"
+                },
+                "type": "Object"
+              }
+            ]
+          }
         }
       }
     }

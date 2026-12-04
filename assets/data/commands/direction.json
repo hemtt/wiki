@@ -44,9 +44,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Location]]",
           "name": "object",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Location"
+              }
+            ]
+          }
         }
       }
     }

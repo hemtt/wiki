@@ -43,9 +43,25 @@
         "Array": [
           {
             "Item": {
-              "desc": "or [[Array]]",
               "name": "uav",
-              "type": "Object"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Object"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": {
+                      "ArrayUnsized": {
+                        "value": "Anything"
+                      }
+                    }
+                  }
+                ]
+              }
             }
           },
           {

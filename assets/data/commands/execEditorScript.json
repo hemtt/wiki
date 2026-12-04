@@ -1,0 +1,69 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Execute an editor script for the specified object.\n{{Feature|informative|Some Old Editor Command}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>_map execEditorScript [\"_team_1\",\"create\"];</sqf>"
+  ],
+  "groups": [
+    "Game 2 Editor"
+  ],
+  "id": "execEditorScript",
+  "name": "execEditorScript",
+  "problem_notes": [],
+  "see_also": [
+    "-"
+  ],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "map",
+          [
+            "object",
+            "script"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "map",
+          "type": "Control"
+        }
+      },
+      "ret": {
+        "type": "Anything"
+      },
+      "right": {
+        "Item": {
+          "name": "[object,script]",
+          "type": {
+            "ArraySized": [
+              {
+                "default": null,
+                "desc": null,
+                "name": "object",
+                "since": null,
+                "type": "Anything"
+              },
+              {
+                "default": null,
+                "desc": null,
+                "name": "script",
+                "since": null,
+                "type": "Anything"
+              }
+            ]
+          }
+        }
+      }
+    }
+  ]
+}

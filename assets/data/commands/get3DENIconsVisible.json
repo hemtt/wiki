@@ -1,0 +1,37 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Gets visibility state of [[:Category:Eden Editor|Eden Editor]] icons.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>if (get3DENIconsVisible select 0) then { hint \"Icons are visible on the map.\" };</sqf>",
+    "<sqf>get3DENIconsVisible params [\"_shownInMap\", \"_shownInScene\"];</sqf>"
+  ],
+  "groups": [
+    "Eden Editor"
+  ],
+  "id": "get3DENIconsVisible",
+  "name": "get3DENIconsVisible",
+  "problem_notes": [],
+  "see_also": [
+    "set3DENIconsVisible",
+    "set3DENLinesVisible",
+    "get3DENLinesVisible"
+  ],
+  "since": {
+    "arma3": "1.56"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": "Nular",
+      "ret": {
+        "desc": "format [shownInMap, shownInScene]:\n* shownInMap: [[Boolean]] - icons's map visibility\n* shownInScene: [[Boolean]] - icons's scene visibility",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Boolean"
+          }
+        }
+      }
+    }
+  ]
+}

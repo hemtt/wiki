@@ -1,0 +1,53 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Retrieve all attributes and their values of the specified (optional) category.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    ""
+  ],
+  "groups": [
+    "Eden Editor"
+  ],
+  "id": "get3DENAttributes",
+  "name": "get3DENAttributes",
+  "problem_notes": [],
+  "see_also": [
+    "set3DENAttributes",
+    "set3DENAttribute",
+    "get3DENMissionAttributes"
+  ],
+  "since": {
+    "arma3": "2.18"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "entity",
+          "category"
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "entity",
+          "type": "EdenEntity"
+        }
+      },
+      "ret": {
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "(\"\" to get all attributes, [[typeOf]] to get Object Specific attributes)",
+          "name": "category",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

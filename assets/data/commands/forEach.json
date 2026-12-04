@@ -1,0 +1,105 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Executes the given command(s) on every item of an [[Array]] or a [[HashMap]].\n{{Feature|arma2|Since {{arma2}}, the variable [[Magic Variables#x|_x]] is always [[private]] to the [[forEach]] block so it is safe to nest them (see {{Link|#Example 8}}).}}",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\n// SQF\n{ _x setDamage 1 } forEach units player;\n</sqf>\n<sqs>\n; SQS\n\"_x setDammage 1\" forEach units player\n</sqs>",
+    "This command can also easily be used to execute a single command multiple times without respect to the array items - see also [[for]]\n<sqf>\n{ player addMagazine \"30Rnd_556x45_Stanag\" } forEach [1, 2, 3, 4];\n// equivalent to\nfor \"_i\" from 1 to 4 do { player addMagazine \"30Rnd_556x45_Stanag\" };\n</sqf>",
+    "You can also use multiple commands in the same block:\n<sqf>\n{\n\t_x setCaptive true;\n\tremoveAllWeapons _x;\n\tdoStop _x;\n} forEach units group this;\n</sqf>",
+    "To get the index of a [[forEach]] loop, use [[Magic Variables#forEachIndex|_forEachIndex]]:\n<sqf>{ systemChat str _forEachIndex; } forEach [\"a\", \"b\", \"c\"]; // will return: \"0\", \"1\", \"2\" in systemChat messages</sqf>",
+    "Iterating a [[HashMap]]'s [[Magic Variables#forEachIndex|_forEachIndex]]:\n<sqf>\n// shows \"0, k1, v1\", \"1, k2, v2\" in systemChat messages\n{\n\tsystemChat format [\"%1, %2, %3\", _forEachIndex, _x, _y];\n} forEach createHashMapFromArray [\n\t[\"k1\", \"v1\"],\n\t[\"k2\", \"v2\"]\n];\n</sqf>",
+    "[[findIf]] equivalent for [[HashMap]]:\n<sqf>\nprivate _resultKey = {\n\tif (_y isEqualTo \"wantedValue\") exitWith { _x };\n\t\"\"\n} forEach _hashmap;\n</sqf>",
+    "Array is edited by reference:\n<sqf>\n_arr1 = [1,2,3];\n_arr2 = [6,7,8];\n_arr3 = [0];\n{ _x set [1, \"changed\"] } forEach [_arr1, _arr2, _arr3];\n// _arr1 = [1, \"changed\", 3]\n// _arr2 = [6, \"changed\", 8]\n// _arr3 = [0, \"changed\"]\n</sqf>",
+    "<sqf>\n{\n\tprivate _verticalValue = _x; // needed, otherwise _horizontalValues' _x made this one inaccessible\n\t{\n\t\t[_x, _verticalValue] call TAG_fnc_doSomething;\n\t} forEach _horizontalValues;\n} forEach _verticalValues;\n</sqf>"
+  ],
+  "groups": [
+    "Program Flow",
+    "Arrays",
+    "HashMap"
+  ],
+  "id": "forEach",
+  "name": "forEach",
+  "problem_notes": [],
+  "see_also": [
+    "Control",
+    "Structures",
+    "for",
+    "apply",
+    "while",
+    "select",
+    "findIf",
+    "count",
+    "forEachReversed"
+  ],
+  "since": {
+    "arma1": "1.00",
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "ofp": "1.00",
+    "ofpe": "1.00",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "code",
+          "array"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "([[String]] in {{ofp}} before v1.85) - available variables:\n* {{hl|[[Magic Variables#x|_x]]}}: iterated item\n* {{GVI|arma2oa|1.55|size= 0.75}} {{hl|[[Magic Variables#forEachIndex|_forEachIndex]]}}: item's index",
+          "name": "code",
+          "type": "Code"
+        }
+      },
+      "ret": {
+        "desc": "will return the value of last executed statement",
+        "type": "Anything"
+      },
+      "right": {
+        "Item": {
+          "desc": "the array to iterate over",
+          "name": "array",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "code",
+          "hashMap"
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "code applied to each key-value pair - available variables:\n* {{hl|[[Magic Variables#x|_x]]}}: key\n* {{hl|[[Magic Variables#x|_y]]}}: value\n* {{hl|[[Magic Variables#forEachIndex|_forEachIndex]]}}: iteration number",
+          "name": "code",
+          "type": "Code"
+        }
+      },
+      "ret": {
+        "desc": "will return the value of last executed statement",
+        "type": "Anything"
+      },
+      "right": {
+        "Item": {
+          "desc": "the HashMap to iterate over",
+          "name": "hashMap",
+          "type": "HashMapUnknown"
+        }
+      },
+      "since": {
+        "arma3": "2.02"
+      }
+    }
+  ]
+}

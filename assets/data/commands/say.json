@@ -39,9 +39,38 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Array]] of [[Object]]s\n* [[Object]] - the sound source\n* [[Array]] - format [from, to]:\n** from: [[Object]] - sound source\n** to: [[Object]] - target",
           "name": "from",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": "the sound source",
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": "* from: [[Object]] - sound source\n* to: [[Object]] - target",
+                "since": null,
+                "type": {
+                  "ArraySized": [
+                    {
+                      "default": null,
+                      "desc": "sound source",
+                      "name": "from",
+                      "since": null,
+                      "type": "Object"
+                    },
+                    {
+                      "default": null,
+                      "desc": "target",
+                      "name": "to",
+                      "since": null,
+                      "type": "Object"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         }
       },
       "ret": {
@@ -49,9 +78,45 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[Array]]\n* [[String]] - class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]\n* [[Array]] - format [sound, maxTitlesDistance, speed]:\n** sound: [[String]] - class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]\n** maxTitlesDistance: [[Number]] (Optional, default 100) - max. distance in meters at which the sound can be heard\n** speed: [[Number]] (Optional, default 1) - pitch of the sound",
           "name": "sound",
-          "type": "String"
+          "type": {
+            "OneOf": [
+              {
+                "desc": "class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]",
+                "since": null,
+                "type": "String"
+              },
+              {
+                "desc": "* sound: [[String]] - class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]\n* maxTitlesDistance: [[Number]] (Optional, default 100) - max. distance in meters at which the sound can be heard\n* speed: [[Number]] (Optional, default 1) - pitch of the sound",
+                "since": null,
+                "type": {
+                  "ArraySized": [
+                    {
+                      "default": null,
+                      "desc": "class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]",
+                      "name": "sound",
+                      "since": null,
+                      "type": "String"
+                    },
+                    {
+                      "default": "100",
+                      "desc": "max. distance in meters at which the sound can be heard",
+                      "name": "maxTitlesDistance",
+                      "since": null,
+                      "type": "Number"
+                    },
+                    {
+                      "default": "1",
+                      "desc": "pitch of the sound",
+                      "name": "speed",
+                      "since": null,
+                      "type": "Number"
+                    }
+                  ]
+                }
+              }
+            ]
+          }
         }
       }
     }

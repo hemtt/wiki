@@ -1,0 +1,58 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Send a result of the task to the task sender.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>taskResult (player createSimpleTask [\"NewTask\"]);</sqf>"
+  ],
+  "groups": [
+    "Briefing"
+  ],
+  "id": "taskResult",
+  "name": "taskResult",
+  "problem_notes": [],
+  "see_also": [
+    "setTaskResult"
+  ],
+  "since": {
+    "arma2": "1.00",
+    "arma2oa": "1.50",
+    "arma3": "0.50",
+    "tkoh": "1.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "task"
+      },
+      "ret": {
+        "desc": "(see [[setTaskResult]])",
+        "type": {
+          "ArraySized": [
+            {
+              "default": null,
+              "desc": null,
+              "name": "state",
+              "since": null,
+              "type": "Anything"
+            },
+            {
+              "default": null,
+              "desc": null,
+              "name": "result",
+              "since": null,
+              "type": "Anything"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "task",
+          "type": "Task"
+        }
+      }
+    }
+  ]
+}

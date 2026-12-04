@@ -1,0 +1,84 @@
+{
+  "argument_loc": "Local",
+  "description": "Executes an action on a specific pylon. MP effect and locality depend on the specific action.<br><br>\nComponents and their actions:<br>\nCameraComponent\n* SetLightState (arg bool, ret none)\n* GetLightState (arg none, ret bool)\n<br>\nTransportPylonsComponent (pylon index -1, no component name, no component index)<br>\n* GetLastFiredPylonIndex (no arg, ret scalar), returns the pylon index (note this is script index, which is 1-based) that last fired the gun, or -1 if the last firing was not from a pylon (can be used in Fired eventhandler)\n\n<br>\nAll pylons (Not on a component)<br>\n* animateSource - Arg local, effect global. See [[animateSource]] pylonAction [vehicle player, 1, \"animateSource\", [\"extendBoxSource\", 1]];",
+  "effect_loc": "Local",
+  "examples": [],
+  "groups": [
+    "Vehicle Loadouts"
+  ],
+  "id": "pylonAction",
+  "name": "pylonAction",
+  "problem_notes": [],
+  "see_also": [
+    "Arma_3:_Vehicle_Loadouts",
+    "{{Link|https://community.bistudio.com/wiki/Category:Maintenance/RV/See_also_needed|See",
+    "also",
+    "needed}}"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": [
+          "vehicle",
+          "pylon",
+          "actionPath",
+          "arguments"
+        ]
+      },
+      "ret": {
+        "desc": "Depends on action",
+        "type": "Anything"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "The object carrying the pylon",
+              "name": "vehicle",
+              "type": "Object"
+            }
+          },
+          {
+            "Item": {
+              "desc": "pylon index (index starts from 1) or pylon name (see {{Link|#Example 1}}). Or -1 to access the TransportPylonsComponent of the vehicle",
+              "name": "pylon",
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "Number"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "String"
+                  }
+                ]
+              }
+            }
+          },
+          {
+            "Item": {
+              "desc": "The path to reach the specific component to send the action to.<br>",
+              "name": "actionPath",
+              "type": "String"
+            }
+          },
+          {
+            "Item": {
+              "desc": "the action's arguments; depend on the action",
+              "name": "arguments",
+              "optional": true,
+              "type": "Anything"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

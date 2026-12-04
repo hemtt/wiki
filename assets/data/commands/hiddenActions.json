@@ -1,0 +1,60 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "{{Feature|important|This command is a work in progress and can evolve until release on stable branch.}}\nGetter for [[hideActions]], see also [[shownAction]].",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>if (hiddenActions [] isEqualTo []) then { hint \"No actions have been harmed during script execution\" };</sqf>",
+    "<sqf>if (hiddenActions [91] isEqualTo [91]) then { hint \"User actions have been hidden\" };</sqf>",
+    "<sqf>hiddenActions []; // [2] - GetInDriver is hidden</sqf>",
+    "<sqf>hiddenActions [1, 2, 4]; // [1,4] - from GetInCommander/Driver/Gunner only Commander and Gunner are hidden</sqf>"
+  ],
+  "groups": [
+    "Interaction"
+  ],
+  "id": "hiddenActions",
+  "name": "hiddenActions",
+  "problem_notes": [],
+  "see_also": [
+    "hideActions",
+    "shownAction",
+    "visibleMap",
+    "shownGPS",
+    "shownWatch",
+    "shownCompass",
+    "shownUAVFeed",
+    "shownHUD",
+    "addAction",
+    "action",
+    "isActionMenuVisible"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "filter"
+      },
+      "ret": {
+        "desc": "Array of [[Number]]s - actions that are hidden or [] if none is hidden. See [[shownAction]] for numbers meaning",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "Array of [[Number]]s - actions to check if hidden or [] to check all. See [[shownAction]] for numbers meaning",
+          "name": "filter",
+          "type": {
+            "ArrayUnsized": {
+              "value": "Anything"
+            }
+          }
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,74 @@
+{
+  "argument_loc": "Global",
+  "description": "Sets target size (see <syntaxhighlight lang=\"cpp\" inline>irTargetSize</syntaxhighlight> and others from vehicle config) override on vehicle.\n{{Feature|informative|Passing an empty array returns the current values without modifying them, so this commands works as both getter and setter.}}",
+  "effect_loc": "Local",
+  "examples": [
+    "<sqf>private _previousSizes = vehicle player setTargetSize [0,0,0]; // set</sqf>",
+    "<sqf>private _currentSizes = vehicle player setTargetSize []; // get</sqf>"
+  ],
+  "groups": [
+    "Sensors"
+  ],
+  "id": "setTargetSize",
+  "name": "setTargetSize",
+  "problem_notes": [],
+  "see_also": [
+    "getSensorTargets"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Binary": [
+          "vehicle",
+          [
+            "visualTargetSize",
+            "irTargetSize",
+            "radarTargetSize"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "desc": "a transport vehicle",
+          "name": "vehicle",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "desc": "with previous [visualTargetSize, irTargetSize, radarTargetSize] values",
+        "type": {
+          "ArrayUnsized": {
+            "value": "Anything"
+          }
+        }
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "0..2 value, set to -1 to disable override and use config values",
+              "name": "visualTargetSize",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "name": "irTargetSize",
+              "type": "Number"
+            }
+          },
+          {
+            "Item": {
+              "name": "radarTargetSize",
+              "type": "Number"
+            }
+          }
+        ]
+      }
+    }
+  ]
+}

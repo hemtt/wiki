@@ -59,9 +59,26 @@
           },
           {
             "Item": {
-              "desc": "or [[Array]] of two [[Color|Color (RGBA)]]\n* [[Color|Color (RGBA)]] - icon color\n* {{GVI|arma3|2.04|size= 0.75}} [[Array]] of two [[Array]]s format [[Color|Color (RGBA)]] - Icon and text color",
+              "desc": "of two [[Color|Color (RGBA)]]\n* [[Color|Color (RGBA)]] - icon color\n* {{GVI|arma3|2.04|size= 0.75}} [[Array]] of two [[Array]]s format [[Color|Color (RGBA)]] - Icon and text color",
               "name": "color",
-              "type": "ArrayColorRgba"
+              "type": {
+                "OneOf": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": "ArrayColorRgba"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "type": {
+                      "ArrayUnsized": {
+                        "value": "Anything"
+                      }
+                    }
+                  }
+                ]
+              }
             }
           },
           {
@@ -104,7 +121,7 @@
           {
             "Item": {
               "default": "0",
-              "desc": "\n* [[Number]]:\n** 0: no shadow\n** 1: shadow (not used in this context, used in UI context)\n** 2: outline\n* [[Boolean]]:\n** [[true]] - outline\n** [[false]] - no shadow",
+              "desc": "* [[Number]]:\n** 0: no shadow\n** 1: shadow (not used in this context, used in UI context)\n** 2: outline\n* [[Boolean]]:\n** [[true]] - outline\n** [[false]] - no shadow",
               "name": "shadow",
               "optional": true,
               "type": {
@@ -134,7 +151,7 @@
           },
           {
             "Item": {
-              "default": "\"robotocondensedbold\"",
+              "default": "\"RobotoCondensedBold\"",
               "desc": "font class name from {{hl|CfgFontFamilies}} (see {{Link|FXY File Format#Available Fonts}})",
               "name": "font",
               "optional": true,

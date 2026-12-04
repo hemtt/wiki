@@ -1,0 +1,53 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns all compatible weapons for given weapon item, weapon magazine or weapon slot.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>compatibleWeapons \"LaserBatteries\"; // [[\"Laserdesignator_pilotCamera\",\"this\"],[\"Laserdesignator_mounted\",\"this\"],...]</sqf>",
+    "<sqf>compatibleWeapons \"PointerSlot\"; // [[\"arifle_MX_ACO_pointer_F\",\"PointerSlot\"],[\"arifle_TRG21_F\",\"PointerSlot\"],...]</sqf>",
+    "<sqf>compatibleWeapons \"1Rnd_HE_Grenade_shell\"; // [[\"arifle_Katiba_GL_F\",\"EGLM\"],[\"arifle_Katiba_GL_ACO_F\",\"EGLM\"],...]</sqf>",
+    "<sqf>compatibleWeapons \"bipod_01_F_blk\"; // [[\"arifle_MX_ACO_pointer_F\",\"UnderBarrelSlot\"],[\"arifle_MX_F\",\"UnderBarrelSlot\"],...]</sqf>"
+  ],
+  "groups": [
+    "Weapons"
+  ],
+  "id": "compatibleWeapons",
+  "name": "compatibleWeapons",
+  "problem_notes": [],
+  "see_also": [
+    "compatibleItems",
+    "compatibleMagazines",
+    "BIS_fnc_compatibleItems",
+    "canAdd"
+  ],
+  "since": {
+    "arma3": "2.22"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "name"
+      },
+      "ret": {
+        "desc": "in format:\n* [weapon, slot] - for weapon items\n* [weapon, muzzle] - for weapon magazines (primary muzzle returned as \"this\")\n* [weapon, slot] - for weapon slot",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArrayUnsized": {
+                "value": "Anything"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "weapon item (see [[compatibleItems]]), weapon magazine (see [[compatibleMagazines]]) or weapon slot (defined under WeaponSlotsInfo class in weapon config), for example:\n* \"CowsSlot\" for optics\n* \"MuzzleSlot\" for silencers\n* \"PointerSlot\" for laser pointers and flashlights\n* \"UnderBarrelSlot\" for bipods",
+          "name": "name",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

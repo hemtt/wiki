@@ -1,0 +1,77 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Obtain the game value from the provided {{Link|https://en.wikipedia.org/wiki/JSON|JSON}}-formatted string.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>\nprivate _myNumber = fromJSON \"42\";\t\t\t\t\t\t\t\t\t\t\t// _myNumber is 42\nprivate _myString = fromJSON \"\"\"Hello there\"\"\";\t\t\t\t\t\t\t\t// _myString is \"Hello there\"\nprivate _myArray = fromJSON \"[42, \"\"Hello there\"\", true]\";\t\t\t\t\t// _myArray is [42, \"Hello there\", true]\nprivate _myHash = fromJSON \"{\"\"key1\"\": \"\"value1\"\", \"\"key2\"\": \"\"value2\"\"}\"\t// _myHash is [[\"key2\", \"value2\"], [\"key1\", \"value1\"]]\n\n// Important: [] indicates array, {} and : indicates hash\n</sqf>"
+  ],
+  "groups": [
+    "Strings"
+  ],
+  "id": "fromJSON",
+  "name": "fromJSON",
+  "problem_notes": [],
+  "see_also": [
+    "toJSON",
+    "parseSimpleArray"
+  ],
+  "since": {
+    "arma3": "2.18"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "jsonValue"
+      },
+      "ret": {
+        "desc": "Can be one of",
+        "type": {
+          "OneOf": [
+            {
+              "desc": null,
+              "since": null,
+              "type": "HashMapUnknown"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": {
+                "ArrayUnsized": {
+                  "value": "Anything"
+                }
+              }
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Number"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "String"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Boolean"
+            },
+            {
+              "desc": null,
+              "since": null,
+              "type": "Nothing"
+            }
+          ]
+        }
+      },
+      "right": {
+        "Item": {
+          "desc": "JSON data",
+          "name": "jsonValue",
+          "type": "String"
+        }
+      }
+    }
+  ]
+}

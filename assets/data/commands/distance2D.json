@@ -30,9 +30,26 @@
       },
       "left": {
         "Item": {
-          "desc": ", [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]",
           "name": "from",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position3d"
+              }
+            ]
+          }
         }
       },
       "ret": {
@@ -41,9 +58,26 @@
       },
       "right": {
         "Item": {
-          "desc": ", [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]",
           "name": "to",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position2d"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Position3d"
+              }
+            ]
+          }
         }
       }
     }

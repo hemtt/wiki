@@ -1,0 +1,119 @@
+{
+  "argument_loc": "Unspecified",
+  "description": "Returns a list of named properties on Geometry LOD.",
+  "effect_loc": "Unspecified",
+  "examples": [
+    "<sqf>private _properties = namedProperties _object; // [[\"sbsource\",\"shadowvolume\"],[\"prefershadowvolume\",\"1\"],[\"reversed\",\"1\"],[\"buoyancy\",\"1\"]]</sqf>",
+    "<sqf>private _namedProperties = cursorObject namedProperties [\"FireGeometry\"];</sqf>"
+  ],
+  "groups": [
+    "Object Manipulation"
+  ],
+  "id": "namedProperties",
+  "name": "namedProperties",
+  "problem_notes": [],
+  "see_also": [
+    "selectionNames",
+    "animationNames",
+    "Arma",
+    "3:",
+    "Named",
+    "Properties",
+    "allLODs"
+  ],
+  "since": {
+    "arma3": "2.00"
+  },
+  "status": "Passed",
+  "syntax": [
+    {
+      "call": {
+        "Unary": "object"
+      },
+      "ret": {
+        "desc": "in format: [[namedProperty1, propertyValue1], [namedProperty2, propertyValue2], ...]",
+        "type": {
+          "ArrayUnsized": {
+            "value": {
+              "ArrayUnsized": {
+                "value": "String"
+              }
+            }
+          }
+        }
+      },
+      "right": {
+        "Item": {
+          "name": "object",
+          "type": "Object"
+        }
+      }
+    },
+    {
+      "call": {
+        "Binary": [
+          "object",
+          [
+            "LOD"
+          ]
+        ]
+      },
+      "left": {
+        "Item": {
+          "name": "object",
+          "type": "Object"
+        }
+      },
+      "ret": {
+        "type": "HashMapUnknown"
+      },
+      "right": {
+        "Array": [
+          {
+            "Item": {
+              "desc": "",
+              "name": "LOD",
+              "type": {
+                "StringEnum": [
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "Memory"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "Geometry"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "FireGeometry"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "LandContact"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "HitPoints"
+                  },
+                  {
+                    "desc": null,
+                    "since": null,
+                    "value": "ViewGeometry"
+                  }
+                ]
+              }
+            }
+          }
+        ]
+      },
+      "since": {
+        "arma3": "2.14"
+      }
+    }
+  ]
+}

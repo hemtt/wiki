@@ -48,9 +48,21 @@
       },
       "right": {
         "Item": {
-          "desc": "or [[String]]\n* [[Object]] - existing object\n* [[String]] - object classname - an object of that type must exist in the mission for it to have effect",
           "name": "object",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": "existing object",
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": "object classname - an object of that type must exist in the mission for it to have effect",
+                "since": null,
+                "type": "String"
+              }
+            ]
+          }
         }
       }
     }

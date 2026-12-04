@@ -35,9 +35,21 @@
       },
       "left": {
         "Item": {
-          "desc": "or [[Group]]",
           "name": "unitOrGroup",
-          "type": "Object"
+          "type": {
+            "OneOf": [
+              {
+                "desc": null,
+                "since": null,
+                "type": "Object"
+              },
+              {
+                "desc": null,
+                "since": null,
+                "type": "Group"
+              }
+            ]
+          }
         }
       },
       "ret": {
