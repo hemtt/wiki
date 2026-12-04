@@ -1,13 +1,32 @@
-name: diag_activeMissionFSMs
+name: diag activeMissionFSMs
 desc: Returns array with active Mission FSMs. To see number of all scripts currently in the scheduler use [[diag_activeScripts]].
 groups:
 - Diagnostic
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArraySized
+    - name: ''
+      type: !ArraySized
+      - name: name
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: state
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: timeout
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
     desc: |-
-      format [[name, state, timeout],...]:
       * name: [[String]]
       * state:
       * timeout:
