@@ -11,9 +11,11 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: |-
-      of [[Array]]s of weapon items, format [weapon, muzzle, flashlight, optics, [magazine, ammo], [magazine, ammo], bipod]:
+      of weapon items, format [weapon, muzzle, flashlight, optics, [magazine, ammo], [magazine, ammo], bipod]:
       * weapon: [[String]]
       * muzzle: [[String]]
       * flashlight: [[String]]
@@ -29,8 +31,10 @@ syntax:
   - vehicle
   - extended
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Array]]s (see above) in format [weapon, muzzle, flashlight, optics, [magazine, ammo, muzzle, maxammo], [magazine, ammo, muzzle, maxammo], bipod]
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    desc: (see above) in format [weapon, muzzle, flashlight, optics, [magazine, ammo, muzzle, maxammo], [magazine, ammo, muzzle, maxammo], bipod]
   right: !Array
   - !Item
     name: vehicle
