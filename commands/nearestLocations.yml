@@ -11,13 +11,21 @@ syntax:
   - radius
   - sortPosition
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Location]]s
+    type: !ArrayUnsized
+      value: Location
   right: !Array
   - !Item
     name: centre
-    desc: ', [[Position#Introduction|Position3D]] or [[Object]]'
-    type: Position2d
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
   - !Item
     name: locationTypes
     desc: list of [[Location#Location Types|location type]] names, e.g "NameCity"; {{GVI|arma3|2.14|size= 0.75}} passing empty array [] will return all available locations within the radius
