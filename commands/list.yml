@@ -5,8 +5,14 @@ groups:
 syntax:
 - call: !Unary trigger
   ret:
-    type: Nothing
-    desc: or [[Array]] of [[Object]]s
+    type: !OneOf
+    - type: Nothing
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
   right: !Item
     name: trigger
     type: Object
