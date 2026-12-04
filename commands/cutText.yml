@@ -63,17 +63,22 @@ syntax:
     - isStructuredText
     - drawOverHUD
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      when ''layer'' is a [[Number]]
-      * [[Number]] when ''layer is a [[String]]
+    type: !OneOf
+    - type: Nothing
+      desc: when ''layer'' is a [[Number]]
+      since: null
+    - type: Number
+      desc: when ''layer is a [[String]]
+      since: null
   left: !Item
     name: layer
-    desc: |-
-      or [[String]]
-      * [[Number]] - layer number on which the effect is shown, where 0 is the back most. Layer number is rounded to the nearest integer and also cannot be negative. Layer 99.5 will be treated as layer 100.
-      * [[String]] - layer name on which the effect is shown. Layer names are CaSe SeNsItIvE.
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: layer number on which the effect is shown, where 0 is the back most. Layer number is rounded to the nearest integer and also cannot be negative. Layer 99.5 will be treated as layer 100.
+      since: null
+    - type: String
+      desc: layer name on which the effect is shown. Layer names are CaSe SeNsItIvE.
+      since: null
   right: !Array
   - !Item
     name: text
