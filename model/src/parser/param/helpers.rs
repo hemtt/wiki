@@ -99,7 +99,8 @@ pub fn extract_string_enum_value_with_desc(text: &str) -> Option<(String, Option
         let after_prefix = &remainder[start + 6..];
         if let Some(end) = after_prefix.find("\"") {
             value = Some(after_prefix[..end].to_string());
-            remainder = &remainder[start + 8 + end..];
+            let after_value = &after_prefix[end + 1..];
+            remainder = after_value.strip_prefix("}}").unwrap_or(after_value);
         }
     }
 
@@ -112,24 +113,14 @@ pub fn extract_string_enum_value_with_desc(text: &str) -> Option<(String, Option
         remainder = &remainder[end + 2..];
     }
 
-    // Extract description if present
-    let desc = if remainder.trim_start().starts_with(" - ") {
-        let desc_str = remainder.trim_start()[3..].trim();
-        if !desc_str.is_empty() {
-            Some(desc_str.to_string())
-        } else {
-            None
-        }
-    } else if remainder.trim_start().starts_with('-') {
-        let desc_str = remainder.trim_start()[1..].trim();
-        if !desc_str.is_empty() {
-            Some(desc_str.to_string())
-        } else {
-            None
-        }
-    } else {
-        None
-    };
+    // The description: whatever follows, after a ` - ` or ` : ` if there is one
+    let rest = remainder.trim();
+    let rest = rest
+        .strip_prefix('-')
+        .or_else(|| rest.strip_prefix(':'))
+        .unwrap_or(rest)
+        .trim();
+    let desc = (!rest.is_empty()).then(|| rest.to_string());
 
     value.map(|v| (v, desc))
 }

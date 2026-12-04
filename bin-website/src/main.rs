@@ -403,6 +403,7 @@ fn mod_name(package: &str) -> &'static str {
         "cba" => "CBA",
         "acre" => "ACRE2",
         "zen" => "ZEN",
+        "tfar" => "TFAR",
         _ => "Mod",
     }
 }

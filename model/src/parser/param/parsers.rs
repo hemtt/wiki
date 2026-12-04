@@ -288,126 +288,198 @@ pub fn try_number_enum(source: &str) -> Result<Option<ParamItem>, String> {
     }))
 }
 
-/// Try parsing a string enum parameter
-/// Format: name: [[String]] - description, can be one of:
-/// * {{hl|"VALUE"}}
-/// * {{GVI|arma3|VERSION|...}} {{hl|"VALUE"}}
+/// Try parsing a string enum parameter: a `[[String]]` whose description
+/// ends by introducing a list of the values it can be.
+///
+/// ```text
+/// name: [[String]] - (Optional, default "ICON") the shape, can be one of:
+/// {{Columns|2|
+/// * {{hl|"ICON"}}
+/// * {{GVI|arma3|1.60|size= 0.75}} {{hl|"POLYLINE"}} - hand drawn
+/// }}
+/// ```
+///
+/// Every bullet must be a quoted value, with nothing but `{{Columns}}`, table
+/// markup and blank lines between them, and the introduction must not say the values are
+/// only examples: otherwise the values may not be the whole set.
 pub fn try_string_enum(source: &str) -> Result<Option<ParamItem>, String> {
-    if !source.contains('\n') {
-        return Ok(None);
-    }
-
     let Some((name_part, type_and_description)) = source.split_once(": ") else {
         return Ok(None);
     };
-
-    let lines: Vec<&str> = type_and_description.lines().collect();
-    if lines.is_empty() {
+    let Some((first_line, list)) = type_and_description.split_once('\n') else {
         return Ok(None);
-    }
-
-    let first_line = lines[0].trim();
-
-    // Check if it's a string enum format: [[String]] - description
-    if !first_line.starts_with("[[String]]") {
-        return Ok(None);
-    }
-
-    // Split on " - " to get description
-    if !first_line.contains(" - ") {
-        return Ok(None);
-    }
-
-    let (_, desc_part) = first_line.split_once(" - ").unwrap();
-
-    // Should contain "can be one of" or "- one of" or similar enum indicator
-    let desc_full = desc_part.trim_end_matches(':').trim();
-    let desc_lower = desc_full.to_lowercase();
-    let has_enum_indicator = desc_lower.contains("can be one of")
-        || desc_lower.contains("- one of")
-        || desc_lower.contains("one of:");
-    if !has_enum_indicator {
-        return Ok(None);
-    }
-
-    // Extract just the description before the enum indicator
-    let desc = if let Some(pos) = desc_lower.find("can be one of") {
-        desc_full[..pos]
-            .trim()
-            .trim_end_matches(',')
-            .trim()
-            .to_string()
-    } else if let Some(pos) = desc_lower.find("- one of") {
-        desc_full[..pos]
-            .trim()
-            .trim_end_matches(',')
-            .trim()
-            .to_string()
-    } else if let Some(pos) = desc_lower.find("one of:") {
-        desc_full[..pos]
-            .trim()
-            .trim_end_matches(',')
-            .trim()
-            .to_string()
-    } else {
-        desc_full.to_string()
     };
-
-    // Collect enum values with descriptions, handling {{Columns|...}} wrapper
-    let mut enum_values = Vec::new();
-    let mut in_columns = false;
-
-    for line in &lines[1..] {
-        let line = line.trim();
-
-        // Handle {{Columns|...| opening
-        if line.contains("{{Columns|") {
-            in_columns = true;
-            continue;
-        }
-
-        // Handle }} closing
-        if line == "}}" {
-            if in_columns {
-                in_columns = false;
-            }
-            continue;
-        }
-
-        // Parse enum items (lines starting with *)
-        if line.starts_with('*') && !line.starts_with("**") {
-            let line_content = line.trim_start_matches('*').trim();
-
-            // Extract version info if present (e.g., {{GVI|arma3|2.20|...}})
-            let (since, content_for_value) = if line_content.starts_with("{{GVI|") {
-                match super::super::extract_since(line_content) {
-                    Ok((since, rest)) => (since, rest.trim()),
-                    Err(_) => (None, line_content),
-                }
-            } else {
-                (None, line_content)
-            };
-
-            // Try to extract the value and optional description
-            if let Some((value, desc)) = extract_string_enum_value_with_desc(content_for_value) {
-                enum_values.push(StringEnumValue { value, desc, since });
-            }
-        }
+    let Some(rest) = first_line.trim().strip_prefix("[[String]]") else {
+        return Ok(None);
+    };
+    let rest = rest.trim();
+    let intro = if rest.is_empty() {
+        ""
+    } else if let Some(intro) = rest.strip_prefix("- ") {
+        intro.trim()
+    } else {
+        return Ok(None);
+    };
+    let lower = intro.to_lowercase();
+    if !intro.is_empty()
+        && !intro.ends_with(':')
+        && !INTRODUCTIONS
+            .iter()
+            .any(|i| ends_with_ignore_case(intro, i))
+    {
+        return Ok(None);
+    }
+    if is_open(&lower) {
+        return Ok(None);
     }
 
+    let mut enum_values = Vec::new();
+    let mut notes = Vec::new();
+    for line in list.lines().map(str::trim) {
+        // layout: columns, or a table of the values by game version
+        if line.is_empty()
+            || line.starts_with("{{Columns|")
+            || line == "}}"
+            || line.starts_with("{{{!}}")
+            || line.starts_with("{{!}}")
+            || line.starts_with('!')
+        {
+            continue;
+        }
+        let Some(item) = line.strip_prefix('*').filter(|i| !i.starts_with('*')) else {
+            if enum_values.is_empty() {
+                return Ok(None);
+            }
+            // a note after the list, unless it adds to it
+            if adds_values(&line.to_lowercase()) {
+                return Ok(None);
+            }
+            notes.push(line);
+            continue;
+        };
+        if !notes.is_empty() {
+            return Ok(None);
+        }
+        let item = item.trim();
+        let (since, item) = if item.starts_with("{{GVI|") {
+            // only Arma 3 versions are read: skip the marker of another game
+            super::super::extract_since(item).unwrap_or_else(|_| {
+                (
+                    None,
+                    item.split_once("}}").map_or(item, |(_, rest)| rest.trim()),
+                )
+            })
+        } else {
+            (None, item)
+        };
+        // `''"onEachFrame" - internal''`: in italics
+        let item = item
+            .strip_prefix("''")
+            .filter(|i| i.starts_with('"'))
+            .map_or(item, |i| i.strip_suffix("''").unwrap_or(i));
+        // `{{sic|"Agresive"}}`: spelt as the game spells it
+        let unwrapped;
+        let item = match item.strip_prefix("{{sic|").and_then(|i| i.split_once("}}")) {
+            Some((value, rest)) => {
+                unwrapped = format!("{value}{rest}");
+                unwrapped.as_str()
+            }
+            None => item,
+        };
+        let Some((value, desc)) = extract_string_enum_value_with_desc(item) else {
+            return Ok(None);
+        };
+        // a value listed again (in another column of a table by game version)
+        if enum_values
+            .iter()
+            .all(|v: &StringEnumValue| v.value != value)
+        {
+            enum_values.push(StringEnumValue { value, desc, since });
+        }
+    }
     if enum_values.is_empty() {
         return Ok(None);
     }
 
+    let (default, optional, desc) = match try_optional(intro) {
+        Some((default, desc)) => (default, true, desc),
+        None => (None, false, intro.to_string()),
+    };
     Ok(Some(ParamItem {
         name: name_part.trim().to_string(),
         typ: Value::StringEnum(enum_values),
-        desc: Some(desc),
-        default: None,
-        optional: false,
+        desc: enum_introduction(&desc)
+            .into_iter()
+            .chain(notes.into_iter().map(ToString::to_string))
+            .reduce(|desc, note| format!("{desc}\n{note}")),
+        default,
+        optional,
         since: None,
     }))
 }
+
+/// A description without the words that introduce its list of values:
+/// `the shape, can be one of:` is `the shape`.
+fn enum_introduction(desc: &str) -> Option<String> {
+    let mut desc = desc.trim().trim_end_matches(':').trim_end().to_string();
+    while let Some(intro) = INTRODUCTIONS
+        .iter()
+        .find(|intro| ends_with_ignore_case(&desc, intro))
+    {
+        desc.truncate(desc.len() - intro.len());
+        desc = desc
+            .trim_end_matches([':', '.', ',', ';', '-', ' '])
+            .to_string();
+    }
+    (!desc.is_empty()).then_some(desc)
+}
+
+/// Whether (lower case) text says the listed values are not all of them.
+fn is_open(lower: &str) -> bool {
+    [
+        "example", "e.g", "such as", "custom", "other", "class", "invalid",
+    ]
+    .iter()
+    .any(|open| lower.contains(open))
+}
+
+/// Whether (lower case) text after a list of values adds to it: as
+/// [`is_open`], or it refers elsewhere for the values, or other values fall
+/// back to one of them.
+fn adds_values(lower: &str) -> bool {
+    is_open(lower)
+        || [
+            "possible values",
+            "can return",
+            "see ",
+            "fallback",
+            "default to",
+            "defaults to",
+        ]
+        .iter()
+        .any(|more| lower.contains(more))
+}
+
+fn ends_with_ignore_case(text: &str, suffix: &str) -> bool {
+    text.len() >= suffix.len()
+        && text.is_char_boundary(text.len() - suffix.len())
+        && text[text.len() - suffix.len()..].eq_ignore_ascii_case(suffix)
+}
+
+/// The words that introduce a list of values, at the end of a description.
+const INTRODUCTIONS: &[&str] = &[
+    "can be one of the following",
+    "can be one of",
+    "one of the following",
+    "may be one of",
+    "one of",
+    "can be return",
+    "can return",
+    "can be",
+    "possible values are",
+    "available sub-skills are",
+    "with values",
+];
 
 /// Try parsing a simple line with extra description lines
 pub fn try_simple_line_with_extra_description(source: &str) -> Result<Option<ParamItem>, String> {

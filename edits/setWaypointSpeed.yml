@@ -1,0 +1,22 @@
+page: setWaypointSpeed
+summary: List the possible values on the parameter line
+minor: true
+base_revid: 377759
+changes:
+- find: |
+    <br>
+    <br>
+    Possible values are:
+    * "UNCHANGED"
+    * "LIMITED"
+    * "NORMAL"
+    * "FULL"
+  replace: ''
+- find: |
+    |p2= mode: [[String]]
+  replace: |
+    |p2= mode: [[String]] - one of:
+    * "UNCHANGED"
+    * "LIMITED"
+    * "NORMAL"
+    * "FULL"

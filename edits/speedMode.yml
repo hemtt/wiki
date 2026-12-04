@@ -1,0 +1,15 @@
+page: speedMode
+summary: List the possible return values on the return line
+minor: true
+base_revid: 336416
+changes:
+- find: "|descr= Returns speed mode of the group, which can be any of the following: \n* '''\"LIMITED\"'''\n* '''\"NORMAL\"'''\n* '''\"FULL\"'''\n"
+  replace: |
+    |descr= Returns speed mode of the group.
+- find: |
+    |r1= [[String]]
+  replace: |
+    |r1= [[String]] - speed mode, one of:
+    * {{hl|"LIMITED"}}
+    * {{hl|"NORMAL"}}
+    * {{hl|"FULL"}}

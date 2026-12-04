@@ -694,7 +694,7 @@ fn string_enum() {
         .expect("Failed to parse string enum with incomplete list line");
     assert!(errors.is_empty());
     assert_eq!(param_item.name, "toneName");
-    assert_eq!(param_item.desc, Some(String::new()));
+    assert_eq!(param_item.desc, None);
     assert_eq!(
         param_item.typ,
         Value::StringEnum(vec![

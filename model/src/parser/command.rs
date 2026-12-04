@@ -175,7 +175,9 @@ impl CommandParser for Command {
                 }
             }
         }
-        Ok((strip_nowiki_marks(command)?, errors))
+        let mut command = strip_nowiki_marks(command)?;
+        errors.extend(super::postprocess::apply(&mut command));
+        Ok((command, errors))
     }
 }
 

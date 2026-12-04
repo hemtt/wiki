@@ -1,0 +1,17 @@
+page: setUnitCombatMode
+summary: List the possible values on the parameter line
+minor: true
+base_revid: 322932
+changes:
+- find: "|descr= Sets '''unit's''' combat mode (engagement rules). For AI group combat mode see [[setCombatMode]]. Mode may be one of the following: \n* {{hl|\"BLUE\"}} : Never fire, keep formation\n* {{hl|\"GREEN\"}} : Hold fire, keep formation\n* {{hl|\"WHITE\"}} : Hold fire, engage at will/loose formation\n* {{hl|\"YELLOW\"}} : Fire at will, keep formation\n* {{hl|\"RED\"}} : Fire at will, engage at will/loose formation\nSee [[Combat Modes]] for more information on combat modes.\n"
+  replace: |
+    |descr= Sets '''unit's''' combat mode (engagement rules). For AI group combat mode see [[setCombatMode]]. See [[Combat Modes]] for more information on combat modes.
+- find: |
+    |p2= mode: [[String]]
+  replace: |
+    |p2= mode: [[String]] - one of:
+    * {{hl|"BLUE"}} : Never fire, keep formation
+    * {{hl|"GREEN"}} : Hold fire, keep formation
+    * {{hl|"WHITE"}} : Hold fire, engage at will/loose formation
+    * {{hl|"YELLOW"}} : Fire at will, keep formation
+    * {{hl|"RED"}} : Fire at will, engage at will/loose formation

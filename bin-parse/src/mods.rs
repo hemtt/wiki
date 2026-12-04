@@ -38,6 +38,11 @@ pub const MODS: &[Mod] = &[
         prefix: "acre",
     },
     Mod {
+        package: "tfar",
+        repo: "michail-nikolaev/task-force-arma-3-radio",
+        prefix: "tfar",
+    },
+    Mod {
         package: "zen",
         repo: "zen-mod/ZEN",
         prefix: "zen",

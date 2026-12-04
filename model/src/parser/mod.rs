@@ -6,6 +6,7 @@ pub mod event_handler;
 pub mod fixups;
 pub mod function_header;
 pub mod param;
+pub mod postprocess;
 pub mod sqf;
 pub mod syntax;
 pub mod types;

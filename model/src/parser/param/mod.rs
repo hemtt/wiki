@@ -15,9 +15,39 @@ use parsers::{
     try_simple_line_with_extra_description, try_string_enum, try_typed_bullets,
 };
 
+/// `[[String]] or [[Number]] - can be one of:` followed by the strings: the
+/// [`Value::String`] alternative is the listed values.
+fn with_string_values(mut item: ParamItem) -> Result<ParamItem, String> {
+    let crate::Value::OneOf(alternatives) = &mut item.typ else {
+        return Ok(item);
+    };
+    let Some(string) = alternatives
+        .iter_mut()
+        .find(|a| a.typ == crate::Value::String)
+    else {
+        return Ok(item);
+    };
+    let Some(desc) = &item.desc else {
+        return Ok(item);
+    };
+    if let Some(values) = try_string_enum(&format!("{}: [[String]] - {desc}", item.name))? {
+        string.typ = values.typ;
+        item.desc = values.desc;
+    }
+    Ok(item)
+}
+
 /// Main dispatcher for parsing parameter definitions
 impl ParamItem {
     pub fn parse(
+        command: &str,
+        source: &str,
+    ) -> Result<(Self, Vec<crate::parser::ParseError>), String> {
+        let (item, errors) = Self::parse_any(command, source)?;
+        Ok((with_string_values(item)?, errors))
+    }
+
+    fn parse_any(
         command: &str,
         source: &str,
     ) -> Result<(Self, Vec<crate::parser::ParseError>), String> {

@@ -1,0 +1,13 @@
+page: triggerType
+summary: List "ERROR" with the other return values
+minor: true
+base_revid: 339279
+changes:
+- find: |
+    * {{hl|"WIN"}}
+    }}
+    Can return {{hl|"ERROR"}} in case of an invalid trigger type (due to [[Mission.sqm]] manual edit or other type of data corruption)
+  replace: |
+    * {{hl|"WIN"}}
+    * {{hl|"ERROR"}} - in case of an invalid trigger type (due to [[Mission.sqm]] manual edit or other type of data corruption)
+    }}

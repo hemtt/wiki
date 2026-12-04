@@ -1,0 +1,26 @@
+page: setWaypointBehaviour
+summary: List the possible values on the parameter line
+minor: true
+base_revid: 379471
+changes:
+- find: |
+    <br>
+    <br>
+    Possible values are:
+    * "UNCHANGED"
+    * "CARELESS"
+    * "SAFE"
+    * "AWARE"
+    * "COMBAT"
+    * "STEALTH"
+  replace: ''
+- find: |
+    |p2= mode: [[String]]
+  replace: |
+    |p2= mode: [[String]] - one of:
+    * "UNCHANGED"
+    * "CARELESS"
+    * "SAFE"
+    * "AWARE"
+    * "COMBAT"
+    * "STEALTH"

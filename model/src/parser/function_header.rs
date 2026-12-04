@@ -435,7 +435,10 @@ fn to_argument(node: &Node, unknown: &mut Vec<String>) -> Argument {
     if !elements.is_empty() {
         let shaped = shaped_array(&positional, repeated);
         match &mut arg.typ {
-            typ if is_plain_array(typ) || *typ == Value::Anything => arg.typ = shaped,
+            // `<ARRAY of ARRAYs>` with `- 0:` lines: the lines describe this array
+            typ if matches!(typ, Value::ArrayUnsized { .. }) || *typ == Value::Anything => {
+                arg.typ = shaped
+            }
             // `<STRING, ARRAY>` with elements: they describe the array
             Value::OneOf(options) => {
                 if let Some(option) = options.iter_mut().find(|o| is_plain_array(&o.typ)) {
@@ -1095,6 +1098,18 @@ params [["_function", {}, [{}]], ["_delay", 0, [0]], ["_args", []]];
             ["value", "text"]
         );
         assert_eq!(entry[1].typ, Value::String);
+    }
+
+    #[test]
+    fn typed_array_with_elements() {
+        // ace_arsenal_fnc_addStat: `<ARRAY of ARRAYs>` described by its elements
+        let (function, _) = parse(
+            "x_fnc_addStat",
+            &ace("0: Tabs <ARRAY of ARRAYs>\n- 0: Left tab indexes <ARRAY of NUMBERs>\n- 1: Right tab indexes <ARRAY of NUMBERs>"),
+        )
+        .expect("parses");
+        let params = right(&function);
+        assert!(matches!(&item(&params[0]).typ, Value::ArraySized(e) if e.len() == 2));
     }
 
     #[test]
