@@ -5,12 +5,25 @@ groups:
 syntax:
 - call: !Unary unitOrGroup
   ret:
-    type: Object
-    desc: or [[Team Member]]
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: TeamMember
+      desc: null
+      since: null
   right: !Item
     name: unitOrGroup
-    desc: ', [[Group]] or [[Team Member]]'
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: TeamMember
+      desc: null
+      since: null
 argument_loc: Global
 effect_loc: Unspecified
 since:
