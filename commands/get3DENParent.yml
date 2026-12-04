@@ -5,12 +5,38 @@ groups:
 syntax:
 - call: !Unary entity
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
     desc: Returns [[Eden Entity]] or the [[Eden ID]] representing it. -1 for system layers such as ''BLUFOR'', ''OPFOR'' etc.
   right: !Item
     name: entity
     desc: '[[Eden Entity]]'
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
