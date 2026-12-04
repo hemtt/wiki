@@ -1,0 +1,91 @@
+name: soundParams
+desc: Returns various params for the given sound. The sound has to be playing otherwise command returns empty array []. In case of [[say3D]], the sound is put in the queue so unless the sound is started instantly with 'playMode' 1 or 2, it will also return [].
+groups:
+- Sounds
+syntax:
+- call: !Unary sound
+  ret:
+    type: !OneOf
+    - type: !ArraySized
+      - name: path
+        type: String
+        default: null
+        desc: the path to the played sound file
+        since: null
+      - name: curPos
+        type: Number
+        default: null
+        desc: current play position in 0...1 range
+        since: null
+      - name: length
+        type: Number
+        default: null
+        desc: total sound duration in seconds
+        since: null
+      - name: time
+        type: Number
+        default: null
+        desc: time passed since the start of playback
+        since: null
+      - name: volume
+        type: Number
+        default: null
+        desc: playback volume
+        since: null
+      - name: loop
+        type: Boolean
+        default: null
+        desc: '[[true]] if the sound is looping'
+        since:
+          arma3: '2.22'
+      - name: source
+        type: Object
+        default: null
+        desc: Source object to which [[say3D]] sound is attached or [[objNull]]
+        since:
+          arma3: '2.24'
+      desc: |-
+        when ''sound'' is not -1:
+        * path: [[String]] - the path to the played sound file
+        * curPos: [[Number]] - current play position in 0...1 range
+        * length: [[Number]] - total sound duration in seconds
+        * time: [[Number]] - time passed since the start of playback
+        * volume: [[Number]] - playback volume
+        * {{GVI|arma3|2.22|size= 0.75}} loop: [[Boolean]] - [[true]] if the sound is looping
+        * {{GVI|arma3|2.24|size= 0.75}} source: [[Object]] - Source object to which [[say3D]] sound is attached or [[objNull]]
+      since: null
+    - type: !ArrayUnsized
+        value: Number
+      desc: 'when ''''sound'''' is -1: [sid1, sid2, sid3..., sidn], where sid is sound id returned by [[playSoundUI]] and [[playSound3D]] but not [[say3D]]'
+      since:
+        arma3: '2.22'
+  right: !Item
+    name: sound
+    type: !OneOf
+    - type: Number
+      desc: id returned by [[playSoundUI]] and [[playSound3D]] commands, -1 to return all currently playing ids
+      since: null
+    - type: Object
+      desc: sound returned by [[say3D]] command or the unit, in which case current [[say3D]] unit's sound params are returned
+      since:
+        arma3: '2.24'
+    - type: NetObject
+      desc: sound returned by [[say3D]] command or the unit, in which case current [[say3D]] unit's sound params are returned
+      since:
+        arma3: '2.24'
+argument_loc: Unspecified
+effect_loc: Unspecified
+since:
+  arma3: '2.12'
+examples:
+- <sqf>private _params = soundParams 10;</sqf>
+- |-
+  Wait for sound to end:
+  <sqf>
+  private _sound = playSound3D ["A3\Sounds_F\sfx\blip1.wss", player];
+  waitUntil { soundParams _sound isEqualTo [] };
+  </sqf>
+see_also:
+- playSoundUI
+- playSound3D
+- stopSound
