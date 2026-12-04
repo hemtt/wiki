@@ -7,12 +7,14 @@ groups:
 syntax:
 - call: !Unary filter
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: Array of [[Number]]s - actions that are hidden or [] if none is hidden. See [[shownAction]] for numbers meaning
   right: !Item
     name: filter
     desc: Array of [[Number]]s - actions to check if hidden or [] to check all. See [[shownAction]] for numbers meaning
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
