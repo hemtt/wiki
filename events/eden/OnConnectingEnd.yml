@@ -1,0 +1,14 @@
+id: OnConnectingEnd
+desc: 'When [[Eden Editor: Connecting|Connecting]] operation is terminated, no matter if it was confirmed or canceled.'
+params:
+- name: class
+  type: !Unknown 'Not a type: ''Config - connection config class'''
+- name: from
+  type: !Unknown 'Not a type: ''Array of 3DEN entities'''
+- name: to
+  desc: (when connecting was successful) or [[nil]] (when connecting was terminated)
+  type: EdenEntity
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnConnectingEnd\", {\n\tparams [\"_class\", \"_from\", \"_to\"];\n}];"
