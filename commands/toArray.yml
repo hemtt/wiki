@@ -9,14 +9,15 @@ groups:
 syntax:
 - call: !Unary string
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Number]]s
+    type: !ArrayUnsized
+      value: Number
   right: !Item
     name: string
     type: String
 - call: !Unary hashMap
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: array in format [[key, key, ...], [value, value, ...]]
   right: !Item
     name: hashMap
@@ -27,7 +28,8 @@ syntax:
   - hashMap
   - splitArrays
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: |-
       array in either one of the following formats:
       * splitArrays: [[true]] - {{hl|[[key1, key2, ...], [value1, value2, ...]]}}
