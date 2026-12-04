@@ -5,20 +5,13 @@ groups:
 syntax:
 - call: !Unary entity
   ret:
-    type: !OneOf
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
-      since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
-      since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: where 0 = no damage, 1 = full damage
-      since: null
+    type: !ArrayUnsized
+      value: Anything
     desc: |-
-      hitpointNames: [[Array]] of [[String]]s
-      selectionNames: [[Array]] of [[String]]s
-      damageValues: [[Array]] of [[Number]]s in range 0..1 - where 0 = no damage, 1 = full damage
+      [] if entity is null or has no shape, otherwise [hitpointNames, selectionNames, damageValues]:
+      * hitpointNames: [[Array]] of [[String]]s
+      * selectionNames: [[Array]] of [[String]]s
+      * damageValues: [[Array]] of [[Number]]s in range 0..1 - where 0 = no damage, 1 = full damage
   right: !Item
     name: entity
     desc: object to be queried
