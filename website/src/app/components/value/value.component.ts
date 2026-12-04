@@ -12,6 +12,10 @@ import { WikiTextComponent } from "../wiki-text/wiki-text.component";
 export class ValueComponent {
     @Input() value!: Value;
 
+    get isString(): boolean {
+        return typeof this.value === 'string';
+    }
+
     get getType(): string {
         if (!this.value) return '';
         if (typeof this.value === 'string') {

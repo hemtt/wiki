@@ -4,7 +4,7 @@ import { Component, Input } from '@angular/core';
     selector: 'app-type',
     standalone: true,
     template: `
-    <a target="_blank" [href]="'https://community.bistudio.com/wiki/' + getLink" class="z-0 hover:z-50 relative group text-violet-600">
+    <a target="_blank" [href]="'https://community.bistudio.com/wiki/' + getLink" class="z-0 hover:z-50 relative group text-violet-700 dark:text-violet-300">
         <span class="italic">{{ display }}</span>
         @if (getHint()) {
         <div class="absolute left-1/2 -translate-x-1/2 bottom-full mb-2
@@ -56,6 +56,26 @@ export class TypeComponent {
                 return 'Tree View Path';
             case 'HashMapKey':
                 return 'HashMap Key';
+            case 'HashMapUnknown':
+                return 'HashMap';
+            case 'ScriptHandle':
+                return 'Script Handle';
+            case 'StructuredText':
+                return 'Structured Text';
+            case 'DiaryRecord':
+                return 'Diary Record';
+            case 'EdenEntity':
+                return 'Eden Entity';
+            case 'ArrayEdenEntities':
+                return 'Array of Eden Entities';
+            case 'ArrayDate':
+                return 'Date';
+            case 'ArrayEmpty':
+                return 'Empty Array';
+            case 'NetObject':
+                return 'Net Object';
+            case 'UnitLoadoutArray':
+                return 'Unit Loadout Array';
             case 'Vector2d':
                 return 'Vector 2D';
             case 'Vector3d':
@@ -94,6 +114,16 @@ export class TypeComponent {
                 return 'Position#PositionWorld';
             case 'TurretPath':
                 return 'Turret_Path';
+            case 'HashMapUnknown':
+                return 'HashMap';
+            case 'ScriptHandle':
+                return 'Script_Handle';
+            case 'StructuredText':
+                return 'Structured_Text';
+            case 'ArrayDate':
+                return 'Date';
+            case 'UnitLoadoutArray':
+                return 'Unit_Loadout_Array';
             case 'TreeViewPath':
                 return 'Arma_3:_Tree_View_Path';
             case 'Vector2d':

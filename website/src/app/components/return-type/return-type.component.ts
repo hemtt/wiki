@@ -1,12 +1,13 @@
 import { Component, Input } from '@angular/core';
 import { Return } from 'src/bindings/Return';
 import { ValueComponent } from "../value/value.component";
+import { WikiTextComponent } from "../wiki-text/wiki-text.component";
 
 @Component({
     selector: 'app-return-type',
     standalone: true,
     templateUrl: './return-type.component.html',
-    imports: [ValueComponent],
+    imports: [ValueComponent, WikiTextComponent],
 })
 export class ReturnTypeComponent {
     @Input() return!: Return;

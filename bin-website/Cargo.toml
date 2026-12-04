@@ -12,10 +12,10 @@ name = "website"
 path = "src/main.rs"
 
 [dependencies]
+arma3-wiki-github = { path = "../bin-github" }
 arma3-wiki-model = { path = "../model" }
+arma3-wiki-parse = { path = "../bin-parse" }
 fs-err = { workspace = true }
 serde = { workspace = true, features = ["derive"] }
 serde_json = { workspace = true }
 serde_yaml = { workspace = true }
-tokio = { workspace = true, features = ["full"] }
-urlencoding = { workspace = true }

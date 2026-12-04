@@ -1,32 +1,398 @@
-use std::io;
+//! Turns `dist/` (commands, event handlers, functions, report) into the JSON
+//! the website loads from `dist-website/assets/data/`:
+//!
+//! - `index.json`: every command, function and event handler, with a short
+//!   summary, for search and the lists; plus counts, packages and namespaces
+//! - `c/<slug>.json`, `f/<package>/<slug>.json`, `e/<namespace>/<slug>.json`:
+//!   one entry each, with links to related entries
+//! - `status.json`: the last parse report, summarized
 
-mod generator;
-mod models;
+use std::{
+    collections::{BTreeMap, BTreeSet},
+    path::{Path, PathBuf},
+};
 
-const DIST_COMMANDS: &str = "dist/commands";
-const DIST_REPORT: &str = "dist/report.json";
-const OUTPUT_DIR: &str = "dist-website/assets/data";
+use arma3_wiki_github::report::Report;
+use arma3_wiki_model::{Command, EventHandlerNamespace, Function, ParsedEventHandler};
+use serde::Serialize;
+use serde_json::{Value, json};
 
-#[tokio::main]
-async fn main() -> io::Result<()> {
-    println!("🔨 Generating HEMTT Wiki metadata...");
+mod text;
 
-    // Load report
-    let report = models::load_report(DIST_REPORT)?;
+const DIST: &str = "dist";
+const OUT: &str = "dist-website/assets/data";
+
+/// One line of the search index. Short keys: the index holds ~10k entries.
+#[derive(Serialize)]
+struct Entry {
+    /// kind: `c` command, `f` function, `e` event handler
+    k: &'static str,
+    /// name
+    n: String,
+    /// id in the route: command key, function name, handler id
+    i: String,
+    /// data file, under `assets/data/`
+    f: String,
+    /// package (functions) or namespace (event handlers)
+    #[serde(skip_serializing_if = "Option::is_none")]
+    p: Option<String>,
+    /// groups (commands, wiki functions) or component (mod functions)
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    g: Vec<String>,
+    /// plain-text summary
+    s: String,
+    /// earliest game and version, e.g. `arma3 2.18`
+    #[serde(skip_serializing_if = "Option::is_none")]
+    v: Option<String>,
+    /// flags: `i` internal (mod function), `s` scheduled
+    #[serde(skip_serializing_if = "String::is_empty")]
+    x: String,
+}
+
+fn main() -> Result<(), String> {
+    // overrides for local development: `WEBSITE_DIST=... WEBSITE_OUT=website/src/assets/data`
+    let dist = std::env::var("WEBSITE_DIST").map_or_else(|_| PathBuf::from(DIST), PathBuf::from);
+    let out = std::env::var("WEBSITE_OUT").map_or_else(|_| PathBuf::from(OUT), PathBuf::from);
+    let (dist, out) = (dist.as_path(), out.as_path());
+    let _ = fs_err::remove_dir_all(out);
+    fs_err::create_dir_all(out).map_err(|e| e.to_string())?;
+
+    let report: Option<Report> = fs_err::read_to_string(dist.join("report.json"))
+        .ok()
+        .and_then(|s| serde_json::from_str(&s).ok());
+    let game_version = fs_err::read_to_string(dist.join("version.txt"))
+        .map(|v| v.trim().to_string())
+        .unwrap_or_default();
+
+    let commands = load_commands(dist)?;
+    let events = load_events(dist)?;
+    let functions = load_functions(dist)?;
     println!(
-        "📊 Loaded report with {} passed commands",
-        report.passed_commands.len()
+        "loaded {} commands, {} event handlers, {} functions",
+        commands.len(),
+        events.len(),
+        functions.len()
     );
 
-    // Load commands
-    let commands = models::load_commands(DIST_COMMANDS)?;
-    println!("📖 Loaded {} command definitions", commands.len());
+    // what links to what: see-also links, reversed
+    let mut referenced_by: BTreeMap<String, BTreeSet<String>> = BTreeMap::new();
+    for (_, c) in &commands {
+        for target in c.see_also() {
+            referenced_by
+                .entry(target.to_lowercase())
+                .or_default()
+                .insert(c.name().to_string());
+        }
+    }
+    for (_, f) in &functions {
+        for target in f.see_also() {
+            referenced_by
+                .entry(target.to_lowercase())
+                .or_default()
+                .insert(f.name().to_string());
+        }
+    }
+    let related = |name: &str| -> Value {
+        let names: Vec<&String> = referenced_by
+            .get(&name.to_lowercase())
+            .map(|s| s.iter().collect())
+            .unwrap_or_default();
+        json!(names)
+    };
 
-    // Generate metadata
-    generator::generate_metadata(&commands, &report, OUTPUT_DIR)?;
+    let mut entries = Vec::new();
 
-    println!("✅ Metadata generated successfully!");
-    println!("📁 Output directory: {OUTPUT_DIR}");
+    for (key, command) in &commands {
+        let file = format!("c/{}.json", slug(key));
+        let namespaces: Vec<String> = EventHandlerNamespace::by_command(command.name())
+            .iter()
+            .map(ToString::to_string)
+            .collect();
+        let mut detail = serde_json::to_value(command).map_err(|e| e.to_string())?;
+        detail["key"] = json!(key);
+        detail["event_namespaces"] = json!(namespaces);
+        detail["referenced_by"] = related(command.name());
+        write(out, &file, &detail)?;
+        entries.push(Entry {
+            k: "c",
+            n: command.name().to_string(),
+            i: key.clone(),
+            f: file,
+            p: None,
+            g: command.groups().to_vec(),
+            s: text::summary(command.description()),
+            v: text::earliest(&serde_json::to_value(command.since()).unwrap_or_default()),
+            x: String::new(),
+        });
+    }
 
+    for (package, function) in &functions {
+        let file = format!("f/{package}/{}.json", slug(function.name()));
+        let mut detail = serde_json::to_value(function).map_err(|e| e.to_string())?;
+        detail["package"] = json!(package);
+        detail["referenced_by"] = related(function.name());
+        write(out, &file, &detail)?;
+        let groups = if function.groups().is_empty() {
+            component(function.name()).into_iter().collect()
+        } else {
+            function.groups().to_vec()
+        };
+        let mut flags = String::new();
+        if !function.public() {
+            flags.push('i');
+        }
+        if function.scheduled() {
+            flags.push('s');
+        }
+        entries.push(Entry {
+            k: "f",
+            n: function.name().to_string(),
+            i: function.name().to_string(),
+            f: file,
+            p: Some(package.clone()),
+            g: groups,
+            s: text::summary(function.description()),
+            v: function
+                .since()
+                .and_then(|s| text::earliest(&serde_json::to_value(s).unwrap_or_default())),
+            x: flags,
+        });
+    }
+
+    for (namespace, handler) in &events {
+        let file = format!("e/{namespace}/{}.json", slug(handler.id()));
+        let mut detail = serde_json::to_value(handler).map_err(|e| e.to_string())?;
+        detail["namespace"] = json!(namespace.to_string());
+        detail["commands"] = json!(namespace.commands());
+        write(out, &file, &detail)?;
+        entries.push(Entry {
+            k: "e",
+            n: handler.id().to_string(),
+            i: handler.id().to_string(),
+            f: file,
+            p: Some(namespace.to_string()),
+            g: Vec::new(),
+            s: text::summary(handler.description()),
+            v: handler
+                .since()
+                .and_then(|s| text::earliest(&serde_json::to_value(s).unwrap_or_default())),
+            x: String::new(),
+        });
+    }
+
+    // packages: the base game first, then the mods
+    let mod_commits: BTreeMap<String, String> = report
+        .as_ref()
+        .map(|r| r.mod_commits().clone().into_iter().collect())
+        .unwrap_or_default();
+    let mut packages = vec![json!({
+        "id": "arma3",
+        "name": "Arma 3",
+        "url": "https://community.bistudio.com/wiki/Category:Arma_3:_Functions",
+        "count": functions.iter().filter(|(p, _)| p == "arma3").count(),
+    })];
+    for m in arma3_wiki_parse::mods::MODS {
+        packages.push(json!({
+            "id": m.package,
+            "name": mod_name(m.package),
+            "url": format!("https://github.com/{}", m.repo),
+            "commit": mod_commits.get(m.package),
+            "count": functions.iter().filter(|(p, _)| p == m.package).count(),
+            "public": functions.iter().filter(|(p, f)| p == m.package && f.public()).count(),
+        }));
+    }
+    let namespaces: Vec<Value> = EventHandlerNamespace::iter()
+        .map(|ns| {
+            json!({
+                "id": ns.to_string(),
+                "name": namespace_name(*ns),
+                "commands": ns.commands(),
+                "count": events.iter().filter(|(n, _)| n == ns).count(),
+            })
+        })
+        .collect();
+    let generated = std::time::SystemTime::now()
+        .duration_since(std::time::UNIX_EPOCH)
+        .map(|d| d.as_secs())
+        .unwrap_or_default();
+    let index = json!({
+        "generated": generated,
+        "game_version": game_version,
+        "counts": {
+            "commands": commands.len(),
+            "functions": functions.len(),
+            "events": events.len(),
+        },
+        "packages": packages,
+        "namespaces": namespaces,
+        "entries": entries,
+    });
+    write(out, "index.json", &index)?;
+    if let Some(report) = &report {
+        write(out, "status.json", &status(report))?;
+    }
+    println!("wrote {} entries to {}", entries.len(), out.display());
     Ok(())
+}
+
+/// A file name for any name: `[A-Za-z0-9_-]` kept, every other byte `~XX`.
+fn slug(name: &str) -> String {
+    use std::fmt::Write;
+    let mut out = String::new();
+    for byte in name.bytes() {
+        if byte.is_ascii_alphanumeric() || byte == b'_' || byte == b'-' {
+            out.push(char::from(byte));
+        } else {
+            let _ = write!(out, "~{byte:02X}");
+        }
+    }
+    out
+}
+
+/// `ace_medical_treatment_fnc_x` -> `medical_treatment`
+fn component(name: &str) -> Option<String> {
+    let (before, _) = name.split_once("_fnc_")?;
+    let (_, component) = before.split_once('_')?;
+    Some(component.to_string())
+}
+
+fn mod_name(package: &str) -> &'static str {
+    match package {
+        "ace" => "ACE3",
+        "cba" => "CBA",
+        "acre" => "ACRE2",
+        "zen" => "ZEN",
+        _ => "Mod",
+    }
+}
+
+const fn namespace_name(ns: EventHandlerNamespace) -> &'static str {
+    match ns {
+        EventHandlerNamespace::Standard => "Object",
+        EventHandlerNamespace::Multiplayer => "Multiplayer",
+        EventHandlerNamespace::Mission => "Mission",
+        EventHandlerNamespace::UserAction => "User Action",
+        EventHandlerNamespace::Projectile => "Projectile",
+        EventHandlerNamespace::Group => "Group",
+        EventHandlerNamespace::UserInterface => "UI",
+        EventHandlerNamespace::Music => "Music",
+        EventHandlerNamespace::Eden => "Eden Editor",
+    }
+}
+
+fn status(report: &Report) -> Value {
+    json!({
+        "commands": {
+            "passed": report.passed_commands().len(),
+            "partial": report.partial_commands(),
+            "failed": report.failed_commands(),
+        },
+        "functions": {
+            "passed": report.passed_functions().len(),
+            "partial": report.partial_functions(),
+            "failed": report.failed_functions(),
+        },
+        "events": {
+            "passed": report.passed_event_handlers().values().map(Vec::len).sum::<usize>(),
+            "failed": report
+                .failed_event_handlers()
+                .iter()
+                .flat_map(|(ns, hs)| hs.iter().map(move |h| format!("{ns}/{}", h.id())))
+                .collect::<Vec<_>>(),
+        },
+        "mod_commits": report.mod_commits(),
+        "updated_version": report.updated_version(),
+    })
+}
+
+fn write(out: &Path, file: &str, value: &Value) -> Result<(), String> {
+    let path = out.join(file);
+    if let Some(parent) = path.parent() {
+        fs_err::create_dir_all(parent).map_err(|e| e.to_string())?;
+    }
+    fs_err::write(
+        &path,
+        serde_json::to_string(value).map_err(|e| e.to_string())?,
+    )
+    .map_err(|e| e.to_string())
+}
+
+fn yaml_files(dir: &Path) -> Vec<PathBuf> {
+    let Ok(entries) = fs_err::read_dir(dir) else {
+        return Vec::new();
+    };
+    let mut files: Vec<PathBuf> = entries
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.extension().is_some_and(|e| e.eq_ignore_ascii_case("yml")))
+        .collect();
+    files.sort();
+    files
+}
+
+fn read<T: serde::de::DeserializeOwned>(path: &Path) -> Result<T, String> {
+    let content = fs_err::read_to_string(path).map_err(|e| e.to_string())?;
+    serde_yaml::from_str(&content).map_err(|e| format!("{}: {e}", path.display()))
+}
+
+/// `(key, command)`: the key is the file name, as in the wiki URL.
+fn load_commands(dist: &Path) -> Result<Vec<(String, Command)>, String> {
+    yaml_files(&dist.join("commands"))
+        .iter()
+        .map(|path| {
+            let key = path
+                .file_stem()
+                .map(|s| s.to_string_lossy().replace("%2F", "/"))
+                .unwrap_or_default();
+            Ok((key, read(path)?))
+        })
+        .collect()
+}
+
+fn load_events(dist: &Path) -> Result<Vec<(EventHandlerNamespace, ParsedEventHandler)>, String> {
+    let mut out = Vec::new();
+    for ns in EventHandlerNamespace::iter() {
+        for path in yaml_files(&dist.join("events").join(ns.to_string())) {
+            out.push((*ns, read(&path)?));
+        }
+    }
+    Ok(out)
+}
+
+/// `(package, function)`
+fn load_functions(dist: &Path) -> Result<Vec<(String, Function)>, String> {
+    let Ok(packages) = fs_err::read_dir(dist.join("functions")) else {
+        return Ok(Vec::new());
+    };
+    let mut packages: Vec<PathBuf> = packages
+        .flatten()
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect();
+    packages.sort();
+    let mut out = Vec::new();
+    for dir in packages {
+        let package = dir
+            .file_name()
+            .map(|n| n.to_string_lossy().to_string())
+            .unwrap_or_default();
+        for path in yaml_files(&dir) {
+            out.push((package.clone(), read(&path)?));
+        }
+    }
+    Ok(out)
+}
+
+#[cfg(test)]
+mod tests {
+    #[test]
+    fn slugs() {
+        assert_eq!(super::slug("setDir"), "setDir");
+        assert_eq!(super::slug("a_%3D%3D_b"), "a_~253D~253D_b");
+        assert_eq!(
+            super::component("ace_medical_treatment_fnc_x").as_deref(),
+            Some("medical_treatment")
+        );
+        assert_eq!(super::component("CBA_fnc_x"), None);
+    }
 }

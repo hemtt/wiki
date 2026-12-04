@@ -19,6 +19,12 @@ Versions 0.4.x and below used the [dist](https://github.com/hemtt/wiki/tree/dist
 
 [Rust](https://github.com/hemtt/wiki/tree/main/clients/rust)
 
+## Website
+
+[wiki.hemtt.dev](https://wiki.hemtt.dev) shows everything on the `dist` branch:
+search, typed syntax, examples, and links between commands, functions and event
+handlers. See [website/README.md](website/README.md).
+
 ## Help Wanted
 
 Checkout the open issues and help contribute to the Arma 3 Wiki!

@@ -1,5 +1,4 @@
-@if (return.desc) {
-    <div class="text-gray-600 text-sm mb-2">{{ return.desc }}</div>
-}
-
 <app-value [value]="return.type"></app-value>
+@if (return.desc) {
+    <div class="mt-1 text-slate-600 dark:text-slate-400"><app-wiki-text [source]="return.desc"></app-wiki-text></div>
+}

@@ -1,0 +1,17 @@
+page: BIS fnc isBuildingEnterable
+summary: Name the parameters, as in the examples
+minor: true
+base_revid: 309316
+changes:
+- find: |
+    |s1= param call [[BIS_fnc_isBuildingEnterable]]
+  replace: |
+    |s1= [building, minPositions] call [[BIS_fnc_isBuildingEnterable]]
+- find: |
+    |p1= param: [[Object]]
+  replace: |
+    |p1= building: [[Object]] - building or structure
+- find: |
+    |p2= param: [[Number]]
+  replace: |
+    |p2= minPositions: [[Number]] - (Optional) minimum number of positions the building must have

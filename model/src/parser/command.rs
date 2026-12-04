@@ -94,21 +94,9 @@ impl CommandParser for Command {
                     });
                 }
                 "seealso" => {
-                    // split by whitespace, remove `[[` and `]]`
-                    let mut end = false;
-                    value.split_whitespace().for_each(|v| {
-                        if end {
-                            return;
-                        }
-                        if v == "}}" {
-                            end = true;
-                            return;
-                        }
-                        let v = v.trim().trim_start_matches("[[").trim_end_matches("]]");
-                        if !v.is_empty() {
-                            command.add_see_also(v.to_string());
-                        }
-                    });
+                    for target in see_also(value) {
+                        command.add_see_also(target);
+                    }
                     break;
                 }
                 "branch" => {
@@ -260,6 +248,47 @@ fn unescape_nowiki(source: &str) -> String {
 /// templates inside a value (which also start lines with `|`) stay intact.
 /// Stops at the end of the first top-level template: notes after it are not
 /// part of the command.
+/// The pages a `seealso` field links: `[[setDir]] [[Arma 3: Event Handlers|EHs]]`
+/// gives `setDir`, `Arma 3: Event Handlers`. Without links, its words.
+fn see_also(value: &str) -> Vec<String> {
+    // the end of the page template can follow the last field
+    let value = value.trim();
+    let value = if value.matches("}}").count() > value.matches("{{").count() {
+        value.strip_suffix("}}").unwrap_or(value)
+    } else {
+        value
+    };
+    let mut targets = Vec::new();
+    // `[[target|text]]` and `{{Link|target|text}}`
+    for (open, close) in [("[[", "]]"), ("{{Link|", "}}")] {
+        let mut rest = value;
+        while let Some(at) = rest.find(open) {
+            let Some(end) = rest[at..].find(close) else {
+                break;
+            };
+            let inner = &rest[at + open.len()..at + end];
+            let target = inner
+                .split('|')
+                .next()
+                .unwrap_or(inner)
+                .trim()
+                .trim_start_matches(':');
+            if !target.is_empty() && !target.starts_with("Category:") {
+                targets.push(target.to_string());
+            }
+            rest = &rest[at + end + close.len()..];
+        }
+    }
+    if targets.is_empty() {
+        targets = value
+            .split_whitespace()
+            .filter(|w| *w != "-")
+            .map(ToString::to_string)
+            .collect();
+    }
+    targets
+}
+
 /// Whether `text` starts with `key=` for a field of the `RV` template.
 fn starts_with_rv_key(text: &str) -> bool {
     let Some((key, _)) = text.split_once('=') else {

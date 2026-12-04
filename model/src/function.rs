@@ -33,6 +33,9 @@ pub struct Function {
     #[serde(default)]
     #[serde(skip_serializing_if = "Vec::is_empty")]
     examples: Vec<String>,
+    #[serde(default)]
+    #[serde(skip_serializing_if = "Vec::is_empty")]
+    see_also: Vec<String>,
     /// Whether the function is meant to be called from outside its mod. Mods
     /// mark their internal functions (`Public: No`); wiki functions are public.
     #[serde(default = "yes")]
@@ -78,6 +81,7 @@ impl Function {
             effect_loc: *command.effect_loc(),
             since: (since != Since::default()).then_some(since),
             examples: command.examples().to_vec(),
+            see_also: command.see_also().to_vec(),
             public: true,
             scheduled: false,
             source: None,
@@ -122,6 +126,11 @@ impl Function {
     #[must_use]
     pub fn examples(&self) -> &[String] {
         &self.examples
+    }
+
+    #[must_use]
+    pub fn see_also(&self) -> &[String] {
+        &self.see_also
     }
 
     #[must_use]

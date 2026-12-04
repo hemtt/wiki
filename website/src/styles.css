@@ -7,7 +7,58 @@ html {
 }
 
 body {
-  @apply bg-gray-50 text-gray-900 font-sans;
+  @apply bg-slate-50 text-slate-900 font-sans antialiased dark:bg-slate-950 dark:text-slate-100;
+}
+
+@layer components {
+  .card { @apply rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900; }
+  .link { @apply text-sky-700 hover:underline dark:text-sky-400; }
+  .btn { @apply rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:border-orange-400 dark:border-slate-700 dark:bg-slate-900; }
+  .field { @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-400 dark:border-slate-700 dark:bg-slate-900; }
+  .kbd { @apply rounded border border-slate-300 px-1.5 font-mono text-xs dark:border-slate-600; }
+  .section-title { @apply mb-3 text-lg font-semibold; }
+  .section-label { @apply text-xs font-semibold uppercase tracking-wider text-slate-500; }
+
+  .chip { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-medium; }
+  .chip-command { @apply bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300; }
+  .chip-function { @apply bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300; }
+  .chip-mod { @apply bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950 dark:text-fuchsia-300; }
+  .chip-event { @apply bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300; }
+  .chip-since { @apply bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300; }
+  .chip-muted { @apply bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400; }
+  .chip-global { @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300; }
+  .chip-local { @apply bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300; }
+  .chip-server { @apply bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300; }
+
+  .pill { @apply max-w-full break-all rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-sm hover:border-orange-400 hover:text-orange-700 dark:border-slate-700 dark:bg-slate-900 dark:hover:text-orange-300; }
+  .pill-external { @apply text-slate-500; }
+  .tab { @apply rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium hover:border-orange-400 dark:border-slate-800 dark:bg-slate-900; }
+  .tab-active { @apply border-orange-500 bg-orange-50 text-orange-800 dark:bg-orange-950 dark:text-orange-200; }
+  .tab-count { @apply ml-1 text-xs text-slate-500; }
+  .facet { @apply flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800; }
+  .facet-active { @apply bg-orange-50 font-medium text-orange-800 dark:bg-orange-950 dark:text-orange-200; }
+
+  .callout { @apply rounded-lg border-l-4 p-4 text-sm; }
+  .callout-info { @apply border-sky-500 bg-sky-50 dark:bg-sky-950/40; }
+  .callout-warn { @apply border-amber-500 bg-amber-50 dark:bg-amber-950/40; }
+  .callout-danger { @apply border-rose-500 bg-rose-50 dark:bg-rose-950/40; }
+
+  .inline-code { @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-slate-800; }
+  .signature { @apply font-mono text-sm leading-relaxed; }
+  .sig-name { @apply font-semibold text-sky-700 dark:text-sky-400; }
+  .sig-arg { @apply text-slate-700 dark:text-slate-300; }
+  .sig-keyword { @apply text-pink-700 dark:text-pink-400; }
+
+  .code-block { @apply overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-sm leading-relaxed text-slate-100 dark:bg-black/40 dark:ring-1 dark:ring-slate-800; }
+  .tok-comment { @apply italic text-slate-500; }
+  .tok-string { @apply text-emerald-300; }
+  .tok-number { @apply text-amber-300; }
+  .tok-local { @apply text-orange-200; }
+  .tok-macro { @apply text-pink-300; }
+  .tok-command { @apply text-sky-300 hover:underline; }
+  .tok-function { @apply text-violet-300 hover:underline; }
+
+  .prose-wiki { @apply leading-relaxed text-slate-700 dark:text-slate-300; }
 }
 
 a[target="_blank"]::after {

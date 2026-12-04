@@ -111,8 +111,29 @@ impl Syntax {
                 );
             }
         }
-        let param_pool = params
-            .values()
+        // two `p` lines with the name the syntax uses: which one is meant?
+        let call_names = call_names(&call);
+        let mut seen: HashMap<&str, &crate::Value> = HashMap::new();
+        for item in params.values() {
+            if !call_names.contains(&item.name) {
+                continue;
+            }
+            // `[unit, nil, nil, x]`: repeated placeholders of one type are fine
+            if seen
+                .insert(&item.name, &item.typ)
+                .is_some_and(|typ| *typ != item.typ)
+            {
+                return Err(format!(
+                    "Two p lines are named `{}`; each parameter needs its own name",
+                    item.name
+                ));
+            }
+        }
+        let mut ids: Vec<&i16> = params.keys().collect();
+        ids.sort();
+        let param_pool = ids
+            .into_iter()
+            .map(|id| &params[id])
             .cloned()
             .map(literal_array_param)
             .collect::<Vec<ParamItem>>();
@@ -429,6 +450,15 @@ fn merge_trailing(params: &mut HashMap<i16, ParamItem>, trailing: &str) -> Resul
     Ok(())
 }
 
+/// Every argument name of a call.
+fn call_names(call: &Call) -> Vec<String> {
+    match call {
+        Call::Nular => Vec::new(),
+        Call::Unary(arg) => arg.names(),
+        Call::Binary(left, right) => [left.names(), right.names()].concat(),
+    }
+}
+
 /// The names of the arguments of a unary call, in order: `[a, b]` -> a, b.
 fn positional_names(call: &Call) -> Vec<String> {
     match call {
@@ -476,7 +506,7 @@ fn optional_in_name(block: &str) -> Option<String> {
         marker.to_string()
     };
     let name = format!("{}{}", &name[..open], &name[close..])
-        .replace("''", "")
+        .replace('\'', "")
         .trim()
         .to_string();
     let rest = rest.trim_start();
