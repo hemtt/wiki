@@ -15,8 +15,17 @@ syntax:
   right: !Array
   - !Item
     name: center
-    desc: or [[Position#PositionAGL|PositionAGL]] or [[Position#PositionASL|PositionASL]] if ''radius'' is negative
-    type: Object
+    desc: if ''radius'' is negative
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position3dAGL
+      desc: null
+      since: null
+    - type: Position3dASL
+      desc: null
+      since: null
   - !Item
     name: radius
     desc: random placement radius in meters. Set it to -1 and convert center to [[Position#PositionASL|PositionASL]] for the exact center placement
