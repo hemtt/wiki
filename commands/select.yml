@@ -13,8 +13,8 @@ syntax:
     desc: a <u>reference</u> to the array element given by its index
   left: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: index
     desc: index 0 denotes the first element, 1 the second, etc. If index has decimal places it gets rounded down for fractions less than or equal .5, otherwise it gets rounded up.<br>
@@ -27,8 +27,8 @@ syntax:
     desc: a <u>reference</u> to the array element
   left: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: boolean
     desc: '[[false]] selects the first element of the [[Array]], [[true]] the second one'
@@ -74,12 +74,13 @@ syntax:
   - - start
     - count
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: a <u>new array</u> from selection
   left: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Array
   - !Item
     name: start
@@ -96,12 +97,13 @@ syntax:
   - array
   - expression
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: a <u>new array</u> of all elements from the original array that satisfied expression condition
   left: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: expression
     desc: expression that is expected to return [[Boolean]] or [[Nothing]].
