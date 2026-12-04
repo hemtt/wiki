@@ -18,14 +18,18 @@ syntax:
   ret:
     type: !ArraySized
     - name: vertical
-      type: Number
+      type: !NumberRange
+      - 0
+      - 1
       default: null
-      desc: in range 0..1
+      desc: null
       since: null
     - name: horizontal
-      type: Number
+      type: !NumberRange
+      - 0
+      - 1
       default: null
-      desc: in range 0..1
+      desc: null
       since: null
   right: !Item
     name: control
