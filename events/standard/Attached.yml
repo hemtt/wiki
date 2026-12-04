@@ -1,0 +1,22 @@
+id: Attached
+desc: Triggered after an object has been attached to another object (see [[attachTo]]).
+params:
+- name: attachedObj
+  type: Object
+- name: parentObj
+  type: Object
+- name: isReattach
+  desc: '[[true]] if <var>attachedObj</var> was already attached to <var>parentObj</var>, e.g. if only the offset was changed'
+  type: Boolean
+- name: offset
+  type: Position3dRelative
+- name: memoryPointIndex
+  type: Number
+- name: followBoneRotation
+  type: Boolean
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Attached\", {\n\tparams [\"_attachedObj\", \"_parentObj\", \"_isReattach\", \"_offset\", \"_memoryPointIndex\", \"_followBoneRotation\"];\n}];"
