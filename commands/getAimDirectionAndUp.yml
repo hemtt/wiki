@@ -8,8 +8,18 @@ syntax:
   - soldier
   - isRenderScope
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: in format [directionForward, directionUp] in soldier's model space
+    type: !ArraySized
+    - name: directionForward
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: directionUp
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: in soldier's model space
   right: !Array
   - !Item
     name: soldier
