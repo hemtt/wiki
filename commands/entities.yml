@@ -7,8 +7,8 @@ groups:
 syntax:
 - call: !Unary type
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s
+    type: !ArrayUnsized
+      value: Object
   right: !Item
     name: type
     desc: if an empty string {{hl|""}} is provided, all entities are returned
@@ -19,16 +19,47 @@ syntax:
   - includeCrews
   - excludeDead
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Array
   - !Item
     name: typesInclude
-    desc: in format [type1, type2, ...typeN], where type is a [[String]]. Empty array [] means include every entity. Method used for filtering - [[isKindOf]]
-    type: !Unknown 'Unknown simple type: array'
+    desc: where type is a [[String]]. Empty array [] means include every entity. Method used for filtering - [[isKindOf]]
+    type: !ArraySized
+    - name: type1
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: type2
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: '...typeN'
+      type: Anything
+      default: null
+      desc: null
+      since: null
   - !Item
     name: typesExclude
-    desc: in format [type1, type2, ...typeN], where type is a [[String]]. Empty array [] means exclude no entity. Method used for filtering - [[isKindOf]]
-    type: !Unknown 'Unknown simple type: array'
+    desc: where type is a [[String]]. Empty array [] means exclude no entity. Method used for filtering - [[isKindOf]]
+    type: !ArraySized
+    - name: type1
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: type2
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: '...typeN'
+      type: Anything
+      default: null
+      desc: null
+      since: null
   - !Item
     name: includeCrews
     desc: include crews currently in vehicles
