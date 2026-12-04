@@ -67,8 +67,7 @@ examples:
 - "<sqf>\n// only do the following in single player;\n// NEVER do such EachFrame in multiplayer!!\n// the performance will be terrible, the network will be saturated, the scaling may desync and not be perfect\nprivate _globalNormalObject = \"C_Offroad_01_F\" createVehicle getPosATL player;\naddMissionEventHandler [\n\t\"EachFrame\",\n\t{ _thisArgs params [\"_obj\", \"_scale\"]; _obj setObjectScale _scale; },\n\t[_globalNormalObject, 0.1]\n];\n</sqf>"
 see_also:
 - getObjectScale
-- createVehicleLocal]],
+- createVehicleLocal
 - createSimpleObject
 - BIS_fnc_createSimpleObject
-- Multiplayer
-- Scripting
+- Multiplayer Scripting

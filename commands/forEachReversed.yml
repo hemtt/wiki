@@ -36,8 +36,7 @@ examples:
 - "Can be useful to walk through array while also deleting items from it, which you couldn't do with [[forEach]] as easily:\n<sqf>\nprivate _array = [1, 1, 2, 2, 1, 1, 2, 2];\n{\n\tif (_x == 2) then { _array deleteAt _forEachIndex };\n} forEachReversed _array;\n// _array will be [1,1,1,1] here\n</sqf>\n\nWill not work with [[forEach]] as you might expect it:\n<sqf>\nprivate _array = [1, 1, 2, 2, 1, 1, 2, 2];\n{\n\tif (_x == 2) then { _array deleteAt _forEachIndex };\n} forEach _array;\n// _array will be [1, 1, 2, 1, 1, 2] here\n</sqf>"
 - "Deleting items from array with more complex condition than just comparison.\n<sqf>\n{\n\tif (!alive _x) then { _vehicles deleteAt _forEachIndex };\n} forEachReversed _vehicles;\n</sqf>"
 see_also:
-- Control
-- Structures
+- Control Structures
 - forEach
 - for
 - apply
