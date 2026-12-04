@@ -1,0 +1,41 @@
+id: MagazineUnloaded
+desc: Triggers when a magazine is removed from a weapon manually or via script.
+params:
+- name: unit
+  desc: unit or vehicle to which EH is assigned
+  type: Object
+- name: weapon
+  desc: weapon that got unloaded
+  type: String
+- name: muzzle
+  desc: weapon's muzzle that got unloaded
+  type: String
+- name: magazine
+  desc: 'magazine info:'
+  type: !ArraySized
+  - name: magazineClass
+    type: String
+    default: null
+    desc: class name of the magazine
+    since: null
+  - name: ammoCount
+    type: Number
+    default: null
+    desc: amount of ammo in magazine
+    since: null
+  - name: magazineID
+    type: Number
+    default: null
+    desc: global magazine id
+    since: null
+  - name: magazineCreator
+    type: Number
+    default: null
+    desc: owner of the magazine creator
+    since: null
+since:
+  arma3: '2.18'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"MagazineUnloaded\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_magazine\"];\n\t_magazine params [\"_magazineClass\", \"_ammoCount\", \"_magazineID\", \"_magazineCreator\"];\n}];"
