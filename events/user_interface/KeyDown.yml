@@ -1,0 +1,22 @@
+id: KeyDown
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' Pressing any keyboard key. Fired before the [[#onKeyUp|{{hl|onKeyUp}}]] event.
+  * '''Returns:''' Returns the display or control, the [[DIK_KeyCodes|keyboard code]] and the state of {{Controls|Shift}}, {{Controls|Ctrl}} and {{Controls|Alt}}.
+params:
+- name: displayOrControl
+  type: Anything
+- name: key
+  type: Anything
+- name: shift
+  type: Anything
+- name: ctrl
+  type: Anything
+- name: alt
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- |-
+  params ["_displayOrControl", "_key", "_shift", "_ctrl", "_alt"];
+  true // Intercepts the default action, e.g. pressing Escape won't close the dialog.
