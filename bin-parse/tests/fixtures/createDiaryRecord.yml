@@ -147,7 +147,7 @@ syntax:
     default: taskNull
   - !Item
     name: taskState
-    desc: (Optional, default {{hl|"NONE"}}) changes the state of the given task.
+    desc: changes the state of the given task
     type: !StringEnum
     - value: NONE
       desc: null
@@ -167,6 +167,8 @@ syntax:
     - value: CANCELED
       desc: null
       since: null
+    optional: true
+    default: '{{hl|"NONE"}}'
   - !Item
     name: showTitle
     desc: whether or not to show title in the description section as well
