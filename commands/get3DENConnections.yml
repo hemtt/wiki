@@ -15,12 +15,17 @@ syntax:
       - name: to
         type: EdenEntity
         default: null
-        desc: ': Entitiy the connection leads to'
+        desc: Entitiy the connection leads to
         since: null
   right: !Item
     name: entity
-    desc: or [[Eden ID]]
-    type: EdenEntity
+    type: !OneOf
+    - type: EdenEntity
+      desc: null
+      since: null
+    - type: EdenID
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
