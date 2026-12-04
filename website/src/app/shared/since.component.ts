@@ -10,7 +10,7 @@ const ORDER = ['ofp', 'ofpe', 'arma1', 'arma2', 'arma2oa', 'tkoh', 'arma3', 'arg
     selector: 'app-since',
     standalone: true,
     imports: [RouterLink],
-    template: `@for (s of items(); track s.game) {<a class="chip chip-since" [routerLink]="['/versions', s.game, s.version]" [title]="'Added in ' + s.title + ' — see everything this version added'">
+    template: `@for (s of items(); track s.game) {<a class="chip chip-since" [routerLink]="['/versions', s.game, s.version]" [title]="s.title">
         <img [src]="'assets/games/' + s.game + '.webp'" alt="" class="h-3.5 w-3.5 object-contain" />{{ s.label }}</a>}`,
     host: { class: 'inline-flex flex-wrap gap-1' },
 })

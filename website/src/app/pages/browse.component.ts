@@ -3,7 +3,7 @@ import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
 import { map } from 'rxjs';
 import { DataService } from '../services/data.service';
-import { Entry, Kind, entryLink, sinceLabel } from '../models';
+import { Entry, GAME_NAME, Kind, entryLink, sinceLabel } from '../models';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
 
 const PAGE = 100;
@@ -81,7 +81,7 @@ const PAGE = 100;
                             @if (kind() !== 'c') { <app-kind-badge [entry]="entry" /> }
                             @if (entry.x?.includes('i')) { <span class="chip chip-muted">internal</span> }
                             @if (entry.x?.includes('s')) { <span class="chip chip-muted">scheduled</span> }
-                            @if (entry.v) { <span class="chip chip-since">{{ since(entry.v) }}</span> }
+                            @if (entry.v) { <span class="chip chip-since" [title]="sinceTitle(entry.v)">{{ since(entry.v) }}</span> }
                         </div>
                         @if (entry.s) { <p class="mt-1 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{{ entry.s }}</p> }
                     </a>
@@ -148,6 +148,11 @@ export class BrowseComponent {
 
     link = entryLink;
     since = sinceLabel;
+    /** `arma3 2.22` -> `Arma 3 2.22` */
+    sinceTitle(v: string): string {
+        const [game, version] = v.split(' ');
+        return `${GAME_NAME[game] ?? game} ${version}`;
+    }
 
     set(changes: Record<string, string | null>) {
         this.limit.set(PAGE);
