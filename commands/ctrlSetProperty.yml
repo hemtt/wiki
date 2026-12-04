@@ -1,0 +1,58 @@
+name: ctrlSetProperty
+desc: Sets one or multiple given properties of given control.
+groups:
+- GUI Control
+syntax:
+- call: !Binary
+  - control
+  - property
+  ret:
+    type: Nothing
+  left: !Item
+    name: control
+    type: Control
+  right: !Item
+    name: property
+    desc: |-
+      * name: [[String]] - Name of the property, case insensitive
+      * value: [[Anything]]- Value depends on the property
+    type: !ArraySized
+    - name: name
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: value
+      type: Anything
+      default: null
+      desc: null
+      since: null
+- call: !Binary
+  - control
+  - properties
+  ret:
+    type: Nothing
+  left: !Item
+    name: control
+    type: Control
+  right: !Item
+    name: properties
+    desc: |-
+      in format:
+      * key: [[String]] - Name of the property, case insensitive
+      * value: [[Anything]] - Value depends on the property
+    type: HashMapUnknown
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '2.24'
+branch: Dev
+examples:
+- <sqf>_ctrl ctrlSetProperty ["x", 0.015];</sqf>
+- "<sqf>_ctrl ctrlSetProperty #{\n\t\"x\": 0.015, \n\t\"colorBackground\": [1, 0.4, 1, 1]\n}</sqf>"
+see_also:
+- ctrlGetProperty
+- ':Category:'
+- Control
+- Types|Control
+- Types
