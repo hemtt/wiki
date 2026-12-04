@@ -1,11 +1,13 @@
-name: diag_activeSQFScripts
+name: diag activeSQFScripts
 desc: Returns information about active [[SQF Syntax|SQF]] scripts. To see number of all scripts currently in the scheduler use [[diag_activeScripts]].
 groups:
 - Diagnostic
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: |-
       to format [[scriptName, fileName, isRunning, currentLine], ...]:
       * scriptName: [[String]] - Returns:
