@@ -1,0 +1,38 @@
+id: AmmoExplodedNear
+desc: Triggers when ammo explodes in some damage range of the object. This EH triggers where the ammo is 'real', similar to HitPart.
+params:
+- name: object
+  desc: object the event handler is assigned to
+  type: Object
+- name: shot
+  desc: shot that has exploded
+  type: Object
+- name: position
+  desc: world position of the shot
+  type: !ArrayUnsized
+    value: Anything
+- name: velocity
+  desc: world velocity of the shot
+  type: !ArrayUnsized
+    value: Anything
+- name: ammo
+  desc: config ammo class name
+  type: String
+- name: explosive
+  desc: config value for 'explosive'
+  type: Number
+- name: indirectHit
+  desc: config value for 'indirectHit'
+  type: Number
+- name: invArmor
+  desc: calculated inverse armor from config value
+  type: Number
+- name: damage
+  desc: a rough estimate of the potential damage to the center of the object based on config values and the distance
+  type: Number
+since:
+  arma3: '2.22'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"AmmoExplodedNear\", {\n\tparams [\"_object\", \"_shot\", \"_position\", \"_velocity\", \"_ammo\", \"_explosive\", \"_indirectHit\", \"_invArmor\", \"_damage\"];\n}];"
