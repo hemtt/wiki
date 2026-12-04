@@ -24,8 +24,21 @@ syntax:
     type: String
   right: !Item
     name: message
-    desc: ', [[Structured Text]], [[Array]] of [[String]]s or [[Array]] of [[Structured Text]]'
-    type: String
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: StructuredText
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: StructuredText
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Local
 since:
