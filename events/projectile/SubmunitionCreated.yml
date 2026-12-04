@@ -1,0 +1,15 @@
+id: SubmunitionCreated
+desc: This event fires as many times as submunitions are created.
+params:
+- name: projectile
+  type: Object
+- name: subMunitionProjectile
+  type: Object
+- name: position
+  type: Position3dASL
+- name: velocity
+  type: Vector3d
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"SubmunitionCreated\", {\n\tparams [\"_projectile\", \"_submunitionProjectile\", \"_position\", \"_velocity\"];\n}];"
