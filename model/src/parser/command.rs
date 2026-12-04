@@ -267,19 +267,16 @@ fn see_also(value: &str) -> Vec<String> {
                 break;
             };
             let inner = &rest[at + open.len()..at + end];
-            let target = inner
-                .split('|')
-                .next()
-                .unwrap_or(inner)
-                .trim()
-                .trim_start_matches(':');
+            let target = inner.split('|').next().unwrap_or(inner).trim();
+            // `[[Category:X]]` files the page in a category; `[[:Category:X]]` links to it
             if !target.is_empty() && !target.starts_with("Category:") {
-                targets.push(target.to_string());
+                targets.push(target.trim_start_matches(':').to_string());
             }
             rest = &rest[at + end + close.len()..];
         }
     }
-    if targets.is_empty() {
+    // plain names: `seealso= setDir getDir`
+    if targets.is_empty() && !value.contains("[[") && !value.contains("{{") {
         targets = value
             .split_whitespace()
             .filter(|w| *w != "-")
@@ -287,6 +284,36 @@ fn see_also(value: &str) -> Vec<String> {
             .collect();
     }
     targets
+}
+
+#[cfg(test)]
+mod see_also_tests {
+    use super::see_also;
+
+    #[test]
+    fn links_templates_and_words() {
+        assert_eq!(
+            see_also("[[setDir]] [[getDir|the getter]]"),
+            ["setDir", "getDir"]
+        );
+        assert_eq!(
+            see_also("[[Arma 3: Event Handlers#Local|Local]] {{Link|Variables#Scopes}}"),
+            ["Arma 3: Event Handlers#Local", "Variables#Scopes"]
+        );
+        assert_eq!(see_also("setDir getDir"), ["setDir", "getDir"]);
+        assert_eq!(see_also("[[setDir]]\n}}"), ["setDir"]);
+    }
+
+    #[test]
+    fn category_links() {
+        // BIS_fnc_diagRadio: a link to a category is a link, not words
+        assert_eq!(
+            see_also("[[:Category:Function Group: Diagnostic|Diag functions]]"),
+            ["Category:Function Group: Diagnostic"]
+        );
+        // a category the page is filed in is not a see-also link
+        assert!(see_also("[[Category:Scripting Commands]]").is_empty());
+    }
 }
 
 /// Whether `text` starts with `key=` for a field of the `RV` template.
