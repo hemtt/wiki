@@ -1,0 +1,28 @@
+id: IncomingMissile
+desc: Triggered when a unit fires a missile or rocket at the target. For projectiles fired by players this EH only triggers for guided missiles that have locked onto the target.
+params:
+- name: target
+  desc: object the event handler is assigned to
+  type: Object
+- name: ammo
+  desc: ammo type that was fired on the target
+  type: String
+- name: vehicle
+  desc: vehicle that fired the weapon. In case of soldier, unit is returned
+  type: Object
+  since:
+    arma3: '1.42'
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: missile
+  desc: the incoming missile
+  type: Object
+  since:
+    arma3: '2.10'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"IncomingMissile\", {\n\tparams [\"_target\", \"_ammo\", \"_vehicle\", \"_instigator\", \"_missile\"];\n}];"
