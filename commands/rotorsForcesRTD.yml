@@ -7,8 +7,9 @@ groups:
 syntax:
 - call: !Unary helicopter
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Array]] of [[Number]]s
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Number
   right: !Item
     name: helicopter
     type: Object
