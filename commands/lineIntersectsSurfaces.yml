@@ -20,7 +20,41 @@ syntax:
   - LOD2
   - returnUnique
   ret:
-    type: !Unknown 'Param `surfaceNormal` not found in pool: [ParamItem { name: "intersectPosASL", desc: Some("the actual position where line intersects surface"), typ: Position3dASL, optional: false, default: None, since: None }, ParamItem { name: "[[surfaceNormal]]", desc: Some("a normal to the intersected surface"), typ: Vector, optional: false, default: None, since: None }, ParamItem { name: "intersectObject", desc: Some("the object the surface belongs to (could be proxy object) - [[objNull]] if terrain"), typ: Object, optional: false, default: None, since: None }, ParamItem { name: "parentObject", desc: Some("the object proxy object belongs to (not always the same as intersect object) - [[objNull]] if terrain"), typ: Object, optional: false, default: None, since: None }, ParamItem { name: "[[selectionNames]]", desc: Some("Names of the intersected selections (bones). Returns {{hl|[]}} if there is no intersection with a selection."), typ: ArrayUnsized { value: String }, optional: false, default: None, since: Some(Since { flashpoint: None, flashpoint_elite: None, armed_assault: None, arma_2: None, arma_2_arrowhead: None, take_on_helicopters: None, arma_3: Some(Version { major: 2, minor: 10 }), argo: None }) }, ParamItem { name: "pathToBisurf", desc: Some("path to intersected surface properties (.bisurf) file. Returns {{hl|\"\"}} if surface has no special properties. Terrain surface properties begin with {{hl|#}}, and the surface properties are defined in {{hl|CfgSurfaces}}. For example, if it returns {{hl|#GdtVRsurface01}}, properties are defined in: <sqf inline>configFile >> \"CfgSurfaces\" >> \"GdtVRsurface01\"</sqf>"), typ: String, optional: false, default: None, since: Some(Since { flashpoint: None, flashpoint_elite: None, armed_assault: None, arma_2: None, arma_2_arrowhead: None, take_on_helicopters: None, arma_3: Some(Version { major: 2, minor: 10 }), argo: None }) }]'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: intersectPosASL
+        type: Position3dASL
+        default: null
+        desc: the actual position where line intersects surface
+        since: null
+      - name: surfaceNormal
+        type: Vector
+        default: null
+        desc: a normal to the intersected surface (see [[surfaceNormal]])
+        since: null
+      - name: intersectObject
+        type: Object
+        default: null
+        desc: the object the surface belongs to (could be proxy object) - [[objNull]] if terrain
+        since: null
+      - name: parentObject
+        type: Object
+        default: null
+        desc: the object proxy object belongs to (not always the same as intersect object) - [[objNull]] if terrain
+        since: null
+      - name: selectionNames
+        type: !ArrayUnsized
+          value: String
+        default: null
+        desc: Names of the intersected selections (bones, see [[selectionNames]]). Returns {{hl|[]}} if there is no intersection with a selection.
+        since:
+          arma3: '2.10'
+      - name: pathToBisurf
+        type: String
+        default: null
+        desc: 'path to intersected surface properties (.bisurf) file. Returns {{hl|""}} if surface has no special properties. Terrain surface properties begin with {{hl|#}}, and the surface properties are defined in {{hl|CfgSurfaces}}. For example, if it returns {{hl|#GdtVRsurface01}}, properties are defined in: <sqf inline>configFile >> "CfgSurfaces" >> "GdtVRsurface01"</sqf>'
+        since:
+          arma3: '2.10'
   right: !Array
   - !Item
     name: begPosASL
@@ -35,13 +69,13 @@ syntax:
     desc: first object to ignore
     type: Object
     optional: true
-    default: objnull
+    default: objNull
   - !Item
     name: ignoreObj2
     desc: second object to ignore
     type: Object
     optional: true
-    default: objnull
+    default: objNull
   - !Item
     name: sortMode
     desc: '[[true]]: closest to furthest, [[false]]: furthest to closest'
@@ -88,7 +122,7 @@ syntax:
     desc: secondary [[LOD]] to look for intersection. See ''LOD1'' for possible values
     type: String
     optional: true
-    default: '"fire"'
+    default: '"FIRE"'
     since:
       arma3: '1.52'
   - !Item
@@ -102,7 +136,39 @@ syntax:
 - call: !Unary
   - - elementN
   ret:
-    type: !Unknown 'Param `surfaceNormal` not found in pool: [ParamItem { name: "intersectPosASL", desc: Some("the actual position where line intersects surface"), typ: Position3dASL, optional: false, default: None, since: None }, ParamItem { name: "[[surfaceNormal]]", desc: Some("a normal to the intersected surface"), typ: Vector, optional: false, default: None, since: None }, ParamItem { name: "intersectObject", desc: Some("the object the surface belongs to (could be proxy object) - [[objNull]] if terrain"), typ: Object, optional: false, default: None, since: None }, ParamItem { name: "parentObject", desc: Some("the object proxy object belongs to (not always the same as intersect object) - [[objNull]] if terrain"), typ: Object, optional: false, default: None, since: None }, ParamItem { name: "[[selectionNames]]", desc: Some("Names of the intersected selections (bones). Returns {{hl|[]}} if there is no intersection with a selection."), typ: ArrayUnsized { value: String }, optional: false, default: None, since: None }, ParamItem { name: "pathToBisurf", desc: Some("path to intersected surface properties (.bisurf) file. Returns {{hl|\"\"}} if surface has no special properties. Terrain surface properties begin with {{hl|#}}, and the surface properties are defined in {{hl|CfgSurfaces}}. For example, if it returns {{hl|#GdtVRsurface01}}, properties are defined in: <sqf inline>configFile >> \"CfgSurfaces\" >> \"GdtVRsurface01\"</sqf>"), typ: String, optional: false, default: None, since: None }]'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: intersectPosASL
+        type: Position3dASL
+        default: null
+        desc: the actual position where line intersects surface
+        since: null
+      - name: surfaceNormal
+        type: Vector
+        default: null
+        desc: a normal to the intersected surface (see [[surfaceNormal]])
+        since: null
+      - name: intersectObject
+        type: Object
+        default: null
+        desc: the object the surface belongs to (could be proxy object) - [[objNull]] if terrain
+        since: null
+      - name: parentObject
+        type: Object
+        default: null
+        desc: the object proxy object belongs to (not always the same as intersect object) - [[objNull]] if terrain
+        since: null
+      - name: selectionNames
+        type: !ArrayUnsized
+          value: String
+        default: null
+        desc: Names of the intersected selections (bones, see [[selectionNames]]). Returns {{hl|[]}} if there is no intersection with a selection.
+        since: null
+      - name: pathToBisurf
+        type: String
+        default: null
+        desc: 'path to intersected surface properties (.bisurf) file. Returns {{hl|""}} if surface has no special properties. Terrain surface properties begin with {{hl|#}}, and the surface properties are defined in {{hl|CfgSurfaces}}. For example, if it returns {{hl|#GdtVRsurface01}}, properties are defined in: <sqf inline>configFile >> "CfgSurfaces" >> "GdtVRsurface01"</sqf>'
+        since: null
   right: !Array
   - !Array
     - !Infinite
@@ -121,12 +187,12 @@ syntax:
           since: null
         - name: ignoreObj1
           type: Object
-          default: objnull
+          default: objNull
           desc: first object to ignore
           since: null
         - name: ignoreObj2
           type: Object
-          default: objnull
+          default: objNull
           desc: second object to ignore
           since: null
         - name: sortMode
@@ -141,12 +207,12 @@ syntax:
           since: null
         - name: LOD1
           type: String
-          default: '"view"'
+          default: '"VIEW"'
           desc: 'primary [[LOD]] to look for intersection. Can be one of:'
           since: null
         - name: LOD2
           type: String
-          default: '"fire"'
+          default: '"FIRE"'
           desc: secondary [[LOD]] to look for intersection. See ''LOD1'' for possible values
           since: null
         - name: returnUnique
