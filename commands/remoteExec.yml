@@ -21,17 +21,21 @@ syntax:
     - targets
     - JIP
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      In case of error.
-      * [[String]] - In case of success (see [[remoteExecutedJIPID]]).
-      ** If the JIP parameter was [[false]] or an empty string, the return value is "".
-      ** If the JIP parameter was [[true]] or a custom JIP ID, the JIP ID is returned.
-      ** If the JIP parameter was an [[Object]], a [[Group]] or a [[netId]], the (corresponding) [[netId]] is returned.
+    type: !OneOf
+    - type: Nothing
+      desc: In case of error.
+      since: null
+    - type: String
+      desc: |-
+        In case of success (see [[remoteExecutedJIPID]]).
+        * If the JIP parameter was [[false]] or an empty string, the return value is "".
+        * If the JIP parameter was [[true]] or a custom JIP ID, the JIP ID is returned.
+        * If the JIP parameter was an [[Object]], a [[Group]] or a [[netId]], the (corresponding) [[netId]] is returned.
+      since: null
   left: !Item
     name: params
-    desc: '''''orders parameter {{Feature|important|[[Structured Text]] is not meant to be sent over network.}}'
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    desc: but [[Structured Text]] - ''orders parameter {{Feature|important|[[Structured Text]] is not meant to be sent over network.}}
+    type: Anything
   right: !Array
   - !Item
     name: order
@@ -39,8 +43,7 @@ syntax:
     type: String
   - !Item
     name: targets
-    desc: |2-
-
+    desc: |-
       * [[Number]] (See also [[Multiplayer Scripting#Machine network ID|Machine network ID]]):
       ** 0: the order will be executed globally, i.e. on the server and every connected client, including the machine where [[remoteExec]] originated
       ** 2: the order will only be executed on the server - is both dedicated and hosted server. See [[Multiplayer_Scripting#Different_machines_and_how_to_target_them|for more info]]
@@ -51,13 +54,31 @@ syntax:
       * [[Side]] - the order will be executed on machines where the player is on the specified side
       * [[Group]] - the order will be executed on machines where the player is in the specified group (not where said group is local!)
       * [[Array]] - array of any combination of the types listed above
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
     optional: true
     default: '0'
   - !Item
     name: JIP
-    desc: |2-
-
+    desc: |-
       * [[Boolean]] - if [[true]], a unique JIP ID is generated and the [[remoteExec]] statement is added to the JIP queue from which it will be executed for every JIP
       * [[String]]:
       ** if the string is empty, it is interpreted as [[false]]
@@ -97,13 +118,47 @@ syntax:
   - !Item
     name: targets
     desc: see the main syntax above for more details.
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
     optional: true
     default: '0'
   - !Item
     name: JIP
     desc: see the main syntax above for more details.
-    type: !Unknown 'Unknown simple type: netid'
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
     optional: true
     default: 'false'
 argument_loc: Unspecified
