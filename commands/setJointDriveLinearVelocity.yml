@@ -15,7 +15,13 @@ syntax:
   left: !Item
     name: joint
     desc: The parent vehicle that has a joint to a child, or the joint itself to be manipulated
-    type: !Unknown 'Unknown simple type: netobject'
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: NetObject
+      desc: null
+      since: null
   right: !Item
     name: velocity
     desc: relative velocity vector
