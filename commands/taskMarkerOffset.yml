@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: offset in format [x, y, z]
   right: !Item
     name: unit
