@@ -24,12 +24,12 @@ syntax:
     type: HashMapUnknown
   left: !Item
     name: keys
-    desc: of [[HashMapKey]]s
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: HashMapKey
   right: !Item
     name: values
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   since:
     arma3: '2.04'
 argument_loc: Unspecified
