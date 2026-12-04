@@ -1,0 +1,25 @@
+id: GetIn
+desc: |-
+  Triggers when a unit enters the vehicle to which this EH has been added. This EH is triggered by moveInXXXX commands and "GetInXXXX" [[action]]s, but not upon a seat change within the same vehicle.
+
+  In vehicles with multi-turret setup, entering any turret will show "gunner" for position.
+params:
+- name: vehicle
+  desc: vehicle the event handler is assigned to
+  type: Object
+- name: role
+  desc: can be either "driver", "gunner", "commander" or "cargo"
+  type: String
+- name: unit
+  desc: unit that entered the vehicle
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+  since:
+    arma3: '1.36'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GetIn\", {\n\tparams [\"_vehicle\", \"_role\", \"_unit\", \"_turret\"];\n}];"
