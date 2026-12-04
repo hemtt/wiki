@@ -1,0 +1,29 @@
+id: HitExplosion
+desc: ''
+params:
+- name: projectile
+  type: Object
+- name: hitEntity
+  type: Object
+- name: projectileOwner
+  type: Object
+- name: hitSelections
+  desc: |-
+    same list of FireGeometry components that {{Link|#HitPart (Entity)}} gets but only contains:
+    * position: [[Array]] format [[Position#PositionASL|PositionASL]] - position of impact
+    * vector: [[Array]] format [[Vector3D]] - vector that is orthogonal (perpendicular) to the surface struck. For example, if a wall was hit, vector would be pointing out of the wall at a 90 degree angle
+    * selection: [[String]] - named selection of the object that was hit, in the FireGeometry LOD.
+    * radius: [[Number]] - radius (size) of component hit
+    * surface: [[String]] - surface type struck
+  type: !ArrayUnsized
+    value: !ArrayUnsized
+      value: Anything
+- name: instigator
+  desc: shot instigator
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"HitExplosion\", {\n\tparams [\"_projectile\", \"_hitEntity\", \"_projectileOwner\", \"_hitSelections\", \"_instigator\"];\n}];"
