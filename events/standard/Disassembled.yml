@@ -1,0 +1,23 @@
+id: Disassembled
+desc: Triggers when entity such as weapon/backpack gets disassembled. EH should be attached to the entity.
+params:
+- name: entity
+  desc: weapon this event is assigned to (just before is is moved out of the world)
+  type: Object
+- name: primaryBag
+  desc: first backpack object which was entity disassembled into
+  type: Object
+- name: secondaryBag
+  desc: second backpack object which was entity disassembled into
+  type: Object
+- name: unit
+  desc: person who disassembled the weapon
+  type: Object
+  since:
+    arma3: '2.18'
+since:
+  arma3: '2.00'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Disassembled\", {\n\tparams [\"_entity\", \"_primaryBag\", \"_secondaryBag\", \"_unit\"];\n}];"
