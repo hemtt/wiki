@@ -1,0 +1,44 @@
+name: tfar_core_fnc_doSRTransmitEnd
+desc: |-
+  Name: TFAR_fnc_doSRTransmitEnd
+
+  Author: Dedmen, NKey
+  End a SR Transmission manually, this is internal function.
+  It also doesn't handle some variables that are required to stop the transmission via hotkey.
+
+  Arguments:
+  0: Radio <STRING>
+  1: Radio channel <NUMBER>
+  2: Radio frequency <STRING>
+  3: Was Additional Channel <BOOL>
+
+  Return Value:
+  None
+
+  Example:
+  [_radio, _channel, _currentFrequency, false] call TFAR_fnc_doSRTransmitEnd;
+
+  Public: No
+syntax:
+- call: !Unary
+  - radio
+  - channel
+  - frequency
+  - additional
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: radio
+    type: Anything
+  - !Item
+    name: channel
+    type: Anything
+  - !Item
+    name: frequency
+    type: Anything
+  - !Item
+    name: additional
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_doSRTransmitEnd.sqf

@@ -28,12 +28,16 @@ syntax:
     default: <sqf inline>position target</sqf>
   - !Item
     name: mode
-    desc: |-
-      can be:
-      * "ROADWAY": uses [[setPos]]
-      * "ASL": uses [[setPosASL]]
-      * "ATL": uses [[setPosATL]]
-    type: String
+    type: !StringEnum
+    - value: ROADWAY
+      desc: uses [[setPos]]
+      since: null
+    - value: ASL
+      desc: uses [[setPosASL]]
+      since: null
+    - value: ATL
+      desc: uses [[setPosATL]]
+      since: null
     optional: true
     default: '"ROADWAY"'
 - call: !Unary
@@ -51,12 +55,16 @@ syntax:
     default: '0'
   - !Item
     name: mode
-    desc: |-
-      can be:
-      * "ROADWAY": uses [[setPos]]
-      * "ASL": uses [[setPosASL]]
-      * "ATL": uses [[setPosATL]]
-    type: String
+    type: !StringEnum
+    - value: ROADWAY
+      desc: uses [[setPos]]
+      since: null
+    - value: ASL
+      desc: uses [[setPosASL]]
+      since: null
+    - value: ATL
+      desc: uses [[setPosATL]]
+      since: null
     optional: true
     default: '"ROADWAY"'
 groups:

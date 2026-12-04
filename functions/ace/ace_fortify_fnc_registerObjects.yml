@@ -22,12 +22,25 @@ syntax:
   - !Item
     name: objects
     desc: Objects
-    type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
+    type: !ArraySized
+    - name: classname
+      type: String
+      default: null
+      desc: Classname
+      since: null
+    - name: cost
+      type: Number
+      default: null
+      desc: Cost
+      since: null
+    - name: category
+      type: String
+      default: '""'
+      desc: Category
+      since: null
 examples:
 - |-
   [west, 5000, [["Land_BagFence_Long_F", 5], ["Land_BagBunker_Small_F", 50]]] call ace_fortify_fnc_registerObjects
   [west, 5000, [["Land_BagFence_Long_F", 5, "tan"], ["Land_BagFence_01_long_green_F", 5, "green"]]] call ace_fortify_fnc_registerObjects
 public: true
-source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_registerObjects.sqf
+source: https://github.com/acemod/ace3/blob/2f73ba36c9636e98e68a8a7fdebd310971047bcf/addons/fortify/functions/fnc_registerObjects.sqf

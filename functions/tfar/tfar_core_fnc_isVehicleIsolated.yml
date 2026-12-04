@@ -1,0 +1,28 @@
+name: tfar_core_fnc_isVehicleIsolated
+desc: |-
+  Name: TFAR_fnc_isVehicleIsolated
+
+  Author: NKey
+  checks wether the vehicle is isolated
+
+  Arguments:
+  0: the vehicle <OBJECT>
+
+  Return Value:
+  is isolated <BOOL>
+
+  Example:
+  _isolated = (vehicle player) call TFAR_fnc_isVehicleIsolated;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: vehicle
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_isVehicleIsolated.sqf

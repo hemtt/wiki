@@ -1,0 +1,37 @@
+name: tfar_core_fnc_getRadioItems
+desc: |-
+  Name: TFAR_fnc_getRadioItems
+
+  Author: Dorbedo
+  returns the TFAR radio items of a unit (without backpack radios)
+
+  Arguments:
+  0: the unit <OBJECT>
+  1: without duplicates <BOOL> (default: true)
+
+  Return Value:
+  the radioitems of a unit <ARRAY>
+
+  Example:
+  _itemlist = [_player] call TFAR_fnc_getRadioItems;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - unit
+  - withOutDuplicates
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: unit
+    type: Anything
+    optional: true
+    default: objNull
+  - !Item
+    name: withOutDuplicates
+    type: Anything
+    optional: true
+    default: 'true'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getRadioItems.sqf

@@ -22,13 +22,20 @@ syntax:
       value: Anything
   - !Item
     name: taskState
-    desc: |-
-      task state, can be:
-      *"SUCCEEDED"
-      *"FAILED"
-      *"CANCELED"
-      *"ASSIGNED"
-    type: String
+    desc: task state
+    type: !StringEnum
+    - value: SUCCEEDED
+      desc: null
+      since: null
+    - value: FAILED
+      desc: null
+      since: null
+    - value: CANCELED
+      desc: null
+      since: null
+    - value: ASSIGNED
+      desc: null
+      since: null
 groups:
 - CuratorChallenges
 since:

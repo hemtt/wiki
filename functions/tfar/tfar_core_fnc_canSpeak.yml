@@ -1,0 +1,33 @@
+name: tfar_core_fnc_canSpeak
+desc: |-
+  Name: TFAR_fnc_canSpeak
+
+  Author: NKey
+  Tests whether it would be possible to speak at the given eye height and whether the unit is within an isolated vehicle.
+
+  Arguments:
+  0:  Whether the unit is isolated and inside a vehicle. <BOOL>
+  1:  The eye depth. <NUMBER>
+
+  Return Value:
+  Whether it is possible to speak. <BOOL>
+
+  Example:
+  _canSpeak = [false, -12] call TFAR_fnc_canSpeak;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - vehIsolation
+  - eyeDepth
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: vehIsolation
+    type: Anything
+  - !Item
+    name: eyeDepth
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_canSpeak.sqf

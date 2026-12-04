@@ -1,0 +1,31 @@
+name: tfar_external_intercom_fnc_parseClassnamesInput
+desc: |-
+  Name: TFAR_external_intercom_fnc_parseClassnamesInput
+
+  Author: Dorbedo, Arend
+  Parses an array of classnames, does a value check to ensure classnames
+  exist.
+
+  Arguments:
+  0: classnames <STRING>
+
+  Return Value:
+  parsed classnames <ARRAY>
+
+  Example:
+  ["[B_CrewHelmet, 51122, 52, 53, 4, 5, 56, 57, 58, 59, ""asd"", asd, ""88""]", 8, 87, 40] call TFAR_external_intercom_fnc_parseClassnamesInput;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - valueString
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: valueString
+    type: Anything
+    optional: true
+    default: '""'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_parseClassnamesInput.sqf

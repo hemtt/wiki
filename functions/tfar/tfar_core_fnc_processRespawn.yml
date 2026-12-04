@@ -1,0 +1,32 @@
+name: tfar_core_fnc_processRespawn
+desc: |-
+  Name: TFAR_fnc_processRespawn
+
+  Author: NKey, Garth de Wet (L-H)
+  Handles getting switching radios, handles whether a manpack must be added to the player or not.
+
+  Arguments:
+  None
+
+  Return Value:
+  None
+
+  Example:
+  call TFAR_fnc_processRespawn;
+
+  Public: No
+syntax:
+- call: !Unary
+  - newUnit
+  - corpse
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: newUnit
+    type: Anything
+  - !Item
+    name: corpse
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_processRespawn.sqf

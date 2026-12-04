@@ -12,14 +12,22 @@ syntax:
     type: String
   - !Item
     name: taskState
-    desc: |-
-      can be:
-      *"CREATED"
-      *"ASSIGNED"
-      *"SUCCEEDED"
-      *"FAILED"
-      *"CANCELED"
-    type: String
+    type: !StringEnum
+    - value: CREATED
+      desc: null
+      since: null
+    - value: ASSIGNED
+      desc: null
+      since: null
+    - value: SUCCEEDED
+      desc: null
+      since: null
+    - value: FAILED
+      desc: null
+      since: null
+    - value: CANCELED
+      desc: null
+      since: null
 groups:
 - Tasks
 since:

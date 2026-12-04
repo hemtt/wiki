@@ -1,0 +1,44 @@
+name: tfar_core_fnc_setIntercomChannel
+desc: |-
+  Name: TFAR_fnc_setIntercomChannel
+
+  Author: DartRuffian
+  Sets the channel of a player's vehicle intercom.
+
+  Arguments:
+  0: Vehicle <OBJECT>
+  1: Player <OBJECT>
+  2: Channel <NUMBER>
+
+  Return Value:
+  None
+
+  Example:
+  [vehicle player, player, 1] = call TFAR_fnc_setIntercomChannel;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - vehicle
+  - player
+  - channel
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: vehicle
+    type: Anything
+    optional: true
+    default: objNull
+  - !Item
+    name: player
+    type: Anything
+    optional: true
+    default: objNull
+  - !Item
+    name: channel
+    type: Anything
+    optional: true
+    default: '1'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/intercom/fnc_setIntercomChannel.sqf

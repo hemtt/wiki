@@ -1,0 +1,28 @@
+name: tfar_core_fnc_setActiveSwRadio
+desc: |-
+  Name: TFAR_fnc_setActiveSwRadio
+
+  Author: NKey
+  Sets the active SR radio.
+
+  Arguments:
+  0: Radio ID <STRING>
+
+  Return Value:
+  None
+
+  Example:
+  "TFAR_anprc148jem_1" call TFAR_fnc_setActiveSwRadio;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - new
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: new
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setActiveSwRadio.sqf

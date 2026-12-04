@@ -1,0 +1,37 @@
+name: tfar_core_fnc_instanciateRadios
+desc: |-
+  Name: TFAR_fnc_instanciateRadios
+
+  Author: Dedmen, Dorbedo
+  Takes Radio classnames and returns instanciated classnames (With _ID appended)
+
+  Arguments:
+  0: List of classnames of prototype radios <ARRAY>
+  1: Unit that is requesting the Radios <OBJECT>
+
+  Return Value:
+  classnames of instanciated radios <ARRAY>
+
+  Example:
+  [["TFAR_anprc_152"], TFAR_currentUnit] call TFAR_fnc_instanciateRadios;
+
+  Public: No
+syntax:
+- call: !Unary
+  - radio_request
+  - requestingUnit
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: radio_request
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: requestingUnit
+    type: Anything
+    optional: true
+    default: objNull
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/server/fnc_instanciateRadios.sqf

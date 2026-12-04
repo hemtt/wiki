@@ -1,0 +1,37 @@
+name: tfar_core_fnc_onSplendidCamera
+desc: |-
+  Name: TFAR_fnc_onSplendidCamera
+
+  Author: Ampersand
+  Eventhandler that fires when opening the Splendid Camera
+
+  Arguments: - Passed from Extended_DisplayUnload_EventHandlers >> RscDisplayCamera
+  0: Display <DISPLAY>
+  1: Event Type <NUMBER>
+
+  Return Value:
+  None
+
+  Example:
+  [] call TFAR_fnc_onSplendidCamera;
+
+  Public: No
+syntax:
+- call: !Unary
+  - display
+  - eventType
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: display
+    type: Anything
+    optional: true
+    default: displayNull
+  - !Item
+    name: eventType
+    type: Anything
+    optional: true
+    default: '"Open"'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/fnc_onSplendidCamera.sqf

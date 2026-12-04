@@ -1,0 +1,28 @@
+name: tfar_static_radios_fnc_generateFrequencies
+desc: |-
+  Name: TFAR_static_radios_fnc_generateFrequencies
+
+  Author: Dedmen
+  Generates default frequencies for a static Radio
+
+  Arguments:
+  0: The weaponholder containing the Radio <OBJECT>
+
+  Return Value:
+  frequencies <ARRAY>
+
+  Example:
+  _this call TFAR_static_radios_fnc_generateFrequencies;
+
+  Public: No
+syntax:
+- call: !Unary
+  - radioClass
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: radioClass
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/static_radios/functions/fnc_generateFrequencies.sqf

@@ -1,0 +1,33 @@
+name: tfar_core_fnc_vehicleLr
+desc: |-
+  Name: TFAR_fnc_vehicleLR
+
+  Author: NKey
+  Gets the LR radio of the vehicle and the settings for it depending on the player's position within the vehicle
+  returns nil, if no Vehicle radio was found
+
+  Arguments:
+  0: unit <OBJECT>
+
+  Return Value:
+  <ARRAY><NIL>
+  0: Vehicle <OBJECT>
+  1: Radio Settings ID <STRING>
+
+  Example:
+  _radio = player call TFAR_fnc_VehicleLR;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: unit
+    type: Anything
+    optional: true
+    default: objNull
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_vehicleLr.sqf

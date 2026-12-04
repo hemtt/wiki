@@ -1,0 +1,43 @@
+name: tfar_core_fnc_setChannelFrequency
+desc: |-
+  Name: TFAR_fnc_setChannelFrequency
+
+  Author: Garth de Wet (L-H)
+  Sets the frequency for the channel on the passed radio.
+
+  Arguments:
+  0: Radio <ARRAY|STRING>
+  1: 1-based Channel number <NUMBER>
+  2: Frequency <STRING>
+
+  Return Value:
+  None
+
+  Example:
+  // LR radio - channel 1
+  [(call TFAR_fnc_activeLrRadio), 1, "56.2"] call TFAR_fnc_setChannelFrequency;
+  // SW radio - channel 1
+  [(call TFAR_fnc_activeSwRadio), 1, "84.3"] call TFAR_fnc_setChannelFrequency;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - radio
+  - channel
+  - frequency
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: radio
+    type: Anything
+    optional: true
+    default: '""'
+  - !Item
+    name: channel
+    type: Anything
+  - !Item
+    name: frequency
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setChannelFrequency.sqf

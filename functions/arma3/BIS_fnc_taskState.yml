@@ -3,15 +3,26 @@ desc: 'Returns task''s state. {{Feature|informative| See [[Arma 3: Task Framewor
 syntax:
 - call: !Unary taskID
   ret:
-    type: String
-    desc: |-
-      state of the task. Can be:
-      * "AUTOASSIGNED"
-      * "ASSIGNED"
-      * "CREATED"
-      * "SUCCEEDED"
-      * "FAILED"
-      * "CANCELED"
+    type: !StringEnum
+    - value: AUTOASSIGNED
+      desc: null
+      since: null
+    - value: ASSIGNED
+      desc: null
+      since: null
+    - value: CREATED
+      desc: null
+      since: null
+    - value: SUCCEEDED
+      desc: null
+      since: null
+    - value: FAILED
+      desc: null
+      since: null
+    - value: CANCELED
+      desc: null
+      since: null
+    desc: state of the task
   right: !Item
     name: taskID
     desc: ID of the task

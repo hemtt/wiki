@@ -1,0 +1,26 @@
+name: tfar_core_fnc_updateSWDialogToChannel
+desc: |-
+  Name: TFAR_fnc_updateSWDialogToChannel
+
+  Author: NKey, Garth de Wet (L-H)
+  Updates the SR dialog to the channel if switched.
+
+  Arguments:
+  0: Format to display channel with. Requires %1. <STRING> (default: "C%1")
+
+  Return Value:
+  None
+
+  Example:
+  // No custom format.
+  call TFAR_fnc_updateSWDialogToChannel;
+  // Custom format
+  ["CH: %1"] call TFAR_fnc_updateSWDialogToChannel;
+
+  Public: Yes
+syntax:
+- call: Nular
+  ret:
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/ui/fnc_updateSWDialogToChannel.sqf

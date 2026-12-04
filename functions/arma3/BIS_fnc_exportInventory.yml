@@ -17,12 +17,17 @@ syntax:
     default: player
   - !Item
     name: type
-    desc: |-
-      export type, can be:
-      * "script" - scripting commands, target is referred to as {{hl|_unit}}
-      * "init" - scripting commands, target is referred to as {{hl|this}}
-      * "config" - config attributes
-    type: String
+    desc: export type
+    type: !StringEnum
+    - value: script
+      desc: scripting commands, target is referred to as {{hl|_unit}}
+      since: null
+    - value: init
+      desc: scripting commands, target is referred to as {{hl|this}}
+      since: null
+    - value: config
+      desc: config attributes
+      since: null
     optional: true
     default: '"script"'
   - !Item

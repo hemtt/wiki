@@ -1,0 +1,32 @@
+name: tfar_core_fnc_onLRTangentReleasedHack
+desc: |-
+  Name: TFAR_fnc_onLRTangentReleasedHack
+
+  Author: Nkey
+  Hack to also trigger LR transmit while sprinting or holding down other modifiers
+
+  Arguments:
+  None
+
+  Return Value:
+  false <BOOL>
+
+  Example:
+  call TFAR_fnc_onLRTangentReleasedHack;
+
+  Public: No
+syntax:
+- call: !Unary
+  - scanCodeTarget
+  - mods
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: scanCodeTarget
+    type: Anything
+  - !Item
+    name: mods
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/keys/fnc_onLRTangentReleasedHack.sqf

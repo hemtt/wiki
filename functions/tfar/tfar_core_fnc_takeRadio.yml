@@ -1,0 +1,38 @@
+name: tfar_core_fnc_takeRadio
+desc: |-
+  Name: TFAR_fnc_takeRadio
+
+  Author: Dorbedo
+  Removes the radio from the target unit and adds the radio to another unit
+
+  Arguments:
+  0: the unit who gets the radio <OBJECT>
+  1: the unit who loses the radio <OBJECT>
+  2: the radio to be taken <STRING|ARRAY>
+
+  Return Value:
+  None
+
+  Example:
+  [_target, _player, "TFAR_anprc_152_12"] call TFAR_fnc_takeRadio;
+
+  Public: No
+syntax:
+- call: !Unary
+  - target
+  - unit
+  - radio
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: target
+    type: Anything
+  - !Item
+    name: unit
+    type: Anything
+  - !Item
+    name: radio
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/ACEInteraction/fnc_takeRadio.sqf

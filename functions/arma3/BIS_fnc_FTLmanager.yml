@@ -12,56 +12,63 @@ syntax:
   right: !Array
   - !Item
     name: functionCalled
-    desc: |-
-      one of the following:
-      * "Init" - initialises the FTL manager<br>Return: [[Number]] - FTL State
-      * "Destroy" - destroys the current FTL manager instance<br>Return:
-      * "GetFTLState" - returns current FTL state<br>Return: [[String]] - FTL state: "LOW", "NEUTRAL" or "HIGH"
-      * "SetFTLState" - computes and sets the new FTLValue and FTLState afterwards<br>Return:
-      * "GetNearestTownRespect" - Returns nearest (in 500m radius) town respect for player<br>Return: [[Number]] - respect
-    type: String
+    type: !StringEnum
+    - value: Init
+      desc: 'initialises the FTL manager<br>Return: [[Number]] - FTL State'
+      since: null
+    - value: Destroy
+      desc: 'destroys the current FTL manager instance<br>Return:'
+      since: null
+    - value: GetFTLState
+      desc: 'returns current FTL state<br>Return: [[String]] - FTL state: "LOW", "NEUTRAL" or "HIGH"'
+      since: null
+    - value: SetFTLState
+      desc: 'computes and sets the new FTLValue and FTLState afterwards<br>Return:'
+      since: null
+    - value: GetNearestTownRespect
+      desc: 'Returns nearest (in 500m radius) town respect for player<br>Return: [[Number]] - respect'
+      since: null
   - !Item
     name: type
-    desc: ''
     type: !StringEnum
     - value: sysUpdate
-      desc: null
+      desc: (internal use)
       since: null
     - value: NONE
-      desc: null
+      desc: (no change)
       since: null
     - value: CivKilled
-      desc: null
+      desc: (-0.5)
       since: null
     - value: VIPCivKilled
-      desc: null
+      desc: (-0.7)
       since: null
     - value: RebelKilled
-      desc: null
+      desc: (-0.3)
       since: null
     - value: TaskSmallRefused
-      desc: null
+      desc: (-0.05)
       since: null
     - value: TaskSmallDone
-      desc: null
+      desc: (+0.4)
       since: null
     - value: TaskSmallFailed
-      desc: null
+      desc: (-0.4)
       since: null
     - value: TaskGreatRefused
-      desc: null
+      desc: (-0.1)
       since: null
     - value: TaskGreatDone
-      desc: null
+      desc: (+0.6)
       since: null
     - value: TaskGreatFailed
-      desc: null
+      desc: (-0.6)
       since: null
     - value: CivHouseDestroyed
-      desc: null
+      desc: (-0.5)
       since: null
     - value: GreatHouseDestroyed
-      desc: null
+      desc: (-0.8)
       since: null
 groups:
 - Sides

@@ -1,0 +1,28 @@
+name: tfar_static_radios_fnc_moduleStaticRadio
+desc: |-
+  Name: TFAR_static_radios_fnc_moduleStaticRadio
+
+  Author: Dedmen
+  Handles placing Static Radio for Zeus module
+
+  Arguments:
+  0: The control given by the EventHandler <CONTROL>
+
+  Return Value:
+  None
+
+  Example:
+  _this call TFAR_static_radios_fnc_moduleStaticRadio;
+
+  Public: No
+syntax:
+- call: !Unary
+  - control
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: control
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/static_radios/functions/fnc_moduleStaticRadio.sqf

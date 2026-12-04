@@ -25,7 +25,6 @@ syntax:
     default: '1'
   - !Item
     name: type
-    desc: (Optional, default "all")
     type: !StringEnum
     - value: vehicles
       desc: only characters and vehicles will be used
@@ -36,6 +35,8 @@ syntax:
     - value: all
       desc: all objects will be used
       since: null
+    optional: true
+    default: '"all"'
   - !Item
     name: sides
     desc: list of sides. Only objects of these sides will be used

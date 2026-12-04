@@ -22,7 +22,7 @@ syntax:
     type: Number
   - !Item
     name: format
-    desc: (Optional, default "HH:MM:SS")
+    desc: '''''HH = Hours, MM = Minutes, SS = Seconds, MS = Milliseconds'''''
     type: !StringEnum
     - value: HH
       desc: null
@@ -48,6 +48,8 @@ syntax:
     - value: SS.MS
       desc: null
       since: null
+    optional: true
+    default: '"HH:MM:SS"'
   - !Item
     name: returnArray
     type: Boolean

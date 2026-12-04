@@ -17,9 +17,19 @@ syntax:
   - !Item
     name: tabs
     desc: Tabs to add the stat to
-    type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
+    type: !ArraySized
+    - name: leftTabIndexes
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Left tab indexes
+      since: null
+    - name: rightTabIndexes
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: Right tab indexes
+      since: null
   - !Item
     name: class
     desc: Stat class (unique string for each stat)
@@ -36,13 +46,36 @@ syntax:
   - !Item
     name: bools
     desc: Show bar / show text bools
-    type: !ArrayUnsized
-      value: Boolean
+    type: !ArraySized
+    - name: showBar
+      type: Boolean
+      default: 'false'
+      desc: Show bar
+      since: null
+    - name: showText
+      type: Boolean
+      default: 'false'
+      desc: Show text
+      since: null
   - !Item
     name: statements
     desc: Array of statements
-    type: !ArrayUnsized
-      value: Code
+    type: !ArraySized
+    - name: barCode
+      type: Code
+      default: '{}'
+      desc: Bar code
+      since: null
+    - name: textCode
+      type: Code
+      default: '{}'
+      desc: Text code
+      since: null
+    - name: conditionCode
+      type: Code
+      default: '{true}'
+      desc: Condition code
+      since: null
   - !Item
     name: priority
     desc: Priority
@@ -56,4 +89,4 @@ examples:
       getNumber (_itemCfg >> _statsArray select 0)
   }, {true}]] call ace_arsenal_fnc_addStat
 public: true
-source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addStat.sqf
+source: https://github.com/acemod/ace3/blob/2f73ba36c9636e98e68a8a7fdebd310971047bcf/addons/arsenal/functions/fnc_addStat.sqf

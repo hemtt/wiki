@@ -65,18 +65,35 @@ syntax:
       default: 'true'
     - !Item
       name: scalePivot
-      desc: |-
-        case-insensitive. Possible values:
-        * "topLeft"
-        * "topCenter"
-        * "topRight"
-        * "centerLeft"
-        * "center" - fallback value
-        * "centerRight"
-        * "bottomLeft"
-        * "bottomCenter"
-        * "bottomRight"
-      type: String
+      desc: case-insensitive. Possible values
+      type: !StringEnum
+      - value: topLeft
+        desc: null
+        since: null
+      - value: topCenter
+        desc: null
+        since: null
+      - value: topRight
+        desc: null
+        since: null
+      - value: centerLeft
+        desc: null
+        since: null
+      - value: center
+        desc: fallback value
+        since: null
+      - value: centerRight
+        desc: null
+        since: null
+      - value: bottomLeft
+        desc: null
+        since: null
+      - value: bottomCenter
+        desc: null
+        since: null
+      - value: bottomRight
+        desc: null
+        since: null
       optional: true
       default: '"center"'
   - !Item

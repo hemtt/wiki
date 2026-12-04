@@ -1,0 +1,23 @@
+name: tfar_core_fnc_processTangent
+desc: "Name: TFAR_fnc_processTangent\n\nAuthor: NKey, Garth de Wet (L-H)\nCalled when tangent is released.\n\nArguments:\n0: Hint text <STRING>\n1: Request string <STRING>\n2: Hint display time - 0 won't show a hint <STRING> (default: 2.5)\n\nReturn Value:\nNone\n\nExample:\n_hintText = format[localize LSTRING(transmit_end),format [\"%1<img size='1.5' image='%2'/>\",[_radio select 0, \"displayName\"] call TFAR_fnc_getLrRadioProperty,\ngetText(configFile >> \"CfgVehicles\" >> typeOf (_radio select 0) >> \"picture\")],(_radio call TFAR_fnc_getLrChannel) + 1, call TFAR_fnc_currentLRFrequency];\n_request = format[\"TANGENT_LR\tRELEASED\t%1%2\t%3\t%4\", call TFAR_fnc_currentLRFrequency, (call TFAR_fnc_activeLrRadio) call TFAR_fnc_getLrRadioCode,\n([_radio select 0, \"tf_range\"]call TFAR_fnc_getLrRadioProperty) * (call TFAR_fnc_getTransmittingDistanceMultiplicator), [_radio select 0, \"tf_subtype\"] call TFAR_fnc_getLrRadioProperty];\n[_hintText, _request] call TFAR_fnc_processTangent;\n\nPublic: Yes"
+syntax:
+- call: !Unary
+  - hintText
+  - request
+  - timer
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: hintText
+    type: Anything
+  - !Item
+    name: request
+    type: Anything
+  - !Item
+    name: timer
+    type: Anything
+    optional: true
+    default: '2.5'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/plugin/fnc_processTangent.sqf

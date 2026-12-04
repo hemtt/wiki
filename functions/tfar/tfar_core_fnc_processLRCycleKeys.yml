@@ -1,0 +1,28 @@
+name: tfar_core_fnc_processLRCycleKeys
+desc: |-
+  Name: TFAR_fnc_processLRCycleKeys
+
+  Author: JonBons, Nkey, Garth de Wet (L-H)
+  Allows rotating through the list of LR radios with keys.
+
+  Arguments:
+  0: Direction to cycle : VALUES (next, prev) <STRING>
+
+  Return Value:
+  Whether or not the event was handled <BOOL>
+
+  Example:
+  call TFAR_fnc_processLRCycleKeys;
+
+  Public: No
+syntax:
+- call: !Unary
+  - lr_cycle_direction
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: lr_cycle_direction
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/keys/fnc_processLRCycleKeys.sqf

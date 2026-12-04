@@ -1,0 +1,30 @@
+name: tfar_core_fnc_hasRadio
+desc: |-
+  Name: TFAR_fnc_hasRadio
+
+  Author: Dorbedo, DomT602
+  Check if a unit has a radio
+
+  Arguments:
+  0: the unit <OBJECT>
+
+  Return Value:
+  the unit has a radio <BOOL>
+
+  Example:
+  _hasRadio = [_player] call TFAR_fnc_hasRadio;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: unit
+    type: Anything
+    optional: true
+    default: objNull
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_hasRadio.sqf

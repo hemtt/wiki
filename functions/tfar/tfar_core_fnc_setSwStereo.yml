@@ -1,0 +1,33 @@
+name: tfar_core_fnc_setSwStereo
+desc: |-
+  Name: TFAR_fnc_setSwStereo
+
+  Author: NKey
+  Sets the stereo setting for the SW radio
+
+  Arguments:
+  0: Radio <STRING>
+  1: Stereo Range (0,2) (0 - Both, 1 - Left, 2 - Right) <NUMBER>
+
+  Return Value:
+  return name <TYPENAME>
+
+  Example:
+  [call TFAR_fnc_activeSWRadio, 2] call TFAR_fnc_setSwStereo;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - radio_id
+  - value_to_set
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: radio_id
+    type: Anything
+  - !Item
+    name: value_to_set
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setSwStereo.sqf

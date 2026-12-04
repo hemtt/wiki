@@ -13,17 +13,12 @@ syntax:
     desc: '{{hl|.hpp}} file content to be included in [[Description.ext]], also copied to the clipboard'
   right: !Item
     name: mode
-    desc: mode, case-sensitive;
-    type: !StringEnum
-    - value: Default
-      desc: null
-      since: null
-    - value: 3DEN
-      desc: null
-      since: null
-    - value: all
-      desc: null
-      since: null
+    desc: |-
+      mode, case-sensitive; can be one of:
+      * {{hl|"Default"}} - classic base classes like {{hl|RscText}} or {{hl|RscPicture}}
+      * {{hl|"3DEN"}} - [[:Category:Eden Editor|Eden Editor]] base classes like {{hl|ctrlStatic}} or {{hl|ctrlStaticPicture}}
+      * {{hl|"all"}} - all GUI base classes, including more exotic ones
+    type: String
 groups:
 - GUI
 - Diagnostic

@@ -14,12 +14,17 @@ syntax:
   right: !Array
   - !Item
     name: '"get"'
-    desc: |-
-      mode:
-      * "set"
-      * "get"
-      * "delete"
-    type: String
+    desc: mode
+    type: !StringEnum
+    - value: set
+      desc: null
+      since: null
+    - value: get
+      desc: null
+      since: null
+    - value: delete
+      desc: null
+      since: null
   - !Item
     name: '0'
     desc: 'List box selection for: "BIS_RscRespawnControlsMap_ctrlRoleList"'

@@ -26,13 +26,19 @@ syntax:
       value: Anything
   - !Item
     name: timeUnit
-    desc: |-
-      one of:
-      * "s" - seconds
-      * "m" - minutes
-      * "h" - hours
-      * "d" - days
-    type: String
+    type: !StringEnum
+    - value: s
+      desc: seconds
+      since: null
+    - value: m
+      desc: minutes
+      since: null
+    - value: h
+      desc: hours
+      since: null
+    - value: d
+      desc: days
+      since: null
     optional: true
     default: '"s"'
 groups:

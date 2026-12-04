@@ -1,0 +1,47 @@
+name: tfar_core_fnc_getSpeakerRadioData
+desc: |-
+  Name: TFAR_fnc_getSpeakerRadioData
+
+  Author: Darojax
+  Builds speaker records for the plugin. Frequencies at the same volume
+  can share one record and its position and owner information.
+
+  Arguments:
+  0: Radio <STRING|ARRAY>
+  1: Radio ID <STRING>
+  2: Owner nickname <STRING>
+  3: Position (empty for a carried radio) <ARRAY>
+  4: Vehicle descriptor <STRING>
+  5: Water height <NUMBER> (optional)
+
+  Return Value:
+  Encoded speaker records <ARRAY>
+
+  Public: No
+syntax:
+- call: !Unary
+  - radio
+  - radioId
+  - nickname
+  - position
+  - vehicle
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: radio
+    type: Anything
+  - !Item
+    name: radioId
+    type: Anything
+  - !Item
+    name: nickname
+    type: Anything
+  - !Item
+    name: position
+    type: Anything
+  - !Item
+    name: vehicle
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getSpeakerRadioData.sqf

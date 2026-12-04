@@ -1,0 +1,34 @@
+name: tfar_core_fnc_forceSpectator
+desc: |-
+  Name: TFAR_fnc_forceSpectator
+
+  Author: NKey
+  If second parameter is true player will moved to spectator mode
+  If false - normal behaviour will be restored.
+
+  Arguments:
+  0: player <OBJECT>
+  1: force <BOOL>
+
+  Return Value:
+  None
+
+  Example:
+  [player, true] call TFAR_fnc_forceSpectator;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - player
+  - value
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: player
+    type: Anything
+  - !Item
+    name: value
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_forceSpectator.sqf

@@ -1,0 +1,34 @@
+name: tfar_core_fnc_showHint
+desc: |-
+  Name: TFAR_fnc_showHint
+
+  Author: Garth de Wet (L-H)
+  Displays a hint at the bottom right of the screen.
+
+  Arguments:
+  0: structured text to display <TEXT>
+  1:  Time to display the hint (-1 for infinite) <SCALAR>
+
+  Return Value:
+  None
+
+  Example:
+  [parseText "Hello", 3] call TFAR_fnc_showHint;
+  [parseText "Hello", -1] call TFAR_fnc_showHint;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - text
+  - time
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: text
+    type: Anything
+  - !Item
+    name: time
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/hint/fnc_showHint.sqf

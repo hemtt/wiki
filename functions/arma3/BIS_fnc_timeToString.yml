@@ -20,14 +20,22 @@ syntax:
     type: Number
   - !Item
     name: format
-    desc: |-
-      one of the following:
-      * "HH"          - Hour
-      * "HH:MM"       - Hour:Minute
-      * "HH:MM:SS"    - Hour:Minute:Seconds
-      * "HH:MM:SS:MM" - Hour:Minute:Seconds:Milliseconds
-      * "ARRAY"       - [Hour, Minute, Seconds, Milliseconds]
-    type: String
+    type: !StringEnum
+    - value: HH
+      desc: Hour
+      since: null
+    - value: HH:MM
+      desc: Hour:Minute
+      since: null
+    - value: HH:MM:SS
+      desc: Hour:Minute:Seconds
+      since: null
+    - value: HH:MM:SS:MM
+      desc: Hour:Minute:Seconds:Milliseconds
+      since: null
+    - value: ARRAY
+      desc: '[Hour, Minute, Seconds, Milliseconds]'
+      since: null
     optional: true
     default: '"HH:MM:SS"'
 groups:

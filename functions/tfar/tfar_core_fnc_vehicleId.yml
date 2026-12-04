@@ -1,0 +1,28 @@
+name: tfar_core_fnc_vehicleId
+desc: |-
+  Name: TFAR_fnc_vehicleId
+
+  Author: NKey
+  Returns a string with information about the player vehicle, used at the plugin side.
+
+  Arguments:
+  0: The unit to check. <OBJECT>
+
+  Return Value:
+  NetworkID, Turned out <STRING>
+
+  Example:
+  _vehicleID = player call TFAR_fnc_vehicleID;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: unit
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_vehicleId.sqf

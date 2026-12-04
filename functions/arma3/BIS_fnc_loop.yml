@@ -9,7 +9,6 @@ syntax:
   right: !Array
   - !Item
     name: action
-    desc: ''
     type: !StringEnum
     - value: initialize
       desc: Initializes game loop (not required as internal AUTO_INITIALIZE variable is set to true)
@@ -22,6 +21,12 @@ syntax:
       since: null
     - value: itemRemove
       desc: Remove item from loop with id "uniqueId"
+      since: null
+    - value: onEachFrame
+      desc: internally used by "initialize"
+      since: null
+    - value: itemExecute
+      desc: internally used by "onEachFrame"
       since: null
   - !Item
     name: parameters

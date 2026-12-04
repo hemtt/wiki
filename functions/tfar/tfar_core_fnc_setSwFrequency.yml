@@ -1,0 +1,33 @@
+name: tfar_core_fnc_setSwFrequency
+desc: |-
+  Name: TFAR_fnc_setSwFrequency
+
+  Author: NKey, Garth de Wet (L-H)
+  Sets the frequency for the currently active channel
+
+  Arguments:
+  0: Radio classname <STRING>
+  1: Frequency <STRING>
+
+  Return Value:
+  None
+
+  Example:
+  [call TFAR_fnc_activeSwRadio, "76.2"] call TFAR_fnc_setSwFrequency;
+
+  Public: Yes
+syntax:
+- call: !Unary
+  - radio
+  - freq
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: radio
+    type: Anything
+  - !Item
+    name: freq
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setSwFrequency.sqf

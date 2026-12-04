@@ -1,0 +1,28 @@
+name: tfar_external_intercom_fnc_addPhoneInteractions
+desc: |-
+  Name: TFAR_external_intercom_fnc_addPhoneInteractions
+
+  Author: Arend(Saborknight)
+  Adds ACE interactions for the intercom phone.
+
+  Arguments:
+  0: Vehicle object <OBJECT>
+
+  Return Value:
+  None
+
+  Example:
+  [vehicle player] call TFAR_external_intercom_fnc_addPhoneInteractions;
+
+  Public: No
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: vehicle
+    type: Anything
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_addPhoneInteractions.sqf

@@ -9,7 +9,7 @@ syntax:
   right: !Array
   - !Item
     name: mode
-    desc: (Optional, default "Init") case-sensitive, for internal use.
+    desc: case-sensitive, for internal use
     type: !StringEnum
     - value: Init
       desc: null
@@ -77,6 +77,8 @@ syntax:
     - value: Exit
       desc: null
       since: null
+    optional: true
+    default: '"Init"'
   - !Item
     name: parameter
     type: Anything
