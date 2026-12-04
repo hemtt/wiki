@@ -14,11 +14,18 @@ syntax:
   left: !Item
     name: joint
     desc: The parent vehicle that has a joint to a child, or the joint itself to be manipulated
-    type: !Unknown 'Unknown simple type: netobject'
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: NetObject
+      desc: null
+      since: null
   right: !Item
     name: pos
     desc: target position in XYZ relative to the joint
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 argument_loc: Local
 effect_loc: Local
 server_exec: false
