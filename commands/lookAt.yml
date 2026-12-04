@@ -10,12 +10,23 @@ syntax:
     type: Nothing
   left: !Item
     name: unit(s)
-    desc: or [[Array]] of [[Object]]s
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
   right: !Item
     name: position
-    desc: or [[PositionAGL]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position3dAGL
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
