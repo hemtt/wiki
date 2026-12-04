@@ -28,12 +28,12 @@ syntax:
     desc: random weighted value or [[Nothing]] if any of arrays is empty or all weights are 0
   left: !Item
     name: values
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: weights
-    desc: of [[Number]]s
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Number
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
