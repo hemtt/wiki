@@ -21,7 +21,8 @@ syntax:
   right: !Item
     name: array
     desc: array of values
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 - call: !Binary
   - unit
   - vehicle
@@ -42,8 +43,13 @@ syntax:
     type: Boolean
   left: !Item
     name: position
-    desc: or [[Position#Introduction|Position3D]]
-    type: Position2d
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
   right: !Item
     name: location
     type: Location
