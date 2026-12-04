@@ -1,0 +1,25 @@
+id: MusicStart
+desc: Triggers when [[Description.ext#cfgMusic|CfgMusic]] sound starts playing, after being executed with [[playMusic]] command.
+params:
+- name: musicClassName
+  desc: '[[Description.ext#Music|CfgMusic]] class name of the music that started'
+  type: String
+- name: eventHandlerID
+  desc: EH id returned by [[addMusicEventHandler]]
+  type: Number
+- name: currentPosition
+  desc: 'current playback position in 0...1 range (see also: [[getMusicPlayedTime]])'
+  type: Number
+  since:
+    arma3: '2.18'
+- name: totalLength
+  desc: track total length in seconds
+  type: Number
+  since:
+    arma3: '2.18'
+since:
+  arma3: '0.50'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMusicEventHandler [\"MusicStart\", {\n\tparams [\"_musicClassname\", \"_eventHandlerID\", \"_currentPosition\", \"_totalLength\"];\n}];"
