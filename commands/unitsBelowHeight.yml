@@ -10,12 +10,12 @@ syntax:
   - units
   - height
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s
+    type: !ArrayUnsized
+      value: Object
   left: !Item
     name: units
-    desc: of [[Object]]s
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Object
   right: !Item
     name: height
     desc: height above terrain level ([[Position#PositionATL|PositionATL]])
@@ -24,8 +24,8 @@ syntax:
   - group
   - height
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s
+    type: !ArrayUnsized
+      value: Object
   left: !Item
     name: group
     desc: AI group
