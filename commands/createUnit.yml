@@ -71,7 +71,8 @@ syntax:
   - !Item
     name: markers
     desc: placement markers
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: placement
     desc: placement radius
@@ -93,8 +94,7 @@ syntax:
     - skill
     - rank
   ret:
-    type: !Unknown 'Unknown simple type: {{feature|warning|[[nothing'
-    desc: this syntax does not return a unit reference! See {{Link|#Example 7}} for a workaround.}}
+    type: Nothing
   left: !Item
     name: type
     desc: classname of unit to be created as per [[CfgVehicles]]
@@ -140,7 +140,7 @@ syntax:
     desc: unit [[rank]]
     type: String
     optional: true
-    default: '"private"'
+    default: '"PRIVATE"'
 argument_loc: Local
 effect_loc: Global
 since:
