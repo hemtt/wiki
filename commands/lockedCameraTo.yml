@@ -9,11 +9,17 @@ syntax:
   - vehicle
   - turretPath
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      * [[Nothing]] - not locked
-      * [[Object]] - if locked to an object
-      * [[Position#PositionASL|PositionASL]] - if locked to a position
+    type: !OneOf
+    - type: Nothing
+      desc: not locked
+      since: null
+    - type: Object
+      desc: if locked to an object
+      since: null
+    - type: Position3dASL
+      desc: if locked to a position
+      since: null
+    desc: Can be one of
   left: !Item
     name: vehicle
     type: Object
