@@ -1,0 +1,17 @@
+page: BIS fnc lookAtArray
+summary: Name the look-at elements
+minor: true
+base_revid: 348199
+changes:
+- find: |
+    |p2= lookAtData: [[Array]] - an array with arrays of look-up-data in form of:
+    *0: [[Object]] - Object to be looked at
+    *1: [[Number]] - How long player has to look at it
+    *2: [[Boolean]] - [[true]] to remove it from array when player looked at it
+    *3: [[Code]] - Code spawned when player looked long enough at the object
+  replace: |
+    |p2= lookAtData: [[Array]] of [[Array]]s with [object, duration, remove, code] - look-at data
+    * object: [[Object]] - object to be looked at
+    * duration: [[Number]] - how long player has to look at it
+    * remove: [[Boolean]] - [[true]] to remove it from array when player looked at it
+    * code: [[Code]] - code spawned when player looked long enough at the object

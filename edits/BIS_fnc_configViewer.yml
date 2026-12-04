@@ -1,0 +1,13 @@
+page: BIS fnc configViewer
+summary: Name the selection elements
+minor: true
+base_revid: 348118
+changes:
+- find: |
+    |r1= [[Array]]
+    * When OK button is not displayed, empty array is returned
+    * Else, an array of currently selected entries in format [class ([[Config]]), param ([[String]])] is returned.
+  replace: |
+    |r1= [[Array]] with [class, param] - the selected entry, or an empty array when the OK button is not displayed
+    * class: [[Config]]
+    * param: [[String]]

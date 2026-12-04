@@ -1,0 +1,24 @@
+page: BIS fnc findSafePos
+summary: Position types and array elements
+minor: true
+base_revid: 379266
+changes:
+- find: |
+    |p1= center: [[Array]], [[Object]] or [[Nothing]] - (Optional, default <sqf inline>[]</sqf>) center position. Can be one of:
+    * [[Array]] - position in format [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]
+  replace: |
+    |p1= center: [[Position#Introduction|Position2D]], [[Position#Introduction|Position3D]], [[Object]] or [[Nothing]] - (Optional, default <sqf inline>[]</sqf>) center position. Can be one of:
+    * [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]] - position
+- find: |
+    |p8= blacklistPos: [[Array]] - (Optional, default <sqf inline>[]</sqf>) list of blacklisted areas in format [area1, area2, area3... areaN]. Can be one of:
+  replace: |
+    |p8= blacklistPos: [[Array]] of [[Array]]s, [[Object]]s, [[String]]s or [[Location]]s - (Optional, default <sqf inline>[]</sqf>) list of blacklisted areas, each one of:
+- find: "|p9= defaultPos: [[Array]] - (Optional, default <sqf inline>[]</sqf>) default position when no position is found. Array format is [landPosition, seaPosition], where: \n* landPosition: [[Array]] - in format [x,y] or [x,y,z] - default position on land\n* seaPosition: [[Array]] - in format [x,y] or [x,y,z] - default position on water\n"
+  replace: |
+    |p9= defaultPos: [[Array]] with [landPosition, seaPosition] - (Optional, default <sqf inline>[]</sqf>) default position when no position is found
+    * landPosition: [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]] - default position on land
+    * seaPosition: [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]] - default position on water
+- find: |
+    |r1= [[Array]] - in format [x,y] on success. When position cannot be found at all, default map center position is returned, which will be in format [x,y,0]
+  replace: |
+    |r1= [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]] - [x,y] on success. When position cannot be found at all, default map center position is returned, which will be in format [x,y,0]

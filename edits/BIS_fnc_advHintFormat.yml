@@ -1,0 +1,29 @@
+page: BIS fnc advHintFormat
+summary: Name the hint elements
+minor: true
+base_revid: 363518
+changes:
+- find: |
+    |p4= colour: [[Array]] - custom highlight color
+  replace: |
+    |p4= colour: [[Color|Color (RGBA)]] - custom highlight color
+- find: |
+    |r1= [[Array]] - array in format:
+    *0: [[Config]] - Hint path
+    *1: [[String]] - Display name
+    *2: [[String]] - Display name (short)
+    *3: [[String]] - Description
+    *4: [[String]] - Tip
+    *5: [[String]] - Image
+    *6: [[Number]] - DLC ID
+    *7: [[Boolean]] - [[true]] if hint belongs to non-owned DLC
+  replace: |
+    |r1= [[Array]] with [path, displayName, displayNameShort, description, tip, image, dlc, notOwned]
+    * 0 - path: [[Config]] - hint path
+    * 1 - displayName: [[String]] - display name
+    * 2 - displayNameShort: [[String]] - display name (short)
+    * 3 - description: [[String]] - description
+    * 4 - tip: [[String]] - tip
+    * 5 - image: [[String]] - image
+    * 6 - dlc: [[Number]] - DLC ID
+    * 7 - notOwned: [[Boolean]] - [[true]] if hint belongs to non-owned DLC

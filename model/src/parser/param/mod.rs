@@ -105,16 +105,39 @@ fn array_from_bullet(mut item: ParamItem, source: &str) -> ParamItem {
     let anything = Value::ArrayUnsized {
         value: Box::new(Value::Anything),
     };
-    let precise: Vec<Value> = source
-        .lines()
-        .skip(1)
-        .filter_map(|line| line.strip_prefix('*').filter(|l| !l.starts_with('*')))
-        .filter_map(|bullet| {
-            crate::parser::types::parse_prefix_with_since(bullet.trim())
+    // each bullet with its `**` lines
+    let mut bullets: Vec<(&str, Vec<&str>)> = Vec::new();
+    for line in source.lines().skip(1) {
+        let line = line.trim();
+        if let Some(nested) = line.strip_prefix("**") {
+            if let Some((_, lines)) = bullets.last_mut() {
+                lines.push(nested);
+            }
+        } else if let Some(bullet) = line.strip_prefix('*') {
+            bullets.push((bullet.trim(), Vec::new()));
+        }
+    }
+    let precise: Vec<Value> = bullets
+        .iter()
+        .filter_map(|(bullet, nested)| {
+            let (value, _, _) = crate::parser::types::parse_prefix_with_since(bullet)
                 .ok()
-                .flatten()
+                .flatten()?;
+            // "* [[Array]] with [a, b]" + "** a: [[Type]]"
+            if has_untyped_shape(&value) && !nested.is_empty() {
+                let lines = nested
+                    .iter()
+                    .map(|n| format!("*{n}"))
+                    .collect::<Vec<_>>()
+                    .join("\n");
+                if let Some(typed) = typed_array_option(&format!("x: {bullet}\n{lines}"))
+                    && !typed.has_unknown_type()
+                {
+                    return Some(typed.typ);
+                }
+            }
+            Some(value)
         })
-        .map(|(value, _, _)| value)
         .filter(|value| {
             matches!(value, Value::ArrayUnsized { .. } | Value::ArraySized(_))
                 && *value != anything
@@ -127,7 +150,16 @@ fn array_from_bullet(mut item: ParamItem, source: &str) -> ParamItem {
     // only the options of the item itself: under a plain `[[Array]]` the
     // bullets say what its elements can be
     if let Value::OneOf(options) = &mut item.typ {
-        let mut vague = options.iter_mut().filter(|o| o.typ == anything);
+        // a plain array, or the same shape without its element types
+        let names = |value: &Value| match value {
+            Value::ArraySized(elements) => {
+                Some(elements.iter().map(|e| e.name.clone()).collect::<Vec<_>>())
+            }
+            _ => None,
+        };
+        let mut vague = options.iter_mut().filter(|o| {
+            o.typ == anything || (has_untyped_shape(&o.typ) && names(&o.typ) == names(bullet))
+        });
         if let (Some(option), None) = (vague.next(), vague.next()) {
             option.typ = bullet.clone();
         }

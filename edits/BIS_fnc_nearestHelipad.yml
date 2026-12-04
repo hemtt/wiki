@@ -1,0 +1,15 @@
+page: BIS fnc nearestHelipad
+summary: Name the result elements
+minor: true
+base_revid: 348117
+changes:
+- find: |
+    |p4= types: [[Array]] - (Optional, default ["Heliport"]) location types to be searched for. See [[nearestLocations]] for more information {{Feature|arma3|Default value won't work in {{arma3}}. Only types listed in CfgLocationTypes are supported}}
+  replace: |
+    |p4= types: [[Array]] of [[String]]s - (Optional, default ["Heliport"]) location types to be searched for. See [[nearestLocations]] for more information {{Feature|arma3|Default value won't work in {{arma3}}. Only types listed in CfgLocationTypes are supported}}
+- find: "|r1= [[Array]] in format:\n* 0: [[Position]] - Position of the selected location\n* 1: [[Object]] - Helipad \n* 2: [[Position]] - Position of the helipad\n"
+  replace: |
+    |r1= [[Array]] with [locationPosition, helipad, helipadPosition]
+    * 0 - locationPosition: [[Position]] - position of the selected location
+    * 1 - helipad: [[Object]] - helipad
+    * 2 - helipadPosition: [[Position]] - position of the helipad

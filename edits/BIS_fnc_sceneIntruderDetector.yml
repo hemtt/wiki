@@ -1,0 +1,17 @@
+page: BIS fnc sceneIntruderDetector
+summary: Position and size types
+minor: true
+base_revid: 348144
+changes:
+- find: |
+    |p1= sceneCenter: [[Array]] - (Optional, default [[position]] [[player]]) center position of scene
+  replace: |
+    |p1= sceneCenter: [[Position]] - (Optional, default [[position]] [[player]]) center position of scene
+- find: |
+    |p2= triggerSize: [[Array]] - (Optional, default [60,60]) trigger size as array in format:<br>
+    0: Number - Size A<br>
+    1: Number - Size B
+  replace: |
+    |p2= triggerSize: [[Array]] with [a, b] - (Optional, default [60,60]) trigger size
+    * a: [[Number]] - size A
+    * b: [[Number]] - size B

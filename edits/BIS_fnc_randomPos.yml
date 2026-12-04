@@ -1,0 +1,17 @@
+page: BIS fnc randomPos
+summary: Element types of the areas
+minor: true
+base_revid: 349485
+changes:
+- find: |
+    |p1= whitelist: [[Array]] - whitelisted areas. If not given, whole map is used. Areas can be:
+  replace: |
+    |p1= whitelist: [[Array]] of [[Object]]s, [[String]]s, [[Array]]s or [[Location]]s - whitelisted areas. If not given, whole map is used. Areas can be:
+- find: |
+    |p2= blacklist: [[Array]] - (Optional, default <sqf inline>[]</sqf>) blacklisted areas. If not given, water is blacklisted. Areas can be:
+  replace: |
+    |p2= blacklist: [[Array]] of [[Object]]s, [[String]]s, [[Array]]s or [[Location]]s - (Optional, default <sqf inline>[]</sqf>) blacklisted areas. If not given, water is blacklisted. Areas can be:
+- find: |
+    |r1= [[Array]] - position candidate in format [x,y,z] or [0,0] if position cannot be found
+  replace: |
+    |r1= [[Position#Introduction|Position3D]] or [[Position#Introduction|Position2D]] - position candidate [x,y,z], or [0,0] if position cannot be found

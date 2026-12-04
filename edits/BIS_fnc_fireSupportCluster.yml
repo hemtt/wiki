@@ -1,0 +1,21 @@
+page: BIS fnc fireSupportCluster
+summary: Element types of the round settings
+minor: true
+base_revid: 348400
+changes:
+- find: |
+    |p4= rounds: [[Array]] - (Optional, default [1,20]) number of rounds to be fired, can be:
+    * 0: Number of shells
+    * 1: Number of submunition
+  replace: |
+    |p4= rounds: [[Array]] with [shells, submunitions] - (Optional, default [1,20]) number of rounds to be fired
+    * shells: [[Number]] - number of shells
+    * submunitions: [[Number]] - number of submunitions
+- find: |
+    |p5= delay: [[Array]] or [[Number]] - (Optional, default 10) delay between rounds in seconds, can be [[Number]] for precise delay or [[Array]] to set min and max delay
+  replace: |
+    |p5= delay: [[Number]] or [[Array]] of [[Number]]s - (Optional, default 10) delay between rounds in seconds, a [[Number]] for a precise delay or [min, max]
+- find: |
+    |p10= sounds: [[Array]] - (Optional, default [""]) strings of sounds to be played on the incoming submunition
+  replace: |
+    |p10= sounds: [[Array]] of [[String]]s - (Optional, default [""]) strings of sounds to be played on the incoming submunition

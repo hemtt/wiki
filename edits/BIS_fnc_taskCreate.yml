@@ -1,0 +1,38 @@
+page: BIS fnc taskCreate
+summary: Name the task array elements
+minor: true
+base_revid: 379723
+changes:
+- find: |
+    * [[Array]] - collection of above types
+  replace: |
+    * [[Array]] of [[Object]]s, [[Group]]s or [[Side]]s - collection of above types
+- find: |
+    * [[Array]] - In the format of [task ID, parent task ID]
+  replace: |
+    * [[Array]] with [taskId, parentTaskId]
+    ** taskId: [[String]] - task ID
+    ** parentTaskId: [[String]] - parent task ID
+- find: |
+    * [[Array]] - Task description in the format ["description", "title", "marker"] - "marker" is depreciated, functionally does nothing
+    ** Description and Title can also be a [[format]] array [ "Text", var1, var2, ... ] where Text will be localized and then formatted per client, see {{Link|#Example 4}}
+  replace: |
+    * [[Array]] with [description, title, marker] - task description
+    ** description: [[String]] or [[Array]] - text, or a [[format]] array [ "Text", var1, var2, ... ] where Text will be localized and then formatted per client, see {{Link|#Example 4}}
+    ** title: [[String]] or [[Array]] - like ''description''
+    ** marker: [[String]] - deprecated, functionally does nothing
+- find: |
+    |p4= '''destination''': [[Object]] or [[Array]] - (Optional) task destination:
+  replace: |
+    |p4= '''destination''': [[Object]], [[Position]] or [[Array]] - (Optional) task destination:
+- find: |
+    * [[Array]] - can be one of:
+    ** format [[Position]]
+    ** [target, precision] (as used by [[setSimpleTaskTarget]])
+    *** target: [[Object]]
+    *** precision: [[Boolean]] - [[false]] to use ''owner''<nowiki/>'s knowledge of ''target'', [[true]] to force display even if ''target'' is unknown to ''owner''
+  replace: |
+    * [[Position]]
+    * [[Array]] with [target, precision] - as used by [[setSimpleTaskTarget]]
+    ** target: [[Object]]
+    ** precision: [[Boolean]] - [[false]] to use ''owner''<nowiki/>'s knowledge of ''target'', [[true]] to force display even if ''target'' is unknown to ''owner''

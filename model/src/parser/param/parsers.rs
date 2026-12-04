@@ -1031,6 +1031,14 @@ pub fn try_oneof_types(source: &str) -> Result<Option<ParamItem>, String> {
     if !first_line.contains(" or ") || !first_line.ends_with(':') {
         return Ok(None);
     }
+    // "[[Array]] of [[Object]]s or [[String]]s - areas, can be:": one type,
+    // and the bullets are its elements
+    if !matches!(
+        crate::parser::types::parse_prefix(first_line),
+        Ok(Some((Value::OneOf(_), _)))
+    ) {
+        return Ok(None);
+    }
 
     // Collect the type-description pairs from bullet lines
     let mut type_descs: Vec<(String, Option<String>)> = Vec::new();

@@ -1,0 +1,13 @@
+page: BIS fnc unitPlay
+summary: Name the variable elements
+minor: true
+base_revid: 349483
+changes:
+- find: |
+    |p3= varDone: [[Array]] - (Optional, default <sqf inline>[]</sqf>) variable to set on specified Object once playback has finished in format:
+    * 0: [[Object]] - Target object
+    * 1: [[String]] - Variable name
+  replace: |
+    |p3= varDone: [[Array]] with [object, variable] - (Optional, default <sqf inline>[]</sqf>) variable to set on specified Object once playback has finished
+    * 0 - object: [[Object]] - target object
+    * 1 - variable: [[String]] - variable name

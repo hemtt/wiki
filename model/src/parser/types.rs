@@ -244,11 +244,13 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
         return Ok((value, rest));
     }
     // "[[Array]] with [a, b]", "[[Array]] format [a, b]", "[[Array]] in format [a, b]",
+    // "[[Array]] to format [a, b]",
     // "[[Array]] - format [a, b]"
     for prefix in [
         "with [",
         "format [",
         "in format [",
+        "to format [",
         "- format [",
         "- in format [",
     ] {

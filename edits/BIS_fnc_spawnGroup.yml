@@ -1,0 +1,13 @@
+page: BIS fnc spawnGroup
+summary: Element type of the character types
+minor: true
+base_revid: 379280
+changes:
+- find: |
+    * [[Array]] - list of character types ('''only''' viable option for the [[civilian]] side as no civilian groups are defined in config)
+  replace: |
+    * [[Array]] of [[String]]s - list of character types ('''only''' viable option for the [[civilian]] side as no civilian groups are defined in config)
+- find: |
+    |p5= ranks: [[Array]] of [[String]]s/[[Number]]s - (Optional, default <sqf inline>[]</sqf>) ranks (see [[BIS_fnc_setRank]]) - '''must''' be same size as ''toSpawn''<nowiki/>'s array
+  replace: |
+    |p5= ranks: [[Array]] of [[String]]s or [[Number]]s - (Optional, default <sqf inline>[]</sqf>) ranks (see [[BIS_fnc_setRank]]) - '''must''' be same size as ''toSpawn''<nowiki/>'s array

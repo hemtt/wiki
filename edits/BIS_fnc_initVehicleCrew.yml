@@ -1,0 +1,25 @@
+page: BIS fnc initVehicleCrew
+summary: Name the crew elements
+minor: true
+base_revid: 349419
+changes:
+- find: |
+    |p2= params: [[Array]] - in format:
+    *0: crewType: [[Object]] or [[String]] - unit or unit type (will be created)
+    *1: role: [[String]] - Can be:
+    **"driver"
+    **"turret"
+    **"cargo"
+    *2: index: [[Number]] or [[Array]] - Cargo index or turret path
+  replace: |
+    |p2= params: [[Array]] with [crewType, role, index]
+    * 0 - crewType: [[Object]] or [[String]] - unit or unit type (will be created)
+    * 1 - role: [[String]] - can be:
+    ** "driver"
+    ** "turret"
+    ** "cargo"
+    * 2 - index: [[Number]] or [[Turret Path]] - cargo index or turret path
+- find: |
+    |r1= [[Array]] - created units
+  replace: |
+    |r1= [[Array]] of [[Object]]s - created units

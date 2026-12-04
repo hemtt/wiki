@@ -1,0 +1,13 @@
+page: BIS fnc spawnObjects
+summary: Position types
+minor: true
+base_revid: 378126
+changes:
+- find: |
+    |p1= position: [[Array]] format [[Position#PositionASL|PositionASL]], or [[Array]] as [referenceObject, placement]
+  replace: |
+    |p1= position: [[Position#PositionASL|PositionASL]] or [[Array]] with [referenceObject, placement]
+- find: |
+    |p4= offsetMatrix: [[Array]] - (Optional, default: [0, 0, 0]) starting spawning position offset
+  replace: |
+    |p4= offsetMatrix: [[Vector3D]] - (Optional, default [0, 0, 0]) starting spawning position offset

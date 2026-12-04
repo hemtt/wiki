@@ -1,0 +1,20 @@
+page: BIS fnc randomPosIntersection
+summary: Name the circle elements
+minor: true
+base_revid: 349156
+changes:
+- find: "|p1= firstCircle: [[Object]], [[String]] or [[Array]] - first circle. Can be a trigger, a marker or an array in form \n*0: [[Array]] - circleCenter\n**0: [[Number]] - coordinate X\n**1: [[Number]] - coordinate Y\n*1: [[Number]] - radius\n"
+  replace: |
+    |p1= firstCircle: [[Object]], [[String]] or [[Array]] with [circleCenter, radius] - first circle: a trigger, a marker or an array
+    * circleCenter: [[Position#Introduction|Position2D]]
+    * radius: [[Number]]
+- find: |
+    |p2= secondCircle: [[Object]], [[String]] or [[Array]] - second circle. Same as above.
+  replace: |
+    |p2= secondCircle: [[Object]], [[String]] or [[Array]] with [circleCenter, radius] - second circle, same as above
+    * circleCenter: [[Position#Introduction|Position2D]]
+    * radius: [[Number]]
+- find: |
+    |r1= [[Array]] - 2D Position
+  replace: |
+    |r1= [[Position#Introduction|Position2D]]
