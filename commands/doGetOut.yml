@@ -21,8 +21,14 @@ syntax:
     type: Nothing
   right: !Item
     name: units
-    desc: or [[Array]] of [[Object]]s
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
 argument_loc: Local
 effect_loc: Global
 since:
