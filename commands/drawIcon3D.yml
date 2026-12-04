@@ -40,10 +40,17 @@ syntax:
   - !Item
     name: color
     desc: |-
-      or [[Array]] of two [[Color|Color (RGBA)]]
+      of two [[Color|Color (RGBA)]]
       * [[Color|Color (RGBA)]] - icon color
       * {{GVI|arma3|2.04|size= 0.75}} [[Array]] of two [[Array]]s format [[Color|Color (RGBA)]] - Icon and text color
-    type: ArrayColorRgba
+    type: !OneOf
+    - type: ArrayColorRgba
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
   - !Item
     name: position
     desc: icon position
@@ -68,8 +75,7 @@ syntax:
     default: '""'
   - !Item
     name: shadow
-    desc: |2-
-
+    desc: |-
       * [[Number]]:
       ** 0: no shadow
       ** 1: shadow (not used in this context, used in UI context)
@@ -97,7 +103,7 @@ syntax:
     desc: font class name from {{hl|CfgFontFamilies}} (see {{Link|FXY File Format#Available Fonts}})
     type: String
     optional: true
-    default: '"robotocondensedbold"'
+    default: '"RobotoCondensedBold"'
   - !Item
     name: textAlign
     desc: (Optional, default "center") text alignment
