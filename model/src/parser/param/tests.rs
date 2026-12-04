@@ -993,3 +993,18 @@ fn array_option_typed_by_its_bullet() {
     .expect("parses");
     assert!(matches!(item.typ(), Value::ArrayUnsized { value } if **value == Value::Anything));
 }
+
+#[test]
+fn enum_under_array_element() {
+    let (item, _) = ParamItem::parse(
+        "BIS_fnc_spawnObjects",
+        "position: [[Array]] with [referenceObject, placement]\n* referenceObject: [[Object]]\n* {{GVI|arma3|2.18|size= 0.75}} placement: [[String]] - (Optional, default \"TOP\") can be:\n** \"BOTTOM\" - at the bottom of the object\n** \"TOP\" - top of the object's bounding box",
+    )
+    .expect("parses");
+    let Value::ArraySized(elements) = item.typ() else {
+        panic!("not a shape: {:?}", item.typ());
+    };
+    assert_eq!(elements[1].name, "placement");
+    assert!(elements[1].since.is_some());
+    assert!(matches!(&elements[1].typ, Value::StringEnum(values) if values.len() == 2));
+}

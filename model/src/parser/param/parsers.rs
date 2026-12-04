@@ -188,14 +188,42 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
             } else {
                 // Regular simple line
                 let line_str = line_stripped.to_string();
-                if let Ok(Some(item)) = try_simple_line(&line_str) {
+                // its "**" lines: "** "TOP" - ..." values of an enum
+                let mut values = Vec::new();
+                let mut next = i + 1;
+                while let Some(line) = lines_vec.get(next).map(|l| l.trim())
+                    && let Some(value) = line.strip_prefix("**")
+                {
+                    values.push(format!("* {}", value.trim()));
+                    next += 1;
+                }
+                let with_values = (!values.is_empty())
+                    .then(|| format!("{line_str}\n{}", values.join("\n")))
+                    .and_then(|source| {
+                        try_string_enum(&source)
+                            .ok()
+                            .flatten()
+                            .or_else(|| try_number_enum(&source).ok().flatten())
+                    });
+                if let Ok(Some(mut item)) = try_simple_line(&line_str) {
+                    // the line keeps its name, version and default; the values
+                    // make its type an enum
+                    if let Some(values) = with_values
+                        && matches!(
+                            (&item.typ, &values.typ),
+                            (Value::String, Value::StringEnum(_))
+                                | (Value::Number, Value::NumberEnum(_))
+                        )
+                    {
+                        item.typ = values.typ;
+                    }
                     params.push(item);
                 } else {
                     return Err(format!(
                         "Failed to parse array with element line: '{line_str}'"
                     ));
                 }
-                i += 1;
+                i = next;
             }
         } else {
             // plain prose after the element list ends it; what follows is
