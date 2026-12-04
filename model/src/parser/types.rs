@@ -219,14 +219,29 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
         }
         return Ok((anything_array(), rest));
     }
-    // "[[Array]] format [[Position#PositionAGL|PositionAGL]]"
-    for prefix in ["format ", "in format "] {
+    // "[[Array]] format [[Position#PositionAGL|PositionAGL]]", "[[Array]] (in format [[position]])"
+    for prefix in ["format ", "in format ", "(in format "] {
         if let Some(format) = after.strip_prefix(prefix)
             && starts_term(format)
             && let Some((value, rest)) = parse_term(format)?
+            && is_array_type(&value)
         {
+            let rest = if prefix.starts_with('(') {
+                rest.strip_prefix(')').unwrap_or(rest)
+            } else {
+                rest
+            };
             return Ok((value, rest));
         }
+    }
+    // "[[Array]] in [[Date]] format"
+    if let Some(link) = after.strip_prefix("in ")
+        && starts_term(link)
+        && let Some((value, rest)) = parse_term(link)?
+        && is_array_type(&value)
+        && let Some(rest) = rest.strip_prefix(" format")
+    {
+        return Ok((value, rest));
     }
     // "[[Array]] with [a, b]", "[[Array]] format [a, b]", "[[Array]] in format [a, b]",
     // "[[Array]] - format [a, b]"
@@ -264,6 +279,7 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
     // "[[Array]] - position in format [x, y, z] ...": the type takes the
     // shape, the description keeps its text
     if let Some(desc) = after.strip_prefix("- ") {
+        let desc = skip_optional(desc);
         let bracket = if desc.starts_with('[') {
             Some(0)
         } else {
@@ -281,7 +297,42 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
             return Ok((value, after));
         }
     }
+    // the element type in the description: "[[Array]] - array of [[Number]]s",
+    // "[[Array]] - found mines as array of [[Object]]s", "[[Array]] - of [[Config]]s"
+    if let Some(desc) = after.strip_prefix("- ") {
+        let desc = skip_optional(desc);
+        let lower = desc.to_ascii_lowercase();
+        let at = if lower.starts_with("of [[") {
+            Some(0)
+        } else {
+            lower
+                .find("array of [[")
+                .filter(|&at| at <= 40 && !desc[..at].contains(['[', '.', ',', '(', ':']))
+                .map(|at| at + "array ".len())
+        };
+        if let Some(at) = at
+            && let Ok(Some((alternatives, tail))) =
+                parse_alternatives(&desc[at + "of ".len()..], true)
+            && !tail.trim_start().starts_with(['[', ','])
+            && !tail.trim_start().starts_with("or ")
+            && !tail.trim_start().starts_with("and ")
+        {
+            return Ok((
+                Value::ArrayUnsized {
+                    value: Box::new(combine(alternatives)),
+                },
+                after,
+            ));
+        }
+    }
     Ok((anything_array(), rest))
+}
+
+/// The description after a leading "(Optional, default []) " note.
+fn skip_optional(desc: &str) -> &str {
+    desc.strip_prefix("(Optional")
+        .and_then(|d| d.split_once(") "))
+        .map_or(desc, |(_, d)| d)
 }
 
 fn anything_array() -> Value {
@@ -311,7 +362,17 @@ fn sized_from_names(bracketed: &str) -> Option<(Value, &str)> {
     let end = end?;
     let inner = &bracketed[..=end];
     // Only plain names: anything wiki-ish means this is prose, not a list.
-    if inner.contains("{{") || inner.contains("[[") || inner.contains('"') || inner.contains(':') {
+    // "[area1, area2, area3... areaN]": a list, not a fixed shape ("[a, b, ...]"
+    // repeats, see value_from_names)
+    if inner.contains("{{")
+        || inner.contains("[[")
+        || inner.contains('"')
+        || inner.contains(':')
+        || inner.split(',').any(|name| {
+            let name = name.trim_matches(|c: char| c.is_whitespace() || c == '[' || c == ']');
+            (name.contains("...") || name.contains('…')) && name.chars().any(char::is_alphanumeric)
+        })
+    {
         return None;
     }
     let arg = Call::parse_params(inner)?;
@@ -686,6 +747,30 @@ mod tests {
             prefix("[[Array]] - [[Position]] [[Object]] or [[Group]]").0,
             Value::ArrayUnsized { .. }
         ));
+    }
+
+    #[test]
+    fn element_type_in_description() {
+        let of = |v: Value| Value::ArrayUnsized { value: Box::new(v) };
+        assert_eq!(
+            prefix("[[Array]] - found mines as array of [[Object]]s").0,
+            of(Value::Object)
+        );
+        assert_eq!(prefix("[[Array]] - of [[Config]]s").0, of(Value::Config));
+        assert_eq!(
+            prefix("[[Array]] - (Optional, default []) array of [[String]]s that define").0,
+            of(Value::String)
+        );
+        assert_eq!(prefix("[[Array]] in [[Date]] format").0, Value::ArrayDate);
+        assert_eq!(
+            prefix("[[Array]] (in format [[position]])").0,
+            Value::Position
+        );
+        // a later sentence, not the element type: stays loose
+        assert_eq!(
+            prefix("[[Array]] - the result. Each element is an array of [[Number]]s").0,
+            of(Value::Anything)
+        );
     }
 
     #[test]

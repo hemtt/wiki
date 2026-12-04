@@ -4,7 +4,7 @@ mod parsers;
 #[cfg(test)]
 mod tests;
 
-use crate::ParamItem;
+use crate::{ParamItem, Value};
 
 // Re-export public helpers that might be useful
 pub use helpers::{extract_string_enum_value, parse_enum_lines, strip_wiki_markup, try_optional};
@@ -12,7 +12,7 @@ pub use helpers::{extract_string_enum_value, parse_enum_lines, strip_wiki_markup
 // Re-export parsers for internal use
 use parsers::{
     try_array_with, try_multiple_type_enum, try_number_enum, try_oneof_types, try_simple_line,
-    try_simple_line_with_extra_description, try_string_enum, try_typed_bullets,
+    try_simple_line_with_extra_description, try_string_enum, try_typed_bullets, typed_array_option,
 };
 
 /// `[[String]] or [[Number]] - can be one of:` followed by the strings: the
@@ -37,6 +37,9 @@ fn with_string_values(mut item: ParamItem) -> Result<ParamItem, String> {
     Ok(item)
 }
 
+/// One way of reading a `p` line.
+type LineParser = fn(&str) -> Result<Option<ParamItem>, String>;
+
 /// Main dispatcher for parsing parameter definitions
 impl ParamItem {
     /// A `p` line (or a return line, with the name `return`).
@@ -55,32 +58,43 @@ impl ParamItem {
         command: &str,
         source: &str,
     ) -> Result<(Self, Vec<crate::parser::ParseError>), String> {
-        if let Some(parsed) = try_simple_line(source)? {
-            return Ok((parsed, Vec::new()));
-        }
-        if let Some(parsed) = try_array_with(source)? {
-            return Ok((parsed, Vec::new()));
-        }
-        if let Some(parsed) = try_number_enum(source)? {
-            return Ok((parsed, Vec::new()));
-        }
-        if let Some(parsed) = try_string_enum(source)? {
-            return Ok((parsed, Vec::new()));
-        }
-        if let Some(parsed) = try_typed_bullets(source)? {
-            return Ok((parsed, Vec::new()));
-        }
-        if let Some(parsed) = try_multiple_type_enum(source)? {
-            return Ok((parsed, Vec::new()));
-        }
-        if let Some(parsed) = try_oneof_types(source)? {
-            return Ok((parsed, Vec::new()));
-        }
-        if let Some(parsed) = try_simple_line_with_extra_description(source)? {
-            return Ok((parsed, Vec::new()));
+        let parsers: [LineParser; 8] = [
+            try_simple_line,
+            try_array_with,
+            try_number_enum,
+            try_string_enum,
+            try_typed_bullets,
+            try_multiple_type_enum,
+            try_oneof_types,
+            try_simple_line_with_extra_description,
+        ];
+        for parser in parsers {
+            if let Some(parsed) = parser(source)? {
+                // "[[Array]] - in format [a, b]:" with "* a: [[Type]]" lines
+                // below it: the elements take their types from those lines
+                if source.contains("\n* ")
+                    && has_untyped_shape(&parsed.typ)
+                    && let Some(typed) = typed_array_option(source)
+                    && !typed.has_unknown_type()
+                {
+                    return Ok((typed, Vec::new()));
+                }
+                return Ok((parsed, Vec::new()));
+            }
         }
         Err(format!(
             "Failed to parse parameter for command '{command}': '{source}'"
         ))
+    }
+}
+
+/// An array shape whose elements have no types yet: `[a, b]` from prose.
+fn has_untyped_shape(value: &Value) -> bool {
+    match value {
+        Value::ArraySized(elements) => {
+            !elements.is_empty() && elements.iter().all(|e| e.typ == Value::Anything)
+        }
+        Value::OneOf(options) => options.iter().any(|o| has_untyped_shape(&o.typ)),
+        _ => false,
     }
 }

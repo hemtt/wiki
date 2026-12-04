@@ -1107,7 +1107,7 @@ pub fn try_oneof_types(source: &str) -> Result<Option<ParamItem>, String> {
 
 /// `name: [[Position]] or [[Array]] with [a, b] - desc` followed by `* a: ...`
 /// lines: the element's own type, with its array option typed by those lines.
-fn typed_array_option(source: &str) -> Option<ParamItem> {
+pub fn typed_array_option(source: &str) -> Option<ParamItem> {
     let (first, rest) = source.split_once('\n')?;
     let mut item = try_simple_line(first).ok().flatten()?;
     let names = |value: &Value| match value {

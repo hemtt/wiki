@@ -949,3 +949,25 @@ fn parse() {
         ])
     );
 }
+
+#[test]
+fn shape_in_description_typed_by_bullets() {
+    let (item, _) = ParamItem::parse(
+        "kbReact",
+        "argumentArrayN: [[Array]] - (Optional) in format [argumentName, argumentValue]:\n* argumentName: [[String]]\n* argumentValue: [[Code]] - code",
+    )
+    .expect("parses");
+    assert!(item.optional());
+    let Value::ArraySized(elements) = item.typ() else {
+        panic!("not a shape: {:?}", item.typ());
+    };
+    assert_eq!(elements[0].typ, Value::String);
+    assert_eq!(elements[1].typ, Value::Code);
+    // a bullet that names no element: the shape stays untyped, not unknown
+    let (item, _) = ParamItem::parse(
+        "x",
+        "r: [[Array]] - in format [a, b]:\n* a: [[String]]\n* c: [[Code]]",
+    )
+    .expect("parses");
+    assert!(!item.has_unknown_type());
+}
