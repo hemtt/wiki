@@ -17,8 +17,14 @@ syntax:
     desc: the index of the added Event Handler. Indices start at 0 for each unit and increment with each added Event Handler.
   left: !Item
     name: target
-    desc: or {{GVI|arma3|2.10|size= 0.75}} [[Group]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since:
+        arma3: '2.10'
   right: !Array
   - !Item
     name: type
