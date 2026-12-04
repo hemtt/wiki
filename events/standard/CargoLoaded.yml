@@ -1,0 +1,17 @@
+id: CargoLoaded
+desc: |-
+  Triggered when a vehicle is loaded into another vehicle ([[setVehicleCargo|ViV]]).
+  It can be added to either the transport vehicle, or the cargo vehicle, and will fire for both cases.
+params:
+- name: parentVehicle
+  desc: the transport (parent) vehicle
+  type: Object
+- name: cargoVehicle
+  desc: the cargo (child) vehicle
+  type: Object
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CargoLoaded\", {\n\tparams [\"_parentVehicle\", \"_cargoVehicle\"];\n}];"
