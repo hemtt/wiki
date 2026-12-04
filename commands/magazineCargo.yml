@@ -6,7 +6,8 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: 'format: ["MagType1","MagType1","MagType2"...]'
   right: !Item
     name: object
