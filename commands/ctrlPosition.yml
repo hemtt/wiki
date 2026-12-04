@@ -8,7 +8,8 @@ groups:
 syntax:
 - call: !Unary controlName
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: format {{hl|[x, y, w, h]}} (2D) or {{hl|[x, z, y]}} (3D)
   right: !Item
     name: controlName
