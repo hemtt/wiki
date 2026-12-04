@@ -1,0 +1,58 @@
+name: pylonAction
+desc: |-
+  Executes an action on a specific pylon. MP effect and locality depend on the specific action.<br><br>
+  Components and their actions:<br>
+  CameraComponent
+  * SetLightState (arg bool, ret none)
+  * GetLightState (arg none, ret bool)
+  <br>
+  TransportPylonsComponent (pylon index -1, no component name, no component index)<br>
+  * GetLastFiredPylonIndex (no arg, ret scalar), returns the pylon index (note this is script index, which is 1-based) that last fired the gun, or -1 if the last firing was not from a pylon (can be used in Fired eventhandler)
+
+  <br>
+  All pylons (Not on a component)<br>
+  * animateSource - Arg local, effect global. See [[animateSource]] pylonAction [vehicle player, 1, "animateSource", ["extendBoxSource", 1]];
+groups:
+- Vehicle Loadouts
+syntax:
+- call: !Unary
+  - vehicle
+  - pylon
+  - actionPath
+  - arguments
+  ret:
+    type: Anything
+    desc: Depends on action
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The object carrying the pylon
+    type: Object
+  - !Item
+    name: pylon
+    desc: pylon index (index starts from 1) or pylon name (see {{Link|#Example 1}}). Or -1 to access the TransportPylonsComponent of the vehicle
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: actionPath
+    desc: The path to reach the specific component to send the action to.<br>
+    type: String
+  - !Item
+    name: arguments
+    desc: the action's arguments; depend on the action
+    type: Anything
+    optional: true
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '2.22'
+see_also:
+- Arma_3:_Vehicle_Loadouts
+- '{{Link|https://community.bistudio.com/wiki/Category:Maintenance/RV/See_also_needed|See'
+- also
+- needed}}
