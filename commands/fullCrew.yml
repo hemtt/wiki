@@ -11,7 +11,8 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: |-
       list of arrays in format [unit, role, cargoIndex, turretPath, personTurret, assignedUnit, positionName]:
       * unit: [[Object]]
@@ -29,7 +30,8 @@ syntax:
   - type
   - includeEmpty
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: |-
       list of arrays in format [unit, role, cargoIndex, turretPath, personTurret, assignedUnit, positionName]:
       * unit: [[Object]]
