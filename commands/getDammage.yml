@@ -7,8 +7,9 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: Number
-    desc: in range 0..1
+    type: !NumberRange
+    - 0
+    - 1
   right: !Item
     name: object
     type: Object
