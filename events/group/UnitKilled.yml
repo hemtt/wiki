@@ -1,0 +1,24 @@
+id: UnitKilled
+desc: Triggered when a unit in the group is killed.
+params:
+- name: group
+  desc: the group the event handler is assigned to
+  type: Group
+- name: unit
+  desc: the unit that was killed
+  type: Object
+- name: killer
+  desc: the object that killed the unit. Contains the unit itself in case of collisions.
+  type: Object
+- name: instigator
+  desc: the person who pulled the trigger
+  type: Object
+- name: useEffects
+  desc: same as ''useEffects'' in [[setDamage]] alt syntax
+  type: Boolean
+since:
+  arma3: '2.18'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"UnitKilled\", {\n\tparams [\"_group\", \"_unit\", \"_killer\", \"_instigator\", \"_useEffects\"];\n}];"
