@@ -26,7 +26,8 @@ syntax:
     - type: String
       desc: serialized as JSON string
       since: null
-    - type: !Unknown 'Unknown simple type: array'
+    - type: !ArrayUnsized
+        value: Anything
       desc: Serialized as JSON array. Unsupported elements (e.g. [[Object]]s) are converted to JSON null.
       since: null
     - type: HashMapUnknown
