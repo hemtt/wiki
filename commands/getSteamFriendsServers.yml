@@ -6,8 +6,10 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Array]] of [[String]]s in format [ipAndPort, steamFriendName]
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: String
+    desc: in format [ipAndPort, steamFriendName]
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
