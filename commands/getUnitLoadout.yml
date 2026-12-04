@@ -5,7 +5,7 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: UnitLoadoutArray
   right: !Item
     name: unit
     type: Object
@@ -13,7 +13,7 @@ syntax:
   - unit
   - fullMagazines
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: UnitLoadoutArray
   right: !Array
   - !Item
     name: unit
@@ -24,14 +24,14 @@ syntax:
     type: Boolean
 - call: !Unary name
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: UnitLoadoutArray
   right: !Item
     name: name
     desc: '{{hl|CfgVehicles}} classname from which to extract the loadout'
     type: String
 - call: !Unary config
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: UnitLoadoutArray
   right: !Item
     name: config
     desc: loadout config class
