@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: |-
       array in format [modelName, modelPath, hasSkeleton, placingPoint, mass]
       * modelName: [[String]] - For example "car.p3d"
