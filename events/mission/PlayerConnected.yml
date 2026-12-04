@@ -1,0 +1,27 @@
+id: PlayerConnected
+desc: Executes assigned code when client joins the mission in MP. Stackable version of [[onPlayerConnected]].
+params:
+- name: id
+  desc: unique DirectPlay ID (very large number). It is also the same id used for user placed markers
+  type: Number
+- name: uid
+  desc: '[[getPlayerUID]] of the joining client. The same as Steam ID'
+  type: String
+- name: name
+  desc: '[[profileName]] of the joining client'
+  type: String
+- name: jip
+  desc: '[[didJIP]] of the joining client'
+  type: Boolean
+- name: owner
+  desc: '[[owner]] id of the joining client'
+  type: Number
+- name: idStr
+  desc: same as {{hl|_id}} but in string format, so it can be exactly compared to [[allMapMarkers|user marker]] ids
+  type: String
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"PlayerConnected\", {\n\tparams [\"_id\", \"_uid\", \"_name\", \"_jip\", \"_owner\", \"_idStr\"];\n}];"
