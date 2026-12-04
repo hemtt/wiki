@@ -10,8 +10,16 @@ syntax:
     type: Nothing
   left: !Item
     name: group
-    desc: ', [[Group]] or [[Team Member]]'
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: TeamMember
+      desc: null
+      since: null
   right: !Item
     name: formation
     desc: ''
