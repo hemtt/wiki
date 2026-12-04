@@ -10,8 +10,13 @@ syntax:
     type: Nothing
   left: !Item
     name: group
-    desc: or [[Group]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
   right: !Item
     name: heading
     type: Number
