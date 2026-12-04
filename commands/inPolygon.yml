@@ -10,8 +10,14 @@ syntax:
     type: Boolean
   left: !Item
     name: position
-    desc: or {{GVI|arma3|2.14|size= 0.75}} [[Object]]
-    type: Position3d
+    type: !OneOf
+    - type: Position3d
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since:
+        arma3: '2.14'
   right: !Item
     name: polygon
     desc: 'positions in format: [position1, position2...., positionN]'
