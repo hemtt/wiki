@@ -7,8 +7,8 @@ syntax:
   - condition
   - config
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Config]]s
+    type: !ArrayUnsized
+      value: Config
   left: !Item
     name: condition
     type: String
@@ -22,8 +22,15 @@ syntax:
   - allSubclasses
   - classNames
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Config]]s or [[String]]s, which represent class names.
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Config
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+    desc: which represent class names.
   right: !Array
   - !Item
     name: config
@@ -46,6 +53,7 @@ syntax:
     desc: when [[true]] class names [[String]]s are returned, when [[false]] - [[Config]]s are returned.
     type: Boolean
     optional: true
+    default: 'false'
   since:
     arma3: '2.22'
 argument_loc: Unspecified
