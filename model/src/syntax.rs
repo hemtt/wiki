@@ -108,7 +108,13 @@ impl Syntax {
 
     pub fn has_unknown_type(&self) -> bool {
         self.ret.typ().is_unknown()
-        || self.left.as_ref().is_some_and(|param| param.has_unknown_type())
-        || self.right.as_ref().is_some_and(|param| param.has_unknown_type())
+            || self
+                .left
+                .as_ref()
+                .is_some_and(|param| param.has_unknown_type())
+            || self
+                .right
+                .as_ref()
+                .is_some_and(|param| param.has_unknown_type())
     }
 }

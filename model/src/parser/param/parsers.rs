@@ -17,25 +17,26 @@ pub fn try_simple_line(source: &str) -> Result<Option<ParamItem>, String> {
     };
 
     // Try to split on " - " for description
-    let (type_part, desc) =
-        if let Some((type_part, description_part)) = type_and_description.split_once(" - ") {
-            (type_part, Some(description_part.trim().to_string()))
-        } else {
-            // If no dash, try to extract type from beginning (things in [[ ]])
-            // and treat the rest as description
-            let trimmed = type_and_description.trim();
-            trimmed.find("]]").map_or((trimmed, None), |end_bracket| {
-                let potential_type = &trimmed[..end_bracket + 2];
-                let potential_desc = trimmed[end_bracket + 2..].trim();
+    let (type_part, desc) = if let Some((type_part, description_part)) =
+        type_and_description.split_once(" - ")
+    {
+        (type_part, Some(description_part.trim().to_string()))
+    } else {
+        // If no dash, try to extract type from beginning (things in [[ ]])
+        // and treat the rest as description
+        let trimmed = type_and_description.trim();
+        trimmed.find("]]").map_or((trimmed, None), |end_bracket| {
+            let potential_type = &trimmed[..end_bracket + 2];
+            let potential_desc = trimmed[end_bracket + 2..].trim();
 
-                // Verify this is a valid type by trying to parse it
-                if Value::parse_or_unknown(potential_type, 0).is_ok() && !potential_desc.is_empty() {
-                    (potential_type, Some(potential_desc.to_string()))
-                } else {
-                    (trimmed, None)
-                }
-            })
-        };
+            // Verify this is a valid type by trying to parse it
+            if Value::parse_or_unknown(potential_type, 0).is_ok() && !potential_desc.is_empty() {
+                (potential_type, Some(potential_desc.to_string()))
+            } else {
+                (trimmed, None)
+            }
+        })
+    };
     let typ = Value::parse_or_unknown(type_part.trim(), 0)?;
     let name = name_part.trim().to_string();
     let (default, optional, desc) = desc.map_or((None, false, None), |desc| {
