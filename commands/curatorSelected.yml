@@ -7,14 +7,16 @@ syntax:
   ret:
     type: !ArraySized
     - name: objects
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Object
       default: null
-      desc: of [[Object]]s
+      desc: null
       since: null
     - name: groups
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Group
       default: null
-      desc: of [[Group]]s
+      desc: null
       since: null
     - name: waypoints
       type: Waypoint
@@ -22,9 +24,10 @@ syntax:
       desc: null
       since: null
     - name: markers
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: String
       default: null
-      desc: of [[String]]s
+      desc: null
       since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
