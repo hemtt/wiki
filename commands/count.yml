@@ -16,8 +16,20 @@ syntax:
     type: Number
   right: !Item
     name: value
-    desc: ', [[Config]], [[HashMap]] or [[Array]] of [[Anything]]'
-    type: String
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+    - type: HashMapUnknown
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
 - call: !Binary
   - condition
   - array
@@ -29,8 +41,8 @@ syntax:
     type: Code
   right: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
