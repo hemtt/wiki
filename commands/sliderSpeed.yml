@@ -5,15 +5,17 @@ groups:
 syntax:
 - call: !Unary idc
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: format [minSpeed, maxSpeed, {{GVI|arma3|2.08|size= 0.75}} step]
   right: !Item
     name: idc
-    desc: ': idc of the control'
+    desc: idc of the control
     type: Number
 - call: !Unary control
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: format [minSpeed, maxSpeed, {{GVI|arma3|2.08|size= 0.75}} step]
   right: !Item
     name: control
