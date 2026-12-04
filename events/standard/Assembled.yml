@@ -1,0 +1,21 @@
+id: Assembled
+desc: Triggers when weapon that is moved out of the world is assembled again. EH should be attached to the entity.
+params:
+- name: entity
+  desc: weapon this event is assigned to
+  type: Object
+- name: unit
+  desc: person who assembled the weapon
+  type: Object
+- name: primaryBag
+  desc: first backpack object which was entity disassembled into (just before it is deleted)
+  type: Object
+- name: secondaryBag
+  desc: second backpack object which was entity disassembled into (just before it is deleted)
+  type: Object
+since:
+  arma3: '2.18'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Assembled\", {\n\tparams [\"_entity\", \"_unit\", \"_primaryBag\", \"_secondaryBag\"];\n}];"
