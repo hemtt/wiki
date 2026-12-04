@@ -1,0 +1,15 @@
+id: PostInit
+desc: |-
+  Triggered whenever an entity is created and initialized. Cannot be used in scripts, only inside class Eventhandlers in config.
+  {{Feature|important|It is recommended to use this event handler instead of the {{Link|#Init}} one when setting entity textures ([[setObjectTexture]], [[BIS_fnc_initVehicle]] etc) to avoid networking issues.}}
+
+  e.g:
+params:
+- name: entity
+  type: Anything
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- postInit = "params ['_entity'];";
