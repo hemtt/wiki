@@ -17,18 +17,33 @@ syntax:
   right: !Array
   - !Item
     name: from
-    desc: or [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
   - !Item
     name: to
-    desc: or [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
   - !Item
     name: color
     type: ArrayColorRgba
   - !Item
     name: width
-    desc: ''
     type: Number
     optional: true
     default: '3'
