@@ -19,8 +19,14 @@ syntax:
   - !Infinite
     - !Item
       name: entitiesN
-      desc: of [[Eden Entity]] or [[Eden ID]]
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: !OneOf
+        - type: EdenEntity
+          desc: null
+          since: null
+        - type: EdenID
+          desc: null
+          since: null
     - !Item
       name: classN
       desc: attribute name
