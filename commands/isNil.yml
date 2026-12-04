@@ -32,8 +32,26 @@ syntax:
     desc: '[[true]] if variable is [[nil]] or undefined'
   left: !Item
     name: namespace
-    desc: ', [[Object]], [[Group]], [[HashMap]], {{GVI|arma3|2.20|size= 0.75}} [[Control]] and [[Display]]'
-    type: Namespace
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: HashMapUnknown
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since:
+        arma3: '2.20'
+    - type: Display
+      desc: null
+      since: null
   right: !Item
     name: variableName
     type: String
