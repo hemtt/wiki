@@ -12,16 +12,16 @@ groups:
 syntax:
 - call: !Unary userAction
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Number]]s
+    type: !ArrayUnsized
+      value: Number
   right: !Item
     name: userAction
     type: String
 - call: !Unary
   - userAction
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[String]]s
+    type: !ArrayUnsized
+      value: String
   right: !Array
   - !Item
     name: userAction
