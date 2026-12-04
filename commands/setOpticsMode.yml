@@ -13,10 +13,6 @@ syntax:
     type: Object
   right: !Item
     name: mode
-    desc: |-
-      class name defined in the optic's {{hl|OpticsModes}} config class
-      0-based index of the optic mode with 0 being the default optic mode
-      [[Array]] with [slotIndex, opticsModeIndexOrClassName]
     type: !OneOf
     - type: String
       desc: class name defined in the optic's {{hl|OpticsModes}} config class
@@ -24,8 +20,24 @@ syntax:
     - type: Number
       desc: 0-based index of the optic mode with 0 being the default optic mode
       since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
+    - type: !ArraySized
+      - name: slotIndex
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: opticsModeIndexOrClassName
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      desc: |-
+        * slotIndex: [[Number]], can be one of:
+        * * 0 - Current weapon
+        * * 1 - Primary weapon
+        * * 2 - Secondary weapon
+        * * 3 - Handgun
+        * opticsModeIndexOrClassName: [[String]] or [[Number]] as above
       since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
