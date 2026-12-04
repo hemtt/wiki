@@ -13,12 +13,22 @@ syntax:
     desc: squared distance in square meters or 1e10 if distance cannot be calculated
   left: !Item
     name: var1
-    desc: or [[Position]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
   right: !Item
     name: var2
-    desc: or [[Position]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
 - call: !Binary
   - location1
   - location2
@@ -27,12 +37,22 @@ syntax:
     desc: squared distance in square meters or 1e10 if distance cannot be calculated
   left: !Item
     name: location1
-    desc: or [[Position]]
-    type: Location
+    type: !OneOf
+    - type: Location
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
   right: !Item
     name: location2
-    desc: or [[Position]]
-    type: Location
+    type: !OneOf
+    - type: Location
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
 - call: !Binary
   - a
   - b
