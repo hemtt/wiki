@@ -5,8 +5,18 @@ groups:
 syntax:
 - call: !Unary task
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: format [state, result] (see [[setTaskResult]])
+    type: !ArraySized
+    - name: state
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: result
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: (see [[setTaskResult]])
   right: !Item
     name: task
     type: Task
