@@ -37,9 +37,15 @@ syntax:
       desc: in degrees
       since: null
     - name: positionOrTarget
-      type: Position
+      type: !OneOf
+      - type: Position
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
       default: null
-      desc: ', [[Object]]'
+      desc: null
       since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
