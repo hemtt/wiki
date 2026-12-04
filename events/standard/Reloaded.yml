@@ -1,0 +1,32 @@
+id: Reloaded
+desc: 'Triggers once a weapon is reloaded with a new magazine. For more information, see [[Arma 3: Event Handlers/Reloaded|Reloaded]].'
+params:
+- name: unit
+  desc: unit or vehicle to which EH is assigned
+  type: Object
+- name: weapon
+  desc: weapon that got reloaded
+  type: String
+- name: muzzle
+  desc: weapon's muzzle that got reloaded
+  type: String
+- name: newMagazine
+  desc: new magazine info
+  type: !ArrayUnsized
+    value: Anything
+- name: oldMagazine
+  desc: old magazine info
+  type: !OneOf
+  - type: !ArrayUnsized
+      value: Anything
+    desc: null
+    since: null
+  - type: Nothing
+    desc: null
+    since: null
+since:
+  arma3: '1.58'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Reloaded\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_newMagazine\", \"_oldMagazine\"];\n}];"
