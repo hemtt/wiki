@@ -13,37 +13,44 @@ syntax:
   ret:
     type: !ArraySized
     - name: countInfo
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: '[[[format]] ["COUNT%1", index], count on index]'
       since: null
     - name: sideInfo
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: '[[[format]] ["SIDE%1", index], side or string] if string then $ == "equal to queried"'
       since: null
     - name: unitInfo
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: '[[[format]] ["UNIT%1", index], string]  $ == "equal to queried", otherwise the "type" of the unit? Should be CfgVehicles config type I think'
       since: null
     - name: placeInfo
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: '[[[format]] ["PLACE%1", index], [[centerX, centerY], radius]]'
       since: null
     - name: timeInfo
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: '[[[format]] ["TIME%1", index], string or array] if string then $ == "equal to queried", otherwise [timeMin, timeMax]'
       since: null
     - name: uCountInfo
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: '[[[format]] ["UCOUNT%1", index], scalar count]'
       since: null
     - name: uTypeInfo
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: '[[[format]] ["UTYPE%1", index], string name] a classname? Will be format ["*%1", classname] if count &gt; 1'
       since: null
@@ -61,8 +68,8 @@ syntax:
     type: String
   - !Item
     name: position
-    desc: centre of a hardcoded 200m radius
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    desc: (Z-value is ignored) - centre of a hardcoded 200m radius
+    type: Position
   - !Item
     name: timeMax
     desc: max age of the target
