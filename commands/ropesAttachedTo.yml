@@ -5,8 +5,9 @@ groups:
 syntax:
 - call: !Unary cargo
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s which are transports from which the ropes originate, the ropes owners
+    type: !ArrayUnsized
+      value: Object
+    desc: which are transports from which the ropes originate, the ropes owners
   right: !Item
     name: cargo
     desc: entity attached to the ends of the ropes
