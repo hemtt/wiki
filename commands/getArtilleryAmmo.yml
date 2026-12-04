@@ -5,12 +5,12 @@ groups:
 syntax:
 - call: !Unary artilleryList
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[String]]s
+    type: !ArrayUnsized
+      value: String
   right: !Item
     name: artilleryList
-    desc: of [[Object]]s
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Object
 argument_loc: Global
 effect_loc: Unspecified
 since:
