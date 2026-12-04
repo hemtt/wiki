@@ -12,12 +12,18 @@ syntax:
   right: !Array
   - !Item
     name: ctrl
-    desc: or {{GVI|arma3|2.22|size= 0.75}} [[Control]]
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since:
+        arma3: '2.22'
   - !Item
     name: data
-    desc: of [[String]]s
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: String
 - call: !Binary
   - ctrl
   - data
@@ -29,8 +35,8 @@ syntax:
     type: Control
   right: !Item
     name: data
-    desc: of [[String]]s
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: String
 argument_loc: Local
 effect_loc: Local
 since:
