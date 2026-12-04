@@ -15,8 +15,8 @@ syntax:
   - radius
   - 2Dmode
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s
+    type: !ArrayUnsized
+      value: Object
   right: !Array
   - !Item
     name: position
@@ -34,7 +34,8 @@ syntax:
   - !Item
     name: types
     desc: list of class name of the objects to search for. Use an empty array <sqf inline>[]</sqf> to search for all classes.
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: radius
     desc: range from center position to search for objects.
