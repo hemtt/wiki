@@ -10,7 +10,8 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: see [[weaponsItems]]
   right: !Item
     name: vehicle
@@ -20,7 +21,8 @@ syntax:
   - vehicle
   - extended
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: see [[weaponsItems]]
   right: !Array
   - !Item
