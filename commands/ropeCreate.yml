@@ -29,7 +29,14 @@ syntax:
   - !Item
     name: fromPoint
     desc: position for the rope start, either a memory point [[String]] or relative offset [[Array]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
   - !Item
     name: toObject
     desc: entity which is automatically [[ropeAttachTo | attached to]] the end of the rope
@@ -37,7 +44,14 @@ syntax:
   - !Item
     name: toPoint
     desc: position for the rope end, either a memory point [[String]] or relative offset [[Array]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
   - !Item
     name: length
     desc: rope length in meters
@@ -54,15 +68,22 @@ syntax:
       desc: type of the rope start (see description)
       since: null
     - name: ropeStartDownVector
-      type: String
+      type: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
       default: null
-      desc: or [[Array]], either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+      desc: either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
       since: null
     optional: true
     default: '["", [0,0,-1'
   - !Item
     name: ropeEnd
-    desc: ':'
+    desc: ''
     type: !ArraySized
     - name: ropeEndType
       type: String
@@ -70,23 +91,30 @@ syntax:
       desc: type of the rope end (see description)
       since: null
     - name: ropeEndDownVector
-      type: String
+      type: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
       default: null
-      desc: or [[Array]], either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeEndDownVector}} is calculated from {{hl|toPoint}} towards {{hl|ropeEndDownVector}} memory point
+      desc: either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeEndDownVector}} is calculated from {{hl|toPoint}} towards {{hl|ropeEndDownVector}} memory point
       since: null
     optional: true
     default: '["", [0,0,-1'
   - !Item
     name: ropeType
-    desc: '- rope type, {{hl|CfgVehicles}}'' classname'
+    desc: rope type, {{hl|CfgVehicles}}' classname
     type: String
     optional: true
-    default: '"rope"'
+    default: '"Rope"'
     since:
       arma3: '2.06'
   - !Item
     name: nSegments
-    desc: '- number of rope segments (max 63)'
+    desc: number of rope segments (max 63)
     type: Number
     optional: true
     default: '-1'
@@ -111,7 +139,14 @@ syntax:
   - !Item
     name: fromPoint
     desc: position for the rope start, either a memory point [[String]] or relative offset [[Array]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
   - !Item
     name: length
     desc: rope length in meters
@@ -126,9 +161,16 @@ syntax:
       desc: type of the rope start (see description)
       since: null
     - name: ropeStartDownVector
-      type: String
+      type: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
       default: null
-      desc: or [[Array]], either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+      desc: either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
       since: null
     optional: true
     default: '["", [0,0,-1'
@@ -142,7 +184,8 @@ syntax:
       desc: type of the rope end (see description)
       since: null
     - name: ropeEndDownVector
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
       default: null
       desc: relative vector
       since: null
@@ -150,15 +193,15 @@ syntax:
     default: '["", [0,0,-1'
   - !Item
     name: ropeType
-    desc: '- rope type, {{hl|CfgVehicles}}'' classname'
+    desc: rope type, {{hl|CfgVehicles}}' classname
     type: String
     optional: true
-    default: '"rope"'
+    default: '"Rope"'
     since:
       arma3: '2.06'
   - !Item
     name: nSegments
-    desc: '- number of rope segments (max 63)'
+    desc: number of rope segments (max 63)
     type: Number
     optional: true
     default: '-1'
