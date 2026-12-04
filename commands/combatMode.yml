@@ -17,11 +17,13 @@ syntax:
       * "ERROR"
   right: !Item
     name: group
-    desc: |-
-      or [[Object]]
-      * [[Group]]
-      * [[Object]] of type [[Object|Unit]] - if the argument is unit [[Object]], unit's current group is used.
-    type: Group
+    type: !OneOf
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: of type [[Object|Unit]] - if the argument is unit [[Object]], unit's current group is used.
+      since: null
 argument_loc: Global
 effect_loc: Unspecified
 since:
