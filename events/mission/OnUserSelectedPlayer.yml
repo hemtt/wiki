@@ -1,0 +1,20 @@
+id: OnUserSelectedPlayer
+desc: Executes assigned code after player object is selected for user to take over control, the ownership information is broadcast and request to sync is made but the object is still owned by previous owner for a short time.
+params:
+- name: networkId
+  desc: user network id (see [[getPlayerID]], [[allUsers]])
+  type: String
+- name: playerObject
+  desc: player object to be controlled by the user (see [[player]], [[selectPlayer]])
+  type: Object
+- name: attempts
+  desc: how many times server was trying to obtain non-null playerObject. Current threshold after which the event will fire anyway is 50.
+  type: Number
+  since:
+    arma3: '2.18'
+since:
+  arma3: '2.06'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"OnUserSelectedPlayer\", {\n\t\tparams [\"_networkId\", \"_playerObject\", \"_attempts\"];\n}];"
