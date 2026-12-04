@@ -9,12 +9,47 @@ syntax:
   - varspace
   - name
   ret:
-    type: Anything
-    desc: or [[Nothing]] if the variable doesn't exist
+    type: !OneOf
+    - type: Anything
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: if the variable doesn't exist
   left: !Item
     name: varspace
-    desc: ', [[Object]], [[Display]], [[Control]], [[Group]], [[Location]], [[Task]], [[Team Member]], [[Display]], [[Control]]'
-    type: Namespace
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Display
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Task
+      desc: null
+      since: null
+    - type: TeamMember
+      desc: null
+      since: null
+    - type: Display
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
   right: !Item
     name: name
     desc: variable name in given namespace
@@ -28,8 +63,37 @@ syntax:
     desc: current value of the variable or ''defaultValue'' if the variable doesn't exist.
   left: !Item
     name: varspace
-    desc: ', [[Object]], [[Display]], [[Control]], [[Group]], [[Location]], [[Task]], [[Team Member]], [[Display]], [[Control]]'
-    type: Namespace
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Display
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Task
+      desc: null
+      since: null
+    - type: TeamMember
+      desc: null
+      since: null
+    - type: Display
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: name
