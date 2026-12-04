@@ -8,8 +8,10 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Array]]s in format [Pylon index, Pylon name, Assigned turret, Magazine className, Magazine ammo count, [[currentMagazineDetail|Magazine detail]], {{GVI|arma3|2.20|size= 0.75}} [relativePos, relativeDir, relativeUp], {{GVI|arma3|2.22|size= 0.75}} podObject]
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    desc: in format [Pylon index, Pylon name, Assigned turret, Magazine className, Magazine ammo count, [[currentMagazineDetail|Magazine detail]], {{GVI|arma3|2.20|size= 0.75}} [relativePos, relativeDir, relativeUp], {{GVI|arma3|2.22|size= 0.75}} podObject]
   right: !Item
     name: vehicle
     type: Object
