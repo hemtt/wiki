@@ -20,8 +20,16 @@ syntax:
     type: Number
   - !Item
     name: position
-    desc: or [[Position#Introduction|Position2D]], [[Position#Introduction|Position3D]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Local
 since:
