@@ -34,8 +34,17 @@ syntax:
     type: String
   - !Item
     name: position
-    desc: desired placement position
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    desc: ([[PositionAGL]] if watercraft or amphibious) - desired placement position
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3dATL
+      desc: null
+      since: null
   - !Item
     name: markers
     desc: if the markers array contains any markers, the position is randomly picked from array of given markers plus desired placement position.
