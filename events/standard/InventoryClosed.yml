@@ -1,0 +1,15 @@
+id: InventoryClosed
+desc: Triggered when the unit closes inventory. Said unit can be non-local when adding the EH, but '''must''' be local for the EH to trigger.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: container
+  desc: connected container or weaponholder
+  type: Object
+since:
+  arma3: '1.22'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"InventoryClosed\", {\n\tparams [\"_unit\", \"_container\"];\n}];"
