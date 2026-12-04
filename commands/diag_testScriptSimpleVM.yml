@@ -1,4 +1,4 @@
-name: diag_testScriptSimpleVM
+name: diag testScriptSimpleVM
 desc: Outputs the provided SQF code's end code.
 groups:
 - Diagnostic
@@ -6,7 +6,8 @@ groups:
 syntax:
 - call: !Unary code
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: code
     desc: the code to process
