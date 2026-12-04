@@ -1,0 +1,23 @@
+id: OnEntityMenu
+desc: 'When [[Eden Editor: Entity Context Menu|Entity Context Menu]] is opened.'
+params:
+- name: position
+  desc: |-
+    [[Position]] where user clicked to open the menu.
+    * Entity position when clicked on an entity.
+    * Empty array when clicked on something that doesn't have position (i.e. abstract folder in Edit list like BLUFOR, Trigger, etc.)
+  type: !ArrayUnsized
+    value: Anything
+- name: entity
+  desc: '* Nil when clicked on empty space'
+  type: EdenEntity
+- name: listPath
+  desc: |-
+    UI tree path when clicked on entity in the entity list.
+    * Nil when clicked in the scene (we cannot use empty array, because that's a path to root item)
+  type: !ArrayUnsized
+    value: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnEntityMenu\", {\n\tparams [\"_position\", \"_entity\", \"_listPath\"];\n}];"
