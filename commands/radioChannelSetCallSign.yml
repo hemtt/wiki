@@ -16,7 +16,15 @@ syntax:
   right: !Item
     name: callSign
     desc: 'custom chat callsign or [callSign, callSignVoN]. Available parameters: <spoiler>'
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since:
+        arma3: '2.22'
 argument_loc: Global
 effect_loc: Global
 since:
