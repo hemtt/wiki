@@ -12,16 +12,52 @@ syntax:
   right: !Array
   - !Item
     name: ctrl
-    desc: or {{GVI|arma3|2.22|size= 0.75}} [[Control]]
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since:
+        arma3: '2.22'
   - !Item
     name: arrayOfTextAndValues
     desc: |-
-      of [[Array]]s format [[text], [value], [data]]:
       * text: [[String]]
       * value: [[Number]]
       * data: [[String]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: ''
+        type: !ArraySized
+        - name: text
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
+      - name: ''
+        type: !ArraySized
+        - name: value
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
+      - name: ''
+        type: !ArraySized
+        - name: data
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
 argument_loc: Local
 effect_loc: Local
 since:
