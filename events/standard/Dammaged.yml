@@ -1,0 +1,42 @@
+id: Dammaged
+desc: |-
+  Triggered when the unit is damaged. In ArmA works with all vehicles not only men like in OFP.
+
+  '''Notes:'''
+  * The typo is "intentional": it is Da'''mm'''aged with two "m".
+  * If simultaneous damage occured (e.g. via grenade) EH might be triggered several times.
+  * The Dammaged EH will not necessarily fire if only minor damage occurred (e.g. firing a bullet at a tank), even though the damage increased.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: hitSelection
+  desc: name of the selection where the unit was damaged
+  type: String
+- name: damage
+  desc: resulting level of damage
+  type: Number
+- name: hitPartIndex
+  desc: hit index of the hit selection
+  type: Number
+  since:
+    arma3: '1.68'
+- name: hitPoint
+  desc: hit point Cfg name
+  type: String
+  since:
+    arma3: '1.68'
+- name: shooter
+  desc: shooter reference (to get instigator use [[getShotParents]] on projectile)
+  type: Object
+  since:
+    arma3: '1.70'
+- name: projectile
+  desc: the projectile that caused damage
+  type: Object
+  since:
+    arma3: '1.70'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Dammaged\", {\n\tparams [\"_unit\", \"_hitSelection\", \"_damage\", \"_hitPartIndex\", \"_hitPoint\", \"_shooter\", \"_projectile\"];\n}];"
