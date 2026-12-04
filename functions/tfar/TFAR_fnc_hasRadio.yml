@@ -1,0 +1,17 @@
+name: TFAR_fnc_hasRadio
+desc: Check if a unit has a radio
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: the unit has a radio
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit
+    type: Object
+examples:
+- _hasRadio = [_player] call TFAR_fnc_hasRadio;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_hasRadio.sqf

@@ -1,0 +1,32 @@
+name: TFAR_fnc_setChannelViaDialog
+desc: Sets the channel of the current Dialog radio.
+syntax:
+- call: !Unary
+  - btn
+  - lr
+  - format
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: btn
+    desc: Mouse button pressed (0,1)
+    type: Number
+  - !Item
+    name: lr
+    desc: LR radio
+    type: Boolean
+  - !Item
+    name: format
+    desc: Update formatting.
+    type: String
+    optional: true
+    default: nil
+examples:
+- |-
+  // LR radio
+  [_this select 1, true] call TFAR_fnc_setChannelViaDialog;
+  // SW radio
+  [_this select 1, false] call TFAR_fnc_setChannelViaDialog;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/ui/fnc_setChannelViaDialog.sqf

@@ -1,0 +1,32 @@
+name: TFAR_fnc_canUseSWRadio
+desc: Checks whether the radio would be able to be used at passed depth.
+syntax:
+- call: !Unary
+  - player
+  - isolated_and_inside
+  - can_speak
+  - depth
+  ret:
+    type: Boolean
+    desc: radio can be used
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit
+    type: Object
+  - !Item
+    name: isolated_and_inside
+    desc: Isolated and inside
+    type: Boolean
+  - !Item
+    name: can_speak
+    desc: Can Speak
+    type: Boolean
+  - !Item
+    name: depth
+    desc: Eye height ASL
+    type: Number
+examples:
+- _canUseSW = [player, false, false, 10] call TFAR_fnc_canUseSWRadio;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_canUseSWRadio.sqf

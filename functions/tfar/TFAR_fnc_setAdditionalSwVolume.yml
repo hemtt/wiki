@@ -1,0 +1,21 @@
+name: TFAR_fnc_setAdditionalSwVolume
+desc: Sets the listening volume for the additional channel of an SW radio.
+syntax:
+- call: !Unary
+  - radio_id
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio_id
+    desc: Radio
+    type: String
+  - !Item
+    name: value
+    desc: Volume Range (0,10)
+    type: Number
+examples:
+- '[call TFAR_fnc_activeSwRadio, 5] call TFAR_fnc_setAdditionalSwVolume;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setAdditionalSwVolume.sqf

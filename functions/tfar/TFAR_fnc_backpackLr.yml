@@ -1,0 +1,17 @@
+name: TFAR_fnc_backpackLr
+desc: Returns the backpack radio (if there is one)
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+    desc: Manpack or nil if no radio <ARRAY>
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- _radio = player call TFAR_fnc_backpackLR;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_backpackLr.sqf

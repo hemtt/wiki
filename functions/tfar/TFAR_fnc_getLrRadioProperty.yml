@@ -1,0 +1,28 @@
+name: TFAR_fnc_getLrRadioProperty
+desc: returns specified radio property
+syntax:
+- call: !Unary
+  - radio
+  - property
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    desc: Value of property
+  right: !Array
+  - !Item
+    name: radio
+    desc: Backpack/vehicle
+    type: Object
+  - !Item
+    name: property
+    desc: Property name
+    type: String
+examples:
+- '[(vehicle player), "TF_hasLRradio"] call TFAR_fnc_getLrRadioProperty;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getLrRadioProperty.sqf

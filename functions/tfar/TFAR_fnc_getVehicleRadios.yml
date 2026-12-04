@@ -1,0 +1,17 @@
+name: TFAR_fnc_getVehicleRadios
+desc: Gets a list of radios in the specified vehicle
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: String
+    desc: '0: Vehicle <OBJECT> 1: Radio Settings ID'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- _radios = _vehicle call TFAR_fnc_getVehicleRadios;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getVehicleRadios.sqf

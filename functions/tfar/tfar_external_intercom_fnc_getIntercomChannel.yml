@@ -1,35 +1,25 @@
 name: tfar_external_intercom_fnc_getIntercomChannel
 desc: |-
-  Name: TFAR_fnc_getIntercomChannel
-
-  Author: Arend(Saborknight)
   Gets the player's intercom channel, otherwise gets the intercom channel in
   use by the crew of a vehicle, in the order of: Driver, Gunner, Commander,
   Turrets, Cargo. Otherwise gets default intercom channel of the vehicle
-
-  Arguments:
-  0: Vehicle object <OBJECT>
-  1: Player object <OBJECT>
-
-  Return Value:
-  Intercom Channel <NUMBER>
-
-  Example:
-  [_vehicle, _player] call TFAR_fnc_getIntercomChannel;
-
-  Public: Yes
 syntax:
 - call: !Unary
   - vehicle
   - player
   ret:
-    type: Anything
+    type: Number
+    desc: Intercom Channel
   right: !Array
   - !Item
     name: vehicle
-    type: Anything
+    desc: Vehicle object
+    type: Object
   - !Item
     name: player
-    type: Anything
-public: false
+    desc: Player object
+    type: Object
+examples:
+- '[_vehicle, _player] call TFAR_fnc_getIntercomChannel;'
+public: true
 source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_getIntercomChannel.sqf

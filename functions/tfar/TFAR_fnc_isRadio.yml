@@ -1,0 +1,17 @@
+name: TFAR_fnc_isRadio
+desc: Checks whether the passed radio is a TFAR radio.
+syntax:
+- call: !Unary
+  - radioClassname
+  ret:
+    type: Boolean
+    desc: is a radio
+  right: !Array
+  - !Item
+    name: radioClassname
+    desc: Radio classname
+    type: String
+examples:
+- _isRadio = "NotARadioClass" call TFAR_fnc_isRadio;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_isRadio.sqf

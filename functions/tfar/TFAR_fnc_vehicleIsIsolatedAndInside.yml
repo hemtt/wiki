@@ -1,0 +1,17 @@
+name: TFAR_fnc_vehicleIsIsolatedAndInside
+desc: Checks whether a unit is in an isolated vehicle and not turned out.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: True if isolated and not turned out, false if turned out or vehicle is not isolated.
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit to check.
+    type: Object
+examples:
+- _isolated = player call TFAR_fnc_vehicleIsIsolatedAndInside;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_vehicleIsIsolatedAndInside.sqf

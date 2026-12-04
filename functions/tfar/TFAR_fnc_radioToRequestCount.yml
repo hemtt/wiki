@@ -1,0 +1,13 @@
+name: TFAR_fnc_radioToRequestCount
+desc: |-
+  Searches through all the items assigned to and on the player and checks if it is a prototype radio
+  and then creates an array of all the classnames of the prototype radios and returns it.
+syntax:
+- call: Nular
+  ret:
+    type: Boolean
+    desc: '0: List of all radio classes to be replaced. <ARRAY> 1: List of settings to be copied. <ARRAY> 2: Should the first Item be linked to Radio slot?'
+examples:
+- (false call TFAR_fnc_radioToRequestCount) params ["_radiosToReplace","_settingsToCopy","_linkFirstItem"];
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_radioToRequestCount.sqf

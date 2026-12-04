@@ -1,0 +1,27 @@
+name: TFAR_fnc_getChannelFrequency
+desc: Returns the frequency for the passed channel and radio.
+syntax:
+- call: !Unary
+  - radio
+  ret:
+    type: String
+    desc: Frequency
+  right: !Array
+  - !Item
+    name: radio
+    desc: Radio
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- |-
+  // LR radio - channel 1
+  [(call TFAR_fnc_activeLrRadio), 1] call TFAR_fnc_getChannelFrequency;
+  // SW radio - channel 1
+  [(call TFAR_fnc_activeSwRadio), 1] call TFAR_fnc_getChannelFrequency;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getChannelFrequency.sqf

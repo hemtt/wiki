@@ -1,0 +1,22 @@
+name: TFAR_fnc_getIntercomChannel
+desc: Gets the channel of a player's vehicle intercom.
+syntax:
+- call: !Unary
+  - vehicle
+  - player
+  ret:
+    type: Number
+    desc: The intercom channel
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[vehicle player, player] = call TFAR_fnc_getIntercomChannel;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/intercom/fnc_getIntercomChannel.sqf

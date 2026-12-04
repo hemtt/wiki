@@ -1,0 +1,26 @@
+name: TFAR_fnc_sendPlayerInfo
+desc: Notifies the plugin about a player
+syntax:
+- call: !Unary
+  - player
+  - arg1
+  - unitName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit
+    type: Object
+  - !Item
+    name: arg1
+    desc: Is unit close to player
+    type: Boolean
+  - !Item
+    name: unitName
+    desc: Unit name
+    type: String
+examples:
+- '[player, true, "Guy"] call TFAR_fnc_sendPlayerInfo;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/plugin/fnc_sendPlayerInfo.sqf

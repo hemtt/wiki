@@ -1,0 +1,19 @@
+name: TFAR_fnc_generateLrSettings
+desc: Generates settings for the LR radio
+syntax:
+- call: !Unary
+  - generateFrequencies
+  ret:
+    type: Number
+    desc: '0: active channel <NUMBER> 1: Volume <NUMBER> 2: Frequencies for channels <ARRAY> 3: Stereo setting <NUMBER> 4: Encryption code <STRING> 5: Additional active channel <NUMBER> 6: Additional active channel stereo mode <NUMBER> 7: Empty <NIL> 8: Speaker mode <NUMBER> 9: turned on <BOOL> 10: Additional channel volume'
+  right: !Array
+  - !Item
+    name: generateFrequencies
+    desc: false to generate settings without generating frequencies.
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- _settings = call TFAR_fnc_generateLrSettings;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_generateLrSettings.sqf

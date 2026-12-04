@@ -1,0 +1,18 @@
+name: TFAR_fnc_onArsenal
+desc: |-
+  Eventhandler for Opening/Closing of Arsenal.
+  Currently handles workaround for https://feedback.bistudio.com/T120517
+syntax:
+- call: !Unary
+  - eventType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: eventType
+    desc: Type of Event
+    type: String
+examples:
+- '"PreOpen" call TFAR_fnc_onArsenal;'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/fnc_onArsenal.sqf

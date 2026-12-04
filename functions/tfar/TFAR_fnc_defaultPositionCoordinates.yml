@@ -1,0 +1,23 @@
+name: TFAR_fnc_defaultPositionCoordinates
+desc: Prepares the position coordinates of the passed unit.
+syntax:
+- call: !Unary
+  - unit
+  - arg1
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Position ASL. <ARRAY> 1: View Direction.'
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: arg1
+    desc: Is near player
+    type: Boolean
+examples:
+- '[player, false] call TFAR_fnc_defaultPositionCoordinates;'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_defaultPositionCoordinates.sqf

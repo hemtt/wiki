@@ -1,0 +1,23 @@
+name: TFAR_fnc_setAdditionalSwChannel
+desc: Sets the additional channel for the passed radio or disables it (if additional channel in arguments).
+syntax:
+- call: !Unary
+  - radio_id
+  - channel_to_set
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio_id
+    desc: Radio classname
+    type: String
+  - !Item
+    name: channel_to_set
+    desc: 0-based Channel number
+    type: Number
+examples:
+- |-
+  // SW Radio - Channel 2
+  [(call TFAR_fnc_activeSwRadio), 1] call TFAR_fnc_setAdditionalSwChannel;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setAdditionalSwChannel.sqf

@@ -1,0 +1,21 @@
+name: TFAR_fnc_setActiveLrRadio
+desc: Sets the active LR radio to the passed radio
+syntax:
+- call: !Unary
+  - radio
+  - radioId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio
+    desc: Radio
+    type: Object
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: Object
+examples:
+- TF_lr_dialog_radio call TFAR_fnc_setActiveLrRadio;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setActiveLrRadio.sqf

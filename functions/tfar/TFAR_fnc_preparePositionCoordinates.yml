@@ -1,0 +1,27 @@
+name: TFAR_fnc_preparePositionCoordinates
+desc: Prepares the position coordinates of the passed unit.
+syntax:
+- call: !Unary
+  - unit
+  - nearPlayer
+  - unitName
+  ret:
+    type: String
+    desc: prepared Data
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: nearPlayer
+    desc: Is near player
+    type: Boolean
+  - !Item
+    name: unitName
+    desc: Unit name
+    type: String
+examples:
+- '[parameter] call TFAR_fnc_preparePositionCoordinates;'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_preparePositionCoordinates.sqf

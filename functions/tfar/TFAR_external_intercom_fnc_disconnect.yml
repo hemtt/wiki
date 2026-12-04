@@ -1,0 +1,21 @@
+name: TFAR_external_intercom_fnc_disconnect
+desc: Disconnects the player from the intercom of a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle object
+    type: Object
+  - !Item
+    name: player
+    desc: Player unit
+    type: Object
+examples:
+- '[_vehicle, _player] call TFAR_external_intercom_fnc_disconnect;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_disconnect.sqf

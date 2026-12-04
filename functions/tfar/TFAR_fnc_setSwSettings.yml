@@ -1,0 +1,30 @@
+name: TFAR_fnc_setSwSettings
+desc: Saves the settings for the passed radio and broadcasts it to all clients and the server.
+syntax:
+- call: !Unary
+  - radio_id
+  - value
+  - local
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio_id
+    desc: Radio classname
+    type: String
+  - !Item
+    name: value
+    desc: Settings, usually acquired via TFAR_fnc_getSwSettings and then changed.
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: local
+    desc: Set local only
+    type: Boolean
+examples:
+- |-
+  _settings = (call TFAR_fnc_activeSwRadio) call TFAR_fnc_getSwSettings;
+  _settings set [0, 2]; // sets the active channel to 2
+  [call TFAR_fnc_activeSwRadio, _settings] call TFAR_fnc_setSwSettings;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setSwSettings.sqf

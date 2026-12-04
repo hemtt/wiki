@@ -1,0 +1,22 @@
+name: TFAR_fnc_canUseDDRadio
+desc: Checks whether it is possible for the DD radio to be used at the current height and isolated status.
+syntax:
+- call: !Unary
+  - depth
+  - isolated_and_inside
+  ret:
+    type: Boolean
+    desc: radio can be used
+  right: !Array
+  - !Item
+    name: depth
+    desc: Eye height ASL
+    type: Number
+  - !Item
+    name: isolated_and_inside
+    desc: Isolated and inside
+    type: Boolean
+examples:
+- _canUseDD = [-12,true] call TFAR_fnc_canUseDDRadio;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_canUseDDRadio.sqf

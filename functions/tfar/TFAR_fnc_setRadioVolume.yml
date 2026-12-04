@@ -1,0 +1,32 @@
+name: TFAR_fnc_setRadioVolume
+syntax:
+- call: !Unary
+  - radio
+  - volume
+  - additional
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio
+    desc: Radio
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: volume
+    desc: Volume
+    type: Number
+  - !Item
+    name: additional
+    desc: Additional channel
+    type: Boolean
+    optional: true
+    default: 'false'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setRadioVolume.sqf

@@ -1,0 +1,23 @@
+name: TFAR_core_fnc_getRadiosChildren
+desc: adds the interaction children
+syntax:
+- call: !Unary
+  - target
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: children ace interaction
+  right: !Array
+  - !Item
+    name: target
+    desc: target
+    type: Object
+  - !Item
+    name: unit
+    desc: calling player
+    type: Object
+examples:
+- _children = [_target, _player] call TFAR_core_fnc_getRadiosChildren;
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/ACEInteraction/fnc_getRadiosChildren.sqf

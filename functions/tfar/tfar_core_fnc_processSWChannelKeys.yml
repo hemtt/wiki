@@ -1,28 +1,17 @@
 name: tfar_core_fnc_processSWChannelKeys
-desc: |-
-  Name: TFAR_fnc_processSRChannelKeys
-
-  Author: Nkey, Garth de Wet (L-H)
-  Switches the active SR radio to the passed channel.
-
-  Arguments:
-  0: Channel : Range (0,7) <NUMBER>
-
-  Return Value:
-  Whether or not the event was handled <BOOL>
-
-  Example:
-  call TFAR_fnc_processSRChannelKeys;
-
-  Public: No
+desc: Switches the active SR radio to the passed channel.
 syntax:
 - call: !Unary
   - sw_channel_number
   ret:
-    type: Anything
+    type: Boolean
+    desc: Whether or not the event was handled
   right: !Array
   - !Item
     name: sw_channel_number
-    type: Anything
+    desc: 'Channel : Range (0,7)'
+    type: Number
+examples:
+- call TFAR_fnc_processSRChannelKeys;
 public: false
 source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/keys/fnc_processSWChannelKeys.sqf

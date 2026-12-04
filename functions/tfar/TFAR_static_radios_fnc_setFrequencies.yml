@@ -1,0 +1,22 @@
+name: TFAR_static_radios_fnc_setFrequencies
+desc: takes radio classnames and returns instanciated classnames (with _ID appended)
+syntax:
+- call: !Unary
+  - radioContainer
+  - frequencies
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioContainer
+    desc: the weaponholder containing the radio
+    type: Object
+  - !Item
+    name: frequencies
+    desc: 9 channels of frequencies
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["TFAR_anprc_152_3",["72.4","60","66.4",...]] call TFAR_static_radios_fnc_setFrequencies;'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/static_radios/functions/fnc_setFrequencies.sqf

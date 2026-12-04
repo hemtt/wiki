@@ -1,0 +1,28 @@
+name: TFAR_fnc_revealInArea
+desc: Event called upon receving a radio call
+syntax:
+- call: !Unary
+  - unit
+  - distance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to be revealed
+    type: Object
+  - !Item
+    name: distance
+    desc: distance
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[_unit, 50] call TFAR_ai_hearing_fnc_revealInArea;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/ai_hearing/functions/fnc_revealInArea.sqf

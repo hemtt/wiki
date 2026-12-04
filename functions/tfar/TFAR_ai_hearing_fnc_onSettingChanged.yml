@@ -1,0 +1,18 @@
+name: TFAR_ai_hearing_fnc_onSettingChanged
+desc: |-
+  initializes/deinitializes the AI-Hearing
+  This function should only be called via CBA_Settings
+syntax:
+- call: !Unary
+  - enableTheSetting
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: enableTheSetting
+    desc: enable the setting
+    type: Boolean
+examples:
+- true call TFAR_ai_hearing_fnc_onSettingChanged;
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/ai_hearing/functions/fnc_onSettingChanged.sqf

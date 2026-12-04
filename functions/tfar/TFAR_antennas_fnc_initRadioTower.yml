@@ -1,0 +1,21 @@
+name: TFAR_antennas_fnc_initRadioTower
+desc: Initializes a Radio Tower
+syntax:
+- call: !Unary
+  - tower
+  - range
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: tower
+    desc: the tower
+    type: Object
+  - !Item
+    name: range
+    desc: the Transmitting Range of the Tower
+    type: Number
+examples:
+- '[_this, 50000] call TFAR_antennas_fnc_initRadioTower;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/antennas/functions/fnc_initRadioTower.sqf

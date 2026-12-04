@@ -1,0 +1,27 @@
+name: TFAR_fnc_showRadioSpeakers
+desc: shows the speaker hint
+syntax:
+- call: !Unary
+  - radio
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio
+    desc: Radio
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- |-
+  // LR radio
+  [(call TFAR_fnc_activeLrRadio)] call TFAR_fnc_showRadioSpeakers;
+  // SW radio
+  [(call TFAR_fnc_activeSwRadio)] call TFAR_fnc_showRadioSpeakers;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/hint/fnc_showRadioSpeakers.sqf

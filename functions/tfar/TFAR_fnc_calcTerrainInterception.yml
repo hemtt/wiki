@@ -1,0 +1,17 @@
+name: TFAR_fnc_calcTerrainInterception
+desc: Calculates the terrain interception between the player and the passed unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: Terrain Interception
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to calculate terrain interception with.
+    type: Object
+examples:
+- _interception = soldier2 call TFAR_fnc_calcTerrainInterception;
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_calcTerrainInterception.sqf

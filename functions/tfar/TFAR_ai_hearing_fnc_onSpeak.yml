@@ -1,0 +1,21 @@
+name: TFAR_ai_hearing_fnc_onSpeak
+desc: notifies nearby AI's when player is Speaking
+syntax:
+- call: !Unary
+  - unit
+  - isSpeaking
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit
+    type: Object
+  - !Item
+    name: isSpeaking
+    desc: is speaking
+    type: Boolean
+examples:
+- '[_unit, true] call TFAR_ai_hearing_fnc_onSpeak;'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/ai_hearing/functions/fnc_onSpeak.sqf

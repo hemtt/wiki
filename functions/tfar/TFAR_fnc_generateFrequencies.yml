@@ -1,0 +1,37 @@
+name: TFAR_fnc_generateFrequencies
+desc: Generates frequencies based on the passed parameters to be used in radio settings.
+syntax:
+- call: !Unary
+  - channels
+  - max_freq
+  - min_freq
+  - freq_rp
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Frequencies for channels
+  right: !Array
+  - !Item
+    name: channels
+    desc: Channels
+    type: Number
+  - !Item
+    name: max_freq
+    desc: Max frequency
+    type: Number
+  - !Item
+    name: min_freq
+    desc: Min frequency
+    type: Number
+  - !Item
+    name: freq_rp
+    desc: Frequency Round Power
+    type: Number
+examples:
+- |-
+  // LR
+  _frequencies = [TFAR_MAX_LR_CHANNELS,TFAR_MAX_ASIP_FREQ,TFAR_MIN_ASIP_FREQ,TFAR_FREQ_ROUND_POWER] call TFAR_fnc_generateFrequencies;
+  // SW
+  _sw_frequencies = [TFAR_MAX_CHANNELS,TFAR_MAX_SW_FREQ,TFAR_MIN_SW_FREQ,TFAR_FREQ_ROUND_POWER] call TFAR_fnc_generateFrequencies;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_generateFrequencies.sqf

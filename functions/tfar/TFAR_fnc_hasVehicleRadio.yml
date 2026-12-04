@@ -1,0 +1,17 @@
+name: TFAR_fnc_hasVehicleRadio
+desc: Checks for LW radio presence
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Boolean
+    desc: has a LR
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle to check
+    type: Object
+examples:
+- _present = (vehicle player) call TFAR_fnc_hasVehicleRadio;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_hasVehicleRadio.sqf

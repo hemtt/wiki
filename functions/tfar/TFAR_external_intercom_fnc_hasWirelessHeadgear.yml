@@ -1,0 +1,16 @@
+name: TFAR_external_intercom_fnc_hasWirelessHeadgear
+desc: Checks if player is wearing a wireless capable headgear
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: player
+    desc: Player unit
+    type: Object
+examples:
+- '[_player] call TFAR_external_intercom_fnc_hasWirelessHeadgear;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_hasWirelessHeadgear.sqf

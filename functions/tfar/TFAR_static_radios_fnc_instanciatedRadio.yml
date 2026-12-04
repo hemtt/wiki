@@ -1,0 +1,17 @@
+name: TFAR_static_radios_fnc_instanciatedRadio
+desc: Instanciates Radio if it isn't already
+syntax:
+- call: !Unary
+  - radioContainer
+  ret:
+    type: String
+    desc: classname of instanciate Radio
+  right: !Array
+  - !Item
+    name: radioContainer
+    desc: The weaponholder containing the Radio
+    type: Object
+examples:
+- _this call TFAR_static_radios_fnc_instanciatedRadio;
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/static_radios/functions/fnc_instanciatedRadio.sqf

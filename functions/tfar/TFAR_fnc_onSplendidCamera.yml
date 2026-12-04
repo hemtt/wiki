@@ -1,0 +1,21 @@
+name: TFAR_fnc_onSplendidCamera
+desc: Eventhandler that fires when opening the Splendid Camera
+syntax:
+- call: !Unary
+  - display
+  - eventType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: eventType
+    desc: Event Type
+    type: Number
+examples:
+- '[] call TFAR_fnc_onSplendidCamera;'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/fnc_onSplendidCamera.sqf

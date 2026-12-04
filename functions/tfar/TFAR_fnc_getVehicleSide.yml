@@ -1,0 +1,19 @@
+name: TFAR_fnc_getVehicleSide
+desc: |-
+  Returns the side of the vehicle, based on the vehicle model and not who has captured it.
+  Also takes into account a variable on the vehicle (tf_side)
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Side
+    desc: side of vehicle
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: vehicle
+    type: Object
+examples:
+- _vehicleSide = (vehicle player) call TFAR_fnc_getVehicleSide;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getVehicleSide.sqf

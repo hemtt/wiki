@@ -1,0 +1,21 @@
+name: TFAR_fnc_removeEventHandler
+desc: removes an eventhandler
+syntax:
+- call: !Unary
+  - customID
+  - eventName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: customID
+    desc: custom event ID
+    type: String
+  - !Item
+    name: eventName
+    desc: event ID
+    type: String
+examples:
+- '["MyID", "OnSpeak"] call TFAR_fnc_removeEventHandler;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/handler/fnc_removeEventHandler.sqf

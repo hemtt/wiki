@@ -1,0 +1,28 @@
+name: TFAR_external_intercom_fnc_connect
+desc: |-
+  Connects the player to the intercom of a vehicle, if intercom is enabled on
+  the vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - player
+  - actionParams
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle object
+    type: Object
+  - !Item
+    name: player
+    desc: Player unit
+    type: Object
+  - !Item
+    name: actionParams
+    desc: Is Wireless connection?
+    type: Boolean
+examples:
+- '[_vehicle, _player, [true]] call TFAR_external_intercom_fnc_connect;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_connect.sqf

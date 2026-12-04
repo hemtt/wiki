@@ -1,0 +1,19 @@
+name: TFAR_fnc_getInteractionPoint
+desc: |-
+  Gets the vehicle's interaction point for the telephone, either inferred or
+  by using a custom position if it was defined in the vehicle's class
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Position
+    desc: Interaction Position (AGL)
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle object
+    type: Object
+examples:
+- '[_vehicle] call TFAR_fnc_getInteractionPoint;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_getInteractionPoint.sqf

@@ -1,0 +1,18 @@
+name: TFAR_antennas_fnc_pluginAddRadioTower
+desc: |-
+  Tells Teamspeak that there is a new Tower
+  Performancewise it's best to collect towers and pass multiple in one call.
+syntax:
+- call: !Unary
+  - tower
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: tower
+    desc: the Tower
+    type: Object
+examples:
+- '[_tower1, _tower2] call TFAR_antennas_fnc_pluginAddRadioTower;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/antennas/functions/fnc_pluginAddRadioTower.sqf

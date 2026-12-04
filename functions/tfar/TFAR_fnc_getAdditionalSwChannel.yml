@@ -1,0 +1,17 @@
+name: TFAR_fnc_getAdditionalSwChannel
+desc: Gets the additional channel for the passed radio
+syntax:
+- call: !Unary
+  - radioClassname
+  ret:
+    type: Number
+    desc: Channel
+  right: !Array
+  - !Item
+    name: radioClassname
+    desc: Radio classname
+    type: String
+examples:
+- _channel = (call TFAR_fnc_ActiveSwRadio) call TFAR_fnc_getAdditionalSwChannel;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getAdditionalSwChannel.sqf

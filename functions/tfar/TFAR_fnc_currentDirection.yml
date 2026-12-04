@@ -1,0 +1,20 @@
+name: TFAR_fnc_currentDirection
+desc: Returns current direction of Units head.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: current look direction in Normalized 3D Vector
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to get the Head direction from.
+    type: Object
+    optional: true
+    default: TFAR_currentUnit
+examples:
+- TFAR_currentUnit call TFAR_fnc_currentDirection;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_currentDirection.sqf

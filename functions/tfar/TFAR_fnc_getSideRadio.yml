@@ -1,0 +1,31 @@
+name: TFAR_fnc_getSideRadio
+desc: Returns the default radio for the passed side.
+syntax:
+- call: !Unary
+  - side
+  - radioType
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    desc: Default Radio
+  right: !Array
+  - !Item
+    name: side
+    desc: side
+    type: Side
+  - !Item
+    name: radioType
+    desc: 'radio type : Range [0,2] (0 - LR, 1 - SW, 2 - Rifleman)'
+    type: Number
+examples:
+- |-
+  _defaultLRRadio = [side player, 0] call TFAR_fnc_getSideRadio;
+  _defaultSWRadio = [side player, 1] call TFAR_fnc_getSideRadio;
+  _defaultRiflemanRadio = [side player, 2] call TFAR_fnc_getSideRadio;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getSideRadio.sqf

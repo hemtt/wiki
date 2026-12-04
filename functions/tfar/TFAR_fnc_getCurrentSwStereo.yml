@@ -1,0 +1,17 @@
+name: TFAR_fnc_getCurrentSwStereo
+desc: Gets the stereo setting of current channel (special logic for additional) the passed radio
+syntax:
+- call: !Unary
+  - radioClassname
+  ret:
+    type: Number
+    desc: 'Stereo setting : Range (0,2) (0 - Both, 1 - Left, 2 - Right)'
+  right: !Array
+  - !Item
+    name: radioClassname
+    desc: Radio classname
+    type: String
+examples:
+- _stereo = (call TFAR_fnc_ActiveSwRadio) call TFAR_fnc_getCurrentSwStereo;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getCurrentSwStereo.sqf

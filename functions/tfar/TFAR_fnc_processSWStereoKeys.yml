@@ -1,0 +1,17 @@
+name: TFAR_fnc_processSWStereoKeys
+desc: Switches the LR stereo setting on the active LR radio.
+syntax:
+- call: !Unary
+  - sw_stereo_number
+  ret:
+    type: Boolean
+    desc: Whether or not the event was handled
+  right: !Array
+  - !Item
+    name: sw_stereo_number
+    desc: 'Stereo number : Range (0,2) (0 - Both, 1 - Left, 2 - Right)'
+    type: Number
+examples:
+- call TFAR_fnc_processSWStereoKeys;
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/keys/fnc_processSWStereoKeys.sqf

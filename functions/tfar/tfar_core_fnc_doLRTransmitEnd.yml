@@ -1,24 +1,7 @@
 name: tfar_core_fnc_doLRTransmitEnd
 desc: |-
-  Name: TFAR_fnc_doSRTransmitEnd
-
-  Author: Dedmen, NKey
   End a LR Transmission manually, this is internal function.
   It also doesn't handle some variables that are required to stop the transmission via hotkey.
-
-  Arguments:
-  0: Radio <ARRAY>
-  1: Radio channel <NUMBER>
-  2: Radio frequency <STRING>
-  3: Was Additional Channel <BOOL>
-
-  Return Value:
-  None
-
-  Example:
-  [_radio, _channel, _currentFrequency, false] call TFAR_fnc_doLRTransmitEnd;
-
-  Public: No
 syntax:
 - call: !Unary
   - radio
@@ -26,19 +9,26 @@ syntax:
   - frequency
   - additional
   ret:
-    type: Anything
+    type: Nothing
   right: !Array
   - !Item
     name: radio
-    type: Anything
+    desc: Radio
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: channel
-    type: Anything
+    desc: Radio channel
+    type: Number
   - !Item
     name: frequency
-    type: Anything
+    desc: Radio frequency
+    type: String
   - !Item
     name: additional
-    type: Anything
+    desc: Was Additional Channel
+    type: Boolean
+examples:
+- '[_radio, _channel, _currentFrequency, false] call TFAR_fnc_doLRTransmitEnd;'
 public: false
 source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_doLRTransmitEnd.sqf

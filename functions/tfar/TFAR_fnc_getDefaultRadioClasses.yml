@@ -1,0 +1,19 @@
+name: TFAR_fnc_getDefaultRadioClasses
+desc: Return array of default radio classes for player.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: '0: default LR <STRING> 1: defaultPersonal <STRING> 2: defaultRifleman <STRING> 3: defaultAirborne'
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+    optional: true
+    default: TFAR_currentUnit
+examples:
+- _classes = call TFAR_fnc_getDefaultRadioClasses;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getDefaultRadioClasses.sqf

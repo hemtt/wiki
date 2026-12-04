@@ -1,0 +1,21 @@
+name: TFAR_fnc_setAdditionalSwStereo
+desc: Sets the stereo setting for additional channel the SW radio
+syntax:
+- call: !Unary
+  - radio
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio
+    desc: Radio
+    type: String
+  - !Item
+    name: value
+    desc: Stereo Range (0,2) (0 - Both, 1 - Left, 2 - Right)
+    type: Number
+examples:
+- '[(call TFAR_fnc_activeSWRadio), 2] call TFAR_fnc_setAdditionalSwStereo;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_setAdditionalSwStereo.sqf

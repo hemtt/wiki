@@ -1,0 +1,38 @@
+name: TFAR_fnc_addEventHandler
+desc: Adds an Eventhandler. Optionally only to a specific unit.
+syntax:
+- call: !Unary
+  - customID
+  - eventName
+  - code
+  - filterUnit
+  ret:
+    type: Number
+    desc: Unique ID of the event handler (can be used with CBA_fnc_removeEventHandler)
+  right: !Array
+  - !Item
+    name: customID
+    desc: ID for custom handler
+    type: String
+  - !Item
+    name: eventName
+    desc: event name
+    type: String
+  - !Item
+    name: code
+    desc: Code to execute when event is fired.
+    type: Code
+  - !Item
+    name: filterUnit
+    desc: Unit to use as filter.
+    type: Object
+    optional: true
+    default: nil
+examples:
+- |-
+  ["MyID", "OnSpeak", {
+      params ["_unit","_volume"];
+      hint format ["%1 is speaking %2", name _unit, _volume];
+  }, player] call TFAR_fnc_addEventHandler;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/events/handler/fnc_addEventHandler.sqf

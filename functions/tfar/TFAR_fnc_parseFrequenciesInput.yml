@@ -1,0 +1,40 @@
+name: TFAR_fnc_parseFrequenciesInput
+desc: |-
+  parses a frequencies array and fills it up with default values
+  does a valuecheck and ignores wrong values
+syntax:
+- call: !Unary
+  - valueString
+  - minChannels
+  - maxFreq
+  - minFreq
+  - roundPower
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: parsed frequencies
+  right: !Array
+  - !Item
+    name: valueString
+    desc: argument name
+    type: String
+  - !Item
+    name: minChannels
+    desc: min amount of channels
+    type: Number
+  - !Item
+    name: maxFreq
+    desc: min freq
+    type: Number
+  - !Item
+    name: minFreq
+    desc: max freq
+    type: Number
+  - !Item
+    name: roundPower
+    desc: round power
+    type: Number
+examples:
+- '["[50.16549, 51122, 52, 53, 4, 5, 56, 57, 58, 59, ""asd"", asd, ""88""]", 8, 87, 40] call TFAR_fnc_parseFrequenciesInput;'
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_parseFrequenciesInput.sqf

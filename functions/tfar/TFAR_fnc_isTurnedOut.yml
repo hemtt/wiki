@@ -1,0 +1,32 @@
+name: TFAR_fnc_isTurnedOut
+desc: Checks whether a unit is attenuated, meaning in another compartment outside of outside voice range.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Boolean
+    desc: '[isTurnedOut, attenuation]'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check
+    type: Object
+examples:
+- |-
+  if ([player] call TFAR_fnc_isAttenuated) then {
+        player sideChat "I cant hear you outside guy!";
+    };
+
+  Config & Variable API:
+    Example:
+        Config: CBA_attenuatedRoles[] = {{"driver", -1, "ani_window_1"}, {"turret", {0}, "ani_window_2"}, {"gunner", -1, "ani_window_4"}};
+        Variable:  _vehicle setVariable ["CBA_attenuatedRoles", ["driver", -1, "ani_window_1"]];
+    Attributes
+        role
+        cargoindex or turretPath
+        animation for attenuated ("" for always NOT attenuated)
+    Info
+        variable overrides config
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_isTurnedOut.sqf

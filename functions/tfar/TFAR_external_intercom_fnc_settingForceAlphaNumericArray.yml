@@ -1,0 +1,17 @@
+name: TFAR_external_intercom_fnc_settingForceAlphaNumericArray
+desc: Forces the input into an array format and removes invalid input
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: String
+    desc: cleaned input
+  right: !Array
+  - !Item
+    name: input
+    desc: frequencies input
+    type: String
+examples:
+- '["123 123 , 332 23"] call TFAR_external_intercom_fnc_settingForceAlphaNumericArray;'
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/external_intercom/functions/fnc_settingForceAlphaNumericArray.sqf

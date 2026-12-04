@@ -1,0 +1,17 @@
+name: TFAR_fnc_getCopilot
+desc: Returns the unit in the passed vehicle's co-pilot seat
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Object
+    desc: Unit occupying the vehicle's co-pilot seat, objNull if there is no co-pilot
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- _copilot = (vehicle player) call TFAR_fnc_getCopilot;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_getCopilot.sqf

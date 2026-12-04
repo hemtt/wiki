@@ -1,0 +1,17 @@
+name: TFAR_fnc_isForcedCurator
+desc: Return if unit if forced curator.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: is unit forced curator
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to check
+    type: Object
+examples:
+- player call TFAR_fnc_isForcedCurator;
+public: true
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/fnc_isForcedCurator.sqf

@@ -1,0 +1,23 @@
+name: TFAR_core_fnc_getOwnRadiosChildren
+desc: Used to provide an array of ace actions to be used as children actions in the interact menu.
+syntax:
+- call: !Unary
+  - unit
+  - LROnly
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: children ACE actions
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: LROnly
+    desc: only LR
+    type: Boolean
+examples:
+- _children = [_player] call TFAR_core_fnc_getOwnRadiosChildren;
+public: false
+source: https://github.com/michail-nikolaev/task-force-arma-3-radio/blob/c01ceaef0ccb145a5e9829779bb3c81ea0afeed6/addons/core/functions/ACEInteraction/fnc_getOwnRadiosChildren.sqf
