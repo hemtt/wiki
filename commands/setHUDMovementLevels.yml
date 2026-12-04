@@ -40,8 +40,13 @@ syntax:
     type: Number
   - !Item
     name: targetOrPosition
-    desc: or [[Position]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
