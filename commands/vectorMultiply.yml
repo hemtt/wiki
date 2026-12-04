@@ -10,8 +10,8 @@ syntax:
   - numArray
   - multiplier
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Number]]s
+    type: !ArrayUnsized
+      value: Number
   left: !Item
     name: numArray
     desc: an array of any size to be multiplied with the multiplier
@@ -19,8 +19,15 @@ syntax:
       value: Number
   right: !Item
     name: multiplier
-    desc: or {{GVI|arma3|2.14|size= 0.75}} [[Array]] of [[Number]]s
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Number
+      desc: null
+      since:
+        arma3: '2.14'
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
