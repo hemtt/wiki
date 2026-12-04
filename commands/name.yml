@@ -26,18 +26,35 @@ syntax:
     arma1: '1.08'
 - call: !Unary namespace
   ret:
-    type: String
-    desc: |-
-      namespace's ''name''. Possible values:
-      * "mission" - for [[missionNamespace]]
-      * "profile" - for [[profileNamespace]]
-      * "ui" - for [[uiNamespace]]
-      * "parsing" - for [[parsingNamespace]]
-      * "local" - for [[localNamespace]]
-      * "missionprofile" - for [[missionProfileNamespace]]
-      * "server" - for [[serverNamespace]]
-      * "" - for some unnamed namespaces like temporary or server config for example.
-      * "null" - null namespace (this should never happen)
+    type: !StringEnum
+    - value: mission
+      desc: for [[missionNamespace]]
+      since: null
+    - value: profile
+      desc: for [[profileNamespace]]
+      since: null
+    - value: ui
+      desc: for [[uiNamespace]]
+      since: null
+    - value: parsing
+      desc: for [[parsingNamespace]]
+      since: null
+    - value: local
+      desc: for [[localNamespace]]
+      since: null
+    - value: missionprofile
+      desc: for [[missionProfileNamespace]]
+      since: null
+    - value: server
+      desc: for [[serverNamespace]]
+      since: null
+    - value: ''
+      desc: for some unnamed namespaces like temporary or server config for example.
+      since: null
+    - value: 'null'
+      desc: null namespace (this should never happen)
+      since: null
+    desc: namespace's ''name''. Possible values
   right: !Item
     name: namespace
     type: Namespace

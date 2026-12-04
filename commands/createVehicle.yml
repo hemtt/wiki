@@ -61,17 +61,19 @@ syntax:
     default: '0'
   - !Item
     name: special
-    desc: (Optional, default "NONE")
+    desc: If ''special'' is "" or not specified, default {{hl|"NONE"}} is used.
     type: !StringEnum
     - value: NONE
-      desc: null
+      desc: will look for suitable empty position near given position (subject to other placement params) before placing vehicle there.
       since: null
     - value: CAN_COLLIDE
-      desc: null
+      desc: places vehicle at given position (subject to other placement params), without checking if others objects can cross its 3D model.
       since: null
     - value: FLY
-      desc: null
+      desc: if vehicle is capable of flying and has crew, it will be made airborne at default height.
       since: null
+    optional: true
+    default: '"NONE"'
 argument_loc: Unspecified
 effect_loc: Global
 since:

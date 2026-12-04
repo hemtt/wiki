@@ -38,12 +38,16 @@ syntax:
   right: !Array
   - !Item
     name: sortByType
-    desc: |-
-      one of:
-      * {{hl|"TEXT"}}
-      * {{hl|"VALUE"}}
-      * {{hl|"DATA"}}
-    type: String
+    type: !StringEnum
+    - value: TEXT
+      desc: null
+      since: null
+    - value: VALUE
+      desc: null
+      since: null
+    - value: DATA
+      desc: null
+      since: null
     optional: true
     default: '"TEXT"'
   - !Item

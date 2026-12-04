@@ -1,25 +1,6 @@
 name: lifeState
 desc: |-
   Returns the life state of the given unit.
-  {{{!}} class="wikitable"
-  ! {{arma2}}
-  ! {{arma3}}
-  {{!}}-
-  {{!}}
-  * "ALIVE"
-  * "DEAD"
-  * "DEAD-RESPAWN"
-  * "DEAD-SWITCHING"
-  * "ASLEEP"
-  * "UNCONSCIOUS"
-  {{!}}
-  * "HEALTHY"
-  * "DEAD"
-  * "DEAD-RESPAWN"
-  * "DEAD-SWITCHING"
-  * "INCAPACITATED"
-  * "INJURED"
-  {{!}}}
 
   {{Feature | arma3 | In {{arma3}}, [[lifeState]] seems to change to "INJURED" when <sqf inline>damage aliveUnit >= 0.1</sqf> (0.1 seeming to be the value defined in config under {{sic|"InjuredTreshold"|Threshold}}). When the state is "INCAPACITATED", a sub-state is available via [[incapacitatedState]] command.}}
 groups:
@@ -27,7 +8,35 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: String
+    type: !StringEnum
+    - value: ALIVE
+      desc: null
+      since: null
+    - value: DEAD
+      desc: null
+      since: null
+    - value: DEAD-RESPAWN
+      desc: null
+      since: null
+    - value: DEAD-SWITCHING
+      desc: null
+      since: null
+    - value: ASLEEP
+      desc: null
+      since: null
+    - value: UNCONSCIOUS
+      desc: null
+      since: null
+    - value: HEALTHY
+      desc: null
+      since: null
+    - value: INCAPACITATED
+      desc: null
+      since: null
+    - value: INJURED
+      desc: null
+      since: null
+    desc: life state
   right: !Item
     name: unit
     type: Object

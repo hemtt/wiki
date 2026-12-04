@@ -8,21 +8,52 @@ groups:
 syntax:
 - call: !Unary name
   ret:
-    type: String
-    desc: |-
-      shape of given marker. Can be return:
-      * {{hl|""}} - if the marker does not exist
-      * {{hl|"ICON"}}
-      * {{hl|"RECTANGLE"}}
-      * {{hl|"ELLIPSE"}}
-      * {{GVI|arma3|1.60|size= 0.75}} {{hl|"POLYLINE"}} - hand drawn markers
-      * {{GVI|arma3|2.20|size= 0.75}} {{hl|"TRIANGLE"}}
-      * {{GVI|arma3|2.20|size= 0.75}} {{hl|"PENTAGON"}}
-      * {{GVI|arma3|2.20|size= 0.75}} {{hl|"HEXAGON"}}
-      * {{GVI|arma3|2.20|size= 0.75}} {{hl|"HEPTAGON"}}
-      * {{GVI|arma3|2.20|size= 0.75}} {{hl|"OCTAGON"}}
-      * {{GVI|arma3|2.20|size= 0.75}} {{hl|"NONAGON"}}
-      * {{GVI|arma3|2.20|size= 0.75}} {{hl|"DECAGON"}}
+    type: !StringEnum
+    - value: ''
+      desc: if the marker does not exist
+      since: null
+    - value: ICON
+      desc: null
+      since: null
+    - value: RECTANGLE
+      desc: null
+      since: null
+    - value: ELLIPSE
+      desc: null
+      since: null
+    - value: POLYLINE
+      desc: hand drawn markers
+      since:
+        arma3: '1.60'
+    - value: TRIANGLE
+      desc: null
+      since:
+        arma3: '2.20'
+    - value: PENTAGON
+      desc: null
+      since:
+        arma3: '2.20'
+    - value: HEXAGON
+      desc: null
+      since:
+        arma3: '2.20'
+    - value: HEPTAGON
+      desc: null
+      since:
+        arma3: '2.20'
+    - value: OCTAGON
+      desc: null
+      since:
+        arma3: '2.20'
+    - value: NONAGON
+      desc: null
+      since:
+        arma3: '2.20'
+    - value: DECAGON
+      desc: null
+      since:
+        arma3: '2.20'
+    desc: shape of given marker
   right: !Item
     name: name
     desc: name of the marker

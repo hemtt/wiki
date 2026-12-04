@@ -1,11 +1,21 @@
 name: speedMode
-desc: "Returns speed mode of the group, which can be any of the following: \n* '''\"LIMITED\"'''\n* '''\"NORMAL\"'''\n* '''\"FULL\"'''"
+desc: Returns speed mode of the group.
 groups:
 - Groups
 syntax:
 - call: !Unary groupName
   ret:
-    type: String
+    type: !StringEnum
+    - value: LIMITED
+      desc: null
+      since: null
+    - value: NORMAL
+      desc: null
+      since: null
+    - value: FULL
+      desc: null
+      since: null
+    desc: speed mode
   right: !Item
     name: groupName
     type: !OneOf

@@ -9,8 +9,20 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: String
-    desc: one of {{hl|"Auto"}}, {{hl|"Up"}}, {{hl|"Middle"}}, {{hl|"Down"}} (as of {{arma3}})
+    type: !StringEnum
+    - value: Auto
+      desc: null
+      since: null
+    - value: Up
+      desc: null
+      since: null
+    - value: Middle
+      desc: null
+      since: null
+    - value: Down
+      desc: null
+      since: null
+    desc: unit position, as of {{arma3}}
   right: !Item
     name: unit
     type: Object

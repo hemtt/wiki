@@ -1,32 +1,69 @@
 name: currentCommand
-desc: |-
-  Return the current command type (empty string when no command) for the commander of given vehicle (or for a given soldier). Returned value can be one of:
-  {{Columns|4|
-  * "WAIT"
-  * "ATTACK"
-  * "HIDE"
-  * "MOVE"
-  * "HEAL"
-  * "REPAIR"
-  * "REFUEL"
-  * "REARM"
-  * "SUPPORT"
-  * "JOIN"
-  * "GET IN"
-  * "FIRE"
-  * "GET OUT"
-  * "STOP"
-  * "EXPECT"
-  * "ACTION"
-  * "ATTACKFIRE"
-  * "Suppress"
-  }}
+desc: Return the current command type (empty string when no command) for the commander of given vehicle (or for a given soldier).
 groups:
 - Unit Control
 syntax:
 - call: !Unary vehicleName
   ret:
-    type: String
+    type: !StringEnum
+    - value: ''
+      desc: no command
+      since: null
+    - value: WAIT
+      desc: null
+      since: null
+    - value: ATTACK
+      desc: null
+      since: null
+    - value: HIDE
+      desc: null
+      since: null
+    - value: MOVE
+      desc: null
+      since: null
+    - value: HEAL
+      desc: null
+      since: null
+    - value: REPAIR
+      desc: null
+      since: null
+    - value: REFUEL
+      desc: null
+      since: null
+    - value: REARM
+      desc: null
+      since: null
+    - value: SUPPORT
+      desc: null
+      since: null
+    - value: JOIN
+      desc: null
+      since: null
+    - value: GET IN
+      desc: null
+      since: null
+    - value: FIRE
+      desc: null
+      since: null
+    - value: GET OUT
+      desc: null
+      since: null
+    - value: STOP
+      desc: null
+      since: null
+    - value: EXPECT
+      desc: null
+      since: null
+    - value: ACTION
+      desc: null
+      since: null
+    - value: ATTACKFIRE
+      desc: null
+      since: null
+    - value: Suppress
+      desc: null
+      since: null
+    desc: command type
   right: !Item
     name: vehicleName
     type: Object

@@ -13,13 +13,19 @@ syntax:
     type: Object
   right: !Item
     name: mode
-    desc: |-
-      can be:
-      * "DOWN" - Unit goes prone and stays prone.
-      * "UP" - Unit stands and stays standing.
-      * "MIDDLE" - Kneel Position. {{GVI|arma1|1.04}} - Unit will not kneel if it is unarmed
-      * "AUTO" - Unit chooses mode according to circumstances.
-    type: String
+    type: !StringEnum
+    - value: DOWN
+      desc: Unit goes prone and stays prone.
+      since: null
+    - value: UP
+      desc: Unit stands and stays standing.
+      since: null
+    - value: MIDDLE
+      desc: Kneel Position. {{GVI|arma1|1.04}} - Unit will not kneel if it is unarmed
+      since: null
+    - value: AUTO
+      desc: Unit chooses mode according to circumstances.
+      since: null
 argument_loc: Local
 effect_loc: Global
 since:

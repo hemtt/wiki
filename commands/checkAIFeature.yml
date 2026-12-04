@@ -9,14 +9,12 @@ syntax:
     desc: '[[true]] if is enabled'
   right: !Item
     name: feature
-    desc: ''
-    type: !StringEnum
-    - value: AwareFormationSoft
-      desc: null
-      since: null
-    - value: CombatFormationSoft
-      desc: null
-      since: null
+    desc: |-
+      can be one of:
+      * {{hl|"AwareFormationSoft"}}
+      * {{hl|"CombatFormationSoft"}}
+      * AI skill - see {{Link|disableAI#Syntax 1}} (since {{arma3}} v1.96)
+    type: String
 - call: !Binary
   - unit
   - feature

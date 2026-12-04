@@ -106,7 +106,7 @@ syntax:
     default: '"RobotoCondensedBold"'
   - !Item
     name: textAlign
-    desc: (Optional, default "center") text alignment
+    desc: text alignment
     type: !StringEnum
     - value: left
       desc: aligns the end of text line with the given position (text appears to the left of the position)
@@ -117,6 +117,8 @@ syntax:
     - value: center
       desc: aligns the middle of text line with the given position (text appears central to the position)
       since: null
+    optional: true
+    default: '"center"'
   - !Item
     name: drawSideArrows
     desc: '[[true]] to draw arrows and the text label at edge of screen when the icon moves off the screen'

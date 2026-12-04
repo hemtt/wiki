@@ -18,7 +18,6 @@ syntax:
     type: Object
   right: !Item
     name: position
-    desc: ''
     type: !StringEnum
     - value: Commander
       desc: null
@@ -30,22 +29,22 @@ syntax:
       desc: null
       since: null
     - value: Cargo
-      desc: null
+      desc: all cargo positions, FFV or not
       since: null
     - value: ''
-      desc: null
+      desc: all empty positions
       since:
         arma3: '2.10'
     - value: CargoNoFFV
-      desc: null
+      desc: non-FFV cargo
       since:
         arma3: '2.10'
     - value: CargoFFV
-      desc: null
+      desc: FFV cargo
       since:
         arma3: '2.10'
     - value: Turret
-      desc: null
+      desc: empty turrets (no FFV turrets, they are included in "CargoFFV")
       since:
         arma3: '2.14'
 - call: !Binary

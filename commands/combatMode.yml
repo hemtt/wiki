@@ -6,15 +6,25 @@ groups:
 syntax:
 - call: !Unary group
   ret:
-    type: String
-    desc: |-
-      one of:
-      * "BLUE"
-      * "GREEN"
-      * "WHITE"
-      * "YELLOW"
-      * "RED"
-      * "ERROR"
+    type: !StringEnum
+    - value: BLUE
+      desc: null
+      since: null
+    - value: GREEN
+      desc: null
+      since: null
+    - value: WHITE
+      desc: null
+      since: null
+    - value: YELLOW
+      desc: null
+      since: null
+    - value: RED
+      desc: null
+      since: null
+    - value: ERROR
+      desc: null
+      since: null
   right: !Item
     name: group
     type: !OneOf

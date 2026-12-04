@@ -67,15 +67,26 @@ syntax:
     type: Object
   - !Item
     name: option
-    desc: |-
-      output option, could be one of the following:
-      * "driver" - player controlling UAV pilot
-      * "gunner" - player controlling UAV gunner
-      * "crew" - both driver and gunner in that order
-      * "all" - all the players currently connected to the UAV with their terminals (dead players will show up until they are completely braindead (respawned for example))
-      * "allbutcrew" - same as "all" but excluding driver and pilot
-      * "allbutdead" - same as "all" but excluding dead players
-    type: String
+    desc: output option, could be
+    type: !StringEnum
+    - value: driver
+      desc: player controlling UAV pilot
+      since: null
+    - value: gunner
+      desc: player controlling UAV gunner
+      since: null
+    - value: crew
+      desc: both driver and gunner in that order
+      since: null
+    - value: all
+      desc: all the players currently connected to the UAV with their terminals (dead players will show up until they are completely braindead (respawned for example))
+      since: null
+    - value: allbutcrew
+      desc: same as "all" but excluding driver and pilot
+      since: null
+    - value: allbutdead
+      desc: same as "all" but excluding dead players
+      since: null
   since:
     arma3: '2.22'
 argument_loc: Global

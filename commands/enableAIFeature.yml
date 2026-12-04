@@ -10,11 +10,13 @@ syntax:
     type: Nothing
   left: !Item
     name: feature
-    desc: |-
-      can be:
-      * {{hl|"AwareFormationSoft"}}
-      * {{hl|"CombatFormationSoft"}}
-    type: String
+    type: !StringEnum
+    - value: AwareFormationSoft
+      desc: null
+      since: null
+    - value: CombatFormationSoft
+      desc: null
+      since: null
   right: !Item
     name: enable
     desc: '[[true]] to enable, [[false]] to disable'

@@ -1,20 +1,31 @@
 name: assignedTeam
-desc: |-
-  Returns the team the unit belongs to. Possible values:
-
-  * {{hl|"MAIN"}} (default and white)
-  * {{hl|"RED"}}
-  * {{hl|"GREEN"}}
-  * {{hl|"BLUE"}}
-  * {{hl|"YELLOW"}}
-  * {{GVI|arma3|1.94}} {{hl|""}} if given unit is [[objNull]] or [[remoteControl]]ling another unit
+desc: Returns the team the unit belongs to.
 groups:
 - Object Manipulation
 syntax:
 - call: !Unary unitName
   ret:
-    type: String
-    desc: (or, prior to Arma 3 v1.94, [[Nothing]] if given unit is [[objNull]] or [[remoteControl]]ling another unit)
+    type: !StringEnum
+    - value: MAIN
+      desc: (default and white)
+      since: null
+    - value: RED
+      desc: null
+      since: null
+    - value: GREEN
+      desc: null
+      since: null
+    - value: BLUE
+      desc: null
+      since: null
+    - value: YELLOW
+      desc: null
+      since: null
+    - value: ''
+      desc: if given unit is [[objNull]] or [[remoteControl]]ling another unit (before, [[Nothing]] was returned)
+      since:
+        arma3: '1.94'
+    desc: team
   right: !Item
     name: unitName
     type: Object

@@ -10,19 +10,18 @@ syntax:
     type: Nothing
   left: !Item
     name: category
-    desc: ''
     type: !StringEnum
     - value: Group
-      desc: null
+      desc: infantry units. Set to a reasonable distance, player should not see disabled infantry units. Default value 500m
       since: null
     - value: Vehicle
-      desc: null
+      desc: vehicles with crew. Set to a reasonable distance, player should not see disabled vehicles. Default value 350m
       since: null
     - value: EmptyVehicle
-      desc: null
+      desc: all vehicles without crew. Separated from Props as Empty Vehicles have often more complex damage states and selective destruction. Their activation distance should be larger than the one used for Props. Default value 250m
       since: null
     - value: Prop
-      desc: null
+      desc: static objects. Anything from a small tin can to a building. Default value 50m
       since: null
   right: !Item
     name: distance

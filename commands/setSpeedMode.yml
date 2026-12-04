@@ -1,5 +1,5 @@
 name: setSpeedMode
-desc: "Sets group speed mode. If unit is passed as param, unit's group is used. Mode may be one of: \n* '''\"UNCHANGED\"''' (unchanged)\n* '''\"LIMITED\"''' (half speed)\n* '''\"NORMAL\"''' (full speed, maintain formation)\n* '''\"FULL\"''' (do not wait for any other units in formation)"
+desc: Sets group speed mode. If unit is passed as param, unit's group is used.
 groups:
 - Groups
 syntax:
@@ -19,7 +19,19 @@ syntax:
       since: null
   right: !Item
     name: mode
-    type: String
+    type: !StringEnum
+    - value: UNCHANGED
+      desc: (unchanged)
+      since: null
+    - value: LIMITED
+      desc: (half speed)
+      since: null
+    - value: NORMAL
+      desc: (full speed, maintain formation)
+      since: null
+    - value: FULL
+      desc: (do not wait for any other units in formation)
+      since: null
 argument_loc: Local
 effect_loc: Global
 since:

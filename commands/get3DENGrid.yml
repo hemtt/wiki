@@ -8,12 +8,17 @@ syntax:
     type: Number
   right: !Item
     name: type
-    desc: |-
-      name of transformation type. Can be:
-      * {{hl|"r"}} - Rotation
-      * {{hl|"t"}} - Translation
-      * {{hl|"s"}} - Scale
-    type: String
+    desc: name of transformation type
+    type: !StringEnum
+    - value: r
+      desc: Rotation
+      since: null
+    - value: t
+      desc: Translation
+      since: null
+    - value: s
+      desc: Scale
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

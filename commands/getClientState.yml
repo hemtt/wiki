@@ -38,7 +38,46 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: String
+    type: !StringEnum
+    - value: NONE
+      desc: No client (or singleplayer)
+      since: null
+    - value: CREATED
+      desc: Client is created
+      since: null
+    - value: CONNECTED
+      desc: Client is connected to server, message formats are registered
+      since: null
+    - value: LOGGED IN
+      desc: Identity is created
+      since: null
+    - value: MISSION SELECTED
+      desc: Mission is selected
+      since: null
+    - value: MISSION ASKED
+      desc: Server was asked to send / not send mission
+      since: null
+    - value: ROLE ASSIGNED
+      desc: Role was assigned (and confirmed)
+      since: null
+    - value: MISSION RECEIVED
+      desc: Mission received
+      since: null
+    - value: GAME LOADED
+      desc: Island loaded, vehicles received
+      since: null
+    - value: BRIEFING SHOWN
+      desc: Briefing was displayed
+      since: null
+    - value: BRIEFING READ
+      desc: Ready to play mission
+      since: null
+    - value: GAME FINISHED
+      desc: Game was finished
+      since: null
+    - value: DEBRIEFING READ
+      desc: Debriefing read, ready to continue with next mission
+      since: null
     desc: client state (see table above)
 argument_loc: Unspecified
 effect_loc: Unspecified

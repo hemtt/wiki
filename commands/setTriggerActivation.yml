@@ -22,45 +22,109 @@ syntax:
   right: !Array
   - !Item
     name: by
-    desc: |-
-      who activates trigger. Can be {{hl|"NONE"}}, or:
-      * {{hl|"EAST"}}
-      * {{hl|"WEST"}}
-      * {{hl|"GUER"}}
-      * {{hl|"CIV"}}
-      * {{hl|"LOGIC"}}
-      * {{hl|"ANY"}}
-      * {{GVI|arma3|1.68|size= 0.75}} {{hl|"ANYPLAYER"}}
-      * {{hl|"ALPHA"}}
-      * {{hl|"BRAVO"}}
-      * {{hl|"CHARLIE"}}
-      * {{hl|"DELTA"}}
-      * {{hl|"ECHO"}}
-      * {{hl|"FOXTROT"}}
-      * {{hl|"GOLF"}}
-      * {{hl|"HOTEL"}}
-      * {{hl|"INDIA"}}
-      * {{hl|"JULIET"}}
-      * {{hl|"STATIC"}}
-      * {{hl|"VEHICLE"}}
-      * {{hl|"GROUP"}}
-      * {{hl|"LEADER"}}
-      * {{hl|"MEMBER"}}
-      * {{hl|"WEST SEIZED"}}
-      * {{hl|"EAST SEIZED"}}
-      * {{hl|"GUER SEIZED"}}
-    type: String
+    desc: who activates trigger
+    type: !StringEnum
+    - value: NONE
+      desc: null
+      since: null
+    - value: EAST
+      desc: null
+      since: null
+    - value: WEST
+      desc: null
+      since: null
+    - value: GUER
+      desc: null
+      since: null
+    - value: CIV
+      desc: null
+      since: null
+    - value: LOGIC
+      desc: null
+      since: null
+    - value: ANY
+      desc: null
+      since: null
+    - value: ANYPLAYER
+      desc: null
+      since:
+        arma3: '1.68'
+    - value: ALPHA
+      desc: null
+      since: null
+    - value: BRAVO
+      desc: null
+      since: null
+    - value: CHARLIE
+      desc: null
+      since: null
+    - value: DELTA
+      desc: null
+      since: null
+    - value: ECHO
+      desc: null
+      since: null
+    - value: FOXTROT
+      desc: null
+      since: null
+    - value: GOLF
+      desc: null
+      since: null
+    - value: HOTEL
+      desc: null
+      since: null
+    - value: INDIA
+      desc: null
+      since: null
+    - value: JULIET
+      desc: null
+      since: null
+    - value: STATIC
+      desc: null
+      since: null
+    - value: VEHICLE
+      desc: null
+      since: null
+    - value: GROUP
+      desc: null
+      since: null
+    - value: LEADER
+      desc: null
+      since: null
+    - value: MEMBER
+      desc: null
+      since: null
+    - value: WEST SEIZED
+      desc: null
+      since: null
+    - value: EAST SEIZED
+      desc: null
+      since: null
+    - value: GUER SEIZED
+      desc: null
+      since: null
   - !Item
     name: type
-    desc: |-
-      how trigger is it activated. Can be:
-      * {{hl|"PRESENT"}}
-      * {{hl|"NOT PRESENT"}}
-      * {{hl|"WEST D"}}
-      * {{hl|"EAST D"}}
-      * {{hl|"GUER D"}}
-      * {{hl|"CIV D"}}
-    type: String
+    desc: how trigger is it activated
+    type: !StringEnum
+    - value: PRESENT
+      desc: null
+      since: null
+    - value: NOT PRESENT
+      desc: null
+      since: null
+    - value: WEST D
+      desc: null
+      since: null
+    - value: EAST D
+      desc: null
+      since: null
+    - value: GUER D
+      desc: null
+      since: null
+    - value: CIV D
+      desc: null
+      since: null
   - !Item
     name: repeating
     desc: activation can happen repeatedly

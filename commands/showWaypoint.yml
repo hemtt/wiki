@@ -13,12 +13,16 @@ syntax:
     type: Waypoint
   right: !Item
     name: show
-    desc: |-
-      possible values are:
-      * "NEVER" - Never show
-      * "EASY" - Show only if {{hl|showCadetWP}} is enabled in global [[Arma 3: Difficulty Settings|difficulty]].
-      * "ALWAYS" - Always show
-    type: String
+    type: !StringEnum
+    - value: NEVER
+      desc: Never show
+      since: null
+    - value: EASY
+      desc: 'Show only if {{hl|showCadetWP}} is enabled in global [[Arma 3: Difficulty Settings|difficulty]].'
+      since: null
+    - value: ALWAYS
+      desc: Always show
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

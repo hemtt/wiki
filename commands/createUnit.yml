@@ -79,13 +79,20 @@ syntax:
     type: Number
   - !Item
     name: special
-    desc: |-
-      unit placement special, one of:
-      * {{hl|"NONE"}} - The unit will be created at the first available free position nearest to given position
-      * {{hl|"FORM"}} - Not implemented, currently functions the same as "NONE"
-      * {{hl|"CAN_COLLIDE"}} - The unit will be created exactly at the provided position
-      * {{hl|"CARGO"}} - The unit will be created in cargo of the group's vehicle, regardless of the passed position (see {{Link|#Example 5}}). If group has no vehicle or there is no cargo space available, the unit will be placed according to {{hl|"NONE"}}. {{hl|"CARGO"}} placement excludes cargo positions with personal FFV turrets. To check available cargo space use:
-    type: String
+    desc: unit placement special
+    type: !StringEnum
+    - value: NONE
+      desc: The unit will be created at the first available free position nearest to given position
+      since: null
+    - value: FORM
+      desc: Not implemented, currently functions the same as "NONE"
+      since: null
+    - value: CAN_COLLIDE
+      desc: The unit will be created exactly at the provided position
+      since: null
+    - value: CARGO
+      desc: 'The unit will be created in cargo of the group''s vehicle, regardless of the passed position (see {{Link|#Example 5}}). If group has no vehicle or there is no cargo space available, the unit will be placed according to {{hl|"NONE"}}. {{hl|"CARGO"}} placement excludes cargo positions with personal FFV turrets. To check available cargo space use:'
+      since: null
 - call: !Binary
   - type
   - - position

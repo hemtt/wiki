@@ -41,32 +41,37 @@ syntax:
     type: String
   - !Item
     name: LOD
-    desc: ''
-    type: !StringEnum
-    - value: Memory
+    desc: When [[Number]] is used, command searches for a LOD with the similar [[LOD resolutions|LOD resolution]]
+    type: !OneOf
+    - type: !StringEnum
+      - value: Memory
+        desc: null
+        since: null
+      - value: Geometry
+        desc: null
+        since: null
+      - value: FireGeometry
+        desc: null
+        since: null
+      - value: LandContact
+        desc: null
+        since: null
+      - value: HitPoints
+        desc: null
+        since: null
+      - value: ViewGeometry
+        desc: null
+        since:
+          arma3: '2.06'
       desc: null
       since: null
-    - value: Geometry
+    - type: Number
       desc: null
       since: null
-    - value: FireGeometry
-      desc: null
-      since: null
-    - value: LandContact
-      desc: null
-      since: null
-    - value: HitPoints
-      desc: null
-      since: null
-    - value: ViewGeometry
-      desc: null
-      since:
-        arma3: '2.06'
     since:
       arma3: '2.06'
   - !Item
     name: returnMode
-    desc: (Optional, default {{hl|"FirstPoint"}})
     type: !StringEnum
     - value: FirstPoint
       desc: null
@@ -77,6 +82,8 @@ syntax:
     - value: BoundingBox
       desc: null
       since: null
+    optional: true
+    default: '{{hl|"FirstPoint"}}'
     since:
       arma3: '2.08'
   since:
@@ -109,7 +116,6 @@ syntax:
     default: 'true'
   - !Item
     name: returnMode
-    desc: (Optional, default {{hl|"FirstPoint"}})
     type: !StringEnum
     - value: FirstPoint
       desc: null
@@ -120,6 +126,8 @@ syntax:
     - value: BoundingBox
       desc: null
       since: null
+    optional: true
+    default: '{{hl|"FirstPoint"}}'
     since:
       arma3: '2.08'
   since:

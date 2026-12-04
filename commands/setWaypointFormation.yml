@@ -1,5 +1,5 @@
 name: setWaypointFormation
-desc: "Switches the group formation when the waypoint becomes active.\n<br>\n<br>\nPossible values are: \n* \"NO CHANGE\"\n* \"COLUMN\"\n* \"STAG COLUMN\"\n* \"WEDGE\"\n* \"ECH LEFT\"\n* \"ECH RIGHT\"\n* \"VEE\"\n* \"LINE\"\n* \"FILE\"\n* \"DIAMOND\""
+desc: Switches the group formation when the waypoint becomes active.
 groups:
 - Waypoints
 syntax:
@@ -13,7 +13,37 @@ syntax:
     type: Waypoint
   right: !Item
     name: formation
-    type: String
+    type: !StringEnum
+    - value: NO CHANGE
+      desc: null
+      since: null
+    - value: COLUMN
+      desc: null
+      since: null
+    - value: STAG COLUMN
+      desc: null
+      since: null
+    - value: WEDGE
+      desc: null
+      since: null
+    - value: ECH LEFT
+      desc: null
+      since: null
+    - value: ECH RIGHT
+      desc: null
+      since: null
+    - value: VEE
+      desc: null
+      since: null
+    - value: LINE
+      desc: null
+      since: null
+    - value: FILE
+      desc: null
+      since: null
+    - value: DIAMOND
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Global
 server_exec: true

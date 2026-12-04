@@ -1,16 +1,24 @@
 name: incapacitatedState
-desc: |-
-  Returns the incapacitated sub-state of the given unit, when the [[lifeState]] of the unit is "INCAPACITATED". Could be one of:
-  * "UNCONSCIOUS"
-  * "MOVING"
-  * "SHOOTING"
+desc: Returns the incapacitated sub-state of the given unit, when the [[lifeState]] of the unit is "INCAPACITATED".
 groups:
 - Object Manipulation
 syntax:
 - call: !Unary person
   ret:
-    type: String
-    desc: incapacitated sub-state (see description) or empty string ""
+    type: !StringEnum
+    - value: UNCONSCIOUS
+      desc: null
+      since: null
+    - value: MOVING
+      desc: null
+      since: null
+    - value: SHOOTING
+      desc: null
+      since: null
+    - value: ''
+      desc: empty string
+      since: null
+    desc: incapacitated sub-state
   right: !Item
     name: person
     type: Object

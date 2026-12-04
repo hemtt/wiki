@@ -45,11 +45,13 @@ syntax:
     type: Number
   - !Item
     name: special
-    desc: |-
-      one of:
-      * {{hl|"NONE"}} - will look for a suitable empty position near given position (subject to other placement params) before creating the agent
-      * {{hl|"CAN_COLLIDE"}} - creates the agent at given position (subject to other placement params), without checking if others objects can cross its 3D model
-    type: String
+    type: !StringEnum
+    - value: NONE
+      desc: will look for a suitable empty position near given position (subject to other placement params) before creating the agent
+      since: null
+    - value: CAN_COLLIDE
+      desc: creates the agent at given position (subject to other placement params), without checking if others objects can cross its 3D model
+      since: null
 argument_loc: Unspecified
 effect_loc: Global
 since:

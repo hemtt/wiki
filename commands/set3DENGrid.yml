@@ -11,12 +11,17 @@ syntax:
   right: !Array
   - !Item
     name: type
-    desc: |-
-      name of transformation type. Can be:
-      * {{hl|"r"}} - Rotation
-      * {{hl|"t"}} - Translation
-      * {{hl|"s"}} - Scale
-    type: String
+    desc: name of transformation type
+    type: !StringEnum
+    - value: r
+      desc: Rotation
+      since: null
+    - value: t
+      desc: Translation
+      since: null
+    - value: s
+      desc: Scale
+      since: null
   - !Item
     name: value
     desc: transformation increment

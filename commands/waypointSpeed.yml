@@ -1,19 +1,24 @@
 name: waypointSpeed
-desc: |-
-  Gets the waypoint speed.
-
-  Possible values are:
-  * "UNCHANGED"
-  * "LIMITED"
-  * "NORMAL"
-  * "FULL"
+desc: Gets the waypoint speed.
 groups:
 - Waypoints
 syntax:
 - call: !Unary waypoint
   ret:
-    type: String
-    desc: see description
+    type: !StringEnum
+    - value: UNCHANGED
+      desc: null
+      since: null
+    - value: LIMITED
+      desc: null
+      since: null
+    - value: NORMAL
+      desc: null
+      since: null
+    - value: FULL
+      desc: null
+      since: null
+    desc: speed mode
   right: !Item
     name: waypoint
     type: Waypoint

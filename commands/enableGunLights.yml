@@ -24,12 +24,16 @@ syntax:
       since: null
   right: !Item
     name: mode
-    desc: |-
-      can be:
-      * {{hl|"Auto"}} - Depends on combat mode
-      * {{hl|"ForceOn"}} - Always on
-      * {{hl|"ForceOff"}} - Always off
-    type: String
+    type: !StringEnum
+    - value: Auto
+      desc: Depends on combat mode
+      since: null
+    - value: ForceOn
+      desc: Always on
+      since: null
+    - value: ForceOff
+      desc: Always off
+      since: null
 argument_loc: Local
 effect_loc: Global
 since:

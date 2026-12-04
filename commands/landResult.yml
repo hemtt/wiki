@@ -5,13 +5,20 @@ groups:
 syntax:
 - call: !Unary helicopter
   ret:
-    type: String
-    desc: |-
-      result, can be:
-      * {{hl|"Found"}} - position found
-      * {{hl|"NotFound"}} - position not found
-      * {{hl|"NotReady"}} - position searching is still in progress
-      * {{hl|""}} - empty string when the provided ''helicopter'' is invalid
+    type: !StringEnum
+    - value: Found
+      desc: position found
+      since: null
+    - value: NotFound
+      desc: position not found
+      since: null
+    - value: NotReady
+      desc: position searching is still in progress
+      since: null
+    - value: ''
+      desc: empty string when the provided ''helicopter'' is invalid
+      since: null
+    desc: result
   right: !Item
     name: helicopter
     type: Object

@@ -5,14 +5,22 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: String
-    desc: |-
-      can be:
-      * {{hl|"STAND"}}
-      * {{hl|"CROUCH"}}
-      * {{hl|"PRONE"}}
-      * {{hl|"UNDEFINED"}} (for example, swimming)
-      * {{hl|""}} (on non-person [[Object|object]])
+    type: !StringEnum
+    - value: STAND
+      desc: null
+      since: null
+    - value: CROUCH
+      desc: null
+      since: null
+    - value: PRONE
+      desc: null
+      since: null
+    - value: UNDEFINED
+      desc: (for example, swimming)
+      since: null
+    - value: ''
+      desc: (on non-person [[Object|object]])
+      since: null
   right: !Item
     name: unit
     type: Object
