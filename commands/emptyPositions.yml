@@ -51,6 +51,7 @@ syntax:
 - call: !Binary
   - vehicle
   - - position
+    - ignoreLocked
   ret:
     type: Number
     desc: the number of available positions ignoring locked positions
@@ -63,6 +64,12 @@ syntax:
     name: position
     desc: see [[moveInAny]]. Empty string "" returns number of all free positions
     type: String
+  - !Item
+    name: ignoreLocked
+    desc: '[[true]] to ignore locked positions'
+    type: Boolean
+    optional: true
+    default: 'false'
   since:
     arma3: '2.22'
 argument_loc: Unspecified
