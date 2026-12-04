@@ -5,9 +5,29 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: ''
+        type: !ArraySized
+        - name: object
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: type
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: sensor
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
     desc: |-
-      format [[object, type, sensor], ...]:
       * object: [[Object]]
       * type: [[String]] - can be one of:
       ** "missile"
