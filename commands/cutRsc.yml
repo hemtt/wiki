@@ -62,16 +62,15 @@ syntax:
     - type: Number
       desc: 'if layer is a [[String]]: the layer number used for that name'
       since: null
-    desc: |-
-      if layer is a [[Number]]
-      if layer is a [[String]]: the layer number used for that name
   left: !Item
     name: layer
-    desc: |-
-      or [[String]]
-      * [[Number]] - layer number on which the effect is shown, where 0 is the back most. Layer number is rounded to the nearest integer and also cannot be negative. Layer 99.5 will be treated as layer 100
-      * [[String]] - {{GVI|arma3|1.58|size= 0.75}} layer name on which the effect is shown. Layer names are CaSe SeNsItIvE.
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: layer number on which the effect is shown, where 0 is the back most. Layer number is rounded to the nearest integer and also cannot be negative. Layer 99.5 will be treated as layer 100
+      since: null
+    - type: String
+      desc: '{{GVI|arma3|1.58|size= 0.75}} layer name on which the effect is shown. Layer names are CaSe SeNsItIvE.'
+      since: null
   right: !Array
   - !Item
     name: class
