@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary storingVehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: vehicles loaded in storingVehicle, in order of their loading
   right: !Item
     name: storingVehicle
