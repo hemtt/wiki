@@ -1381,16 +1381,6 @@
       "status": "Passed"
     },
     {
-      "description": "Return all sites in map.\n{{Feature|warning|This command is considered deprecated and is no longer supported}}",
-      "groups": [
-        "Broken Commands",
-        "Sides"
-      ],
-      "id": "allSites",
-      "name": "allSites",
-      "status": "Unknown"
-    },
-    {
       "description": "Returns array of available turret paths from vehicle object.\n\n{{Feature|informative|\n* to look up turrets from config, use [[BIS_fnc_allTurrets]]\n* to get config from turret path, use [[BIS_fnc_turretConfig]]\n}}",
       "groups": [
         "Turrets"
@@ -3926,16 +3916,6 @@
       "status": "Passed"
     },
     {
-      "description": "Create a new site. \n{{Feature|warning|This command is considered deprecated and is no longer supported}}",
-      "groups": [
-        "Broken Commands",
-        "Sides"
-      ],
-      "id": "createSite",
-      "name": "createSite",
-      "status": "Unknown"
-    },
-    {
       "description": "Creates a sound source of the given type (type is the name of the subclass of [[ArmA:_CfgVehicles|CfgVehicles]] which is pointing to the sound defined in [[CfgSFX]]).\nThe actual sound object created is of type {{hl|\"#dynamicsound\"}} and could be detected with [[allMissionObjects]].\nIf the markers array contains several marker names, the position of a random one is used, otherwise, the given position is used.\nThe sound source is placed inside a circle with this position as its center and placement as its radius. Some of the vanilla classes pre-configured in {{arma3}}:\n{{Columns|4|\n* {{hl|\"Sound_Alarm\"}}\n* {{hl|\"Sound_Alarm2\"}}\n* {{hl|\"Sound_BattlefieldExplosions\"}}\n* {{hl|\"Sound_BattlefieldFirefight\"}}\n* {{hl|\"Sound_Fire\"}}\n* {{hl|\"Sound_SmokeWreck1\"}}\n* {{hl|\"Sound_SparklesWreck1\"}}\n* {{hl|\"Sound_SparklesWreck2\"}}\n* {{hl|\"Sound_Stream\"}}\n}}\n\nSince {{GVI|arma3|1.70}} it is possible to define sounds for use with [[createSoundSource]] in [[Description.ext]].\nAs mentioned earlier, the sounds needed for this command should be defined inside [[CfgVehicles]] class, which itself references [[CfgSFX]] class.\nIf given class searched in main config and is not found, the search will continue in [[Description.ext|description.ext]] - see {{Link|#Example 3}}.<br>\n\n{{Feature|informative|A sound created by [[createSoundSource]] will always be looping.}}\n\n{{Feature|arma3|In earlier {{arma3}} versions, the sound created was greatly attenuated if the player was in first person view inside a vehicle at the moment of execution.}}",
       "groups": [
         "Sounds"
@@ -5807,24 +5787,6 @@
       "status": "Passed"
     },
     {
-      "description": "Dump (something about FSM) to debugging output. This command is (assumed to be) non-functional in the retail version.\n{{Feature|warning|Non functional in retail}}",
-      "groups": [
-        "Broken Commands"
-      ],
-      "id": "debugFSM",
-      "name": "debugFSM",
-      "status": "Unknown"
-    },
-    {
-      "description": "Dump argument type and value to debugging output. \n\n{{Feature|warning|This command is non-functional in the retail version. Use [[diag_log]] instead.}}",
-      "groups": [
-        "Broken Commands"
-      ],
-      "id": "debugLog",
-      "name": "debugLog",
-      "status": "Unknown"
-    },
-    {
       "description": "Multiplies graph values by the given coefficient. The corresponding lower bound value is used instead if the product is smaller than the bound.",
       "groups": [
         "Math"
@@ -5968,15 +5930,6 @@
       "id": "deleteResources",
       "name": "deleteResources",
       "status": "Passed"
-    },
-    {
-      "description": "Removes the site.\n{{Feature|warning|This command is considered deprecated and is no longer supported}}",
-      "groups": [
-        "Broken Commands"
-      ],
-      "id": "deleteSite",
-      "name": "deleteSite",
-      "status": "Unknown"
     },
     {
       "description": "Deletes a status created with [[saveStatus]] from the campaign's progress file.",
@@ -7128,16 +7081,6 @@
       "status": "Passed"
     },
     {
-      "description": "Sends any text into the debugger console or the logfile. This command is only '''present in internal version ''' not in the retail version. Use [[diag_log]] instead!",
-      "groups": [
-        "Diagnostic",
-        "Broken Commands"
-      ],
-      "id": "echo",
-      "name": "echo",
-      "status": "Unknown"
-    },
-    {
       "description": "Open a window with [[Eden Editor: Scenario Atttributes|scenario attribute]] in given section.",
       "groups": [
         "Eden Editor"
@@ -7645,16 +7588,6 @@
       "status": "Passed"
     },
     {
-      "description": "Returns ''Enemy'' side which is hostile to all units.\n{{Feature|warning|This command is not functional and appears to have been replaced by [[sideEnemy]].}}",
-      "groups": [
-        "Sides",
-        "Broken Commands"
-      ],
-      "id": "enemy",
-      "name": "enemy",
-      "status": "Unknown"
-    },
-    {
       "description": "Activates and deactivates the engine of a vehicle.",
       "groups": [
         "Object Manipulation"
@@ -8014,15 +7947,6 @@
       "id": "findAny",
       "name": "findAny",
       "status": "Passed"
-    },
-    {
-      "description": "Returns the object around where the unit finds cover. The minDist, visibilityPosition and ignoreObject parameters are optional.\n{{Feature|important|Not implemented in {{arma2}} and later titles (always returns [[objNull]]).}}",
-      "groups": [
-        "Broken Commands"
-      ],
-      "id": "findCover",
-      "name": "findCover",
-      "status": "Unknown"
     },
     {
       "description": "Finds a display by its IDD which can either be defined in [[missionConfigFile]] ([[Description.ext|description.ext]]) or [[configFile]] ([[config.cpp]]) or by its [[Procedural Textures#UI On Texture|UI On Texture]]'s unique name (see [[displayUniqueName]]).<br>\nIf the specified display cannot be found, [[displayNull]] is returned.\n{{Feature|important|\nDedicated servers and [[Arma 3: Headless Client|headless clients]] do not have a primary display (e.g <sqf inline>findDisplay 46</sqf> will return [[displayNull]]).<br>\nDetect both with the [[hasInterface]] command.\n}}\n\n{{Feature|informative|For a list of (almost) all {{arma3}}'s IDDs, see [[Arma 3: IDD List]].}}",
@@ -20096,16 +20020,6 @@
       "status": "Passed"
     },
     {
-      "description": "Sets the object position. The pos array uses the [[Position#PositionASL|PositionASL]] format.\nThe version of the command does not offset based on object center. \n{{Feature|warning|This command was deactivated and has no effect. Use [[setPosWorld]] instead.}}",
-      "groups": [
-        "Broken Commands",
-        "Positions"
-      ],
-      "id": "setPosASL2",
-      "name": "setPosASL2",
-      "status": "Unknown"
-    },
-    {
       "description": "Sets the object position above sea surface. The pos array uses the [[Position#PositionASLW|PositionASLW]] format.",
       "groups": [
         "Positions"
@@ -20911,16 +20825,6 @@
       "id": "setVehicleCargo",
       "name": "setVehicleCargo",
       "status": "Passed"
-    },
-    {
-      "description": "Sets ID to vehicle. By this ID vehicle is referenced by triggers and waypoints.\n\n{{Feature|warning|This command is '''not''' to be used.}}",
-      "groups": [
-        "Object Manipulation",
-        "Broken Commands"
-      ],
-      "id": "setVehicleId",
-      "name": "setVehicleId",
-      "status": "Unknown"
     },
     {
       "description": "Attach a statement to a unit. The statement is propagated over the network in MP games, it can be executed by invoking [[processInitCommands]].\n\n{{Feature|arma3|For security reasons, the command was disabled in Arma 3. Use [[remoteExec]] for remote execution.}}",
@@ -22634,24 +22538,6 @@
       "id": "text",
       "name": "text",
       "status": "Passed"
-    },
-    {
-      "description": "Dump argument value to debugging output. <br>\n{{Feature|warning|This command is non-functional in the retail version}}",
-      "groups": [
-        "Broken Commands"
-      ],
-      "id": "textLog",
-      "name": "textLog",
-      "status": "Unknown"
-    },
-    {
-      "description": "Debugging output.\n{{Feature|warning|This command is non-functional in the retail version}}",
-      "groups": [
-        "Broken Commands"
-      ],
-      "id": "textLogFormat",
-      "name": "textLogFormat",
-      "status": "Unknown"
     },
     {
       "description": "Identical to [[tan]]",
@@ -24721,7 +24607,7 @@
   "failed": 0,
   "partial": 0,
   "passed": 2683,
-  "timestamp": 1796376053,
-  "total": 2695,
+  "timestamp": 1796376601,
+  "total": 2683,
   "version": "1.0"
 }
