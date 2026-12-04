@@ -5,8 +5,9 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: positive values are left yaw and down pitch from the center. Returns [0,0] when camera is centered but also if object has no [[A3_Targeting_config_reference#class_pilotCamera|pilotCamera]].
+    type: !ArrayUnsized
+      value: Number
+    desc: in format [yaw (turn), pitch (elevation)] - positive values are left yaw and down pitch from the center. Returns [0,0] when camera is centered but also if object has no [[A3_Targeting_config_reference#class_pilotCamera|pilotCamera]].
   right: !Item
     name: object
     type: Object
