@@ -16,27 +16,26 @@ syntax:
   - !Item
     name: mode
     desc: |-
-      only given actions (if previously hidden) would be unhidden
-      only given actions would be hidden
-      all hidden actions will be unhidden except for the given actions
-      all actions will be hidden except for the given actions
+      mode of operation, could be one of:
+      * 0 or "UnhideSelected" or [[false]] - only given actions (if previously hidden) would be unhidden
+      * 1 or "HideSelected" or [[true]] - only given actions would be hidden
+      * 2 or "UnhideAllButSelected" - all hidden actions will be unhidden except for the given actions
+      * 3 or "HideAllButSelected" - all actions will be hidden except for the given actions
     type: !OneOf
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: only given actions (if previously hidden) would be unhidden
+    - type: Number
+      desc: null
       since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: only given actions would be hidden
+    - type: String
+      desc: null
       since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: all hidden actions will be unhidden except for the given actions
-      since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: all actions will be hidden except for the given actions
+    - type: Boolean
+      desc: null
       since: null
   - !Item
     name: actions
-    desc: of [[Number]]s (see [[shownAction]])
-    type: !Unknown 'Unknown simple type: array'
+    desc: (see [[shownAction]])
+    type: !ArrayUnsized
+      value: Number
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
