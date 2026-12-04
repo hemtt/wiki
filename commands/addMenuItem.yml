@@ -1,0 +1,52 @@
+name: addMenuItem
+desc: "Creates a new menu item. Menu can be \"file\" or \"view\",index is index,as returned from addMenu command. priority is optional and determines,where in the menu the item will reside (higher priority items first). \n{{Feature|informative|Some Old Editor Command}}"
+groups:
+- Game 2 Editor
+syntax:
+- call: !Binary
+  - map
+  - - menu or index
+    - text
+    - command
+    - priority
+  ret:
+    type: Number
+  left: !Item
+    name: map
+    type: Control
+  right: !Item
+    name: '[menu or index,text,command,priority]'
+    type: !ArraySized
+    - name: menu or index
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: text
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: command
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: priority
+      type: Anything
+      default: null
+      desc: null
+      since: null
+argument_loc: Unspecified
+effect_loc: Unspecified
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- '-'
+see_also:
+- Game
+- '2'
+- Editor
