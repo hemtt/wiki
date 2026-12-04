@@ -13,12 +13,23 @@ syntax:
     type: Nothing
   left: !Item
     name: units
-    desc: or [[Array]] of [[Object]]s
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
   right: !Item
     name: target
-    desc: or [[Object]]
-    type: Position
+    type: !OneOf
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
 argument_loc: Local
 effect_loc: Global
 since:
