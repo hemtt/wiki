@@ -5,8 +5,8 @@ groups:
 syntax:
 - call: !Unary userAction
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[String]]s
+    type: !ArrayUnsized
+      value: String
   right: !Item
     name: userAction
     desc: name of the action
@@ -16,8 +16,8 @@ syntax:
   - maxKeys
   - inputDevicePriority
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[String]]s
+    type: !ArrayUnsized
+      value: String
   right: !Array
   - !Item
     name: userAction
