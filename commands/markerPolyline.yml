@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary marker
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: format {{hl|[x1, y1, x2, y2, ... xn, yn]}}
   right: !Item
     name: marker
