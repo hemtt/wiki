@@ -243,6 +243,27 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
             return Ok((value, rest));
         }
     }
+    // the shape in the description: "[[Array]] - [silencer, optics, bipod]",
+    // "[[Array]] - position in format [x, y, z] ...": the type takes the
+    // shape, the description keeps its text
+    if let Some(desc) = after.strip_prefix("- ") {
+        let bracket = if desc.starts_with('[') {
+            Some(0)
+        } else {
+            desc.find("format [")
+                .filter(|&at| at <= 40 && !desc[..at].contains(['[', '.', ',', '(']))
+                .map(|at| at + "format ".len())
+        };
+        // "[x,y,z] or [0,0] if ...": more than one shape, keep it loose
+        if let Some(at) = bracket
+            && let Some((value, tail)) = sized_from_names(&desc[at..])
+            && !tail.trim_start().starts_with("or [")
+            // "[] if ...": an empty array says nothing about the shape
+            && !matches!(&value, Value::ArraySized(elements) if elements.is_empty())
+        {
+            return Ok((value, after));
+        }
+    }
     Ok((anything_array(), rest))
 }
 
@@ -587,6 +608,20 @@ mod tests {
                 },
             ]))
         );
+    }
+
+    #[test]
+    fn shape_in_description() {
+        let (value, rest) = prefix("[[Array]] - [silencer, optics, bipod]");
+        assert!(matches!(value, Value::ArraySized(ref e) if e.len() == 3));
+        assert_eq!(rest.trim_start(), "- [silencer, optics, bipod]");
+        let (value, _) = prefix("[[Array]] - position in format [x, y, z] of the object");
+        assert!(matches!(value, Value::ArraySized(ref e) if e.len() == 3));
+        // two possible shapes: stays an array of anything
+        let (value, _) = prefix("[[Array]] - position in format [x,y,z] or [0,0] if not found");
+        assert!(matches!(value, Value::ArrayUnsized { .. }));
+        let (value, _) = prefix("[[Array]] - [] if entity is null, otherwise [a, b]");
+        assert!(matches!(value, Value::ArrayUnsized { .. }));
     }
 
     #[test]
