@@ -10,7 +10,14 @@ syntax:
   right: !Item
     name: arguments
     desc: use [[Structured Text]] where necessary (see {{Link|#Example 2}})
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: StructuredText
+        desc: null
+        since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
