@@ -5,15 +5,19 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      since {{GVI|arma3|0.50}}
-      ** 0: Unlocked
-      ** 1: Default - a subordinate player cannot enter without AI leader order
-      ** 2: Locked
-      ** 3: Locked for player
-      ** -1: vehicle [[isNull|is null]]
-      * [[Boolean]] for older games
+    type: !OneOf
+    - type: Number
+      desc: |-
+        since {{GVI|arma3|0.50}}
+        * 0: Unlocked
+        * 1: Default - a subordinate player cannot enter without AI leader order
+        * 2: Locked
+        * 3: Locked for player
+        * -1: vehicle [[isNull|is null]]
+      since: null
+    - type: Boolean
+      desc: for older games
+      since: null
   right: !Item
     name: vehicle
     type: Object
