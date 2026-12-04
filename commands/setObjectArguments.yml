@@ -1,0 +1,52 @@
+name: setObjectArguments
+desc: |-
+  Set object arguments in mission editor.
+  {{Feature|informative|Some Old Editor Command}}
+groups:
+- Game 2 Editor
+syntax:
+- call: !Binary
+  - map
+  - - object
+    - - - nameN
+        - valueN
+  ret:
+    type: Anything
+  left: !Item
+    name: map
+    type: Control
+  right: !Item
+    name: '[object,[nameN,valueN,...]]'
+    type: !ArraySized
+    - name: object
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArrayUnsized
+        value: !ArraySized
+        - name: nameN
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: valueN
+          type: Anything
+          default: null
+          desc: null
+          since: null
+      default: null
+      desc: null
+      since: null
+argument_loc: Unspecified
+effect_loc: Unspecified
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- '-'
+see_also:
+- '-'
