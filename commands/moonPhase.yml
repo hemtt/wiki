@@ -8,7 +8,9 @@ groups:
 syntax:
 - call: !Unary date
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: !NumberRange
+    - 0
+    - 1
     desc: 0 = new Moon, 1 = full Moon
   right: !Item
     name: date
