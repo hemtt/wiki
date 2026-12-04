@@ -43,8 +43,17 @@ syntax:
     type: String
   - !Item
     name: position
-    desc: ', [[Position#Introduction|Position3D]] or [[Object]] (see the note in description)'
-    type: Position2d
+    desc: (see the note in description)
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
   - !Item
     name: makeGlobal
     desc: |-
