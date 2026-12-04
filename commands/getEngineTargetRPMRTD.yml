@@ -5,8 +5,9 @@ groups:
 syntax:
 - call: !Unary helicopter
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Number]]s with the RPM of each engine
+    type: !ArrayUnsized
+      value: Number
+    desc: with the RPM of each engine
   right: !Item
     name: helicopter
     type: Object
