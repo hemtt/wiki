@@ -1,0 +1,22 @@
+id: Explosion
+desc: |-
+  Triggered when a vehicle or unit is damaged by a nearby explosion.
+  It can be assigned to a remote unit or vehicle but will only fire on the PC where EH is added and explosion is local, i.e. it really needs to be added on every PC and JIP and will fire only where the explosion is originated.
+params:
+- name: vehicle
+  desc: object the event handler is assigned to
+  type: Object
+- name: damage
+  desc: damage inflicted to the object
+  type: Number
+- name: explosionSource
+  desc: the exploding object (NOT the shooter) - may be [[objNull]] in some cases
+  type: Object
+  since:
+    arma3: '2.10'
+since:
+  arma3: '0.76'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Explosion\", {\n\tparams [\"_vehicle\", \"_damage\", \"_explosionSource\"];\n}];"
