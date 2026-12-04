@@ -1,0 +1,21 @@
+id: OpticsModeChanged
+desc: Triggers everytime a local unit changes optic mode. This could be either through the [[setOpticsMode]] command or by the player switching to the next optic mode using e.g {{Controls|NUM /}} or {{Controls|Ctrl|RMB}}.
+params:
+- name: unit
+  desc: the unit
+  type: Object
+- name: opticsClass
+  type: String
+- name: newMode
+  type: String
+- name: oldMode
+  type: String
+- name: isADS
+  desc: if the new view is GUNNER
+  type: Boolean
+since:
+  arma3: '2.10'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"OpticsModeChanged\", {\n\tparams [\"_unit\", \"_opticsClass\", \"_newMode\", \"_oldMode\", \"_isADS\"];\n}];"
