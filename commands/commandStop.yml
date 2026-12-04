@@ -8,8 +8,14 @@ syntax:
     type: Nothing
   right: !Item
     name: target
-    desc: or [[Array]] of [[Object]]s
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
 argument_loc: Global
 effect_loc: Global
 since:
