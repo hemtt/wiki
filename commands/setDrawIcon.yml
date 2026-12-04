@@ -1,0 +1,106 @@
+name: setDrawIcon
+desc: |-
+  Set the icon to be shown in 2D editor for the specified editor object. If maintain size is false,icon will not scale depending on the scale,of the map. If maintain size is a number,the icon will maintain size,if map scale is below that number. is3D,show line and priority are,optional.
+  {{Feature|informative|Some Old Editor Command}}
+groups:
+- Game 2 Editor
+syntax:
+- call: !Binary
+  - map
+  - - object
+    - texture
+    - color
+    - offset
+    - width
+    - height
+    - maintain size?
+    - angle
+    - string identifier
+    - shadow
+    - is3D
+    - draw line?
+    - priority
+  ret:
+    type: Nothing
+  left: !Item
+    name: map
+    type: Control
+  right: !Item
+    name: '[object,texture,color,offset,width,height,maintain size?,angle,string identifier,shadow,is3D,draw line?,priority]'
+    type: !ArraySized
+    - name: object
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: texture
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: color
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: offset
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: width
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: height
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: maintain size?
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: angle
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: string identifier
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: shadow
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: is3D
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: draw line?
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: priority
+      type: Anything
+      default: null
+      desc: null
+      since: null
+argument_loc: Unspecified
+effect_loc: Unspecified
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- '-'
+see_also:
+- '-'
