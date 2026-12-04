@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary hashmap
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: all values stored in ''hashmap''
   right: !Item
     name: hashmap
