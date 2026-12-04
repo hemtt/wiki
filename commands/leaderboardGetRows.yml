@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary boardName
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: 'format: [[player1Name, score, rank], [player2Name, score, rank], [player3Name, score, rank] ...]'
   right: !Item
     name: boardName
