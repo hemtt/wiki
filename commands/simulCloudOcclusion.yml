@@ -9,11 +9,16 @@ syntax:
   - pos1
   - pos2
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      (0 - no clouds, 1 - full clouds)
-      * [[Nothing]] - If arguments are incorrect
-      * [[Boolean]] - Returns [[false]] if simulWeather is disabled
+    type: !OneOf
+    - type: Number
+      desc: (0 - no clouds, 1 - full clouds)
+      since: null
+    - type: Nothing
+      desc: If arguments are incorrect
+      since: null
+    - type: Boolean
+      desc: Returns [[false]] if simulWeather is disabled
+      since: null
   right: !Array
   - !Item
     name: pos1
