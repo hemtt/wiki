@@ -12,8 +12,14 @@ syntax:
     type: Nothing
   left: !Item
     name: unit
-    desc: or [[Array]] of [[Object]]s
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
   right: !Item
     name: unitLead
     type: Object
