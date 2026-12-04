@@ -1,6 +1,7 @@
 import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { toSignal } from '@angular/core/rxjs-interop';
+import { map } from 'rxjs';
 import { DataService } from '../services/data.service';
 import { GAME_NAME } from '../models';
 
@@ -30,7 +31,11 @@ import { GAME_NAME } from '../models';
 })
 export class VersionsComponent {
     private data = inject(DataService);
-    readonly games = toSignal(this.data.versions(), { initialValue: [] });
+    /** Arma 3 first: most visitors are here for it */
+    readonly games = toSignal(
+        this.data.versions().pipe(map((games) => [...games].sort((a, b) => Number(b.id === 'arma3') - Number(a.id === 'arma3')))),
+        { initialValue: [] },
+    );
     name(id: string) {
         return GAME_NAME[id] ?? id;
     }

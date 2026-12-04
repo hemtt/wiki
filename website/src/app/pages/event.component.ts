@@ -9,13 +9,14 @@ import { ExamplesComponent } from '../shared/examples.component';
 import { EntryMetaComponent } from '../shared/entry-meta.component';
 import { ParamListComponent } from '../shared/param-list.component';
 import { FactComponent } from '../shared/fact.component';
+import { DataLinksComponent } from '../shared/data-links.component';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
 import { NotFoundComponent } from './not-found.component';
 
 @Component({
     selector: 'app-event',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, ExamplesComponent, EntryMetaComponent, ParamListComponent, FactComponent, KindBadgeComponent, NotFoundComponent],
+    imports: [RouterLink, WikiTextComponent, ExamplesComponent, EntryMetaComponent, ParamListComponent, FactComponent, DataLinksComponent, KindBadgeComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="event handler" />
@@ -63,6 +64,7 @@ import { NotFoundComponent } from './not-found.component';
                     </div>
                 </app-fact>
                 <app-fact label="Parameters">{{ h.params.length }}</app-fact>
+                <app-fact label="Data"><app-data-links [entry]="entry()!" /></app-fact>
             </div>
         </aside>
     </div>

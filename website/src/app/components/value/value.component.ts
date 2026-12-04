@@ -2,11 +2,12 @@ import { Component, Input } from '@angular/core';
 import { Value } from 'src/bindings/Value';
 import { TypeComponent } from '../type/type.component';
 import { WikiTextComponent } from "../wiki-text/wiki-text.component";
+import { SinceComponent } from 'src/app/shared/since.component';
 
 @Component({
     selector: 'app-value',
     standalone: true,
-    imports: [TypeComponent, WikiTextComponent],
+    imports: [TypeComponent, WikiTextComponent, SinceComponent],
     templateUrl: './value.component.html',
 })
 export class ValueComponent {

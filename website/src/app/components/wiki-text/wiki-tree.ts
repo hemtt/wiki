@@ -16,7 +16,8 @@ export type WNode =
     | { t: 'game'; game: string; version?: string }
     | { t: 'kbd'; keys: string[] }
     | { t: 'locality'; v: string }
-    | { t: 'heading'; c: WNode[] };
+    | { t: 'heading'; c: WNode[] }
+    | { t: 'codeblock'; v: string };
 
 const INLINE_TAGS = new Set(['b', 'strong', 'i', 'em', 'code', 'tt', 'var', 'sup', 'sub', 'u', 's', 'del']);
 const TAG_KIND: Record<string, string> = { strong: 'b', em: 'i', tt: 'code', del: 's' };
@@ -137,6 +138,7 @@ export function toTree(nodes: any[]): WNode[] {
             case 'ext': {
                 const inner = n.childNodes?.find((c: any) => c.type === 'ext-inner');
                 if (n.name === 'nowiki') top().c.push({ t: 'text', v: flatText(inner) });
+                else if (n.name === 'syntaxhighlight' || n.name === 'sqf') top().c.push({ t: 'codeblock', v: flatText(inner).replace(/^\n+|\s+$/g, '') });
                 else if (inner) top().c.push(...toTree(inner.childNodes ?? []));
                 break;
             }
@@ -238,4 +240,22 @@ function template(n: any): WNode[] {
             // unknown template: its positional arguments, inline
             return pos.flatMap((p, i): WNode[] => (i > 0 ? [{ t: 'text', v: ' ' }, ...toTree(p ?? [])] : toTree(p ?? [])));
     }
+}
+
+/** Put the code blocks back where `\u0001N\u0001` placeholders are. */
+export function restoreCode(nodes: WNode[], blocks: string[]): WNode[] {
+    const out: WNode[] = [];
+    for (const node of nodes) {
+        if (node.t === 'text' && node.v.includes('\u0001')) {
+            node.v.split(/\u0001(\d+)\u0001/).forEach((part, i) => {
+                if (i % 2 === 1) out.push({ t: 'codeblock', v: blocks[Number(part)] ?? '' });
+                else if (part) out.push({ t: 'text', v: part });
+            });
+            continue;
+        }
+        if ('c' in node) node.c = restoreCode(node.c, blocks);
+        if (node.t === 'list') node.items = node.items.map((item) => restoreCode(item, blocks));
+        out.push(node);
+    }
+    return out;
 }

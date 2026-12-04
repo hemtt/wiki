@@ -6,7 +6,8 @@
         <app-type type="ArraySized"></app-type>
         <div class="ml-1 mt-1 grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
         @for (item of $any(value).ArraySized; track $index) {
-            <div class="font-mono text-xs text-zinc-500">{{ $index }} <span class="text-zinc-800 dark:text-zinc-200">{{ item.name }}</span></div>
+            <div class="font-mono text-xs text-zinc-500">{{ $index }} <span class="text-zinc-800 dark:text-zinc-200">{{ item.name }}</span>
+                @if (item.since) { <app-since class="ml-1 align-middle" [since]="item.since" /> }</div>
             <div class="min-w-0">
                 <app-value [value]="item.type"></app-value>
                 @if (item.default) { <span class="ml-2 text-xs text-zinc-500">default <code class="inline-code">{{ item.default }}</code></span> }
@@ -24,6 +25,7 @@
         @for (option of $any(value).OneOf; track $index) {
             <li>
                 <app-value [value]="option.type"></app-value>
+                @if (option.since) { <app-since class="ml-1 align-middle" [since]="option.since" /> }
                 @if (option.desc) { <div class="text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="option.desc"></app-wiki-text></div> }
             </li>
         }
@@ -34,6 +36,7 @@
         <ul class="ml-1 mt-1 space-y-1 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
         @for (option of $any(value).StringEnum; track $index) {
             <li><code class="inline-code">"{{ option.value }}"</code>
+                @if (option.since) { <app-since class="ml-1 align-middle" [since]="option.since" /> }
                 @if (option.desc) { <span class="ml-1 text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="option.desc"></app-wiki-text></span> }
             </li>
         }
@@ -44,6 +47,7 @@
         <ul class="ml-1 mt-1 space-y-1 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
         @for (option of $any(value).NumberEnum; track $index) {
             <li><code class="inline-code">{{ option.value }}</code>
+                @if (option.since) { <app-since class="ml-1 align-middle" [since]="option.since" /> }
                 @if (option.desc) { <span class="ml-1 text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="option.desc"></app-wiki-text></span> }
             </li>
         }

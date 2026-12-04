@@ -14,7 +14,7 @@ import { entryLink } from '../models';
             @if (item.link) {
             <a [routerLink]="item.link" class="pill" [title]="item.summary">{{ item.name }}</a>
             } @else {
-            <a [href]="'https://community.bistudio.com/wiki/' + item.name" target="_blank" rel="noopener" class="pill pill-external">{{ item.name }}</a>
+            <a [href]="item.href" target="_blank" rel="noopener" class="pill pill-external" [title]="item.href">{{ item.label }}</a>
             }
         }
     </div>`,
@@ -27,8 +27,30 @@ export class EntryLinksComponent {
             .map((raw) => raw.replace(/^\[\[|\]\]$/g, '').split('|')[0].trim())
             .filter((name) => name.length > 0)
             .map((name) => {
+                if (/^https?:\/\//.test(name)) {
+                    return { name, link: null, summary: '', href: name, label: shortUrl(name) };
+                }
                 const entry = this.data.resolve(name);
-                return { name: entry?.n ?? name, link: entry ? entryLink(entry) : null, summary: entry?.s ?? '' };
+                const [page, section] = name.split('#');
+                return {
+                    name: entry?.n ?? name,
+                    link: entry ? entryLink(entry) : null,
+                    summary: entry?.s ?? '',
+                    href: 'https://community.bistudio.com/wiki/' + name.replace(/ /g, '_'),
+                    label: section ? `${page} › ${section}` : page,
+                };
             }),
     );
+}
+
+/** `http://www.cplusplus.com/reference/cstdlib/atof/` -> `cplusplus.com/…/atof` */
+function shortUrl(url: string): string {
+    try {
+        const u = new URL(url);
+        const parts = u.pathname.split('/').filter(Boolean);
+        const host = u.hostname.replace(/^www\./, '');
+        return parts.length > 1 ? `${host}/…/${parts[parts.length - 1]}` : `${host}${u.pathname}`;
+    } catch {
+        return url;
+    }
 }

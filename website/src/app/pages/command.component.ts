@@ -10,12 +10,13 @@ import { ExamplesComponent } from '../shared/examples.component';
 import { EntryMetaComponent } from '../shared/entry-meta.component';
 import { EntryLinksComponent } from '../shared/entry-links.component';
 import { FactComponent } from '../shared/fact.component';
+import { DataLinksComponent } from '../shared/data-links.component';
 import { NotFoundComponent } from './not-found.component';
 
 @Component({
     selector: 'app-command',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, NotFoundComponent],
+    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, DataLinksComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="command" />
@@ -97,6 +98,7 @@ import { NotFoundComponent } from './not-found.component';
                 <app-fact label="Source">
                     <a class="link" [href]="'https://community.bistudio.com/wiki/' + c.key" target="_blank" rel="noopener">BI Community Wiki</a>
                 </app-fact>
+                <app-fact label="Data"><app-data-links [entry]="entry()!" /></app-fact>
             </div>
         </aside>
     </div>

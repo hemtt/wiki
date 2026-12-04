@@ -82,3 +82,11 @@ a[target="_blank"]::after {
   mask-repeat: no-repeat;
   mask-size: contain;
 }
+
+/* the Arma 3 and Argo logos are black: light them up on the dark theme */
+@media (prefers-color-scheme: dark) {
+  img[src$="games/arma3.webp"],
+  img[src$="games/argo.webp"] {
+    filter: invert(1);
+  }
+}

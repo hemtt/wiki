@@ -10,13 +10,14 @@ import { ExamplesComponent } from '../shared/examples.component';
 import { EntryMetaComponent } from '../shared/entry-meta.component';
 import { EntryLinksComponent } from '../shared/entry-links.component';
 import { FactComponent } from '../shared/fact.component';
+import { DataLinksComponent } from '../shared/data-links.component';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
 import { NotFoundComponent } from './not-found.component';
 
 @Component({
     selector: 'app-function',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, KindBadgeComponent, NotFoundComponent],
+    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, DataLinksComponent, KindBadgeComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="function" />
@@ -85,6 +86,7 @@ import { NotFoundComponent } from './not-found.component';
                     <a class="link break-all" [href]="f.source" target="_blank" rel="noopener">{{ f.package === 'arma3' ? 'BI Community Wiki' : sourceFile() }}</a>
                 </app-fact>
                 }
+                <app-fact label="Data"><app-data-links [entry]="entry()!" /></app-fact>
             </div>
         </aside>
     </div>
