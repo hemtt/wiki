@@ -4,7 +4,7 @@ import { ReturnTypeComponent } from '../components/return-type/return-type.compo
 import { ParamListComponent } from './param-list.component';
 import { SinceComponent } from './since.component';
 import { AnchorComponent } from './anchor.component';
-import { argHtml, flatten, nameHtml } from './params';
+import { argHtml, flatten, nameHtml, paramHtml } from './params';
 
 /** One syntax: the call, its parameters and its return value. */
 @Component({
@@ -43,14 +43,17 @@ export class SyntaxComponent {
     readonly signature = computed(() => {
         const call = this.syntax().call;
         const name = nameHtml(this.name());
+        // the parameters know which arguments repeat; the call does not
+        const right = this.syntax().right ? paramHtml(this.syntax().right!) : null;
+        const left = this.syntax().left ? paramHtml(this.syntax().left!) : null;
         if (this.function()) {
             const verb = `<span class="sig-keyword">${this.scheduled() ? 'spawn' : 'call'}</span>`;
             if (call === 'Nular') return `${verb} ${name}`;
-            if (typeof call === 'object' && 'Unary' in call) return `${argHtml(call.Unary)} ${verb} ${name}`;
+            if (typeof call === 'object' && 'Unary' in call) return `${right ?? argHtml(call.Unary)} ${verb} ${name}`;
         }
         if (call === 'Nular') return name;
-        if (typeof call === 'object' && 'Unary' in call) return `${name} ${argHtml(call.Unary)}`;
-        if (typeof call === 'object' && 'Binary' in call) return `${argHtml(call.Binary[0])} ${name} ${argHtml(call.Binary[1])}`;
+        if (typeof call === 'object' && 'Unary' in call) return `${name} ${right ?? argHtml(call.Unary)}`;
+        if (typeof call === 'object' && 'Binary' in call) return `${left ?? argHtml(call.Binary[0])} ${name} ${right ?? argHtml(call.Binary[1])}`;
         return name;
     });
 }

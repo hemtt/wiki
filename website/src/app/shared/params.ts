@@ -42,3 +42,11 @@ export function argHtml(arg: Arg): string {
 export function nameHtml(name: string): string {
     return `<span class="sig-name">${escape(name)}</span>`;
 }
+
+/** A syntax side as HTML, from its parameters: repeated ones end in `...`. */
+export function paramHtml(param: Param): string {
+    if ('Item' in param) return `<span class="sig-arg">${escape(param.Item.name)}</span>`;
+    if ('Array' in param) return `[${param.Array.map(paramHtml).join(', ')}]`;
+    if ('Infinite' in param) return `${param.Infinite.map(paramHtml).join(', ')}, ...`;
+    return '';
+}
