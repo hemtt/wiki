@@ -37,7 +37,9 @@ syntax:
   - !Item
     name: useEffects
     desc: '[[false]] to skip destruction effects'
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: Boolean
+    optional: true
+    default: 'true'
   - !Item
     name: killer
     desc: |-
@@ -50,7 +52,7 @@ syntax:
       * MP restricted similar to [[setShotParents]], will be ignored unless executed on the server or headless client in MP
     type: Object
     optional: true
-    default: objnull
+    default: objNull
     since:
       arma3: '2.12'
   - !Item
@@ -63,12 +65,12 @@ syntax:
       ** the above MP restriction does not apply to trees, poles and walls
     type: Object
     optional: true
-    default: objnull
+    default: objNull
     since:
       arma3: '2.12'
   - !Item
     name: allowResurrection
-    desc: '- Will re-set [[alive]] state of previously dead object.'
+    desc: Will re-set [[alive]] state of previously dead object.
     type: Boolean
     optional: true
     default: 'false'
