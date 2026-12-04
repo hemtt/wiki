@@ -19,9 +19,19 @@ syntax:
 - call: !Unary
   - entity
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArraySized
+    - name: visionMode
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: flirIndex
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: |-
-      format [visionMode, flirIndex] where:
+      where:
       * visionMode: [[Number]]
       * flirIndex: [[Number]]
   right: !Array
@@ -35,9 +45,19 @@ syntax:
   - vehicle
   - turretPath
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArraySized
+    - name: visionMode
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: flirIndex
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: |-
-      format [visionMode, flirIndex] where:
+      where:
       * visionMode: [[Number]]
       * flirIndex: [[Number]]
   left: !Item
@@ -54,9 +74,19 @@ syntax:
   - unit
   - weapon
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArraySized
+    - name: visionMode
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: flirIndex
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: |-
-      format [visionMode, flirIndex] where:
+      where:
       * visionMode: [[Number]]
       * flirIndex: [[Number]]
   left: !Item
