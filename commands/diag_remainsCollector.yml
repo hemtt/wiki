@@ -1,12 +1,52 @@
-name: diag_remainsCollector
+name: diag remainsCollector
 desc: Returns current settings for the remains collector and the list of monitored units if any.
 groups:
 - Object Manipulation
 syntax:
 - call: !Unary option
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: with [disposalPeriod, managerMode, removeLimit, removeMinTime, removeMaxTime, minPlayerDistance, unit1, unit2...] or [overrideTimeCorpses, overrideTimeWrecks, overrideTimeWeaponholders]
+    type: !ArraySized
+    - name: disposalPeriod
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: managerMode
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: removeLimit
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: removeMinTime
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: removeMaxTime
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: minPlayerDistance
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: unit1
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: unit2...
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: or [overrideTimeCorpses, overrideTimeWrecks, overrideTimeWeaponholders]
   right: !Item
     name: option
     desc: |-
