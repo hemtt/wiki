@@ -13,14 +13,15 @@ syntax:
   left: !Item
     name: code
     desc: |-
-      available variables:
+      to execute on each array item - available variables:
       * {{hl|[[Magic Variables#x|_x]]}}: iterated item
       * {{hl|[[Magic Variables#forEachIndex|_forEachIndex]]}}: item's index
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: Code
   right: !Item
     name: array
     desc: the array to iterate over
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
