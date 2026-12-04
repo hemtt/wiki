@@ -11,8 +11,47 @@ syntax:
     desc: base64-encoded 64 bits hash
   right: !Item
     name: value
-    desc: ', [[Boolean]], [[Code]], [[Config]], [[Group]], [[HashMap]], [[Namespace]], [[NaN]], [[Number]], [[Object]], [[Script Handle]], [[Side]] or [[String]]'
-    type: !Unknown 'Unknown simple type: array'
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: HashMapUnknown
+      desc: null
+      since: null
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: ScriptHandle
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
