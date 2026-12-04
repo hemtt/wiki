@@ -1,0 +1,29 @@
+id: GetOutMan
+desc: |-
+  Triggers when a unit exits a vehicle. Similar to "GetOut" but must be assigned to a unit and not vehicle.
+  Persistent on respawn if assigned where unit was [[Multiplayer Scripting#Locality|local]]. This EH is triggered by [[moveOut]] and "GetOut" & "Eject" [[action]]s.
+params:
+- name: unit
+  desc: unit the event handler is assigned to
+  type: Object
+- name: role
+  desc: can be either "driver", "gunner", "commander" or "cargo"
+  type: String
+- name: vehicle
+  desc: vehicle that the unit left
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+- name: isEject
+  desc: '[[true]] if unit used ''Eject'' action'
+  type: Boolean
+  since:
+    arma3: '2.14'
+since:
+  arma3: '1.58'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GetOutMan\", {\n\tparams [\"_unit\", \"_role\", \"_vehicle\", \"_turret\", \"_isEject\"];\n}];"
