@@ -1,0 +1,39 @@
+page: weaponsItemsCargo
+summary: Name the weapon item elements
+minor: true
+base_revid: 378085
+changes:
+- find: |
+    |r1= [[Array]] - see [[weaponsItems]]
+  replace: |
+    |r1= [[Array]] of [[Array]]s with [weapon, muzzle, flashlight, optics, primaryMagazine, secondaryMagazine, bipod] - see [[weaponsItems]]
+    * weapon: [[String]]
+    * muzzle: [[String]]
+    * flashlight: [[String]]
+    * optics: [[String]]
+    * primaryMagazine: [[Array]] with [magazine, ammo] - could be empty
+    ** magazine: [[String]]
+    ** ammo: [[Number]]
+    * secondaryMagazine: [[Array]] with [magazine, ammo] - could be empty
+    ** magazine: [[String]]
+    ** ammo: [[Number]]
+    * bipod: [[String]]
+- find: |
+    |r2= [[Array]] - see [[weaponsItems]]
+  replace: |
+    |r2= [[Array]] of [[Array]]s with [weapon, muzzle, flashlight, optics, primaryMagazine, secondaryMagazine, bipod] - see [[weaponsItems]]; the magazines include the muzzle information if ''extended'' is [[true]]
+    * weapon: [[String]]
+    * muzzle: [[String]]
+    * flashlight: [[String]]
+    * optics: [[String]]
+    * primaryMagazine: [[Array]] with [magazine, ammo, muzzle, maxAmmo] - could be empty
+    ** magazine: [[String]]
+    ** ammo: [[Number]]
+    ** muzzle: [[String]]
+    ** maxAmmo: [[Number]]
+    * secondaryMagazine: [[Array]] with [magazine, ammo, muzzle, maxAmmo] - could be empty
+    ** magazine: [[String]]
+    ** ammo: [[Number]]
+    ** muzzle: [[String]]
+    ** maxAmmo: [[Number]]
+    * bipod: [[String]]

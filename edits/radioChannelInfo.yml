@@ -1,0 +1,27 @@
+page: radioChannelInfo
+summary: Name the channel info elements
+minor: true
+base_revid: 377628
+changes:
+- find: |
+    |r1= [[Array]] with [colour, label, callSign, units, sentenceType, inUse, {{GVI|arma3|2.22|size= 0.75}} callSignVoN] (see [[radioChannelCreate]])
+  replace: |
+    |r1= [[Array]] with [colour, label, callSign, units, sentenceType, inUse, {{GVI|arma3|2.22|size= 0.75}} callSignVoN] - see [[radioChannelCreate]]
+    * colour: [[Color|Color (RGBA)]]
+    * label: [[String]]
+    * callSign: [[String]]
+    * units: [[Array]] of [[Object]]s
+    * sentenceType: [[Boolean]]
+    * inUse: [[Boolean]]
+    * {{GVI|arma3|2.22|size= 0.75}} callSignVoN: [[String]]
+- find: |
+    |r2= [[Array]] of [[Array]]s in format [ [colour, label, callSign, units, sentenceType, inUse, callSignVoN],....] (see [[radioChannelCreate]])
+  replace: |
+    |r2= [[Array]] of [[Array]]s with [colour, label, callSign, units, sentenceType, inUse, callSignVoN] - see [[radioChannelCreate]]
+    * colour: [[Color|Color (RGBA)]]
+    * label: [[String]]
+    * callSign: [[String]]
+    * units: [[Array]] of [[Object]]s
+    * sentenceType: [[Boolean]]
+    * inUse: [[Boolean]]
+    * callSignVoN: [[String]]

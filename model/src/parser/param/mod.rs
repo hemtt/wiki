@@ -79,7 +79,7 @@ impl ParamItem {
                 {
                     return Ok((typed, Vec::new()));
                 }
-                return Ok((parsed, Vec::new()));
+                return Ok((array_from_bullet(parsed, source), Vec::new()));
             }
         }
         Err(format!(
@@ -97,4 +97,40 @@ fn has_untyped_shape(value: &Value) -> bool {
         Value::OneOf(options) => options.iter().any(|o| has_untyped_shape(&o.typ)),
         _ => false,
     }
+}
+
+/// `[[Group]] or [[Array]] - ...` with a `* [[Array]] of [[Object]]s - ...`
+/// line below it: the bullet says what the array option holds.
+fn array_from_bullet(mut item: ParamItem, source: &str) -> ParamItem {
+    let anything = Value::ArrayUnsized {
+        value: Box::new(Value::Anything),
+    };
+    let precise: Vec<Value> = source
+        .lines()
+        .skip(1)
+        .filter_map(|line| line.strip_prefix('*').filter(|l| !l.starts_with('*')))
+        .filter_map(|bullet| {
+            crate::parser::types::parse_prefix_with_since(bullet.trim())
+                .ok()
+                .flatten()
+        })
+        .map(|(value, _, _)| value)
+        .filter(|value| {
+            matches!(value, Value::ArrayUnsized { .. } | Value::ArraySized(_))
+                && *value != anything
+                && !value.is_unknown()
+        })
+        .collect();
+    let [bullet] = precise.as_slice() else {
+        return item;
+    };
+    // only the options of the item itself: under a plain `[[Array]]` the
+    // bullets say what its elements can be
+    if let Value::OneOf(options) = &mut item.typ {
+        let mut vague = options.iter_mut().filter(|o| o.typ == anything);
+        if let (Some(option), None) = (vague.next(), vague.next()) {
+            option.typ = bullet.clone();
+        }
+    }
+    item
 }

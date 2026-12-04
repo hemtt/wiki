@@ -1,0 +1,61 @@
+page: ropeCreate
+summary: Precise rope point types
+minor: true
+base_revid: 377047
+changes:
+- find: |
+    |p2= fromPoint: [[Array]] or [[String]] - specifies where on the object the rope should start, either a string (name of memory point) or an array of three numbers (vector in model coordinates).
+  replace: |
+    |p2= fromPoint: [[Position#PositionRelative|PositionRelative]] or [[String]] - specifies where on the object the rope should start, either a string (name of memory point) or an array of three numbers (vector in model coordinates).
+- find: |
+    |p4= toPoint: [[Array]] or [[String]] - specifies where on the object the rope should finish, either a string (name of memory point) or an array of three numbers (vector in model coordinates)
+  replace: |
+    |p4= toPoint: [[Position#PositionRelative|PositionRelative]] or [[String]] - specifies where on the object the rope should finish, either a string (name of memory point) or an array of three numbers (vector in model coordinates)
+- find: |
+    |p22= fromPoint: [[Array]] or [[String]] - specifies where on the object the rope should start, either a string (name of memory point) or an array of three numbers (vector in model coordinates)
+  replace: |
+    |p22= fromPoint: [[Position#PositionRelative|PositionRelative]] or [[String]] - specifies where on the object the rope should start, either a string (name of memory point) or an array of three numbers (vector in model coordinates)
+- find: |
+    |p2= fromPoint: [[String]] or [[Array]] - position for the rope start, either a memory point [[String]] or relative offset [[Array]]
+  replace: |
+    |p2= fromPoint: [[String]] or [[Position#PositionRelative|PositionRelative]] - position for the rope start, either a memory point or a relative offset
+- find: |
+    |p4= toPoint: [[String]] or [[Array]] - position for the rope end, either a memory point [[String]] or relative offset [[Array]]
+  replace: |
+    |p4= toPoint: [[String]] or [[Position#PositionRelative|PositionRelative]] - position for the rope end, either a memory point or a relative offset
+- find: |
+    |p6= ropeStart: [[Array]] with [ropeStartType, ropeStartDownVector] - (Optional, default ["", [0,0,-1]])
+    * ropeStartType: [[String]] - type of the rope start (see description)
+    * ropeStartDownVector: [[String]] or [[Array]], either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+
+    |p7= ropeEnd: [[Array]] with [ropeEndType, ropeEndDownVector] - (Optional, default ["", [0,0,-1]]):
+  replace: |
+    |p6= ropeStart: [[Array]] with [ropeStartType, ropeStartDownVector] - (Optional, default ["", [0,0,-1]])
+    * ropeStartType: [[String]] - type of the rope start (see description)
+    * ropeStartDownVector: [[String]] or [[Vector3D]] - either a memory point or a relative vector. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+
+    |p7= ropeEnd: [[Array]] with [ropeEndType, ropeEndDownVector] - (Optional, default ["", [0,0,-1]]):
+- find: |
+    * ropeEndDownVector: [[String]] or [[Array]], either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeEndDownVector}} is calculated from {{hl|toPoint}} towards {{hl|ropeEndDownVector}} memory point
+  replace: |
+    * ropeEndDownVector: [[String]] or [[Vector3D]] - either a memory point or a relative vector. If [[String]] is given, then {{hl|ropeEndDownVector}} is calculated from {{hl|toPoint}} towards {{hl|ropeEndDownVector}} memory point
+- find: |
+    |p22= fromPoint: [[String]] or [[Array]] - position for the rope start, either a memory point [[String]] or relative offset [[Array]]
+  replace: |
+    |p22= fromPoint: [[String]] or [[Position#PositionRelative|PositionRelative]] - position for the rope start, either a memory point or a relative offset
+- find: |
+    |p24= ropeStart: [[Array]] with [ropeStartType, ropeStartDownVector] - (Optional, default ["", [0,0,-1]])
+    * ropeStartType: [[String]] - type of the rope start (see description)
+    * ropeStartDownVector: [[String]] or [[Array]], either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+
+    |p25= ropeEnd: [[Array]] with [ropeEndType, ropeEndDownVector] - (Optional, default ["", [0,0,-1]])
+  replace: |
+    |p24= ropeStart: [[Array]] with [ropeStartType, ropeStartDownVector] - (Optional, default ["", [0,0,-1]])
+    * ropeStartType: [[String]] - type of the rope start (see description)
+    * ropeStartDownVector: [[String]] or [[Vector3D]] - either a memory point or a relative vector. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+
+    |p25= ropeEnd: [[Array]] with [ropeEndType, ropeEndDownVector] - (Optional, default ["", [0,0,-1]])
+- find: |
+    * ropeEndDownVector: [[Array]] - relative vector
+  replace: |
+    * ropeEndDownVector: [[Vector3D]] - relative vector

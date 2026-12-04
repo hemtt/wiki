@@ -1,0 +1,12 @@
+page: leaderboardGetRows
+summary: Name the row elements
+minor: true
+base_revid: 377273
+changes:
+- find: |
+    |r1= [[Array]] format: <nowiki>[[player1Name, score, rank], [player2Name, score, rank], [player3Name, score, rank] ...]</nowiki>
+  replace: |
+    |r1= [[Array]] of [[Array]]s with [playerName, score, rank]
+    * playerName: [[String]]
+    * score: [[Number]]
+    * rank: [[Number]]

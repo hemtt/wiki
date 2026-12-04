@@ -290,7 +290,7 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
         // "[x,y,z] or [0,0] if ...": more than one shape, keep it loose
         if let Some(at) = bracket
             && let Some((value, tail)) = sized_from_names(&desc[at..])
-            && !tail.trim_start().starts_with("or [")
+            && !tail.trim_start().trim_start_matches(',').trim_start().starts_with("or [")
             // "[] if ...": an empty array says nothing about the shape
             && !matches!(&value, Value::ArraySized(elements) if elements.is_empty())
         {

@@ -308,9 +308,15 @@ impl ParamItem {
     }
 }
 
-/// A parameter name without formatting (`''`, parentheses) or case, to match
+/// A parameter name without formatting (`''`, parentheses, a version) or case, to match
 /// a syntax line's names to `p` lines written slightly differently.
 fn loose_name(name: &str) -> String {
+    // "{{GVI|arma3|2.22|size= 0.75}} podObject": the version is not the name
+    let name = name
+        .trim_start()
+        .strip_prefix("{{")
+        .and_then(|n| n.split_once("}}"))
+        .map_or(name, |(_, n)| n);
     name.chars()
         .filter(|c| !matches!(c, '\'' | '(' | ')' | ':' | '.'))
         .collect::<String>()

@@ -971,3 +971,25 @@ fn shape_in_description_typed_by_bullets() {
     .expect("parses");
     assert!(!item.has_unknown_type());
 }
+
+#[test]
+fn array_option_typed_by_its_bullet() {
+    let (item, _) = ParamItem::parse(
+        "remoteExec",
+        "targets: [[Object]] or [[Array]] - (Optional, default 0)\n* [[Object]] - where it is local\n* [[Array]] of [[Object]]s or [[Side]]s - any of the above",
+    )
+    .expect("parses");
+    let Value::OneOf(options) = item.typ() else {
+        panic!("not one of: {:?}", item.typ());
+    };
+    assert!(
+        matches!(&options[1].typ, Value::ArrayUnsized { value } if matches!(**value, Value::OneOf(_)))
+    );
+    // under a plain array, bullets say what the elements can be
+    let (item, _) = ParamItem::parse(
+        "x",
+        "areas: [[Array]] - areas, can be one of:\n* [[Array]] of [[Number]]s - corners\n* [[Object]] - trigger",
+    )
+    .expect("parses");
+    assert!(matches!(item.typ(), Value::ArrayUnsized { value } if **value == Value::Anything));
+}

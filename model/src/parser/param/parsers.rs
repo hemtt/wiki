@@ -66,15 +66,16 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
 
     let mut lines = type_and_description.lines();
     let first_line = lines.next().expect("first line").trim();
-    let (first_line, wrap_arrays) = if first_line.starts_with("[[Array]] of ") {
-        let first_line = first_line
-            .trim_start_matches("[[Array]] of ")
+    // "[[Array]] of [[Array]]s of [[Array]]s with [a, b]": the shape, nested
+    let mut wrap_arrays = 0usize;
+    let mut first_line = first_line.to_string();
+    while let Some(inner) = first_line.strip_prefix("[[Array]] of ") {
+        first_line = inner
             .trim()
-            .replace("[[Array]]s with ", "[[Array]] with ");
-        (first_line, true)
-    } else {
-        (first_line.to_string(), false)
-    };
+            .replacen("[[Array]]s of ", "[[Array]] of ", 1)
+            .replacen("[[Array]]s with ", "[[Array]] with ", 1);
+        wrap_arrays += 1;
+    }
     if !first_line.starts_with("[[Array]] with ") {
         return Ok(None);
     }
@@ -131,9 +132,24 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
         // Parse parameter lines (starting with *)
         if line.starts_with('*') && !line.starts_with("**") {
             let line_stripped = line.trim_start_matches('*').trim();
+            // an index before the name: "9 - name: [[Type]] - description"
+            let line_stripped = line_stripped
+                .split_once(" - ")
+                .filter(|(index, _)| {
+                    !index.trim().is_empty() && index.trim().chars().all(|c| c.is_ascii_digit())
+                })
+                .map_or(line_stripped, |(_, rest)| rest.trim());
 
             // Check if this is a nested array_with pattern
             if line_stripped.contains("[[Array]] with") {
+                // "{{GVI|arma3|2.20}} name: [[Array]] with [a, b]": the version
+                // belongs to the element, not its name
+                let (since, line_stripped) = if line_stripped.starts_with("{{GVI|") {
+                    super::super::extract_since(line_stripped)
+                        .map_or((None, line_stripped), |(since, rest)| (since, rest.trim()))
+                } else {
+                    (None, line_stripped)
+                };
                 // Collect this line and all following ** lines
                 let mut nested_source = line_stripped.to_string();
                 let mut nested_i = i + 1;
@@ -155,9 +171,14 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
 
                 // Try to parse as array_with, or as a type with an array option
                 // ("[[Position]] or [[Array]] with [a, b]") typed by the lines below
-                if let Ok(Some(item)) = try_array_with(&nested_source) {
-                    params.push(item);
-                } else if let Some(item) = typed_array_option(&nested_source) {
+                if let Some(mut item) = try_array_with(&nested_source)
+                    .ok()
+                    .flatten()
+                    .or_else(|| typed_array_option(&nested_source))
+                {
+                    if since.is_some() {
+                        item.since = since;
+                    }
                     params.push(item);
                 } else {
                     return Err(format!(
@@ -167,16 +188,6 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
             } else {
                 // Regular simple line
                 let line_str = line_stripped.to_string();
-                // detect index, eg: 0 - {name}: [[Type]] - Description
-                let line_str = if let Some((index, rest)) = line_str.split_once(" - ") {
-                    if index.trim().chars().all(|c| c.is_ascii_digit()) {
-                        rest.trim().to_string()
-                    } else {
-                        line_str
-                    }
-                } else {
-                    line_str
-                };
                 if let Ok(Some(item)) = try_simple_line(&line_str) {
                     params.push(item);
                 } else {
@@ -206,10 +217,9 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
     Ok(Some(ParamItem {
         name: name_part.trim().to_string(),
         typ: match param {
-            Ok(param) if wrap_arrays => Value::ArrayUnsized {
-                value: Box::new(param.as_value()),
-            },
-            Ok(param) => param.as_value(),
+            Ok(param) => (0..wrap_arrays).fold(param.as_value(), |value, _| Value::ArrayUnsized {
+                value: Box::new(value),
+            }),
             Err(e) => Value::Unknown(e),
         },
         desc,
