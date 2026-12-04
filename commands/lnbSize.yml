@@ -5,9 +5,18 @@ groups:
 syntax:
 - call: !Unary controlOrIDC
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArraySized
+    - name: rows
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: columns
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: |-
-      in format [rows, columns]
       * rows: [[Number]] - Number of rows
       * columns: [[Number]] - Number of columns
   right: !Item
