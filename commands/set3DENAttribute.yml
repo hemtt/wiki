@@ -14,8 +14,13 @@ syntax:
     desc: '[[true]] If the value was set'
   left: !Item
     name: entity
-    desc: or [[Eden ID]]
-    type: EdenEntity
+    type: !OneOf
+    - type: EdenEntity
+      desc: null
+      since: null
+    - type: EdenID
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: class
