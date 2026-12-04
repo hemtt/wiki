@@ -1,0 +1,23 @@
+id: WeaponAssembled
+desc: Triggers when a weapon gets assembled. EH must be attached to the unit and not the weapon.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: weapon
+  desc: object of the assembled weapon
+  type: Object
+- name: primaryBag
+  desc: primary bag (just before it is deleted)
+  type: Object
+  since:
+    arma3: '2.18'
+- name: secondaryBag
+  desc: secondary bag (just before it is deleted)
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"WeaponAssembled\", {\n\tparams [\"_unit\", \"_weapon\", \"_primaryBag\", \"_secondaryBag\"];\n}];"
