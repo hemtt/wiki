@@ -35,8 +35,16 @@ syntax:
     type: ArrayColorRgba
   - !Item
     name: position
-    desc: ', [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]'
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
   - !Item
     name: width
     desc: width of the icon (but not the text)
@@ -51,26 +59,25 @@ syntax:
     type: Number
   - !Item
     name: text
-    desc: ''
     type: String
     optional: true
     default: '""'
   - !Item
     name: shadow
     desc: |-
-      0 ([[false]]): no shadow
-      1: shadow (for text)
-      2 ([[true]]): outline (works for text and for icon only if icon angle is 0)
+      can be one of:
+      * 0 ([[false]]): no shadow
+      * 1: shadow (for text)
+      * 2 ([[true]]): outline (works for text and for icon only if icon angle is 0)
     type: !OneOf
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
+    - type: Number
       desc: null
       since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
+    - type: Boolean
       desc: null
       since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
-      since: null
+    optional: true
+    default: 'false'
   - !Item
     name: textSize
     desc: size of the text in UI units
