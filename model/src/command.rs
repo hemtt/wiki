@@ -199,7 +199,10 @@ impl Command {
         out
     }
 
+    #[must_use]
     pub fn has_unknown_type(&self) -> bool {
-        self.syntax.iter().any(|s| s.has_unknown_type())
+        self.syntax
+            .iter()
+            .any(super::syntax::Syntax::has_unknown_type)
     }
 }

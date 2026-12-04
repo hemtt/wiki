@@ -58,7 +58,7 @@ fn get_client_state(command: &mut Command) -> Result<(), String> {
             })
         })
         .collect::<Vec<_>>();
-    set_return(command, values)
+    set_return(command, &values)
 }
 
 /// The values are in a table of the description, a row with the colour of
@@ -85,7 +85,7 @@ fn assign_team(command: &mut Command) -> Result<(), String> {
             None => colour = Some(cell.trim().to_string()),
         }
     }
-    set_param(command, "team", values)
+    set_param(command, "team", &values)
 }
 
 /// The text of a cell that is only a `"quoted"` string.
@@ -98,7 +98,7 @@ fn quoted(cell: &str) -> Option<String> {
 }
 
 /// Make the [`Value::String`] return value of every syntax these values.
-fn set_return(command: &mut Command, values: Vec<StringEnumValue>) -> Result<(), String> {
+fn set_return(command: &mut Command, values: &[StringEnumValue]) -> Result<(), String> {
     if values.is_empty() {
         return Err("no values found in the description".to_string());
     }
@@ -106,7 +106,7 @@ fn set_return(command: &mut Command, values: Vec<StringEnumValue>) -> Result<(),
     let mut changed = false;
     for s in &mut syntax {
         if s.ret.typ == Value::String {
-            s.ret.typ = Value::StringEnum(values.clone());
+            s.ret.typ = Value::StringEnum(values.to_vec());
             changed = true;
         }
     }
@@ -118,11 +118,7 @@ fn set_return(command: &mut Command, values: Vec<StringEnumValue>) -> Result<(),
 }
 
 /// Make the [`Value::String`] parameter `name` of every syntax these values.
-fn set_param(
-    command: &mut Command,
-    name: &str,
-    values: Vec<StringEnumValue>,
-) -> Result<(), String> {
+fn set_param(command: &mut Command, name: &str, values: &[StringEnumValue]) -> Result<(), String> {
     if values.is_empty() {
         return Err("no values found in the description".to_string());
     }
@@ -134,7 +130,7 @@ fn set_param(
                 && item.name == name
                 && item.typ == Value::String
             {
-                item.typ = Value::StringEnum(values.clone());
+                item.typ = Value::StringEnum(values.to_vec());
                 changed = true;
             }
         }
@@ -181,7 +177,7 @@ mod tests {
 |r1= [[String]] - client state (see table above)
 }}"#;
         let (command, errors) = Command::parse("getClientState", page).expect("parses");
-        assert!(errors.is_empty(), "{errors:?}");
+        assert_eq!(errors, vec![], "{errors:?}");
         assert_eq!(
             values(command.syntax()[0].ret().typ()),
             [
@@ -215,7 +211,7 @@ Assigns the unit to the given team.
 |r1= [[Nothing]]
 }}"#;
         let (command, errors) = Command::parse("assignTeam", page).expect("parses");
-        assert!(errors.is_empty(), "{errors:?}");
+        assert_eq!(errors, vec![], "{errors:?}");
         let Some(Param::Item(team)) = command.syntax()[0].right() else {
             panic!("no team parameter");
         };

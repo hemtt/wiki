@@ -72,7 +72,7 @@ pub struct Argument {
     pub optional: bool,
     pub default: Option<String>,
     /// Indented `0: ...` lines under an array argument.
-    pub elements: Vec<Argument>,
+    pub elements: Vec<Self>,
     /// `N: ...`: any number of these (the last arguments, or an array's elements)
     pub repeated: bool,
 }
@@ -253,13 +253,16 @@ enum Index {
     Named,
 }
 
+/// An argument line: indentation, its numbering and text if it is an entry, the whole line.
+type Line = (usize, Option<(Index, String)>, String);
+
 /// An argument line and the lines nested under it.
 struct Node {
     index: Index,
     text: String,
     /// lines after the entry that continue its description
     more: Vec<String>,
-    children: Vec<Node>,
+    children: Vec<Self>,
 }
 
 /// `0: description <TYPE> (default: x)`, `_name - description <TYPE>`,
@@ -269,7 +272,7 @@ fn arguments(body: &[String], unknown: &mut Vec<String>) -> Vec<Argument> {
     if is_none(body) {
         return Vec::new();
     }
-    let lines: Vec<(usize, Option<(Index, String)>, String)> = body
+    let lines: Vec<Line> = body
         .iter()
         .filter(|l| !l.trim().is_empty())
         .map(|l| {
@@ -322,11 +325,7 @@ fn looks_like_entry(text: &str) -> bool {
 }
 
 /// The entries at one indentation, with deeper entries as their children.
-fn level(
-    lines: &[(usize, Option<(Index, String)>, String)],
-    i: &mut usize,
-    indent: usize,
-) -> Vec<Node> {
+fn level(lines: &[Line], i: &mut usize, indent: usize) -> Vec<Node> {
     let mut nodes: Vec<Node> = Vec::new();
     while *i < lines.len() {
         let (line_indent, prefix, text) = &lines[*i];
@@ -437,7 +436,7 @@ fn to_argument(node: &Node, unknown: &mut Vec<String>) -> Argument {
         match &mut arg.typ {
             // `<ARRAY of ARRAYs>` with `- 0:` lines: the lines describe this array
             typ if matches!(typ, Value::ArrayUnsized { .. }) || *typ == Value::Anything => {
-                arg.typ = shaped
+                arg.typ = shaped;
             }
             // `<STRING, ARRAY>` with elements: they describe the array
             Value::OneOf(options) => {
@@ -677,7 +676,7 @@ pub fn header_type(source: &str, unknown: &mut Vec<String>) -> Value {
     let values: Vec<Value> = parts.iter().map(|p| single_type(p, unknown)).collect();
     match values.len() {
         0 => Value::Anything,
-        1 => values.into_iter().next().expect("one value"),
+        1 => values.into_iter().next().unwrap_or(Value::Anything),
         _ => {
             if values.contains(&Value::Anything) {
                 return Value::Anything;
@@ -715,7 +714,7 @@ fn single_type(part: &str, unknown: &mut Vec<String>) -> Value {
             value: Box::new(value),
         };
     }
-    let compact: String = part.chars().filter(|c| c.is_ascii_alphanumeric()).collect();
+    let compact: String = part.chars().filter(char::is_ascii_alphanumeric).collect();
     match compact.as_str() {
         "any" | "anything" | "type" | "mixed" | "variable" | "value" | "unused" | "optional" => {
             Value::Anything
@@ -732,9 +731,9 @@ fn single_type(part: &str, unknown: &mut Vec<String>) -> Value {
         "nil" | "nothing" | "none" => Value::Nothing,
         "structuredtext" => Value::StructuredText,
         "pos" | "position" => Value::Position,
-        "positionasl" => Value::Position3dASL,
-        "positionatl" => Value::Position3dATL,
-        "positionagl" => Value::Position3dAGL,
+        "positionasl" | "posasl" => Value::Position3dASL,
+        "positionatl" | "posatl" => Value::Position3dATL,
+        "positionagl" | "posagl" => Value::Position3dAGL,
         "namespace" | "anynamespacetype" => Value::Namespace,
         other => super::types::simple(other).unwrap_or_else(|| {
             unknown.push(part.to_string());
@@ -786,50 +785,53 @@ fn build(name: &str, header: &Header, params: &[(String, Option<String>)]) -> Fu
     let repeated: Vec<bool> = header
         .arguments
         .as_ref()
-        .map(|args| args.iter().map(|a| a.repeated).collect())
-        .unwrap_or_default();
-    let items: Vec<ParamItem> = match &header.arguments {
-        Some(arguments) => arguments
-            .iter()
-            .enumerate()
-            .map(|(i, arg)| {
-                let name = arg
-                    .name
-                    .clone()
-                    .or_else(|| params.get(i).map(|(n, _)| n.clone()))
-                    .or_else(|| name_from_description(&arg.desc))
-                    .unwrap_or_else(|| format!("arg{i}"));
-                // the header says what is optional: a default in `params`
-                // is often only a fallback for bad input
-                let default = arg.default.clone().or_else(|| {
-                    arg.optional
-                        .then(|| params.get(i).and_then(|(_, d)| d.clone()))
-                        .flatten()
-                });
-                ParamItem::new(
-                    name,
-                    (!arg.desc.is_empty()).then(|| arg.desc.clone()),
-                    arg.typ.clone(),
-                    arg.optional,
-                    default,
-                    None,
-                )
-            })
-            .collect(),
-        None => params
-            .iter()
-            .map(|(name, default)| {
-                ParamItem::new(
-                    name.clone(),
-                    None,
-                    Value::Anything,
-                    default.is_some(),
-                    default.clone(),
-                    None,
-                )
-            })
-            .collect(),
-    };
+        .map_or_default(|args| args.iter().map(|a| a.repeated).collect());
+    let items: Vec<ParamItem> = header.arguments.as_ref().map_or_else(
+        || {
+            params
+                .iter()
+                .map(|(name, default)| {
+                    ParamItem::new(
+                        name.clone(),
+                        None,
+                        Value::Anything,
+                        default.is_some(),
+                        default.clone(),
+                        None,
+                    )
+                })
+                .collect()
+        },
+        |arguments| {
+            arguments
+                .iter()
+                .enumerate()
+                .map(|(i, arg)| {
+                    let name = arg
+                        .name
+                        .clone()
+                        .or_else(|| params.get(i).map(|(n, _)| n.clone()))
+                        .or_else(|| name_from_description(&arg.desc))
+                        .unwrap_or_else(|| format!("arg{i}"));
+                    // the header says what is optional: a default in `params`
+                    // is often only a fallback for bad input
+                    let default = arg.default.clone().or_else(|| {
+                        arg.optional
+                            .then(|| params.get(i).and_then(|(_, d)| d.clone()))
+                            .flatten()
+                    });
+                    ParamItem::new(
+                        name,
+                        (!arg.desc.is_empty()).then(|| arg.desc.clone()),
+                        arg.typ.clone(),
+                        arg.optional,
+                        default,
+                        None,
+                    )
+                })
+                .collect()
+        },
+    );
     let (ret_type, ret_desc) = header.returns.clone().unwrap_or((Value::Anything, None));
     let ret = Return {
         typ: ret_type,
@@ -949,7 +951,7 @@ params [["_function", {}, [{}]], ["_delay", 0, [0]], ["_args", []]];
     #[test]
     fn ace_style() {
         let (function, header) = parse("ace_common_fnc_addCondition", ACE).expect("parses");
-        assert!(header.unknown_types.is_empty());
+        assert_eq!(header.unknown_types, [] as [std::string::String; 0]);
         assert_eq!(function.name(), "ace_common_fnc_addCondition");
         assert_eq!(
             function.description(),
@@ -1004,11 +1006,15 @@ params [["_function", {}, [{}]], ["_delay", 0, [0]], ["_args", []]];
             matches!(header_type("OBJECT|GROUP|ARRAY", &mut unknown), Value::OneOf(v) if v.len() == 3)
         );
         assert_eq!(header_type("BOOL", &mut unknown), Value::Boolean);
-        assert!(unknown.is_empty());
+        assert_eq!(unknown, [] as [std::string::String; 0]);
     }
     /// An ACE-style header with these argument lines.
     fn ace(arguments: &str) -> String {
-        let lines: String = arguments.lines().map(|l| format!(" * {l}\n")).collect();
+        let lines: String = arguments.lines().fold(String::new(), |mut out, l| {
+            use std::fmt::Write;
+            let _ = writeln!(out, " * {l}");
+            out
+        });
         format!(
             "/*\n * Author: x\n * Does a thing.\n *\n * Arguments:\n{lines} *\n * Return Value:\n * None\n *\n * Public: Yes\n */\n"
         )
@@ -1028,7 +1034,7 @@ params [["_function", {}, [{}]], ["_delay", 0, [0]], ["_args", []]];
                 Param::Item(item) => item,
                 other => panic!("not an item: {other:?}"),
             },
-            other => panic!("not an item: {other:?}"),
+            Param::Array(_) => panic!("not an item: {param:?}"),
         }
     }
 

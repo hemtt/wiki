@@ -46,7 +46,6 @@ pub(crate) fn closing_bracket(text: &str) -> Option<usize> {
     for (i, c) in text.char_indices() {
         match (quote, c) {
             (Some(q), c) if c == q => quote = None,
-            (Some(_), _) => {}
             (None, '"' | '\'') => quote = Some(c),
             (None, '[') => depth += 1,
             (None, ']') if depth == 0 => return Some(i),
@@ -65,7 +64,6 @@ pub(crate) fn split_top_level(text: &str) -> Vec<&str> {
     for (i, c) in text.char_indices() {
         match (quote, c) {
             (Some(q), c) if c == q => quote = None,
-            (Some(_), _) => {}
             (None, '"' | '\'') => quote = Some(c),
             (None, '[' | '(' | '{') => depth += 1,
             (None, ']' | ')' | '}') => depth = depth.saturating_sub(1),
@@ -94,7 +92,6 @@ pub fn strip_comments(code: &str) -> String {
                 quote = None;
                 out.push(c);
             }
-            (Some(_), c) => out.push(c),
             (None, '"' | '\'') => {
                 quote = Some(c);
                 out.push(c);
@@ -117,7 +114,7 @@ pub fn strip_comments(code: &str) -> String {
                     last = c;
                 }
             }
-            (None, c) => out.push(c),
+            (Some(_) | None, c) => out.push(c),
         }
     }
     out

@@ -35,7 +35,7 @@ impl Refs {
         since: Option<&Value>,
         entry: usize,
         what: &'static str,
-        detail: Option<String>,
+        detail: Option<&str>,
     ) {
         let Some(object) = since.and_then(Value::as_object) else {
             return;
@@ -48,7 +48,7 @@ impl Refs {
                     .push(Ref {
                         e: entry,
                         what: Some(what),
-                        detail: detail.clone(),
+                        detail: detail.map(ToString::to_string),
                     });
             }
         }
@@ -67,7 +67,7 @@ impl Refs {
                 syntax.get("since"),
                 entry,
                 "syntax",
-                Some(format!("syntax {}", i + 1)),
+                Some(&format!("syntax {}", i + 1)),
             );
             for side in ["left", "right"] {
                 if let Some(param) = syntax.get(side) {
@@ -120,7 +120,7 @@ impl Refs {
             .and_then(Value::as_str)
             .unwrap_or_default()
             .to_string();
-        self.since(item.get("since"), entry, "param", Some(name.clone()));
+        self.since(item.get("since"), entry, "param", Some(&name));
         if let Some(typ) = item.get("type") {
             let mut ids = BTreeSet::new();
             type_ids(typ, &mut ids);
@@ -157,7 +157,7 @@ impl Refs {
                     option.get("since"),
                     entry,
                     "value",
-                    Some(format!("{owner}: {label}")),
+                    Some(&format!("{owner}: {label}")),
                 );
                 if let Some(inner) = option.get("type") {
                     self.value_since(entry, inner, owner);

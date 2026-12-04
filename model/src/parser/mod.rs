@@ -49,6 +49,10 @@ fn debold(source: &str) -> String {
     source.replace("'''", "")
 }
 
+/// `{{GVI|arma3|2.18}} rest`: the version and the text after it.
+///
+/// # Errors
+/// If the text has no `{{...}}` or it is not a known version.
 pub fn extract_since(source: &str) -> Result<(Option<Since>, &str), String> {
     let start = source.find("{{").ok_or("Missing '{{' in since string")?;
     let end = source.find("}}").ok_or("Missing '}}' in since string")?;

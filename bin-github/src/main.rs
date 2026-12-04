@@ -25,7 +25,7 @@ async fn main() {
     let mut failed = false;
 
     if report.updated_version().is_some() {
-        github.version_commit();
+        GitHub::version_commit();
     }
 
     for command in report.outdated_commands() {
@@ -83,17 +83,11 @@ async fn main() {
         if updated.is_empty() && removed.is_empty() {
             continue;
         }
-        if let Err(e) = github.commit_dir(dir, &commit_message(dir, updated, removed)) {
-            println!("Failed to commit {dir}: {e}");
-            failed = true;
-        }
+        GitHub::commit_dir(dir, &commit_message(dir, updated, removed));
     }
 
     // Commit report.json with updated version and outdated commands
-    if let Err(e) = github.report_commit() {
-        println!("Failed to commit report: {e}");
-        failed = true;
-    }
+    GitHub::report_commit();
 
     if failed {
         std::process::exit(1);

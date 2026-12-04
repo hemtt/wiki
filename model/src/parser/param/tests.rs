@@ -7,7 +7,7 @@ use crate::{
 fn test_try_simple_line() {
     let line = "speed: [[Number]] - The speed of the vehicle.";
     let (param_item, errors) = ParamItem::parse("test", line).expect("Failed to parse simple line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "speed");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -17,7 +17,7 @@ fn test_try_simple_line() {
     let line = "x: [[Number]] in range -1..+1 - any other value returns [[NaN]]";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse simple line with range");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "x");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -31,7 +31,7 @@ fn or() {
     let line = "return: [[String]] or [[Number]] - A string or number.";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse simple line with or");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "return");
     assert_eq!(param_item.desc.as_deref(), Some("A string or number."));
     assert_eq!(
@@ -56,7 +56,7 @@ fn array_of_or() {
     let line = "return: [[Array]] of [[String]]s or [[Number]]s - An array of strings or numbers.";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array of line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "return");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -83,7 +83,7 @@ fn array_of_or() {
     let line = "return: [[Array]] of [[Object]]s or [[Group]]s";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array of line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "return");
     assert_eq!(param_item.desc.as_deref(), None);
     assert_eq!(
@@ -110,7 +110,7 @@ fn array_of_or_many() {
     let line = "return: [[Array]] of [[String]]s, [[Number]]s, [[Object]]s, [[Waypoint]]s, or [[Group]]s - An array of strings, numbers, objects, waypoints, or groups.";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array of line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "return");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -177,7 +177,7 @@ fn array_with() {
 * statement: [[String]]";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array with line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "return");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -209,7 +209,7 @@ fn array_with() {
 * {{GVI|arma3|2.12|size= 0.75}} windyCoef: [[Number]] - see [[enableEnvironment]]";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array with line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(
         param_item.typ,
         Value::ArraySized(vec![
@@ -242,7 +242,7 @@ fn array_with() {
 * 1 - isAnimal: [[Boolean]] - [[true]] if the entity is an animal";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array with indexed line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(
         param_item.typ,
         Value::ArraySized(vec![
@@ -271,7 +271,7 @@ fn array_with() {
 * {{GVI|arma3|2.14|size= 0.75}} hash: [[String]] - hash of the addon PBO file.";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse nested array with line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(
         param_item.typ,
         Value::ArrayUnsized {
@@ -345,7 +345,7 @@ fn array_with_columns() {
 }}";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array with columns line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     let Value::ArraySized(items) = param_item.typ else {
         panic!("Expected ArraySized");
     };
@@ -361,7 +361,7 @@ fn array_with_default() {
 * setIsGhost: [[Boolean]] - (Optional, default [[false]]) Set to [[true]] to make the entity a ghost.";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse array with indexed line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(
         param_item.typ,
         Value::ArraySized(vec![
@@ -394,7 +394,7 @@ fn array_with_nested_array_with() {
 * ammoCount: [[Number]] magazine ammo";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse nested array with array with line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(
         param_item.typ,
         Value::ArrayUnsized {
@@ -455,7 +455,7 @@ fn number_enum() {
 * 2 - client is admin that is [[Arma 3: Server Config File#Logged_In_Admin|logged in]]";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse number enum return");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "return");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -496,7 +496,7 @@ fn number_enum() {
 * 10 - Juliet (key 0)";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse number enum index");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "index");
     assert_eq!(param_item.desc.as_deref(), Some("from 1 to 10"));
     assert_eq!(
@@ -572,7 +572,7 @@ fn string_enum() {
 * {{GVI|arma3|2.20|size= 0.75}} {{hl|"DECAGON"}}"#;
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse string enum line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "shape");
     assert_eq!(param_item.desc, Some("the shape".to_string()));
     assert_eq!(
@@ -647,7 +647,7 @@ fn string_enum() {
 }}"#;
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse string enum with columns line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "return");
     assert_eq!(param_item.desc, Some("unit behaviour".to_string()));
     assert_eq!(
@@ -692,7 +692,7 @@ fn string_enum() {
 * "Reinhard""#;
     let (param_item, errors) = ParamItem::parse("test", line)
         .expect("Failed to parse string enum with incomplete list line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "toneName");
     assert_eq!(param_item.desc, None);
     assert_eq!(
@@ -725,7 +725,7 @@ fn multiple_type_enum() {
 * 2 / "OFF" - control position (x, y, w, h) is always precise, no pixel rounding applies here"#;
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse multiple type enum line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "mode");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -779,13 +779,13 @@ fn multiple_type_enum() {
         ])
     );
 
-    let line = r#"isSpeech: [[Boolean]] or {{GVI|arma3|2.04|size= 0.75}} [[Number]] - (Optional, default [[false]])
+    let line = r"isSpeech: [[Boolean]] or {{GVI|arma3|2.04|size= 0.75}} [[Number]] - (Optional, default [[false]])
 * 0/[[false]] = play as sound ([[fadeSound]] applies)
 * 1/[[true]] = play as speech ([[fadeSpeech]] applies), filters are not applied to it (i.e. house or vehicle interior one)
-* 2 = play as sound ([[fadeSound]] applies) without interior/vehicle muffling"#;
+* 2 = play as sound ([[fadeSound]] applies) without interior/vehicle muffling";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse multiple type enum line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "isSpeech");
     assert_eq!(
         param_item.desc.as_deref(),
@@ -832,7 +832,7 @@ fn extra_description() {
 * it will be listed as <sqf inline>_killer</sqf> parameter in the [[Arma 3: Event Handlers#Killed|Killed]] event handler."#;
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse line with extra description");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "killer");
     assert_eq!(
         param_item.desc,
@@ -844,7 +844,7 @@ fn extra_description() {
 * Since {{arma3}}: Dimension 512×256, file extension .paa"#;
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse line with extra description");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "texture");
     assert_eq!(
         param_item.desc,
@@ -859,7 +859,7 @@ fn or_array_of() {
 * [[Array]] of [[Code]] - array of two [[Code]] elements in format [thenCode, elseCode]; see {{Link|#Example 3}}";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse or array of line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "thenCode");
     // the descriptions belong to each alternative
     assert_eq!(param_item.desc.as_deref(), None);
@@ -884,15 +884,15 @@ fn or_array_of() {
 
 #[test]
 fn or_with_bullets() {
-    let line = r#"expression: [[Code]] or [[String]] - expression that will be executed in [[missionNamespace]] when event handler fires.
+    let line = r"expression: [[Code]] or [[String]] - expression that will be executed in [[missionNamespace]] when event handler fires.
 * If the event handler has some data to return upon activation they are stored in the {{hl|_this}} variable
 * {{GVI|arma3|1.64|size= 0.75}} the event handler's handle is stored in {{hl|_thisEventHandler}} variable and is available during event handler code execution
 * {{GVI|arma3|2.04|size= 0.75}} it is possible to pass additional arguments to the EH code via optional param. The ''args'' are stored in {{hl|_thisArgs}} variable
 {{Feature|important|Only arguments of simple types get proper serialization. [[Object]]s, [[Group]]s etc will not serialize and appear as NULLs on game load.}}
-* {{GVI|arma3|2.06|size= 0.75}} the event's name is available from {{hl|_thisEvent}} variable"#;
+* {{GVI|arma3|2.06|size= 0.75}} the event's name is available from {{hl|_thisEvent}} variable";
     let (param_item, errors) =
         ParamItem::parse("test", line).expect("Failed to parse or with bullets line");
-    assert!(errors.is_empty());
+    assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "expression");
     assert_eq!(
         param_item.desc.as_deref(),

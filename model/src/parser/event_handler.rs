@@ -195,10 +195,7 @@ impl Entry {
         for bullet in &bullets {
             params.push(parse_bullet(id, bullet)?);
         }
-        let named = example
-            .as_deref()
-            .map(super::sqf::params)
-            .unwrap_or_default();
+        let named = example.as_deref().map_or_default(super::sqf::params);
         if params.is_empty() {
             // no bullets: name the arguments from the example
             params = named

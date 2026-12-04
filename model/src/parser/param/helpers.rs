@@ -2,6 +2,7 @@ use crate::Since;
 
 /// Strip wiki markup from text
 /// Replaces [[link|text]] with text and [[text]] with text
+#[must_use]
 pub fn strip_wiki_markup(text: &str) -> String {
     let mut result = text.to_string();
 
@@ -29,8 +30,8 @@ pub fn strip_wiki_markup(text: &str) -> String {
 
 /// Generic enum parser helper for extracting enum values from bullet-pointed lines
 /// Handles optional version info and applies a custom value extractor function
-pub fn parse_enum_lines<'a, F>(
-    lines: std::str::Lines<'a>,
+pub fn parse_enum_lines<F>(
+    lines: std::str::Lines<'_>,
     value_extractor: F,
 ) -> Vec<(String, Option<Since>)>
 where
@@ -68,11 +69,12 @@ where
 
 /// Extract a quoted string value from {{hl|"VALUE"}} format or plain "VALUE" format
 /// Also extracts optional description after " - "
+#[must_use]
 pub fn extract_string_enum_value(text: &str) -> Option<String> {
     // Try {{hl|\"VALUE\"}} format first
     if let Some(start) = text.find("{{hl|\"") {
         let after_prefix = &text[start + 6..];
-        if let Some(end) = after_prefix.find("\"") {
+        if let Some(end) = after_prefix.find('"') {
             return Some(after_prefix[..end].to_string());
         }
     }
@@ -82,7 +84,7 @@ pub fn extract_string_enum_value(text: &str) -> Option<String> {
     if trimmed.starts_with('\"')
         && let Some(end) = trimmed[1..].find('\"')
     {
-        return Some(trimmed[1..end + 1].to_string());
+        return Some(trimmed[1..=end].to_string());
     }
 
     None
@@ -97,7 +99,7 @@ pub fn extract_string_enum_value_with_desc(text: &str) -> Option<(String, Option
     // Try {{hl|\"VALUE\"}} format first
     if let Some(start) = remainder.find("{{hl|\"") {
         let after_prefix = &remainder[start + 6..];
-        if let Some(end) = after_prefix.find("\"") {
+        if let Some(end) = after_prefix.find('"') {
             value = Some(after_prefix[..end].to_string());
             let after_value = &after_prefix[end + 1..];
             remainder = after_value.strip_prefix("}}").unwrap_or(after_value);
@@ -109,7 +111,7 @@ pub fn extract_string_enum_value_with_desc(text: &str) -> Option<(String, Option
         && remainder.starts_with('\"')
         && let Some(end) = remainder[1..].find('\"')
     {
-        value = Some(remainder[1..end + 1].to_string());
+        value = Some(remainder[1..=end].to_string());
         remainder = &remainder[end + 2..];
     }
 

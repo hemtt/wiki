@@ -20,6 +20,8 @@ impl Branch {
         }
     }
 
+    /// # Errors
+    /// If the branch name is unknown.
     pub fn parse(s: &str) -> Result<Self, String> {
         match s {
             "stable" => Ok(Self::Stable),

@@ -1,4 +1,8 @@
 //! Parse one wikitext file with panics visible: `cargo run -p arma3-wiki-model --example parse_one -- <name> <file>`
+#![allow(
+    clippy::disallowed_methods,
+    reason = "a debugging helper; the model has no fs-err dependency"
+)]
 use arma3_wiki_model::parser::command::CommandParser;
 fn main() {
     let args: Vec<String> = std::env::args().collect();

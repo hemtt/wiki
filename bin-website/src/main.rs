@@ -61,9 +61,8 @@ fn main() -> Result<(), String> {
     let report: Option<Report> = fs_err::read_to_string(dist.join("report.json"))
         .ok()
         .and_then(|s| serde_json::from_str(&s).ok());
-    let game_version = fs_err::read_to_string(dist.join("version.txt"))
-        .map(|v| v.trim().to_string())
-        .unwrap_or_default();
+    let game_version =
+        fs_err::read_to_string(dist.join("version.txt")).map_or_default(|v| v.trim().to_string());
 
     let commands = load_commands(dist)?;
     let events = load_events(dist)?;
@@ -96,8 +95,7 @@ fn main() -> Result<(), String> {
     let related = |name: &str| -> Value {
         let names: Vec<&String> = referenced_by
             .get(&name.to_lowercase())
-            .map(|s| s.iter().collect())
-            .unwrap_or_default();
+            .map_or_default(|s| s.iter().collect());
         json!(names)
     };
 
@@ -188,8 +186,7 @@ fn main() -> Result<(), String> {
     // packages: the base game first, then the mods
     let mod_commits: BTreeMap<String, String> = report
         .as_ref()
-        .map(|r| r.mod_commits().clone().into_iter().collect())
-        .unwrap_or_default();
+        .map_or_default(|r| r.mod_commits().clone().into_iter().collect());
     let mut packages = vec![json!({
         "id": "arma3",
         "name": "Arma 3",
@@ -218,8 +215,7 @@ fn main() -> Result<(), String> {
         .collect();
     let generated = std::time::SystemTime::now()
         .duration_since(std::time::UNIX_EPOCH)
-        .map(|d| d.as_secs())
-        .unwrap_or_default();
+        .map_or_default(|d| d.as_secs());
     let strings = write_strings(dist, out)?;
     let index = json!({
         "generated": generated,
@@ -287,16 +283,8 @@ fn write_types(out: &Path, refs: &refs::Refs) -> Result<(), String> {
     let ids: BTreeSet<&String> = refs.accepts.keys().chain(refs.returns.keys()).collect();
     let mut counts = serde_json::Map::new();
     for id in ids {
-        let accepts: Vec<&usize> = refs
-            .accepts
-            .get(id)
-            .map(|s| s.iter().collect())
-            .unwrap_or_default();
-        let returns: Vec<&usize> = refs
-            .returns
-            .get(id)
-            .map(|s| s.iter().collect())
-            .unwrap_or_default();
+        let accepts: Vec<&usize> = refs.accepts.get(id).map_or_default(|s| s.iter().collect());
+        let returns: Vec<&usize> = refs.returns.get(id).map_or_default(|s| s.iter().collect());
         counts.insert(
             id.clone(),
             json!({ "accepts": accepts.len(), "returns": returns.len(), "f": format!("t/{}.json", slug(id)) }),
@@ -484,8 +472,7 @@ fn load_commands(dist: &Path) -> Result<Vec<(String, Command)>, String> {
         .map(|path| {
             let key = path
                 .file_stem()
-                .map(|s| s.to_string_lossy().replace("%2F", "/"))
-                .unwrap_or_default();
+                .map_or_default(|s| s.to_string_lossy().replace("%2F", "/"));
             Ok((key, read(path)?))
         })
         .collect()
@@ -516,8 +503,7 @@ fn load_functions(dist: &Path) -> Result<Vec<(String, Function)>, String> {
     for dir in packages {
         let package = dir
             .file_name()
-            .map(|n| n.to_string_lossy().to_string())
-            .unwrap_or_default();
+            .map_or_default(|n| n.to_string_lossy().to_string());
         for path in yaml_files(&dir) {
             out.push((package.clone(), read(&path)?));
         }

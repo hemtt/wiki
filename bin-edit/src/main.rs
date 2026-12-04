@@ -86,7 +86,7 @@ enum Cmd {
     },
     /// Remove a queued edit
     Drop { page: String },
-    /// Check that the session in .community_details.yaml is logged in
+    /// Check that the session in .`community_details.yaml` is logged in
     Whoami,
 }
 

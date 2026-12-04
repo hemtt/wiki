@@ -5,6 +5,14 @@ use crate::{Call, Locality, OneOfValue, Param, ParamItem, Return, Since, Syntax,
 use super::{block_type, debold};
 
 impl Syntax {
+    /// One `sN` line with its `p`, `r` and `since` blocks. `None` for a syntax
+    /// that is skipped (an assignment form, or `see [[other]]`).
+    ///
+    /// # Errors
+    /// If the call or a parameter can't be parsed.
+    ///
+    /// # Panics
+    /// If a parameter parser reports errors alongside a result (a bug).
     pub fn parse(
         command: &str,
         source: &str,
@@ -198,7 +206,7 @@ fn clean_syntax_line(source: &str) -> String {
         .map_or(source, |i| &source[..i]);
     let mut out = String::with_capacity(source.len());
     let mut depth = 0usize;
-    let mut chars = source.char_indices().peekable();
+    let mut chars = source.char_indices();
     while let Some((i, c)) = chars.next() {
         if source[i..].starts_with("{{") && !out.ends_with("[[") && !inside_link(&out) {
             depth += 1;
@@ -329,11 +337,11 @@ fn type_table(block: &str) -> Option<String> {
             });
         }
     }
-    let last = items.pop()?;
+    let final_item = items.pop()?;
     let list = if items.is_empty() {
-        last
+        final_item
     } else {
-        format!("{} or {last}", items.join(", "))
+        format!("{} or {final_item}", items.join(", "))
     };
     let after: Vec<&str> = lines.collect();
     Some(format!("{name}: {list}\n{}", after.join("\n")))
@@ -432,10 +440,10 @@ fn merge_trailing(params: &mut HashMap<i16, ParamItem>, trailing: &str) -> Resul
     };
     let mut values = flatten(repeated);
     values.extend(flatten(&last).into_iter().map(|mut v| {
-        v.desc = Some(match v.desc.filter(|d| !d.is_empty()) {
-            Some(desc) => format!("{trailing}, as the last element: {desc}"),
-            None => format!("{trailing}, as the last element"),
-        });
+        v.desc = Some(v.desc.filter(|d| !d.is_empty()).map_or_else(
+            || format!("{trailing}, as the last element"),
+            |desc| format!("{trailing}, as the last element: {desc}"),
+        ));
         v
     }));
     repeated.typ = Value::OneOf(values);
@@ -511,14 +519,16 @@ fn optional_in_name(block: &str) -> Option<String> {
         .to_string();
     let rest = rest.trim_start();
     let first_line_end = rest.find('\n').unwrap_or(rest.len());
-    let rest = match rest[..first_line_end].find(" - ") {
-        Some(dash) => format!("{} - {marker} {}", &rest[..dash], &rest[dash + 3..]),
-        None => format!(
-            "{} - {marker}{}",
-            &rest[..first_line_end],
-            &rest[first_line_end..]
-        ),
-    };
+    let rest = rest[..first_line_end].find(" - ").map_or_else(
+        || {
+            format!(
+                "{} - {marker}{}",
+                &rest[..first_line_end],
+                &rest[first_line_end..]
+            )
+        },
+        |dash| format!("{} - {marker} {}", &rest[..dash], &rest[dash + 3..]),
+    );
     Some(format!("{name}: {rest}"))
 }
 

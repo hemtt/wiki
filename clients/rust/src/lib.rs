@@ -72,8 +72,7 @@ impl Wiki {
         self.stringtables.get_or_init(|| {
             self.stringtables_dir
                 .as_deref()
-                .map(stringtables::Stringtables::load)
-                .unwrap_or_default()
+                .map_or_default(stringtables::Stringtables::load)
         })
     }
 

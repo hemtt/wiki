@@ -208,6 +208,7 @@ impl std::fmt::Display for Value {
 
 impl Value {
     /// Whether this value, or any value nested in it, is [`Value::Unknown`].
+    #[must_use]
     pub fn is_unknown(&self) -> bool {
         let mut found = Vec::new();
         self.collect_unknowns(&mut found);

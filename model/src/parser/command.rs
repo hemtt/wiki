@@ -2,6 +2,8 @@ use super::ParseError;
 use crate::{Branch, Command, Locality, Syntax};
 
 pub trait CommandParser {
+    /// # Errors
+    /// If the page can't be parsed.
     fn parse(name: &str, source: &str) -> Result<(Command, Vec<ParseError>), String>;
 }
 
@@ -40,12 +42,9 @@ impl CommandParser for Command {
                 let value = value.trim();
                 (key, value)
             })
-            .collect::<Vec<_>>();
-        // `exec` (function pages) can sit between a syntax and its parameters
-        let blocks: Vec<(&str, &str)> = blocks
-            .into_iter()
+            // `exec` (function pages) can sit between a syntax and its parameters
             .filter(|(key, _)| *key != "exec")
-            .collect();
+            .collect::<Vec<_>>();
         let mut command = Self::default();
         command.set_name(get_cmd_name(name).to_string());
         let mut blocks = blocks.into_iter().peekable();
@@ -175,14 +174,14 @@ impl CommandParser for Command {
                 }
             }
         }
-        let mut command = strip_nowiki_marks(command)?;
+        let mut command = strip_nowiki_marks(&command)?;
         errors.extend(super::postprocess::apply(&mut command));
         Ok((command, errors))
     }
 }
 
 /// Remove every [`NOWIKI_MARK`] from the command's text.
-fn strip_nowiki_marks(command: Command) -> Result<Command, String> {
+fn strip_nowiki_marks(command: &Command) -> Result<Command, String> {
     fn walk(value: &mut serde_json::Value) {
         match value {
             serde_json::Value::String(s) if s.contains(NOWIKI_MARK) => {
@@ -193,7 +192,7 @@ fn strip_nowiki_marks(command: Command) -> Result<Command, String> {
             _ => {}
         }
     }
-    let mut json = serde_json::to_value(&command).map_err(|e| e.to_string())?;
+    let mut json = serde_json::to_value(command).map_err(|e| e.to_string())?;
     walk(&mut json);
     serde_json::from_value(json).map_err(|e| e.to_string())
 }
@@ -286,36 +285,6 @@ fn see_also(value: &str) -> Vec<String> {
             .collect();
     }
     targets
-}
-
-#[cfg(test)]
-mod see_also_tests {
-    use super::see_also;
-
-    #[test]
-    fn links_templates_and_words() {
-        assert_eq!(
-            see_also("[[setDir]] [[getDir|the getter]]"),
-            ["setDir", "getDir"]
-        );
-        assert_eq!(
-            see_also("[[Arma 3: Event Handlers#Local|Local]] {{Link|Variables#Scopes}}"),
-            ["Arma 3: Event Handlers#Local", "Variables#Scopes"]
-        );
-        assert_eq!(see_also("setDir getDir"), ["setDir", "getDir"]);
-        assert_eq!(see_also("[[setDir]]\n}}"), ["setDir"]);
-    }
-
-    #[test]
-    fn category_links() {
-        // BIS_fnc_diagRadio: a link to a category is a link, not words
-        assert_eq!(
-            see_also("[[:Category:Function Group: Diagnostic|Diag functions]]"),
-            ["Category:Function Group: Diagnostic"]
-        );
-        // a category the page is filed in is not a see-also link
-        assert!(see_also("[[Category:Scripting Commands]]").is_empty());
-    }
 }
 
 /// Whether `text` starts with `key=` for a field of the `RV` template.
@@ -446,5 +415,38 @@ fn get_cmd_name(name: &str) -> &str {
         "a_or_b" => "||",
         "config_greater_greater_name" => ">>",
         _ => name,
+    }
+}
+
+#[cfg(test)]
+mod see_also_tests {
+    use super::see_also;
+
+    #[test]
+    fn links_templates_and_words() {
+        assert_eq!(
+            see_also("[[setDir]] [[getDir|the getter]]"),
+            ["setDir", "getDir"]
+        );
+        assert_eq!(
+            see_also("[[Arma 3: Event Handlers#Local|Local]] {{Link|Variables#Scopes}}"),
+            ["Arma 3: Event Handlers#Local", "Variables#Scopes"]
+        );
+        assert_eq!(see_also("setDir getDir"), ["setDir", "getDir"]);
+        assert_eq!(see_also("[[setDir]]\n}}"), ["setDir"]);
+    }
+
+    #[test]
+    fn category_links() {
+        // BIS_fnc_diagRadio: a link to a category is a link, not words
+        assert_eq!(
+            see_also("[[:Category:Function Group: Diagnostic|Diag functions]]"),
+            ["Category:Function Group: Diagnostic"]
+        );
+        // a category the page is filed in is not a see-also link
+        assert_eq!(
+            see_also("[[Category:Scripting Commands]]"),
+            Vec::<String>::new()
+        );
     }
 }

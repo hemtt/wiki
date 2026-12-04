@@ -15,6 +15,10 @@ pub enum Param {
 }
 
 impl Param {
+    /// The parameters of one side of a call, from the `p` lines.
+    ///
+    /// # Errors
+    /// If an argument of the call has no `p` line.
     pub fn from_pool_and_call(
         call: &Call,
         is_left: bool,
@@ -40,8 +44,11 @@ impl Param {
 
     /// Builds a Param from a list of Args and a pool of `ParamItems`.
     ///
+    /// # Errors
+    /// If an argument has no `p` line in the pool.
+    ///
     /// # Panics
-    /// Panics if a `ParamItem` is not found in the pool.
+    /// If an infinite pattern is empty (the call parser never makes one).
     pub fn build_from_arg(arg: &Arg, pool: &[ParamItem]) -> Result<Self, String> {
         match arg {
             Arg::Item(name) => Ok(Self::Item(
@@ -191,11 +198,12 @@ impl Param {
         }
     }
 
+    #[must_use]
     pub fn has_unknown_type(&self) -> bool {
         match &self {
             Self::Item(param_item) => param_item.typ().is_unknown(),
-            Self::Array(array) => array.iter().any(|item| item.has_unknown_type()),
-            Self::Infinite(infinite) => infinite.iter().any(|item| item.has_unknown_type()),
+            Self::Array(array) => array.iter().any(Self::has_unknown_type),
+            Self::Infinite(infinite) => infinite.iter().any(Self::has_unknown_type),
         }
     }
 }
@@ -294,6 +302,7 @@ impl ParamItem {
         self.since = since;
     }
 
+    #[must_use]
     pub fn has_unknown_type(&self) -> bool {
         self.typ.is_unknown()
     }

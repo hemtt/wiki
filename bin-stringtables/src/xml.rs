@@ -44,7 +44,7 @@ pub fn parse(content: &str) -> Result<Vec<StringtableKey>, String> {
                         });
                     }
                     _ if key.is_some() && language.is_none() => {
-                        language = Some((name, String::new()))
+                        language = Some((name, String::new()));
                     }
                     _ => {}
                 }

@@ -92,7 +92,7 @@ impl Outcome {
         if !is_function(&self.key) {
             return None;
         }
-        let mut function = Function::from_command(self.command.clone()?);
+        let mut function = Function::from_command(self.command.as_ref()?);
         function.set_source(Some(format!(
             "https://community.bistudio.com/wiki/{}",
             self.key
@@ -101,6 +101,8 @@ impl Outcome {
         Some(function)
     }
 
+    /// # Panics
+    /// Never: commands and functions always serialize.
     #[must_use]
     pub fn yaml(&self) -> Option<String> {
         if is_function(&self.key) {
@@ -155,10 +157,7 @@ pub fn parse(key: &str, content: &str) -> Outcome {
             (None, vec![format!("parser panicked: {message}")])
         }
     };
-    let unknowns = command
-        .as_ref()
-        .map(Command::unknown_types)
-        .unwrap_or_default();
+    let unknowns = command.as_ref().map_or_default(Command::unknown_types);
     Outcome {
         key: key.to_string(),
         command,
@@ -193,6 +192,9 @@ pub fn quietly<T>(f: impl FnOnce() -> T) -> T {
 
 /// Parse one page's text, resolving references to other pages (see
 /// [`fix_see_other`]) from the cache.
+///
+/// # Panics
+/// Never: the page's own outcome is always in the map.
 #[must_use]
 pub fn parse_with_cache(cache: &Cache, key: &str, content: &str) -> Outcome {
     let mut outcomes = BTreeMap::new();

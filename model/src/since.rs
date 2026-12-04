@@ -120,6 +120,10 @@ impl Since {
         self.argo = argo;
     }
 
+    /// `arma3 2.18`
+    ///
+    /// # Errors
+    /// If the game or version is not recognised.
     pub fn set_from_psince(&mut self, source: &str) -> Result<(), String> {
         let (key, version) = source
             .split_once(' ')

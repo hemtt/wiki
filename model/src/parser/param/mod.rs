@@ -39,6 +39,10 @@ fn with_string_values(mut item: ParamItem) -> Result<ParamItem, String> {
 
 /// Main dispatcher for parsing parameter definitions
 impl ParamItem {
+    /// A `p` line (or a return line, with the name `return`).
+    ///
+    /// # Errors
+    /// If no parser understands the line.
     pub fn parse(
         command: &str,
         source: &str,

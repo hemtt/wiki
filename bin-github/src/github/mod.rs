@@ -1,6 +1,6 @@
 use std::process::Command;
 
-use octocrab::{Octocrab, models::pulls::PullRequest};
+use octocrab::Octocrab;
 
 mod issues;
 
@@ -46,19 +46,18 @@ impl GitHub {
 
     /// Commit and push every change under `dir` of `dist/` (files written and
     /// deleted by arma3-wiki-parse) as one commit.
-    pub fn commit_dir(&self, dir: &str, message: &str) -> Result<(), String> {
+    pub fn commit_dir(dir: &str, message: &str) {
         if std::env::var("CI").is_err() {
             println!("Local, Skipping commit for {dir}: {message}");
-            return Ok(());
+            return;
         }
         command!(["checkout", "dist"]);
         command!(["add", "-A", "--", dir]);
         command!(["commit", "--quiet", "-m", message]);
         command!(["push", "--quiet", "origin", "dist"]);
-        Ok(())
     }
 
-    pub fn version_commit(&self) {
+    pub fn version_commit() {
         if std::env::var("CI").is_err() {
             println!("Local, Skipping commit for version");
             return;
@@ -69,16 +68,15 @@ impl GitHub {
         command!(["push", "origin", "dist"]);
     }
 
-    pub fn report_commit(&self) -> Result<(), String> {
+    pub fn report_commit() {
         if std::env::var("CI").is_err() {
             println!("Local, Skipping commit for report");
-            return Ok(());
+            return;
         }
         command!(["checkout", "dist"]);
         command!(["add", "report.json"]);
         command!(["commit", "-m", "Update report"]);
         command!(["push", "origin", "dist"]);
-        Ok(())
     }
 }
 

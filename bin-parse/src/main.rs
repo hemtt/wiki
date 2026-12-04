@@ -1,4 +1,4 @@
-use std::{collections::BTreeMap, path::PathBuf};
+use std::{collections::BTreeMap, fmt::Write, path::PathBuf};
 
 use arma3_wiki_api::{COMMANDS_CATEGORY, Cache, FUNCTIONS_CATEGORY, Wiki, title};
 use arma3_wiki_github::report::Report;
@@ -547,9 +547,9 @@ async fn parse(
         let mut status = String::new();
         for outcome in outcomes.values() {
             let file = outcome.key.replace('/', "%2F");
-            status.push_str(&format!("{file}: {}\n", outcome.status()));
+            let _ = writeln!(status, "{file}: {}", outcome.status());
             for problem in outcome.problems() {
-                status.push_str(&format!("    {problem}\n"));
+                let _ = writeln!(status, "    {problem}");
             }
             if let Some(yaml) = outcome.yaml() {
                 fs_err::write(out.join(format!("{file}.yml")), yaml).map_err(|e| e.to_string())?;
@@ -583,6 +583,10 @@ fn print_outcome(outcome: &Outcome) {
     }
 }
 
+#[allow(
+    clippy::fn_params_excessive_bools,
+    reason = "the command-line flags, passed through"
+)]
 async fn check(
     pages: &[String],
     offline: bool,
@@ -637,6 +641,10 @@ fn signature(problem: &str) -> String {
     out.chars().take(140).collect()
 }
 
+#[allow(
+    clippy::fn_params_excessive_bools,
+    reason = "the command-line flags, passed through"
+)]
 async fn failures(
     offline: bool,
     partial: bool,
@@ -765,6 +773,10 @@ async fn parse_events(offline: bool, with_edits: bool) -> Result<Vec<EventOutcom
     events::parse_all(&cache, with_edits)
 }
 
+#[allow(
+    clippy::fn_params_excessive_bools,
+    reason = "the command-line flags, passed through"
+)]
 async fn events(
     ids: &[String],
     offline: bool,
@@ -837,6 +849,10 @@ fn summarize_events(outcomes: &[EventOutcome]) {
     );
 }
 
+#[allow(
+    clippy::fn_params_excessive_bools,
+    reason = "the command-line flags, passed through"
+)]
 fn mod_functions(
     packages: &[String],
     names: &[String],

@@ -39,11 +39,13 @@ impl Call {
         }
     }
 
+    #[must_use]
     pub fn parse_params(source: &str) -> Option<Arg> {
         let mut chars = source.trim().chars().peekable();
         parse_arg(&mut chars)
     }
 
+    #[must_use]
     pub fn param_names(&self) -> Vec<String> {
         match self {
             Self::Nular => Vec::new(),

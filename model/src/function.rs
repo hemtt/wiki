@@ -54,6 +54,10 @@ const fn yes() -> bool {
     true
 }
 
+#[allow(
+    clippy::trivially_copy_pass_by_ref,
+    reason = "serde's skip_serializing_if passes a reference"
+)]
 fn is_unspecified(locality: &Locality) -> bool {
     *locality == Locality::Unspecified
 }
@@ -70,7 +74,7 @@ impl Function {
 
     /// A function documented with the command page template.
     #[must_use]
-    pub fn from_command(command: Command) -> Self {
+    pub fn from_command(command: &Command) -> Self {
         let since = command.since().clone();
         Self {
             name: command.name().to_string(),

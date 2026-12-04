@@ -45,9 +45,7 @@ pub fn parse_prefix(source: &str) -> Parsed<'_> {
 ///
 /// # Errors
 /// If a linked type is not a known type.
-pub fn parse_prefix_with_since(
-    source: &str,
-) -> Result<Option<(Value, Option<Since>, &str)>, String> {
+pub fn parse_prefix_with_since(source: &str) -> Result<Option<WithSince<'_>>, String> {
     let (since, rest) = parse_since(source);
     Ok(parse_prefix(rest)?.map(|(value, rest)| (value, since, rest)))
 }
@@ -195,7 +193,7 @@ fn parse_term(source: &str) -> Parsed<'_> {
         return parse_array(rest).map(Some);
     }
     if target_name == "number" {
-        return parse_number(rest).map(Some);
+        return Ok(Some(parse_number(rest)));
     }
     if target_name == "treeviewpath" {
         // "[[Tree View Path]] of [[Number]]s" restates what a path is
@@ -316,8 +314,11 @@ pub(crate) fn value_from_names(arg: &Arg) -> Value {
     }
 }
 
+/// A type, the version it was added in, and the text after it.
+pub type WithSince<'a> = (Value, Option<Since>, &'a str);
+
 /// `[[Number]]`, optionally followed by `in range a..b` or `in a..b range`.
-fn parse_number(rest: &str) -> Result<(Value, &str), String> {
+fn parse_number(rest: &str) -> (Value, &str) {
     let after = rest.trim_start();
     let (range, tail) = if let Some(r) = after.strip_prefix("in range ") {
         let r = r.trim_start();
@@ -333,10 +334,10 @@ fn parse_number(rest: &str) -> Result<(Value, &str), String> {
     {
         (range, tail)
     } else {
-        return Ok((Value::Number, rest));
+        return (Value::Number, rest);
     };
     let Some((start, end)) = range.split_once("..") else {
-        return Ok((Value::Number, rest));
+        return (Value::Number, rest);
     };
     let parse = |s: &str| -> Result<f32, String> {
         s.trim()
@@ -346,13 +347,13 @@ fn parse_number(rest: &str) -> Result<(Value, &str), String> {
     };
     let (Ok(start), Ok(end)) = (parse(start), parse(end)) else {
         // e.g. "in range 0..x": a range we can't express
-        return Ok((Value::Number, rest));
+        return (Value::Number, rest);
     };
     #[allow(clippy::cast_possible_truncation)]
-    Ok((
+    (
         Value::NumberRange(start.floor() as i32, end.ceil() as i32),
         tail,
-    ))
+    )
 }
 
 /// Lowercase and drop spaces, underscores and punctuation.

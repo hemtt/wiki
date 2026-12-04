@@ -19,7 +19,7 @@ mod xml;
 #[derive(Parser)]
 #[command(name = "arma3-wiki-stringtables")]
 struct Cli {
-    /// The Arma 3 folder (with arma3_x64.exe)
+    /// The Arma 3 folder (with `arma3_x64.exe`)
     arma3: PathBuf,
     /// Where to write the YAML files (replacing what is there)
     #[arg(long, default_value = "dist/stringtables")]
@@ -80,7 +80,10 @@ fn run(cli: &Cli) -> Result<(), String> {
         .flatten()
     {
         let name = entry.file_name().to_string_lossy().to_string();
-        if name.ends_with(".yml") && !written.contains(&name) {
+        let is_yaml = Path::new(&name)
+            .extension()
+            .is_some_and(|e| e.eq_ignore_ascii_case("yml"));
+        if is_yaml && !written.contains(&name) {
             fs_err::remove_file(entry.path()).map_err(|e| e.to_string())?;
             eprintln!("removed {name}");
         }
