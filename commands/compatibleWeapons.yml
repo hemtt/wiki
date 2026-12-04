@@ -5,32 +5,23 @@ groups:
 syntax:
 - call: !Unary name
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: |-
-      of [[Array]]s in format:
+      in format:
       * [weapon, slot] - for weapon items
       * [weapon, muzzle] - for weapon magazines (primary muzzle returned as "this")
       * [weapon, slot] - for weapon slot
   right: !Item
     name: name
     desc: |-
-      "CowsSlot" for optics
-      "MuzzleSlot" for silencers
-      "PointerSlot" for laser pointers and flashlights
-      "UnderBarrelSlot" for bipods
-    type: !OneOf
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
-      since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
-      since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
-      since: null
-    - type: !Unknown Exceeded maximum recursion depth while parsing Value
-      desc: null
-      since: null
+      weapon item (see [[compatibleItems]]), weapon magazine (see [[compatibleMagazines]]) or weapon slot (defined under WeaponSlotsInfo class in weapon config), for example:
+      * "CowsSlot" for optics
+      * "MuzzleSlot" for silencers
+      * "PointerSlot" for laser pointers and flashlights
+      * "UnderBarrelSlot" for bipods
+    type: String
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
