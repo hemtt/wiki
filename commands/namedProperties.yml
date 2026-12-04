@@ -5,8 +5,10 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: 'of [[Array]]s of [[String]]s, in format: [[namedProperty1, propertyValue1], [namedProperty2, propertyValue2], ...]'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: String
+    desc: 'in format: [[namedProperty1, propertyValue1], [namedProperty2, propertyValue2], ...]'
   right: !Item
     name: object
     type: Object
