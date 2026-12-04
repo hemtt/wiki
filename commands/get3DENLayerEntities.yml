@@ -5,8 +5,8 @@ groups:
 syntax:
 - call: !Unary layerID
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Eden Entity|Eden Entities]]
+    type: !ArrayUnsized
+      value: EdenEntity
   right: !Item
     name: layerID
     desc: layer ID as returned by [[add3DENLayer]] command
