@@ -36,12 +36,14 @@ syntax:
     type: String
 - call: !Unary array
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: array of all options and current values in format [["Option1", value1], ...["OptionN", valueN]]
   right: !Item
     name: array
     desc: any array, could be empty array []
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   since:
     arma3: '2.14'
 argument_loc: Unspecified
