@@ -11,12 +11,17 @@ syntax:
   - entity
   - attribute
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Anything]]
+    type: !ArrayUnsized
+      value: Anything
   left: !Item
     name: entity
-    desc: or [[Eden ID]]
-    type: EdenEntity
+    type: !OneOf
+    - type: EdenEntity
+      desc: null
+      since: null
+    - type: EdenID
+      desc: null
+      since: null
   right: !Item
     name: attribute
     desc: attribute property
