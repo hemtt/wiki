@@ -5,9 +5,19 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: infoPanelIdN
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: infoPanelShortcutIdN
+        type: Anything
+        default: null
+        desc: null
+        since: null
     desc: |-
-      format [[infoPanelId1, infoPanelShortcutId1], [infoPanelId2, infoPanelShortcutId2], ...]:
       * infoPanelId: [[String]] - name of the info panel class as defined in vehicle config
       * infopanelShortcutId: [[String]] - shortcut representation of ''infopanelId'', currently are supported only shortcuts "left" and "right"
   right: !Item
@@ -18,9 +28,19 @@ syntax:
   - unit
   - turretPath
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: infoPanelIdN
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: infoPanelShortcutIdN
+        type: Anything
+        default: null
+        desc: null
+        since: null
     desc: |-
-      format [[infoPanelId1, infoPanelShortcutId1], [infoPanelId2, infoPanelShortcutId2], ...]:
       * infoPanelId: [[String]] - name of the info panel class as defined in vehicle config
       * infopanelShortcutId: [[String]] - shortcut representation of ''infopanelId'', currently are supported only shortcuts "left" and "right"
   right: !Array
