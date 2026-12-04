@@ -11,8 +11,14 @@ syntax:
     type: Nothing
   left: !Item
     name: target
-    desc: or {{GVI|arma3|2.10}} [[Group]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since:
+        arma3: '2.10'
   right: !Array
   - !Item
     name: type
