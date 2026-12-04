@@ -25,7 +25,8 @@ syntax:
     - shoreLine
     - ignoreObject
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: empty array [] if check failed or [[Position#PositionASL|PositionASL]] if succeded. Resulting position will be original [[Position#PositionAGL|PositionAGL]] + [[getTerrainHeightASL]]
   left: !Item
     name: position
@@ -57,8 +58,7 @@ syntax:
     default: '1'
   - !Item
     name: overLandOrWater
-    desc: |2-
-
+    desc: |-
       * 0: position cannot be over water
       * 2: position cannot be over land
       * -1 to ignore
@@ -67,8 +67,7 @@ syntax:
     default: '0'
   - !Item
     name: shoreLine
-    desc: |2-
-
+    desc: |-
       * [[true]]: position is over shoreline (< ~25 m from water)
       * [[false]] to ignore
     type: Boolean
@@ -79,7 +78,7 @@ syntax:
     desc: object to ignore in proximity checks. [[objNull]] to ignore
     type: Object
     optional: true
-    default: objnull
+    default: objNull
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
