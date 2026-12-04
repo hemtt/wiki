@@ -16,8 +16,8 @@ syntax:
     type: Nothing
   left: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Array
   - !Item
     name: index
@@ -93,7 +93,8 @@ syntax:
         in format depending on ''splitArrays value:
         * [[true]] - {{hl|[[key1, key2, ...], [value1, value2, ...]]}}
         * [[false]] - {{hl|[[key1, value1], [key2, value2], ...]}} (same as {{Link|#Syntax 3}}, see {{Link|#Example 3}} for the correct format)
-      type: !Unknown 'Unknown simple type: array'
+      type: !ArrayUnsized
+        value: Anything
   since:
     arma3: '2.04'
 argument_loc: Unspecified
