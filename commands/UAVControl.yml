@@ -5,16 +5,51 @@ groups:
 syntax:
 - call: !Unary uav
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      with [unit, vehicleRole]
-      ** unit: [[Object]] - UAV operator
-      ** vehicleRole: [[String]] - vehicle role of the operator in UAV. Can be "DRIVER", "GUNNER" or "" (not in control)
-      * {{GVI|arma3|1.96|size= 0.75}} [[Array]] with [unit, vehicleRole, unit2, vehicleRole2] (see {{Link|#Example 2}})
-      ** unit: [[Object]] - UAV operator
-      ** vehicleRole: [[String]] - vehicle role of the operator in UAV. Can be "DRIVER", "GUNNER" or "" (not in control)
-      ** unit2: [[Object]] - see {{Link|#Example 2}}
-      ** vehicleRole2: Can be "DRIVER", "GUNNER", or "". (see {{Link|#Example 2}})
+    type: !OneOf
+    - type: !ArraySized
+      - name: unit
+        type: Object
+        default: null
+        desc: UAV operator
+        since: null
+      - name: vehicleRole
+        type: String
+        default: null
+        desc: vehicle role of the operator in UAV. Can be "DRIVER", "GUNNER" or "" (not in control)
+        since: null
+      desc: |-
+        * unit: [[Object]] - UAV operator
+        * vehicleRole: [[String]] - vehicle role of the operator in UAV. Can be "DRIVER", "GUNNER" or "" (not in control)
+      since: null
+    - type: !ArraySized
+      - name: unit
+        type: Object
+        default: null
+        desc: UAV operator
+        since: null
+      - name: vehicleRole
+        type: String
+        default: null
+        desc: vehicle role of the operator in UAV. Can be "DRIVER", "GUNNER" or "" (not in control)
+        since: null
+      - name: unit2
+        type: Object
+        default: null
+        desc: see {{Link|#Example 2}}
+        since: null
+      - name: vehicleRole2
+        type: String
+        default: null
+        desc: vehicle role of the second operator. Can be "DRIVER", "GUNNER" or "" (see {{Link|#Example 2}})
+        since: null
+      desc: |-
+        (see {{Link|#Example 2}})
+        * unit: [[Object]] - UAV operator
+        * vehicleRole: [[String]] - vehicle role of the operator in UAV. Can be "DRIVER", "GUNNER" or "" (not in control)
+        * unit2: [[Object]] - see {{Link|#Example 2}}
+        * vehicleRole2: [[String]] - vehicle role of the second operator. Can be "DRIVER", "GUNNER" or "" (see {{Link|#Example 2}})
+      since:
+        arma3: '1.96'
   right: !Item
     name: uav
     type: Object
@@ -22,7 +57,8 @@ syntax:
   - uav
   - option
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Object
     desc: '[player1], [player1, player2] or [player1, player2,...playerN]'
   right: !Array
   - !Item
