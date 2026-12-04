@@ -5,9 +5,14 @@ groups:
 syntax:
 - call: !Unary ID
   ret:
-    type: EdenEntity
+    type: !OneOf
+    - type: EdenEntity
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
     desc: |-
-      or [[Number]]
       * If the ''ID'' points to an [[Eden Entity]] the entity is returned
       * If it points to a [[Eden Editor: Layer]] or [[Eden Editor: Comment]] the ''ID'' is returned
       * If no entity with given ''ID'' exists {{hl|-1}} is returned
