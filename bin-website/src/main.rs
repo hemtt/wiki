@@ -13,7 +13,7 @@ use std::{
 };
 
 use arma3_wiki_github::report::Report;
-use arma3_wiki_model::{Command, EventHandlerNamespace, Function, ParsedEventHandler};
+use arma3_wiki_model::{Command, EventHandlerNamespace, Function, ParsedEventHandler, Stringtable};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -220,6 +220,7 @@ fn main() -> Result<(), String> {
         .duration_since(std::time::UNIX_EPOCH)
         .map(|d| d.as_secs())
         .unwrap_or_default();
+    let strings = write_strings(dist, out)?;
     let index = json!({
         "generated": generated,
         "game_version": game_version,
@@ -227,6 +228,7 @@ fn main() -> Result<(), String> {
             "commands": commands.len(),
             "functions": functions.len(),
             "events": events.len(),
+            "strings": strings,
         },
         "packages": packages,
         "namespaces": namespaces,
@@ -306,6 +308,72 @@ fn write_types(out: &Path, refs: &refs::Refs) -> Result<(), String> {
         )?;
     }
     write(out, "types.json", &Value::Object(counts))
+}
+
+const STRING_BUCKETS: u32 = 256;
+
+/// `strings/index.json`: every key with its English text, source and bucket;
+/// `strings/b/<bucket>.json`: the keys of a bucket with every language.
+/// Returns how many keys there are.
+fn write_strings(dist: &Path, out: &Path) -> Result<usize, String> {
+    let mut tables: Vec<Stringtable> = yaml_files(&dist.join("stringtables"))
+        .iter()
+        .map(|path| read(path))
+        .collect::<Result<_, _>>()?;
+    tables.sort_by(|a, b| a.source.cmp(&b.source));
+    let mut buckets: BTreeMap<u32, serde_json::Map<String, Value>> = BTreeMap::new();
+    let mut keys = Vec::new();
+    for (source_index, table) in tables.iter().enumerate() {
+        for key in &table.keys {
+            let bucket = fnv1a(&key.id.to_lowercase()) % STRING_BUCKETS;
+            let english: String = key
+                .english()
+                .unwrap_or_default()
+                .chars()
+                .take(140)
+                .collect();
+            keys.push(json!([key.id, english, source_index, bucket]));
+            buckets.entry(bucket).or_default().insert(
+                key.id.to_lowercase(),
+                json!({
+                    "id": key.id,
+                    "package": key.package,
+                    "container": key.container,
+                    "text": key.text,
+                    "source": table.source,
+                    "dlc": table.dlc,
+                }),
+            );
+        }
+    }
+    if keys.is_empty() {
+        return Ok(0);
+    }
+    let sources: Vec<Value> = tables
+        .iter()
+        .map(|t| json!({ "source": t.source, "dlc": t.dlc, "count": t.keys.len() }))
+        .collect();
+    let count = keys.len();
+    write(
+        out,
+        "strings/index.json",
+        &json!({ "sources": sources, "keys": keys }),
+    )?;
+    for (bucket, map) in buckets {
+        write(
+            out,
+            &format!("strings/b/{bucket}.json"),
+            &Value::Object(map),
+        )?;
+    }
+    Ok(count)
+}
+
+/// FNV-1a: a stable bucket for a key id.
+fn fnv1a(text: &str) -> u32 {
+    text.bytes().fold(0x811c_9dc5_u32, |hash, byte| {
+        (hash ^ u32::from(byte)).wrapping_mul(0x0100_0193)
+    })
 }
 
 /// A file name for any name: `[A-Za-z0-9_-]` kept, every other byte `~XX`.

@@ -1,0 +1,19 @@
+[package]
+name = "arma3-wiki-stringtables"
+version = "0.1.0"
+edition = "2024"
+description = "Read the stringtables of an Arma 3 install into dist/stringtables (run by hand after a game update)"
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "arma3-wiki-stringtables"
+path = "src/main.rs"
+
+[dependencies]
+arma3-wiki-model = { path = "../model", default-features = false }
+clap = { workspace = true }
+fs-err = { workspace = true }
+quick-xml = "0.37"
+serde_yaml = { workspace = true }

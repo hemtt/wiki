@@ -33,6 +33,12 @@ if let Some((package, function)) = wiki.functions().find("ace_common_fnc_isPlaye
     println!("{package} {} public: {}", function.name(), function.public());
 }
 let pfh = wiki.functions().get_in("cba", "CBA_fnc_addPerFrameHandler");
+
+// Localized strings, by id in any case (`$STR_...` works too). Loaded on first
+// use, from the git checkout only: the embedded copy does not include them.
+if let Some(key) = wiki.stringtables().get("STR_A3_radio_b") {
+    println!("{:?} from {:?}", key.english(), wiki.stringtables().source(&key.id));
+}
 ```
 
 A function's `syntax()` uses the same model as a command's: the call is

@@ -1,7 +1,8 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, shareReplay } from 'rxjs';
-import { Entry, IndexData, Kind, StatusData, TypeCounts, VersionGame } from '../models';
+import { Entry, IndexData, Kind, StatusData, StringKey, StringsIndex, TypeCounts, VersionGame } from '../models';
+import { map } from 'rxjs';
 
 /** Loads `assets/data/index.json` once, and the detail files on demand. */
 @Injectable({ providedIn: 'root' })
@@ -71,6 +72,16 @@ export class DataService {
 
     types(): Observable<TypeCounts> {
         return this.file<TypeCounts>('types.json');
+    }
+
+    /** The stringtable keys (large: only the Strings pages load it). */
+    strings(): Observable<StringsIndex> {
+        return this.file<StringsIndex>('strings/index.json');
+    }
+
+    /** One stringtable key with every language. */
+    stringKey(id: string, bucket: number): Observable<StringKey | undefined> {
+        return this.file<Record<string, StringKey>>(`strings/b/${bucket}.json`).pipe(map((b) => b[id.toLowerCase()]));
     }
 
     status(): Observable<StatusData> {

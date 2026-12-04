@@ -14,12 +14,18 @@ pub use arma3_wiki_model as model;
 
 pub mod commands;
 pub mod functions;
+// fs-err is only a dependency of the `remote` feature
+#[allow(clippy::disallowed_methods)]
+pub mod stringtables;
 
 #[allow(clippy::disallowed_methods)]
 mod assets {
     use rust_embed::RustEmbed;
     #[derive(RustEmbed)]
     #[folder = "$OUT_DIR/arma3-wiki"]
+    // the stringtables are tens of megabytes: read from the checkout only
+    #[exclude = "stringtables/*"]
+    #[exclude = ".git/*"]
     pub struct Asset;
 }
 
@@ -29,6 +35,9 @@ pub struct Wiki {
     commands: Commands,
     event_handlers: HashMap<EventHandlerNamespace, Vec<ParsedEventHandler>>,
     functions: Functions,
+    /// `stringtables/` of the checkout, read on first use
+    stringtables_dir: Option<std::path::PathBuf>,
+    stringtables: std::sync::OnceLock<stringtables::Stringtables>,
     custom: Vec<String>,
     /// Whether the wiki was just updated.
     updated: bool,
@@ -54,6 +63,18 @@ impl Wiki {
     #[must_use]
     pub const fn functions(&self) -> &Functions {
         &self.functions
+    }
+
+    /// The game's localized strings (`STR_...`). Read from the checkout of the
+    /// dist branch the first time they are used; empty when the wiki was
+    /// loaded from the embedded copy, which does not include them.
+    pub fn stringtables(&self) -> &stringtables::Stringtables {
+        self.stringtables.get_or_init(|| {
+            self.stringtables_dir
+                .as_deref()
+                .map(stringtables::Stringtables::load)
+                .unwrap_or_default()
+        })
     }
 
     /// Add a function, e.g. one of the project being linted.
@@ -247,6 +268,8 @@ impl Wiki {
             commands: Commands::new(commands),
             event_handlers,
             functions,
+            stringtables_dir: Some(appdata.join("stringtables")),
+            stringtables: std::sync::OnceLock::new(),
             updated,
             custom: Vec::new(),
         })
@@ -335,6 +358,8 @@ impl Wiki {
             commands: Commands::new(commands),
             event_handlers,
             functions,
+            stringtables_dir: None,
+            stringtables: std::sync::OnceLock::new(),
             updated: false,
             custom: Vec::new(),
         }

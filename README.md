@@ -11,6 +11,7 @@ The [dist](https://github.com/hemtt/wiki/tree/dist) branch contains all the pars
 | `events/<namespace>/<id>.yml` | event handlers | the event handler pages of the wiki |
 | `functions/arma3/<name>.yml` | base game functions (`BIS_fnc_*`, `BIN_fnc_*`) | [Category:Arma 3: Functions](https://community.bistudio.com/wiki/Category:Arma_3:_Functions) |
 | `functions/<mod>/<name>.yml` | functions of [ACE3](https://github.com/acemod/ace3) (`ace`), [CBA](https://github.com/CBATeam/CBA_A3) (`cba`), [ACRE2](https://github.com/idi-systems/acre2) (`acre`), [ZEN](https://github.com/zen-mod/ZEN) (`zen`) | the documentation headers of their source files |
+| `stringtables/<pbo>.yml` | localized `STR_` keys in every language | the game files: run by hand, see below |
 | `report.json` | the results of the last run | |
 
 Versions 0.4.x and below used the [dist](https://github.com/hemtt/wiki/tree/dist) branch.
@@ -87,6 +88,25 @@ Regression fixtures live in `bin-parse/tests/fixtures` (`<page>.wiki` and the
 expected `<page>.yml`; event handler pages in `events/`, with every handler of
 the page in one snapshot). Add one with `arma3-wiki-parse fixture PAGE`; accept
 intended output changes with `UPDATE_SNAPSHOTS=1 cargo test -p arma3-wiki-parse`.
+
+### Stringtables
+
+The game's localized strings come from the game files, so CI can't read them.
+After a game update, run the tool against an Arma 3 install and commit the
+result to the `dist` branch:
+
+```sh
+git worktree add ../wiki-dist dist        # a checkout of dist (once)
+cd ../wiki-dist && git pull && cd -
+cargo run --release -p arma3-wiki-stringtables -- "/path/to/steamapps/common/Arma 3" --out ../wiki-dist/stringtables
+cd ../wiki-dist && git add stringtables && git commit -m "Update stringtables" && git push
+```
+
+It reads every `stringtable.xml` in every PBO of the install (skipping
+`!Workshop` and `@mod` folders) and writes one file per PBO, replacing the
+folder's contents. Encrypted creator DLC (`.ebo`) can't be read. The CI run
+leaves `stringtables/` alone; the website and the Rust client
+(`wiki.stringtables()`) pick it up from `dist`.
 
 ### Editing the wiki
 

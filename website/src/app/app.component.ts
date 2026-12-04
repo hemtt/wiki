@@ -56,6 +56,7 @@ export class AppComponent {
         { path: '/functions', label: 'Functions' },
         { path: '/events', label: 'Event Handlers' },
         { path: '/types', label: 'Types' },
+        { path: '/strings', label: 'Strings' },
         { path: '/versions', label: 'Versions' },
     ];
 }

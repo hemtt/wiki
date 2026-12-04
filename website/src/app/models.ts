@@ -47,7 +47,7 @@ export interface Namespace {
 export interface IndexData {
     generated: number;
     game_version: string;
-    counts: { commands: number; functions: number; events: number };
+    counts: { commands: number; functions: number; events: number; strings?: number };
     packages: Package[];
     namespaces: Namespace[];
     entries: Entry[];
@@ -161,3 +161,19 @@ export const GAME_NAME: Record<string, string> = {
     arma3: 'Arma 3',
     argo: 'Argo',
 };
+
+/** `strings/index.json`: [id, English, source index, bucket] per key. */
+export interface StringsIndex {
+    sources: { source: string; dlc?: string | null; count: number }[];
+    keys: [string, string, number, number][];
+}
+
+/** One key of a `strings/b/<bucket>.json`. */
+export interface StringKey {
+    id: string;
+    package?: string | null;
+    container?: string | null;
+    text: Record<string, string>;
+    source: string;
+    dlc?: string | null;
+}

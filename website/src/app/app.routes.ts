@@ -10,6 +10,8 @@ import { VersionsComponent } from './pages/versions.component';
 import { VersionComponent } from './pages/version.component';
 import { TypesComponent } from './pages/types.component';
 import { TypePageComponent } from './pages/type.component';
+import { StringsComponent } from './pages/strings.component';
+import { StringComponent } from './pages/string.component';
 
 export const routes: Routes = [
     { path: '', component: HomeComponent, title: 'HEMTT Wiki' },
@@ -23,6 +25,8 @@ export const routes: Routes = [
     { path: 'versions/:game/:version', component: VersionComponent },
     { path: 'types', component: TypesComponent, title: 'Data types · HEMTT Wiki' },
     { path: 'types/:id', component: TypePageComponent },
+    { path: 'strings', component: StringsComponent, title: 'Strings · HEMTT Wiki' },
+    { path: 'strings/:id', component: StringComponent },
     { path: 'status', component: StatusComponent, title: 'Parser status · HEMTT Wiki' },
     // links from the old site
     { path: 'command/:key', redirectTo: 'commands/:key' },
