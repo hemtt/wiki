@@ -13,8 +13,13 @@ syntax:
     type: Nothing
   left: !Item
     name: triggerOrWaypoint
-    desc: or [[Waypoint]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Waypoint
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: type
