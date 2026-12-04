@@ -8,9 +8,49 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: modName
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: modDir
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: isDefault
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: isOfficial
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: origin
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: hash
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: hashShort
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: itemID
+        type: Anything
+        default: null
+        desc: null
+        since: null
     desc: |-
-      of [[Array]]s in format [modName, modDir, isDefault, isOfficial, origin, hash, hashShort, itemID]:
       * modName: [[String]] - user-friendly mod name
       * modDir: [[String]] - mod directory name
       * isDefault: [[Boolean]] - [[true]] for base DLC, [[false]] for optional
