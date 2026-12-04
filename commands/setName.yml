@@ -11,8 +11,14 @@ syntax:
     type: Nothing
   left: !Item
     name: thing
-    desc: or {{GVI|arma3|1.02|size= 0.75}} [[Object]]
-    type: Location
+    type: !OneOf
+    - type: Location
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since:
+        arma3: '1.02'
   right: !Item
     name: name
     type: String
