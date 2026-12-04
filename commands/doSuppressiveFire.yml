@@ -11,15 +11,14 @@ syntax:
   left: !Item
     name: unit
     desc: a single unit or array of units
-    type: !ArrayUnsized
-      value: !OneOf
-      - type: Object
-        desc: null
-        since: null
-      - type: !ArrayUnsized
-          value: Object
-        desc: null
-        since: null
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
   right: !Item
     name: target
     desc: actual target or position of the target
