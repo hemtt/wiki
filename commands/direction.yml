@@ -12,8 +12,13 @@ syntax:
     desc: Direction in degrees
   right: !Item
     name: object
-    desc: or [[Location]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
 argument_loc: Global
 effect_loc: Unspecified
 since:
