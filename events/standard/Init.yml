@@ -1,0 +1,13 @@
+id: Init
+desc: |-
+  Triggered whenever an entity is created. Cannot be used in scripts, only inside class Eventhandlers in config.
+  {{Feature|important|It is recommended to use the {{Link|#PostInit}} event handler instead of this one when setting entity textures ([[setObjectTexture]], [[BIS_fnc_initVehicle]] etc) to avoid networking issues.}}
+
+  e.g:
+params:
+- name: entity
+  type: Anything
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- init = "params ['_entity'];";
