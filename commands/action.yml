@@ -27,13 +27,15 @@ syntax:
     type: Object
   right: !Item
     name: actionArray
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
 - call: !Unary actionArray
   ret:
     type: Nothing
   right: !Item
     name: actionArray
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   since:
     arma3: '2.10'
 argument_loc: Unspecified
