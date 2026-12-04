@@ -18,8 +18,18 @@ syntax:
     type: String
   right: !Item
     name: position
-    desc: or [[Position#PositionAGL|PositionAGL]] or {{GVI|arma3|1.94|size= 0.75}} [[Object]]. In case of an object, the object's model [0,0,0] is used.
-    type: Position2d
+    desc: . In case of an object, the object's model [0,0,0] is used.
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3dAGL
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since:
+        arma3: '1.94'
 argument_loc: Unspecified
 effect_loc: Global
 since:
