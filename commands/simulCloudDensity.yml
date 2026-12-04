@@ -7,11 +7,16 @@ groups:
 syntax:
 - call: !Unary pos
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
-    desc: |-
-      density (0-1)
-      * [[Nothing]] - If arguments are incorrect
-      * [[Boolean]] - Returns [[false]] if simulWeather is disabled
+    type: !OneOf
+    - type: Number
+      desc: density (0-1)
+      since: null
+    - type: Nothing
+      desc: If arguments are incorrect
+      since: null
+    - type: Boolean
+      desc: Returns [[false]] if simulWeather is disabled
+      since: null
   right: !Item
     name: pos
     type: Position
