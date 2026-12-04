@@ -9,9 +9,11 @@ groups:
 syntax:
 - call: !Unary entity
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: |-
-      of [[Array]]s in format:
+      in format:
       * [[String]]: magazine class name
       * [[Number]]: magazine ammo count
       * [[Boolean]]: is magazine loaded
@@ -34,7 +36,10 @@ syntax:
   - vehicle
   - includeEmpty
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    desc: same format as the {{Link|#Syntax|main syntax}} return value
   right: !Array
   - !Item
     name: vehicle
