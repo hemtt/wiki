@@ -6,8 +6,17 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: in format [objectDistance, shadowDistance]
+    type: !ArraySized
+    - name: objectDistance
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: shadowDistance
+      type: Anything
+      default: null
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
