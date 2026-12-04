@@ -38,8 +38,13 @@ syntax:
       since: null
   - !Item
     name: coef
-    desc: or [[Boolean]]
-    type: Number
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 server_exec: true
