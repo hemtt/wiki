@@ -1,0 +1,25 @@
+id: HandleDisconnect
+desc: |-
+  Triggered right after a player disconnects from the game, more accurately when a player-controlled unit changes ownership due to the owning player being disconnected (disconnected player information is no available through e.g [[getUserInfo]] anymore).
+  Similar to the {{Link|#PlayerDisconnected}} event but contains the unit occupied by the player before their disconnection.
+  Must be added on the server and triggers only on the server.
+  {{Feature|important|A player disconnecting while not controlling a unit (not spawned, deleted unit, etc) does '''not''' trigger this event.}}
+params:
+- name: unit
+  desc: unit formerly occupied by player
+  type: Object
+- name: id
+  desc: same as _id in [[onPlayerDisconnected]]
+  type: Number
+- name: uid
+  desc: same as _uid in [[onPlayerDisconnected]]
+  type: String
+- name: name
+  desc: same as _name in [[onPlayerDisconnected]]
+  type: String
+since:
+  arma3: '1.32'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"HandleDisconnect\", {\n\tparams [\"_unit\", \"_id\", \"_uid\", \"_name\"];\n\ttrue;\n}];"
