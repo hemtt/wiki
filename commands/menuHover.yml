@@ -5,13 +5,15 @@ groups:
 syntax:
 - call: !Unary idc
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: idc
     type: Number
 - call: !Unary control
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: control
     type: Control
