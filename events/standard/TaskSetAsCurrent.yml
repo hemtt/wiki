@@ -1,0 +1,15 @@
+id: TaskSetAsCurrent
+desc: Triggers when player's current task changes
+params:
+- name: unit
+  desc: the player to whom the event handler is assigned
+  type: Object
+- name: task
+  desc: the new current task
+  type: Task
+since:
+  arma3: '1.32'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"TaskSetAsCurrent\", {\n\tparams [\"_unit\", \"_task\"];\n}];"
