@@ -8,12 +8,20 @@ pub struct Report {
     partial_commands: Vec<String>,
     failed_commands: IndexMap<String, Vec<String>>,
     outdated_commands: Vec<String>,
+    /// Commands whose file was deleted from dist: no longer in the scripting
+    /// commands category (or listed in broken.txt).
+    #[serde(default)]
+    removed_commands: Vec<String>,
 
     unknown_types_commands: Vec<(String, String)>,
 
     passed_event_handlers: IndexMap<EventHandlerNamespace, Vec<ParsedEventHandler>>,
     failed_event_handlers: IndexMap<EventHandlerNamespace, Vec<EventHandler>>,
     outdated_event_handlers: IndexMap<EventHandlerNamespace, Vec<ParsedEventHandler>>,
+    /// `namespace/id` of handlers whose file was deleted from dist: no longer
+    /// documented.
+    #[serde(default)]
+    removed_event_handlers: Vec<String>,
 
     updated_version: Option<Version>,
 }
@@ -26,12 +34,14 @@ impl Report {
             partial_commands: Vec::new(),
             failed_commands: IndexMap::new(),
             outdated_commands: Vec::new(),
+            removed_commands: Vec::new(),
 
             unknown_types_commands: Vec::new(),
 
             passed_event_handlers: IndexMap::new(),
             failed_event_handlers: IndexMap::new(),
             outdated_event_handlers: IndexMap::new(),
+            removed_event_handlers: Vec::new(),
 
             updated_version,
         }
@@ -42,6 +52,8 @@ impl Report {
         self.partial_commands.sort();
         self.failed_commands.sort_keys();
         self.outdated_commands.sort();
+        self.removed_commands.sort();
+        self.removed_event_handlers.sort();
 
         self.passed_event_handlers.sort_keys();
         for handlers in self.passed_event_handlers.values_mut() {
@@ -71,6 +83,25 @@ impl Report {
 
     pub fn add_outdated_command(&mut self, command: String) {
         self.outdated_commands.push(command);
+    }
+
+    #[must_use]
+    pub fn removed_commands(&self) -> &[String] {
+        &self.removed_commands
+    }
+
+    pub fn add_removed_command(&mut self, command: String) {
+        self.removed_commands.push(command);
+    }
+
+    #[must_use]
+    pub fn removed_event_handlers(&self) -> &[String] {
+        &self.removed_event_handlers
+    }
+
+    /// `namespace/id`
+    pub fn add_removed_event_handler(&mut self, path_id: String) {
+        self.removed_event_handlers.push(path_id);
     }
 
     pub fn add_unknown_type_command(&mut self, command: String, error: String) {

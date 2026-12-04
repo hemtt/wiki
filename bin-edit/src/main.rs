@@ -1,7 +1,7 @@
 use std::path::PathBuf;
 
 use arma3_wiki_api::{COMMANDS_CATEGORY, Cache, CommunityDetails, EditOutcome, Page, Wiki, title};
-use arma3_wiki_parse::{diff::print_diff, pipeline};
+use arma3_wiki_parse::{diff::print_diff, events, pipeline};
 use clap::{Parser, Subcommand};
 use console::style;
 
@@ -314,6 +314,9 @@ fn report_parse(
     after: &str,
     quiet: bool,
 ) -> pipeline::Status {
+    if events::is_event_page(key) {
+        return report_events(key, before, after, quiet);
+    }
     let old = pipeline::parse_with_cache(cache, key, before);
     let new = pipeline::parse_with_cache(cache, key, after);
     let paint = |s: pipeline::Status| match s {
@@ -332,6 +335,61 @@ fn report_parse(
         print_diff(&a, &b);
     }
     new.status()
+}
+
+/// [`report_parse`] for an event handler page: the handlers whose result
+/// changes, and the page's status (failed if any handler fails).
+fn report_events(key: &str, before: &str, after: &str, quiet: bool) -> pipeline::Status {
+    let old = events::parse_page(key, before);
+    let new = events::parse_page(key, after);
+    let failed = |outcomes: &[events::EventOutcome]| {
+        outcomes.iter().filter(|o| o.status() == pipeline::Status::Failed).count()
+    };
+    let (old_failed, new_failed) = (failed(&old), failed(&new));
+    println!(
+        "  parse: {} handlers, {} -> {} failed",
+        new.len(),
+        style(old_failed).red(),
+        if new_failed == 0 { style(new_failed).green() } else { style(new_failed).red() }
+    );
+    let find = |outcomes: &[events::EventOutcome], id: &str| {
+        outcomes.iter().find(|o| o.path_id() == id).cloned()
+    };
+    let mut ids: Vec<String> = old.iter().chain(&new).map(events::EventOutcome::path_id).collect();
+    ids.sort();
+    ids.dedup();
+    for id in ids {
+        let (a, b) = (find(&old, &id), find(&new, &id));
+        match (&a, &b) {
+            (_, None) => println!("  {} {id}", style("removed").yellow()),
+            (_, Some(b)) if b.error().is_some() => {
+                println!("  {} {id}: {}", style("failed").red(), b.error().unwrap_or_default());
+            }
+            (Some(a), Some(b)) if a.error().is_some() => {
+                println!("  {} {id}", style("fixed").green());
+                if !quiet && let Some(yaml) = b.yaml() {
+                    print_diff("", &yaml);
+                }
+            }
+            (None, Some(b)) => {
+                println!("  {} {id}", style("added").green());
+                if !quiet && let Some(yaml) = b.yaml() {
+                    print_diff("", &yaml);
+                }
+            }
+            (Some(a), Some(b)) => {
+                if let (Some(x), Some(y)) = (a.yaml(), b.yaml())
+                    && x != y
+                {
+                    println!("  {} {id}", style("changed").bold());
+                    if !quiet {
+                        print_diff(&x, &y);
+                    }
+                }
+            }
+        }
+    }
+    if new_failed == 0 { pipeline::Status::Passed } else { pipeline::Status::Failed }
 }
 
 async fn check(pages: &[String], offline: bool, quiet: bool) -> Result<(), String> {

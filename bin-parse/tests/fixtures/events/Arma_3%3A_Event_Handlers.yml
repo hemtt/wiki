@@ -1,0 +1,2953 @@
+--- # standard/AmmoExplodedNear
+id: AmmoExplodedNear
+desc: Triggers when ammo explodes in some damage range of the object. This EH triggers where the ammo is 'real', similar to HitPart.
+params:
+- name: object
+  desc: object the event handler is assigned to
+  type: Object
+- name: shot
+  desc: shot that has exploded
+  type: Object
+- name: position
+  desc: world position of the shot
+  type: !ArrayUnsized
+    value: Anything
+- name: velocity
+  desc: world velocity of the shot
+  type: !ArrayUnsized
+    value: Anything
+- name: ammo
+  desc: config ammo class name
+  type: String
+- name: explosive
+  desc: config value for 'explosive'
+  type: Number
+- name: indirectHit
+  desc: config value for 'indirectHit'
+  type: Number
+- name: invArmor
+  desc: calculated inverse armor from config value
+  type: Number
+- name: damage
+  desc: a rough estimate of the potential damage to the center of the object based on config values and the distance
+  type: Number
+since:
+  arma3: '2.22'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"AmmoExplodedNear\", {\n\tparams [\"_object\", \"_shot\", \"_position\", \"_velocity\", \"_ammo\", \"_explosive\", \"_indirectHit\", \"_invArmor\", \"_damage\"];\n}];"
+--- # standard/AnimChanged
+id: AnimChanged
+desc: Triggered every time a new animation is started. This EH is only triggered for the 1st animation state in a sequence.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: anim
+  desc: name of the anim that is started
+  type: String
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"AnimChanged\", {\n\tparams [\"_unit\", \"_anim\"];\n}];"
+--- # standard/AnimDone
+id: AnimDone
+desc: Triggered every time an animation is finished. Triggered for all animation states in a sequence.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: anim
+  desc: name of the anim that has been finished
+  type: String
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"AnimDone\", {\n\tparams [\"_unit\", \"_anim\"];\n}];"
+--- # standard/AnimStateChanged
+id: AnimStateChanged
+desc: Triggered every time an animation state changes. Triggered for all animation states in a sequence.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: anim
+  desc: name of the anim that has been started
+  type: String
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"AnimStateChanged\", {\n\tparams [\"_unit\", \"_anim\"];\n}];"
+--- # standard/Assembled
+id: Assembled
+desc: Triggers when weapon that is moved out of the world is assembled again. EH should be attached to the entity.
+params:
+- name: entity
+  desc: weapon this event is assigned to
+  type: Object
+- name: unit
+  desc: person who assembled the weapon
+  type: Object
+- name: primaryBag
+  desc: first backpack object which was entity disassembled into (just before it is deleted)
+  type: Object
+- name: secondaryBag
+  desc: second backpack object which was entity disassembled into (just before it is deleted)
+  type: Object
+since:
+  arma3: '2.18'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Assembled\", {\n\tparams [\"_entity\", \"_unit\", \"_primaryBag\", \"_secondaryBag\"];\n}];"
+--- # standard/Attached
+id: Attached
+desc: Triggered after an object has been attached to another object (see [[attachTo]]).
+params:
+- name: attachedObj
+  type: Object
+- name: parentObj
+  type: Object
+- name: isReattach
+  desc: '[[true]] if <var>attachedObj</var> was already attached to <var>parentObj</var>, e.g. if only the offset was changed'
+  type: Boolean
+- name: offset
+  type: Position3dRelative
+- name: memoryPointIndex
+  type: Number
+- name: followBoneRotation
+  type: Boolean
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Attached\", {\n\tparams [\"_attachedObj\", \"_parentObj\", \"_isReattach\", \"_offset\", \"_memoryPointIndex\", \"_followBoneRotation\"];\n}];"
+--- # standard/CargoLoaded
+id: CargoLoaded
+desc: |-
+  Triggered when a vehicle is loaded into another vehicle ([[setVehicleCargo|ViV]]).
+  It can be added to either the transport vehicle, or the cargo vehicle, and will fire for both cases.
+params:
+- name: parentVehicle
+  desc: the transport (parent) vehicle
+  type: Object
+- name: cargoVehicle
+  desc: the cargo (child) vehicle
+  type: Object
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CargoLoaded\", {\n\tparams [\"_parentVehicle\", \"_cargoVehicle\"];\n}];"
+--- # standard/CargoUnloaded
+id: CargoUnloaded
+desc: |-
+  Triggered when a vehicle is unloaded from another vehicle ([[setVehicleCargo|ViV]]).
+  It can be added to either the transport vehicle, or the cargo vehicle, and will fire for both cases.
+params:
+- name: parentVehicle
+  desc: the transport (parent) vehicle
+  type: Object
+- name: cargoVehicle
+  desc: the cargo (child) vehicle
+  type: Object
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CargoUnloaded\", {\n\tparams [\"_parentVehicle\", \"_cargoVehicle\"];\n}];"
+--- # standard/ContainerClosed
+id: ContainerClosed
+desc: |-
+  Triggers when player finished accessing cargo container.
+  This event handler is similar to [[#InventoryClosed|InventoryClosed]] EH, but needs to be assigned to the container rather than the player.
+  '''Note:''' will trigger only for the unit opening container.
+params:
+- name: container
+  desc: cargo container.
+  type: Object
+- name: unit
+  desc: unit who accessed the container
+  type: Object
+since:
+  arma3: '1.32'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"ContainerClosed\", {\n\tparams [\"_container\", \"_unit\"];\n}];"
+--- # standard/ContainerOpened
+id: ContainerOpened
+desc: |-
+  Triggers when cargo container is accessed by player.
+  This event handler is similar to [[#InventoryOpened|InventoryOpened]] EH, but needs to be assigned to the container rather than the player and cannot be overridden.
+  '''Note:''' will trigger only for the unit opening container.
+params:
+- name: container
+  desc: cargo container
+  type: Object
+- name: unit
+  desc: unit who accessed the container
+  type: Object
+since:
+  arma3: '1.32'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"ContainerOpened\", {\n\tparams [\"_container\", \"_unit\"];\n}];"
+--- # standard/ControlsShifted
+id: ControlsShifted
+desc: |-
+  Triggers when control of a vehicle is shifted (pilot->co-pilot, co-pilot->pilot), usually when user performs an [[action]] such as [[action/Arma_3_Actions_List#TakeVehicleControl | TakeVehicleControl]], [[action/Arma_3_Actions_List#SuspendVehicleControl | SuspendVehicleControl]], [[action/Arma_3_Actions_List#UnlockVehicleControl | UnlockVehicleControl]], [[action/Arma_3_Actions_List#LockVehicleControl | LockVehicleControl]], or when [[enableCopilot]] command is used. This event handler will always fire on the PC where [[action]] is triggered as well as where the vehicle is [[Multiplayer Scripting#Locality|local]] at the time. When control of the vehicle is shifted, the locality of the vehicle changes to the locality of the new controller. For example, if helicopter is [[Multiplayer Scripting#Locality|local]] to the server and co-pilot takes controls, the helicopter changes locality to co-pilot PC.
+  This means that if "ControlsShifted" EH was added on both server and client, "Take Controls" action will trigger EH on both, client and server PC, but subsequent co-pilot "Release Controls" action will trigger only on co-pilot's PC, because vehicle will be local to co-pilot at this point. There is also a slightly better mission version of [[Arma 3: Mission Event Handlers#ControlsShifted | ControlsShifted]] event handler.
+params:
+- name: vehicle
+  desc: vehicle which controls were shifted
+  type: Object
+- name: activeCoPilot
+  desc: co-pilot unit which controls vehicle after this event. [[objNull]] if co-pilot is not controlling the vehicle
+  type: Object
+- name: oldController
+  desc: unit who controlled vehicle before this event
+  type: Object
+since:
+  arma3: '1.00'
+argument_loc: Global
+effect_loc: Local
+examples:
+- "this addEventHandler [\"ControlsShifted\", {\n\tparams [\"_vehicle\", \"_activeCoPilot\", \"_oldController\"];\n}];"
+--- # standard/Dammaged
+id: Dammaged
+desc: |-
+  Triggered when the unit is damaged. In ArmA works with all vehicles not only men like in OFP.
+
+  '''Notes:'''
+  * The typo is "intentional": it is Da'''mm'''aged with two "m".
+  * If simultaneous damage occured (e.g. via grenade) EH might be triggered several times.
+  * The Dammaged EH will not necessarily fire if only minor damage occurred (e.g. firing a bullet at a tank), even though the damage increased.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: hitSelection
+  desc: name of the selection where the unit was damaged
+  type: String
+- name: damage
+  desc: resulting level of damage
+  type: Number
+- name: hitPartIndex
+  desc: hit index of the hit selection
+  type: Number
+  since:
+    arma3: '1.68'
+- name: hitPoint
+  desc: hit point Cfg name
+  type: String
+  since:
+    arma3: '1.68'
+- name: shooter
+  desc: shooter reference (to get instigator use [[getShotParents]] on projectile)
+  type: Object
+  since:
+    arma3: '1.70'
+- name: projectile
+  desc: the projectile that caused damage
+  type: Object
+  since:
+    arma3: '1.70'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Dammaged\", {\n\tparams [\"_unit\", \"_hitSelection\", \"_damage\", \"_hitPartIndex\", \"_hitPoint\", \"_shooter\", \"_projectile\"];\n}];"
+--- # standard/Deleted
+id: Deleted
+desc: Triggered just before the assigned entity is deleted.
+params:
+- name: entity
+  desc: object the event handler is assigned to
+  type: Object
+since:
+  arma3: '1.68'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Deleted\", {\n\tparams [\"_entity\"];\n}];"
+--- # standard/Detached
+id: Detached
+desc: Triggered after an object has been detached from its parent object (see [[detach]]). Does not fire if the parent object was deleted.
+params:
+- name: attachedObj
+  type: Object
+- name: parentObj
+  type: Object
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Detached\", {\n\tparams [\"_attachedObj\", \"_parentObj\"];\n}];"
+--- # standard/Disassembled
+id: Disassembled
+desc: Triggers when entity such as weapon/backpack gets disassembled. EH should be attached to the entity.
+params:
+- name: entity
+  desc: weapon this event is assigned to (just before is is moved out of the world)
+  type: Object
+- name: primaryBag
+  desc: first backpack object which was entity disassembled into
+  type: Object
+- name: secondaryBag
+  desc: second backpack object which was entity disassembled into
+  type: Object
+- name: unit
+  desc: person who disassembled the weapon
+  type: Object
+  since:
+    arma3: '2.18'
+since:
+  arma3: '2.00'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Disassembled\", {\n\tparams [\"_entity\", \"_primaryBag\", \"_secondaryBag\", \"_unit\"];\n}];"
+--- # standard/Engine
+id: Engine
+desc: |-
+  Triggered when the engine of the unit is turned on/off.
+  {{Feature|informative|
+  Although the event is global, on clients (non-server) and applied to remote vehicles, it will fire only if the vehicle is closer than about 6 km from the camera.
+  Should the vehicle be far away, it will fire as soon as the camera and vehicle are close enough together, alongside the [[isEngineOn]] flag change.
+  }}
+params:
+- name: vehicle
+  desc: vehicle the event handler is assigned to
+  type: Object
+- name: engineState
+  desc: true when the engine is turned on, false when turned off
+  type: Boolean
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Engine\", {\n\tparams [\"_vehicle\", \"_engineState\"];\n}];"
+--- # standard/EpeContact
+id: EpeContact
+desc: Triggered when object collision (PhysX) is in progress.
+params:
+- name: object1
+  desc: object with attached handler
+  type: Object
+- name: object2
+  desc: object which is colliding with object1
+  type: Object
+- name: selection1
+  desc: selection of object1 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: selection2
+  desc: selection of object2 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: force
+  desc: force of collision
+  type: Number
+- name: reactVect
+  desc: impact reaction force vector
+  type: !ArrayUnsized
+    value: Anything
+  since:
+    arma3: '2.12'
+- name: worldPos
+  desc: point of impact in world coordinates
+  type: Position3dWorld
+  since:
+    arma3: '2.12'
+since:
+  arma3: '1.00'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"EpeContact\", {\n\tparams [\"_object1\", \"_object2\", \"_selection1\", \"_selection2\", \"_force\", \"_reactVect\", \"_worldPos\"];\n}];"
+--- # standard/EpeContactEnd
+id: EpeContactEnd
+desc: Triggered when object collision (PhysX) ends.
+params:
+- name: object1
+  desc: object with attached handler
+  type: Object
+- name: object2
+  desc: object which is colliding with object1
+  type: Object
+- name: selection1
+  desc: selection of object1 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: selection2
+  desc: selection of object2 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: force
+  desc: force of collision
+  type: Number
+since:
+  arma3: '1.00'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"EpeContactEnd\", {\n\tparams [\"_object1\", \"_object2\", \"_selection1\", \"_selection2\", \"_force\"];\n}];"
+--- # standard/EpeContactStart
+id: EpeContactStart
+desc: Triggered when object collision (PhysX) starts.
+params:
+- name: object1
+  desc: object with attached handler
+  type: Object
+- name: object2
+  desc: object which is colliding with object1
+  type: Object
+- name: selection1
+  desc: selection of object1 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: selection2
+  desc: selection of object2 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: force
+  desc: force of collision
+  type: Number
+- name: reactForce
+  desc: impact reaction force vector
+  type: !ArrayUnsized
+    value: Anything
+  since:
+    arma3: '2.12'
+- name: worldPos
+  desc: point of impact in world coordinates
+  type: Position3dWorld
+  since:
+    arma3: '2.12'
+since:
+  arma3: '1.00'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"EpeContactStart\", {\n\tparams [\"_object1\", \"_object2\", \"_selection1\", \"_selection2\", \"_force\", \"_reactForce\", \"_worldPos\"];\n}];"
+--- # standard/Explosion
+id: Explosion
+desc: |-
+  Triggered when a vehicle or unit is damaged by a nearby explosion.
+  It can be assigned to a remote unit or vehicle but will only fire on the PC where EH is added and explosion is local, i.e. it really needs to be added on every PC and JIP and will fire only where the explosion is originated.
+params:
+- name: vehicle
+  desc: object the event handler is assigned to
+  type: Object
+- name: damage
+  desc: damage inflicted to the object
+  type: Number
+- name: explosionSource
+  desc: the exploding object (NOT the shooter) - may be [[objNull]] in some cases
+  type: Object
+  since:
+    arma3: '2.10'
+since:
+  arma3: '0.76'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Explosion\", {\n\tparams [\"_vehicle\", \"_damage\", \"_explosionSource\"];\n}];"
+--- # standard/Fired
+id: Fired
+desc: |-
+  Triggered when the unit fires a weapon.
+  This EH will not trigger if a unit fires out of a vehicle. For those cases an EH has to be attached to that particular vehicle.
+  When "Manual Fire" is used, the ''gunner'' is [[objNull]] if gunner is not present or the ''gunner'' is not the one who fires.
+  To check if "Manual Fire" is on, use [[isManualFire]]. The actual shot instigator could be retrieved with [[getShotParents]] command.
+  {{Feature|warning|
+  '''Special multiplayer behaviour:''' When added to a remote unit or vehicle, this EH will only fire if said entity is within range of the camera.
+  That range is determined by the fired ammo's highest visibleFire and audibleFire config value.
+  In case of units, muzzle attachment coefficients are applied too.
+  }}
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: weapon
+  desc: fired weapon
+  type: String
+- name: muzzle
+  desc: muzzle that was used
+  type: String
+- name: mode
+  desc: current mode of the fired weapon
+  type: String
+- name: ammo
+  desc: ammo used
+  type: String
+- name: magazine
+  desc: magazine name which was used
+  type: String
+- name: projectile
+  desc: object of the projectile that was shot out
+  type: Object
+- name: gunner
+  desc: gunner whose weapons are firing.
+  type: Object
+  since:
+    arma3: '1.66'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Fired\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_mode\", \"_ammo\", \"_magazine\", \"_projectile\", \"_gunner\"];\n}];"
+--- # standard/FiredMan
+id: FiredMan
+desc: |-
+  Triggered when the unit fires a weapon. This EH must be attached to a soldier and unlike with "Fired" EH, it will fire regardless of whether the soldier is on foot or firing vehicle weapon.
+  For [[remoteControl]]ed unit use "Fired" EH instead.
+  {{Feature|warning|
+  '''Special multiplayer behaviour:''' When added to a remote unit or vehicle, this EH will only fire if said entity is within range of the camera.
+  That range is determined by the fired ammo's highest visibleFire and audibleFire config value.
+  In case of units, muzzle attachment coefficients are applied too.
+  }}
+params:
+- name: unit
+  desc: unit the event handler is assigned to (the instigator)
+  type: Object
+- name: weapon
+  desc: fired weapon
+  type: String
+- name: muzzle
+  desc: muzzle that was used
+  type: String
+- name: mode
+  desc: current mode of the fired weapon
+  type: String
+- name: ammo
+  desc: ammo used
+  type: String
+- name: magazine
+  desc: magazine name which was used
+  type: String
+- name: projectile
+  desc: object of the projectile that was shot out
+  type: Object
+- name: vehicle
+  desc: vehicle, if weapon is vehicle weapon, otherwise [[objNull]]
+  type: Object
+since:
+  arma3: '1.66'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"FiredMan\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_mode\", \"_ammo\", \"_magazine\", \"_projectile\", \"_vehicle\"];\n}];"
+--- # standard/FiredNear
+id: FiredNear
+desc: |-
+  Triggered when a weapon is fired somewhere ''near'' the unit or vehicle. It is also triggered if the unit itself is firing.
+  When "Manual Fire" is used, the ''gunner'' is [[objNull]] if gunner is not present or the ''gunner'' is not the one who fires.
+  To check if "Manual Fire" is on, use [[isManualFire]]. The actual shot instigator can be retrieved with [[getShotParents]] command.
+  {{GVI|arma3|1.30}} Works with thrown weapons (using the "Throw" weapon) like grenades.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: firer
+  desc: object which fires a weapon near the unit
+  type: Object
+- name: distance
+  desc: distance in meters between the ''unit'' and ''firer'' (max. distance ~69m)
+  type: Number
+- name: weapon
+  desc: fired weapon
+  type: String
+- name: muzzle
+  desc: muzzle that was used
+  type: String
+- name: mode
+  desc: current mode of the fired weapon
+  type: String
+- name: ammo
+  desc: ammo used
+  type: String
+- name: gunner
+  desc: gunner, whose weapons are fired
+  type: Object
+  since:
+    arma3: '1.66'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"FiredNear\", {\n\tparams [\"_unit\", \"_firer\", \"_distance\", \"_weapon\", \"_muzzle\", \"_mode\", \"_ammo\", \"_gunner\"];\n}];"
+--- # standard/Fuel
+id: Fuel
+desc: Triggered when the vehicle's fuel status changes between non-empty and empty or between empty and non-empty.
+params:
+- name: vehicle
+  desc: vehicle the event handler is assigned to
+  type: Object
+- name: hasFuel
+  desc: false when has no fuel, true when has some fuel
+  type: Boolean
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Fuel\", {\n\tparams [\"_vehicle\", \"_hasFuel\"];\n}];"
+--- # standard/Gear
+id: Gear
+desc: |-
+  Triggered when the unit lowers/retracts the landing gear, whether it is a helicopter or a plane.
+  Also triggered for helicopters in landing mode, regardless if they have retractable gear or not.
+  {{Feature|informative|
+  Not to be confused with ''[[Arma 3: Event Handlers#InventoryOpened|InventoryOpened]]'' and ''[[Arma 3: Event Handlers#InventoryClosed|InventoryClosed]]'' events, ''Gear'' fires when the landing gear state on an aircraft has changed.
+  }}
+params:
+- name: vehicle
+  desc: vehicle the event handler is assigned to
+  type: Object
+- name: gearState
+  desc: true when the gear is lowered, false when retracted
+  type: Boolean
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Gear\", {\n\tparams [\"_vehicle\", \"_gearState\"];\n}];"
+--- # standard/GestureChanged
+id: GestureChanged
+desc: Triggered every time a new gesture is played.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: gesture
+  desc: name of the gesture that has started playing
+  type: String
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GestureChanged\", {\n\tparams [\"_unit\", \"_gesture\"];\n}];"
+--- # standard/GestureDone
+id: GestureDone
+desc: Triggered every time a gesture is finished.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: gesture
+  desc: name of the gesture that has been finished
+  type: String
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GestureDone\", {\n\tparams [\"_unit\", \"_gesture\"];\n}];"
+--- # standard/GetIn
+id: GetIn
+desc: |-
+  Triggers when a unit enters the vehicle to which this EH has been added. This EH is triggered by moveInXXXX commands and "GetInXXXX" [[action]]s, but not upon a seat change within the same vehicle.
+
+  In vehicles with multi-turret setup, entering any turret will show "gunner" for position.
+params:
+- name: vehicle
+  desc: vehicle the event handler is assigned to
+  type: Object
+- name: role
+  desc: can be either "driver", "gunner", "commander" or "cargo"
+  type: String
+- name: unit
+  desc: unit that entered the vehicle
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+  since:
+    arma3: '1.36'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GetIn\", {\n\tparams [\"_vehicle\", \"_role\", \"_unit\", \"_turret\"];\n}];"
+--- # standard/GetInMan
+id: GetInMan
+desc: |-
+  Triggers when a unit enters a vehicle. Similar to "GetIn" but must be assigned to a unit and not vehicle.
+  Persistent on respawn if assigned where unit was [[Multiplayer Scripting#Locality|local]]. This EH is triggered by moveInXXXX commands and "GetInXXXX" [[action]]s.
+params:
+- name: unit
+  desc: unit the event handler is assigned to
+  type: Object
+- name: role
+  desc: can be either "driver", "gunner", "commander" or "cargo"
+  type: String
+- name: vehicle
+  desc: vehicle the unit entered
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+since:
+  arma3: '1.58'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GetInMan\", {\n\tparams [\"_unit\", \"_role\", \"_vehicle\", \"_turret\"];\n}];"
+--- # standard/GetOut
+id: GetOut
+desc: |-
+  Triggers when a unit gets out from the vehicle to which this EH has been added.
+  This EH is triggered by [[moveOut]], "GetOut" & "Eject" [[action]]s, if an [[alive]] [[crew]] member disconnects or is deleted, but not upon a seat change within the same vehicle.
+params:
+- name: vehicle
+  desc: vehicle the event handler is assigned to
+  type: Object
+- name: role
+  desc: can be either "driver", "gunner", "commander" or "cargo"
+  type: String
+- name: unit
+  desc: unit that left the vehicle
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+  since:
+    arma3: '1.36'
+- name: isEject
+  desc: '[[true]] if unit used ''Eject'' action'
+  type: Boolean
+  since:
+    arma3: '2.14'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GetOut\", {\n\tparams [\"_vehicle\", \"_role\", \"_unit\", \"_turret\", \"_isEject\"];\n}];"
+--- # standard/GetOutMan
+id: GetOutMan
+desc: |-
+  Triggers when a unit exits a vehicle. Similar to "GetOut" but must be assigned to a unit and not vehicle.
+  Persistent on respawn if assigned where unit was [[Multiplayer Scripting#Locality|local]]. This EH is triggered by [[moveOut]] and "GetOut" & "Eject" [[action]]s.
+params:
+- name: unit
+  desc: unit the event handler is assigned to
+  type: Object
+- name: role
+  desc: can be either "driver", "gunner", "commander" or "cargo"
+  type: String
+- name: vehicle
+  desc: vehicle that the unit left
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+- name: isEject
+  desc: '[[true]] if unit used ''Eject'' action'
+  type: Boolean
+  since:
+    arma3: '2.14'
+since:
+  arma3: '1.58'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"GetOutMan\", {\n\tparams [\"_unit\", \"_role\", \"_vehicle\", \"_turret\", \"_isEject\"];\n}];"
+--- # standard/HandleDamage
+id: HandleDamage
+desc: |-
+  Triggers when the unit is damaged and fires for each damaged selection separately
+  Works with all vehicles.
+  This EH can accept a remote unit as argument however it will only fire when the unit is [[Multiplayer Scripting#Locality|local]] to the PC this event handler was added on.
+  For example, you can add this event handler to one particular vehicle on every PC.
+  When this vehicle gets hit, only EH on PC where the vehicle is currently [[Multiplayer Scripting#Locality|local]] will fire.
+
+  If the provided code returns a numeric value, this value will overwrite the default damage of given selection after processing.
+  If no value is returned, the default damage processing will be done - this allows for safe stacking of this event handler.
+  Only the return value of the last added "HandleDamage" EH is considered.
+  {{Feature|important|
+  A return value of 0 will make the unit '''invulnerable''' if damage is not scripted in other ways (i.e using [[setDamage]] and/or [[setHit]] for additional damage handling).
+  The return value is the hit zone's '''absolute damage value''', '''not''' the damage to be ''added'' to it.
+  }}
+
+  '''Notes:'''
+  * Multiple "HandleDamage" EHs can be added to the same unit. If multiple EHs return damage value for custom damage handling, only last returned value will be considered by the engine.
+  EHs that do not return value can be safely added after EHs that do return value.
+  * You can save the last event as timestamp ([[diag_tickTime]]) onto the unit, as well as the current health of the unit/its selections, with [[setVariable]] and query it on each "HandleDamage" event with [[getVariable]] to define a system how to handle the "HandleDamage" event.
+  * "HandleDamage" will continue to trigger even if the unit is already dead.
+  * "HandleDamage" is persistent. If you add it to the [[player]] object, it will continue to exist after player respawned.
+  * "HandleDamage" can trigger "twice" per damage event. Once for direct damage, once for indirect damage (explosive damage). This can happen even in the same frame, but is unlikely.
+  * Use [[setMissionOptions]] to filter out no damage calls or fake head hit.
+
+  Additional {{Link|https://forums.bistudio.com/forums/topic/205515-handledamage-event-handler-explained/|Celery's explanation (Updated by ShadowRanger for {{arma3}})}}.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: selection
+  desc: |-
+    name of the selection where the unit was damaged.
+    * "" for overall structural damage
+    * "?" for unknown selections
+  type: String
+- name: damage
+  desc: resulting level of damage for the selection
+  type: Number
+- name: source
+  desc: the source unit that caused the damage
+  type: Object
+- name: projectile
+  desc: classname of the projectile that caused inflicted the damage. ("" for unknown, such as fall damage)
+  type: String
+- name: hitPartIndex
+  desc: hit part index of the hit point, -1 otherwise
+  type: Number
+  since:
+    arma3: '1.50'
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: hitPoint
+  desc: hit point Cfg name
+  type: String
+  since:
+    arma3: '1.68'
+- name: directHit
+  desc: '[[true]] for direct projectile damage, [[false]] for explosion splash damage and all other kinds of damage like fall damage, fire damage, collision damage, etc.'
+  type: Boolean
+  since:
+    arma3: '2.12'
+- name: context
+  desc: 'some additional context for the event:'
+  type: Number
+  since:
+    arma3: '2.16'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"HandleDamage\", {\n\tparams [\"_unit\", \"_selection\", \"_damage\", \"_source\", \"_projectile\", \"_hitPartIndex\", \"_instigator\", \"_hitPoint\", \"_directHit\", \"_context\"];\n}];"
+--- # standard/HandleHeal
+id: HandleHeal
+desc: |-
+  Triggered when unit starts healing process (player using heal action on self or other unit, scripted [[action]] or AI heals after being ordered or on its own).
+  This event handler must be added to the 'injured' (could be added to Init field in editor) and in multiplayer will trigger only on PC where 'healer' is [[Multiplayer Scripting#Locality|local]]. If code returns anything but [[true]], engine side healing follows, otherwise healing is aborted.
+  {{Feature|important|When AI unit is ordered (or acts at own accord) to heal at a medical vehicle and the event handler returns [[true]], the healing is canceled but AI will try again and again and again. The event handler in this case will fire every second until AI unit is healed by other means.}}
+
+  '''NOTE''': This Event Handler was broken before {{arma3}} v2.18.
+params:
+- name: injured
+  type: Anything
+- name: healer
+  type: Anything
+- name: isMedic
+  type: Anything
+- name: atVehicle
+  type: Anything
+- name: action
+  type: Anything
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"HandleHeal\", {\n\t_this spawn {\n\t\tparams [\"_injured\", \"_healer\", \"_isMedic\", \"_atVehicle\", \"_action\"];\n\t\tprivate _damage = damage _injured;\n\t\tif (_injured == _healer) then\n\t\t{\n\t\t\twaitUntil { damage _injured != _damage };\n\t\t\tif (damage _injured < _damage) then\n\t\t\t{\n\t\t\t\t_injured setDamage 0;\n\t\t\t};\n\t\t};\n\t};\n}];"
+--- # standard/HandleIdentity
+id: HandleIdentity
+desc: |-
+  Triggered whenever an entity is created. Can be used in scripts if EH is added immediately after unit is created in [[Scheduler#Unscheduled Environment|unscheduled environment]].
+  Doesn't trigger for editor placed units. Does not work in Multiplayer. If EH scope returns [[true]], the default engine identity application is overridden.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "bob = group player createUnit [typeOf player, position player, [], 0, \"NONE\"];\nbob addEventHandler [\"HandleIdentity\", {\n\tparams [\"_unit\"];\n\thint str _unit;\n}];"
+--- # standard/HandleRating
+id: HandleRating
+desc: |-
+  Triggered when engine adds rating to overall rating of the unit, usually after a kill or a friendly kill.
+  If EH code returns [[Number]], this will override default engine behaviour and the resulting value added will be the one returned by EH code.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: rating
+  desc: rating to be added
+  type: Number
+since:
+  arma3: '1.32'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"HandleRating\", {\n\tparams [\"_unit\", \"_rating\"];\n}];"
+--- # standard/HandleScore
+id: HandleScore
+desc: |-
+  {{Icon|serverExec|32}}
+  Triggered when engine adds score to overall score of the unit, usually after a kill.
+  If the EH code returns [[Nothing]] or [[true]], the default engine scoreboard update (score, vehicle kills, infantry kills, etc) is applied, if it returns [[false]], the engine update is cancelled. To add or modify score, use [[addScore]] and [[addScoreSide]] commands.
+  For remote units like players, the event does not persist after respawn, and must be re-added to the new unit.
+  '''Note:''' MP only.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: object
+  desc: object for which score was awarded
+  type: Object
+- name: score
+  desc: score to be added
+  type: Number
+since:
+  arma3: '1.32'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"HandleScore\", {\n\tparams [\"_unit\", \"_object\", \"_score\"];\n}];"
+--- # standard/Hit
+id: Hit
+desc: |-
+  Triggered when the unit is hit/damaged.
+
+  Is ''not'' always triggered when unit is killed by a hit.
+  Most of the time only the [[#Killed|killed]] event handler is triggered when a unit dies from a hit.
+  The hit EH will not necessarily fire if only minor damage occurred (e.g. firing a bullet at a tank), even though the damage increased.
+  Does not fire when a unit is set to allowDamage false.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: source
+  desc: object that caused the damage – contains ''unit'' in case of collisions
+  type: Object
+- name: damage
+  desc: level of damage caused by the hit
+  type: Number
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Hit\", {\n\tparams [\"_unit\", \"_source\", \"_damage\", \"_instigator\"];\n}];"
+--- # standard/HitPart
+id: HitPart
+desc: |-
+  Triggered when the object it was added to gets damaged.
+  It returns the position and component that was hit on the object within a nested array, this is because the model may have more than one selection name for the hit component (i.e. a single piece of geometry can be simultaneously part of multiple, overlapping named selections).
+
+  While you can add "HitPart" handler to a remote unit, the respective [[addEventHandler]] command must be executed on the shooter's PC and will only fire on shooter's PC as well.
+  The event will not fire if the shooter is not local, even if the target itself is local.
+  Additionally, if the unit gets damaged by any means other than ammunition or explosions, such as fall damage and burning, "HitPart" will not fire.
+  Because of this, this event handler is most suitable for when the shooter needs feedback on his shooting, such as target practicing or hitmarker creation.
+
+  This EH returns an array of arrays. Each sub-array contains data for the part that was hit as usually multiple parts are hit at the same time (see [[HitPart Sample]]). The structure of the sub-arrays is listed below.
+params:
+- name: target
+  desc: object that was damaged
+  type: Object
+- name: shooter
+  desc: Unit or vehicle that inflicted the damage. If injured by a vehicle collision, the target itself is returned, or [[objNull]] in case of explosions. In case of explosives that were planted by someone (e.g. satchel charges), that unit is returned.
+  type: Object
+- name: projectile
+  desc: object that was fired
+  type: Object
+- name: position
+  desc: position the bullet impacted
+  type: Position3dASL
+- name: velocity
+  desc: 3D speed at which the bullet impacted
+  type: Vector3d
+- name: selection
+  desc: array of [[String]]s with named selection of the object that were hit, in the FireGeometry LOD
+  type: !ArrayUnsized
+    value: Anything
+- name: ammo
+  type: !OneOf
+  - type: !ArraySized
+    - name: hitValue
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: indirectHitValue
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: indirectHitRange
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: explosiveDamage
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: ammoClassName
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: If the damage was directly or indirectly inflicted by a projectile. Hit and damage values are derived from the projectile's [[CfgAmmo Config Reference|CfgAmmo]] class, and do not match the actual damage inflicted, which is usually lower due to armor and other factors.
+    since: null
+  - type: !ArraySized
+    - name: impulseValue
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: '0'
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: '0'
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: '0'
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: if the damage was inflicted by a vehicle collision
+    since: null
+- name: vector
+  desc: Vector that is orthogonal (perpendicular) to the surface struck. For example, if a wall was hit, the vector would be pointing out of the wall at a 90 degree angle.
+  type: Vector3d
+- name: radius
+  desc: radius (size) of component hit
+  type: Number
+- name: surfaceType
+  desc: surface type struck
+  type: String
+- name: isDirect
+  desc: '[[true]] if object was directly hit, [[false]] if it was hit by indirect / splash damage'
+  type: Boolean
+- name: instigator
+  desc: shot instigator
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"HitPart\", {\n\t{\n\t\t_x params [\n\t\t\t\"_target\", \"_shooter\", \"_projectile\", \"_position\", \"_velocity\",\n\t\t\t\"_selection\", \"_ammo\", \"_vector\", \"_radius\", \"_surfaceType\",\n\t\t\t\"_isDirect\", \"_instigator\"\n\t\t];\n\t} forEach _this;\n}];"
+--- # standard/IncomingMissile
+id: IncomingMissile
+desc: Triggered when a unit fires a missile or rocket at the target. For projectiles fired by players this EH only triggers for guided missiles that have locked onto the target.
+params:
+- name: target
+  desc: object the event handler is assigned to
+  type: Object
+- name: ammo
+  desc: ammo type that was fired on the target
+  type: String
+- name: vehicle
+  desc: vehicle that fired the weapon. In case of soldier, unit is returned
+  type: Object
+  since:
+    arma3: '1.42'
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: missile
+  desc: the incoming missile
+  type: Object
+  since:
+    arma3: '2.10'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"IncomingMissile\", {\n\tparams [\"_target\", \"_ammo\", \"_vehicle\", \"_instigator\", \"_missile\"];\n}];"
+--- # standard/Init
+id: Init
+desc: |-
+  Triggered whenever an entity is created. Cannot be used in scripts, only inside class Eventhandlers in config.
+  {{Feature|important|It is recommended to use the {{Link|#PostInit}} event handler instead of this one when setting entity textures ([[setObjectTexture]], [[BIS_fnc_initVehicle]] etc) to avoid networking issues.}}
+
+  e.g:
+params:
+- name: entity
+  type: Anything
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- init = "params ['_entity'];";
+--- # standard/InventoryClosed
+id: InventoryClosed
+desc: Triggered when the unit closes inventory. Said unit can be non-local when adding the EH, but '''must''' be local for the EH to trigger.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: container
+  desc: connected container or weaponholder
+  type: Object
+since:
+  arma3: '1.22'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"InventoryClosed\", {\n\tparams [\"_unit\", \"_container\"];\n}];"
+--- # standard/InventoryOpened
+id: InventoryOpened
+desc: 'Triggered when unit opens inventory. Said unit can be non-local when adding the EH, but ''''''must'''''' be local for the EH to trigger. End EH main scope with [[true]] to override the opening of the inventory in case you wish to handle it yourself:'
+params: []
+since:
+  arma3: '1.22'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "// Create and open an ammo box when \"Inventory\" button is pressed\nplayer addEventHandler [\"InventoryOpened\", {\n\tplayer removeAllEventHandlers \"InventoryOpened\";\n\t_box = \"Box_NATO_Ammo_F\" createVehicle [0,0,0];\n\t_box setPosASL (player modelToWorldVisualWorld [0,1.5,0.5]);\n\tplayer action [\"Gear\", _box];\n\ttrue; // <-- inventory override\n}];"
+--- # standard/Killed
+id: Killed
+desc: Triggered when the unit is killed.
+params:
+- name: unit
+  desc: the object the event handler is assigned to
+  type: Object
+- name: killer
+  desc: the object that killed the unit. Contains the unit itself in case of collisions.
+  type: Object
+- name: instigator
+  desc: the person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: useEffects
+  desc: same as ''useEffects'' in [[setDamage]] alt syntax
+  type: Boolean
+  since:
+    arma3: '1.68'
+- name: shot
+  desc: shot that caused damage
+  type: Object
+  since:
+    arma3: '2.22'
+- name: real
+  desc: '[[true]] when the shot was ''real'' where the event handler triggered'
+  type: Boolean
+  since:
+    arma3: '2.22'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Killed\", {\n\tparams [\"_unit\", \"_killer\", \"_instigator\", \"_useEffects\", \"_shot\", \"_real\"];\n}];"
+--- # standard/LandedStopped
+id: LandedStopped
+desc: Triggered when an AI pilot would get out usually. Not executed for player.
+params:
+- name: plane
+  desc: object the event handler is assigned to
+  type: Object
+- name: airportID
+  desc: ID of the airport (-1 for anything else)
+  type: Number
+- name: airportObject
+  desc: 'airport object in the event of a [[Arma 3: Dynamic Airport Configuration|Dynamic Airport]], otherwise [[objNull]]'
+  type: Object
+  since:
+    arma3: '2.12'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"LandedStopped\", {\n\tparams [\"_plane\", \"_airportID\", \"_airportObject\"];\n}];"
+--- # standard/LandedTouchDown
+id: LandedTouchDown
+desc: Triggered when a plane (AI or player) touches the ground.
+params:
+- name: plane
+  desc: object the event handler is assigned to
+  type: Object
+- name: airportID
+  desc: ID of the airport (-1 for anything else)
+  type: Number
+- name: airportObject
+  desc: 'airport object in the event of a [[Arma 3: Dynamic Airport Configuration|Dynamic Airport]], otherwise [[objNull]]'
+  type: Object
+  since:
+    arma3: '2.12'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"LandedTouchDown\", {\n\tparams [\"_plane\", \"_airportID\", \"_airportObject\"];\n}];"
+--- # standard/Landing
+id: Landing
+desc: Triggered when an AI pilot (or auto-pilot) is preparing for landing. The exact moment of triggering coincides with lowering of the gear ("Gear" EH)
+params:
+- name: plane
+  desc: object the event handler is assigned to
+  type: Object
+- name: airportID
+  desc: ID of the airport or aircraft carrier object
+  type: !OneOf
+  - type: Number
+    desc: null
+    since: null
+  - type: Object
+    desc: null
+    since: null
+- name: isCarrier
+  desc: true if landing on aircraft carrier
+  type: Boolean
+since:
+  arma3: '1.70'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Landing\", {\n\tparams [\"_plane\", \"_airportID\", \"_isCarrier\"];\n}];"
+--- # standard/LandingCanceled
+id: LandingCanceled
+desc: |-
+  Triggered when AI pilot landing is cancelled (for example new order received to land elsewhere).
+  The exact moment of triggering coincides with retracting of the gear ("Gear" EH).
+  '''Note''': Does not trigger if player switches off auto-pilot. Canceled is spelled with one {{hl|L}}
+params:
+- name: plane
+  desc: object the event handler is assigned to
+  type: Object
+- name: airportID
+  desc: ID of the airport or aircraft carrier object (-1 no airport)
+  type: !OneOf
+  - type: Number
+    desc: null
+    since: null
+  - type: Object
+    desc: null
+    since: null
+- name: isCarrier
+  desc: '[[true]] if landing on aircraft carrier'
+  type: Boolean
+since:
+  arma3: '1.70'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"LandingCanceled\", {\n\tparams [\"_plane\", \"_airportID\", \"_isCarrier\"];\n}];"
+--- # standard/LaserTargetChanged
+id: LaserTargetChanged
+desc: Triggered when the laser target changes.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: laserTarget
+  desc: the laser target entity that got created at impact point
+  type: Object
+- name: designatedTarget
+  desc: the object that is targeted by the laser
+  type: Object
+- name: turretPath
+  desc: the path to the turret that activated the laser. It is empty when the event is triggered by a unit
+  type: TurretPath
+since:
+  arma3: '2.22'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"LaserTargetChanged\", {\n\tparams [\"_unit\", \"_laserTarget\", \"_designatedTarget\", \"_turretPath\"];\n}];"
+--- # standard/LeaningChanged
+id: LeaningChanged
+desc: Triggered when a soldier leaning factor is changed between -1 (extreme left), 0 (not leaning) and 1 (extreme right)
+params:
+- name: unit
+  desc: soldier
+  type: Object
+- name: newLeaning
+  desc: from -1 to 1
+  type: Number
+- name: oldLeaning
+  desc: from -1 to 1
+  type: Number
+since:
+  arma3: '2.18'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"LeaningChanged\", {\n\tparams [\"_unit\", \"_newLeaning\", \"_oldLeaning\"];\n}];"
+--- # standard/Local
+id: Local
+desc: |-
+  Triggers when locality of object in MP is changed. The event handler only triggers on the computers that are directly involved in change of locality.
+  So if EH is added to every computer on network, it will only trigger on 2 computers, on the computer that receives ownership of the object (new owner), in which case [[Magic Variables#this|_this]] [[select]] 1 will be [[true]],
+  and on the computer from which ownership is transferred (old owner), in which case [[Magic Variables#this|_this]] [[select]] 1 will be [[false]].
+params:
+- name: entity
+  desc: the object that changed locality
+  type: Object
+- name: isLocal
+  desc: if the object is local on given computer
+  type: Boolean
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Local\", {\n\tparams [\"_entity\", \"_isLocal\"];\n}];"
+--- # standard/MagazineReloading
+id: MagazineReloading
+desc: Triggers when reloading starts.
+params:
+- name: unit
+  desc: unit or vehicle to which EH is assigned
+  type: Object
+- name: weapon
+  desc: weapon that got unloaded
+  type: String
+- name: muzzle
+  desc: weapon's muzzle that got unloaded
+  type: String
+- name: magazine
+  desc: 'magazine info:'
+  type: !ArraySized
+  - name: magazineClass
+    type: String
+    default: null
+    desc: class name of the magazine
+    since: null
+  - name: ammoCount
+    type: Number
+    default: null
+    desc: amount of ammo in magazine
+    since: null
+  - name: magazineID
+    type: Number
+    default: null
+    desc: global magazine id
+    since: null
+  - name: magazineCreator
+    type: Number
+    default: null
+    desc: owner of the magazine creator
+    since: null
+since:
+  arma3: '2.18'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"MagazineReloading\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_magazine\"];\n\t_magazine params [\"_magazineClass\", \"_ammoCount\", \"_magazineID\", \"_magazineCreator\"];\n}];"
+--- # standard/MagazineUnloaded
+id: MagazineUnloaded
+desc: Triggers when a magazine is removed from a weapon manually or via script.
+params:
+- name: unit
+  desc: unit or vehicle to which EH is assigned
+  type: Object
+- name: weapon
+  desc: weapon that got unloaded
+  type: String
+- name: muzzle
+  desc: weapon's muzzle that got unloaded
+  type: String
+- name: magazine
+  desc: 'magazine info:'
+  type: !ArraySized
+  - name: magazineClass
+    type: String
+    default: null
+    desc: class name of the magazine
+    since: null
+  - name: ammoCount
+    type: Number
+    default: null
+    desc: amount of ammo in magazine
+    since: null
+  - name: magazineID
+    type: Number
+    default: null
+    desc: global magazine id
+    since: null
+  - name: magazineCreator
+    type: Number
+    default: null
+    desc: owner of the magazine creator
+    since: null
+since:
+  arma3: '2.18'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"MagazineUnloaded\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_magazine\"];\n\t_magazine params [\"_magazineClass\", \"_ammoCount\", \"_magazineID\", \"_magazineCreator\"];\n}];"
+--- # standard/OpticsModeChanged
+id: OpticsModeChanged
+desc: Triggers everytime a local unit changes optic mode. This could be either through the [[setOpticsMode]] command or by the player switching to the next optic mode using e.g {{Controls|NUM /}} or {{Controls|Ctrl|RMB}}.
+params:
+- name: unit
+  desc: the unit
+  type: Object
+- name: opticsClass
+  type: String
+- name: newMode
+  type: String
+- name: oldMode
+  type: String
+- name: isADS
+  desc: if the new view is GUNNER
+  type: Boolean
+since:
+  arma3: '2.10'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"OpticsModeChanged\", {\n\tparams [\"_unit\", \"_opticsClass\", \"_newMode\", \"_oldMode\", \"_isADS\"];\n}];"
+--- # standard/OpticsSwitch
+id: OpticsSwitch
+desc: |-
+  Triggers at the start of the camera transition from GUNNER to INTERNAL/EXTERNAL and vice-versa.
+  So anytime the right mouse button is pressed and there is a GUNNER view available or are currently in it, this triggers.
+  Works in vehicles and FFV as well. See also [[cameraView]].
+params:
+- name: unit
+  desc: the unit
+  type: Object
+- name: isADS
+  desc: if the new view is GUNNER
+  type: Boolean
+since:
+  arma3: '2.10'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"OpticsSwitch\", {\n\tparams [\"_unit\", \"_isADS\"];\n}];"
+--- # standard/PathCalculated
+id: PathCalculated
+desc: |-
+  Triggers when a path has been calculated for the unit. Works for both agents and normal AI units.
+  Note that paths to far destinations are typically calculated in segments.
+  When the unit completes a segment, a new path is calculated and this is continued until the unit reaches its destination.
+params:
+- name: unit
+  desc: the unit/agent for which the path was calculated
+  type: Object
+- name: path
+  desc: the array of positions representing the path (PositionASL)
+  type: !ArrayUnsized
+    value: Anything
+since:
+  arma3: '1.94'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"PathCalculated\", {\n\tparams [\"_unit\", \"_path\"];\n}];"
+--- # standard/PeriscopeElevationChanged
+id: PeriscopeElevationChanged
+desc: Fires every frame during periscope elevation animation.
+params:
+- name: vehicle
+  desc: the vehicle this EH is assigned to
+  type: Object
+- name: turret
+  desc: the turret which periscope is changing elevation
+  type: !ArrayUnsized
+    value: Anything
+- name: elevation
+  desc: current periscope elevation (changes with each simulation). See also [[periscopeElevation]], [[elevatePeriscope]]
+  type: Number
+- name: direction
+  desc: '1: moves up, 0: stopped, -1: moves down; when {{hl|direction}} returns 0, this also means the event handler fired for the last time for this elevation.'
+  type: Number
+- name: userIsBlocked
+  desc: whether or not the user ability to override is blocked. See also [[periscopeElevation]], [[elevatePeriscope]]
+  type: Boolean
+since:
+  arma3: '2.00'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"PeriscopeElevationChanged\", {\n\tparams [\"_vehicle\", \"_turret\", \"_elevation\", \"_direction\", \"_userIsBlocked\"];\n}];"
+--- # standard/PostInit
+id: PostInit
+desc: |-
+  Triggered whenever an entity is created and initialized. Cannot be used in scripts, only inside class Eventhandlers in config.
+  {{Feature|important|It is recommended to use this event handler instead of the {{Link|#Init}} one when setting entity textures ([[setObjectTexture]], [[BIS_fnc_initVehicle]] etc) to avoid networking issues.}}
+
+  e.g:
+params:
+- name: entity
+  type: Anything
+since:
+  arma3: '2.06'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- postInit = "params ['_entity'];";
+--- # standard/PostReset
+id: PostReset
+desc: '''''''Obsolete'''''' - triggers after PP effects have been reset by the engine.'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+--- # standard/Put
+id: Put
+desc: |-
+  Triggers when a unit puts an item in a container.
+
+  {{GVI|arma3|2.14|size= 0.75}} This event handler can be added to a container.
+params:
+- name: unit
+  desc: unit who put the item in the container
+  type: Object
+- name: container
+  desc: the container into which the item was placed (vehicle, box, etc.)
+  type: Object
+- name: item
+  desc: the class name of the moved item
+  type: String
+since:
+  arma3: '0.56'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Put\", {\n\tparams [\"_unit\", \"_container\", \"_item\"];\n}];"
+--- # standard/PylonChanged
+id: PylonChanged
+desc: 'Triggers when an aircraft''s pylon changes magazine type:'
+params:
+- name: vehicle
+  type: Object
+- name: pylonIndex
+  type: Number
+- name: oldMagazine
+  type: String
+- name: newMagazine
+  type: String
+since:
+  arma3: '2.20'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "vehicle player addEventHandler [\"PylonChanged\", {\n\tparams [\"_vehicle\", \"_pylonIndex\", \"_oldMagazine\", \"_newMagazine\"];\n}];"
+--- # standard/Reloaded
+id: Reloaded
+desc: 'Triggers once a weapon is reloaded with a new magazine. For more information, see [[Arma 3: Event Handlers/Reloaded|Reloaded]].'
+params:
+- name: unit
+  desc: unit or vehicle to which EH is assigned
+  type: Object
+- name: weapon
+  desc: weapon that got reloaded
+  type: String
+- name: muzzle
+  desc: weapon's muzzle that got reloaded
+  type: String
+- name: newMagazine
+  desc: new magazine info
+  type: !ArrayUnsized
+    value: Anything
+- name: oldMagazine
+  desc: old magazine info
+  type: !OneOf
+  - type: !ArrayUnsized
+      value: Anything
+    desc: null
+    since: null
+  - type: Nothing
+    desc: null
+    since: null
+since:
+  arma3: '1.58'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Reloaded\", {\n\tparams [\"_unit\", \"_weapon\", \"_muzzle\", \"_newMagazine\", \"_oldMagazine\"];\n}];"
+--- # standard/Respawn
+id: Respawn
+desc: Triggered when a unit respawns.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: corpse
+  desc: object the event handler was assigned to, aka the corpse/unit player was previously controlling
+  type: Object
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Respawn\", {\n\tparams [\"_unit\", \"_corpse\"];\n}];"
+--- # standard/RopeAttach
+id: RopeAttach
+desc: |-
+  Triggered when a rope is attached to an object.
+  In the case of sling loading, this event handler must be assigned to the helicopter and will trigger for each attached rope.
+params:
+- name: object1
+  desc: object to which the event handler is assigned.
+  type: Object
+- name: rope
+  desc: the rope being attached between object 1 and object 2.
+  type: Object
+- name: object2
+  desc: the object that is being attached to object 1 via rope.
+  type: Object
+since:
+  arma3: '1.34'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"RopeAttach\", {\n\tparams [\"_object1\", \"_rope\", \"_object2\"];\n}];"
+--- # standard/RopeBreak
+id: RopeBreak
+desc: |-
+  Triggered when a rope is detached from an object.
+  In the case of sling loading, this event handler must be assigned to the helicopter and will trigger for each detached rope.
+params:
+- name: object1
+  desc: object to which the event handler is assigned.
+  type: Object
+- name: rope
+  desc: the rope that connected object 1 and object 2.
+  type: Object
+- name: object2
+  desc: the object that was connected to object 1 with a rope.
+  type: Object
+since:
+  arma3: '1.34'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"RopeBreak\", {\n\tparams [\"_object1\", \"_rope\", \"_object2\"];\n}];"
+--- # standard/SeatSwitched
+id: SeatSwitched
+desc: |-
+  Triggered when unit changes seat within vehicle. EH returns both units switching seats.
+  If switching seats with an empty seat, one of the returned units will be [[objNull]].
+  The new position can be obtained with [[assignedVehicleRole]].
+  This EH must be assigned to a vehicle.
+params:
+- name: vehicle
+  desc: vehicle to which the event handler is assigned.
+  type: Object
+- name: unit1
+  desc: unit switching seat.
+  type: Object
+- name: unit2
+  desc: unit switching seat.
+  type: Object
+since:
+  arma3: '1.50'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SeatSwitched\", {\n\tparams [\"_vehicle\", \"_unit1\", \"_unit2\"];\n}];"
+--- # standard/SeatSwitchedMan
+id: SeatSwitchedMan
+desc: |-
+  Triggered when unit changes seat within vehicle. EH returns both units switching seats.
+  If switching seats with an empty seat, one of the returned units will be [[objNull]].
+  The new position can be obtained with [[assignedVehicleRole]] <unit>. This EH must be assigned to a unit and not a vehicle.
+  This EH is persistent and will be transferred to the new unit after respawn, but only if it was assigned where unit was local.
+params:
+- name: unit1
+  desc: unit switching seat.
+  type: Object
+- name: unit2
+  desc: unit with which unit1 is switching seat.
+  type: Object
+- name: vehicle
+  desc: vehicle where switching seats is taking place.
+  type: Object
+since:
+  arma3: '1.58'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SeatSwitchedMan\", {\n\tparams [\"_unit1\", \"_unit2\", \"_vehicle\"];\n}];"
+--- # standard/SelectedActionChanged
+id: SelectedActionChanged
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SelectedActionChanged\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # standard/SelectedActionPerformed
+id: SelectedActionPerformed
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SelectedActionPerformed\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # standard/SelectedRotorLibActionChanged
+id: SelectedRotorLibActionChanged
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SelectedRotorLibActionChanged\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # standard/SelectedRotorLibActionPerformed
+id: SelectedRotorLibActionPerformed
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SelectedRotorLibActionPerformed\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # standard/SlotItemChanged
+id: SlotItemChanged
+desc: 'Triggered when any of the following slots get assigned or unassigned: ''''Items'''' - Map, GPS, Radio, Watch, Compass, Helmet, Goggles, NVG; ''''Weapon'''' - Binoculars; ''''Containers'''' - Uniform, Vest, Backpack.'
+params:
+- name: unit
+  desc: unit EH assigned to.
+  type: Object
+- name: name
+  desc: name of the item/weapon/container (see [[getSlotItemName]]).
+  type: String
+- name: slot
+  desc: slot id (see [[getSlotItemName]]).
+  type: Number
+- name: assigned
+  desc: '[[true]] assign action, [[false]] unassign action.'
+  type: Boolean
+- name: weapon
+  desc: name of weapon in event that slot changed is a weapon attachment slot
+  type: String
+  since:
+    arma3: '2.18'
+since:
+  arma3: '2.14'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SlotItemChanged\", {\n\tparams [\"_unit\", \"_name\", \"_slot\", \"_assigned\", \"_weapon\"];\n}];"
+--- # standard/SoundPlayed
+id: SoundPlayed
+desc: |-
+  Triggered when player is making noises when injured or fatigued for example. The number param passed to the EH code points to the sound origin:
+  {{Columns|3|
+  # Breath
+  # Breath Injured
+  # Breath Scuba
+  # Injured
+  # Pulsation
+  # Hit Scream
+  # Burning
+  # Drowning
+  # Drown
+  # Gasping
+  # Stabilizing
+  # Healing
+  # Healing With Medikit
+  # Recovered
+  # Breath Held
+  }}
+params:
+- name: unit
+  desc: unit to which the event handler is assigned
+  type: Object
+- name: soundID
+  desc: sound origin
+  type: Number
+since:
+  arma3: '0.56'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SoundPlayed\", {\n\tparams [\"_unit\", \"_soundID\"];\n}];"
+--- # standard/Suppressed
+id: Suppressed
+desc: |-
+  Triggers when enemy projectile is passing by closer than defined suppression radius ammo value in config.
+  Can be made to trigger for the same side if the side is set as enemy to itself (with [[setFriend]]). For more information see {{Link|Arma 3: Suppression}}.
+params:
+- name: unit
+  desc: unit to which the event is assigned
+  type: Object
+- name: distance
+  desc: distance of the projectile pass-by
+  type: Number
+- name: shooter
+  desc: who (or what) fired - vehicle or drone
+  type: Object
+- name: instigator
+  desc: who pressed the trigger. Instigator is different from the shooter when player is operator of UAV for example
+  type: Object
+- name: ammoObject
+  desc: the ammunition itself
+  type: Object
+- name: ammoClassName
+  desc: the ammunition's classname
+  type: String
+- name: ammoConfig
+  desc: the ammunition's [[CfgAmmo Config Reference|CfgAmmo]] config path
+  type: Config
+since:
+  arma3: '2.02'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Suppressed\", {\n\tparams [\"_unit\", \"_distance\", \"_shooter\", \"_instigator\", \"_ammoObject\", \"_ammoClassName\", \"_ammoConfig\"];\n}];"
+--- # standard/Take
+id: Take
+desc: |-
+  Triggers when a unit takes an item from a container.
+
+  {{GVI|arma3|2.14|size= 0.75}} This event handler can be added to a container.
+params:
+- name: unit
+  desc: unit who took the item from the container
+  type: Object
+- name: container
+  desc: the container from which the item was taken (vehicle, box, etc.)
+  type: Object
+- name: item
+  desc: the class name of the taken item
+  type: String
+since:
+  arma3: '0.56'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Take\", {\n\tparams [\"_unit\", \"_container\", \"_item\"];\n}];"
+--- # standard/TaskSetAsCurrent
+id: TaskSetAsCurrent
+desc: Triggers when player's current task changes
+params:
+- name: unit
+  desc: the player to whom the event handler is assigned
+  type: Object
+- name: task
+  desc: the new current task
+  type: Task
+since:
+  arma3: '1.32'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"TaskSetAsCurrent\", {\n\tparams [\"_unit\", \"_task\"];\n}];"
+--- # standard/TurnIn
+id: TurnIn
+desc: Triggers when member of crew in a vehicle uses Turn In [[action]]
+params:
+- name: vehicle
+  desc: the vehicle the event handler is assigned to
+  type: Object
+- name: unit
+  desc: the unit performing the Turn In action
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+since:
+  arma3: '1.66'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"TurnIn\", {\n\tparams [\"_vehicle\", \"_unit\", \"_turret\"];\n}];"
+--- # standard/TurnOut
+id: TurnOut
+desc: Triggers when member of crew in a vehicle uses Turn Out [[action]]
+params:
+- name: vehicle
+  desc: the vehicle the event handler is assigned to
+  type: Object
+- name: unit
+  desc: the unit performing the Turn Out action
+  type: Object
+- name: turret
+  desc: turret path
+  type: !ArrayUnsized
+    value: Anything
+since:
+  arma3: '1.66'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"TurnOut\", {\n\tparams [\"_vehicle\", \"_unit\", \"_turret\"];\n}];"
+--- # standard/VisionModeChanged
+id: VisionModeChanged
+desc: Triggers when the assigned vehicle/unit's vision mode has changed.
+params:
+- name: person
+  desc: unit for whom the vision mode changes
+  type: Object
+- name: visionMode
+  desc: '[[currentVisionMode|vision mode index]]'
+  type: Number
+- name: TIindex
+  desc: '[[setCamUseTI|thermal vision mode index]]; will return -1 when ''''visionMode'''' is not 2'
+  type: Number
+- name: visionModePrev
+  desc: last vision mode
+  type: Number
+- name: TIindexPrev
+  desc: last TI mode; will return -1 when ''visionModePrev'' is not 2
+  type: Number
+- name: vehicle
+  desc: if unit is in a vehicle or controlling a UAV, this will be the vehicle
+  type: Object
+- name: turret
+  desc: turret path to the turret occupied by the unit, or [] if not on turret
+  type: !ArrayUnsized
+    value: Anything
+since:
+  arma3: '2.08'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "player addEventHandler [\"VisionModeChanged\", {\n\tparams [\"_person\", \"_visionMode\", \"_TIindex\", \"_visionModePrev\", \"_TIindexPrev\", \"_vehicle\", \"_turret\"];\n}];"
+--- # standard/WeaponAssembled
+id: WeaponAssembled
+desc: Triggers when a weapon gets assembled. EH must be attached to the unit and not the weapon.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: weapon
+  desc: object of the assembled weapon
+  type: Object
+- name: primaryBag
+  desc: primary bag (just before it is deleted)
+  type: Object
+  since:
+    arma3: '2.18'
+- name: secondaryBag
+  desc: secondary bag (just before it is deleted)
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"WeaponAssembled\", {\n\tparams [\"_unit\", \"_weapon\", \"_primaryBag\", \"_secondaryBag\"];\n}];"
+--- # standard/WeaponChanged
+id: WeaponChanged
+desc: |-
+  Fires on weapon switch and firemode switch. Does not fire for player units inside vehicles (but does fire for vehicles with players in them).
+  The locality is unknown, but it is known that this EH behaves like [[currentWeapon]], [[currentWeaponMode]] and [[currentMuzzle]] in terms of locality.
+  {{GVI|arma3|2.22}} Fires for "Throw" muzzle changes too.
+params:
+- name: object
+  desc: the unit or vehicle the event handler is assigned to
+  type: Object
+- name: oldWeapon
+  desc: the class name of the previous weapon
+  type: String
+- name: newWeapon
+  desc: the class name of the new weapon (same as [[currentWeapon]])
+  type: String
+- name: oldMode
+  desc: the previous weapon mode
+  type: String
+- name: newMode
+  desc: the new weapon mode (same as [[currentWeaponMode]])
+  type: String
+- name: oldMuzzle
+  desc: the previous weapon muzzle
+  type: String
+- name: newMuzzle
+  desc: the new weapon muzzle (same as [[currentMuzzle]])
+  type: String
+- name: turretIndex
+  desc: the turret path, or empty array if <var>object</var> is not a transport vehicle
+  type: TurretPath
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"WeaponChanged\", {\n\tparams [\"_object\", \"_oldWeapon\", \"_newWeapon\", \"_oldMode\", \"_newMode\", \"_oldMuzzle\", \"_newMuzzle\", \"_turretIndex\"];\n}];"
+--- # standard/WeaponDeployed
+id: WeaponDeployed
+desc: |-
+  Triggers when the deployed state of a weapon or bipod changes.
+  '''Note:''' A weapon cannot be rested and deployed at the same time.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: isDeployed
+  desc: true if deployed
+  type: Boolean
+since:
+  arma3: '1.44'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"WeaponDeployed\", {\n\tparams [\"_unit\", \"_isDeployed\"];\n}];"
+--- # standard/WeaponDisassembled
+id: WeaponDisassembled
+desc: |-
+  Triggers when a weapon gets disassembled. EH must be attached to the unit and not the weapon.
+  '''Note:''' As of {{arma3}} v1.32, this event does not fire if the weapon is not local.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: primaryBag
+  desc: first backpack object which was weapon disassembled into
+  type: Object
+- name: secondaryBag
+  desc: second backpack object which was weapon disassembled into
+  type: Object
+- name: weapon
+  desc: disassembled weapon (just before it is moved out of the world)
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"WeaponDisassembled\", {\n\tparams [\"_unit\", \"_primaryBag\", \"_secondaryBag\", \"_weapon\"];\n}];"
+--- # standard/WeaponRested
+id: WeaponRested
+desc: |-
+  Triggers when weapon rested state changes (weapon near a surface that can provide weapon support).
+  '''Note:''' A weapon cannot be rested and deployed at the same time.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: isRested
+  desc: true if rested
+  type: Boolean
+since:
+  arma3: '1.44'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"WeaponRested\", {\n\tparams [\"_unit\", \"_isRested\"];\n}];"
+--- # multiplayer/MPHit
+id: MPHit
+desc: |-
+  Triggered when the unit is hit/damaged. EH can be added on any machine and EH code will trigger globally on every connected client and server.
+  This EH is clever enough to be triggered globally only once even if added on all clients or a single client that is then disconnected, EH will still trigger globally only once.
+
+  Is ''not'' always triggered when unit is killed by a hit.
+  Most of the time only the [[#Killed|killed]] event handler is triggered when a unit dies from a hit.
+  The hit EH will not necessarily fire if only minor damage occurred (e.g. firing a bullet at a tank), even though the damage increased.
+  Can also trigger several times for an explosion (direct and indirect damage). Does not fire when a unit is set to [[allowDamage]] [[false]].
+  However it will fire with "HandleDamage" EH added alongside stopping unit from taking damage (<sqf inline>unit addEventHandler ["HandleDamage", { 0 }];</sqf>.
+  Will not trigger once the unit is dead.
+
+  '''Note:''' call a function from the MPHit EH code space rather than defining the full code in there directly.
+  The reason is the code space will be transferred over network on each event activation - so keep the data as small as possible!
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: causedBy
+  desc: object that caused the damage. Contains the unit itself in case of collisions.
+  type: Object
+- name: damage
+  desc: level of damage caused by the hit
+  type: Number
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+argument_loc: Global
+effect_loc: Global
+examples:
+- "this addMPEventHandler [\"MPHit\", {\n\tparams [\"_unit\", \"_causedBy\", \"_damage\", \"_instigator\"];\n}];"
+--- # multiplayer/MPKilled
+id: MPKilled
+desc: |-
+  Triggered when the unit is killed. EH can be added on any machine and EH code will trigger globally '''on every connected client and server'''.
+  This EH has a safeguard measure so that even if it's added on all clients or a single client that is then disconnected, EH will still trigger globally only once per client.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: killer
+  desc: object that killed the unit. Contains the unit itself in case of collisions
+  type: Object
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: useEffects
+  desc: same as ''useEffects'' in [[setDamage]] alt syntax
+  type: Boolean
+  since:
+    arma3: '1.68'
+argument_loc: Global
+effect_loc: Global
+examples:
+- "this addMPEventHandler [\"MPKilled\", {\n\tparams [\"_unit\", \"_killer\", \"_instigator\", \"_useEffects\"];\n}];"
+--- # multiplayer/MPRespawn
+id: MPRespawn
+desc: |-
+  Triggered when a unit, it is assigned to, respawns. This EH does not work as one would expect MP EH should work like.
+  It is only triggered on one machine where the unit it was assigned to is [[Multiplayer Scripting#Locality|local]].
+  The only difference between '''Respawn''' and '''MPRespawn''' is that '''MPRespawn''' can be assigned from anywhere while '''Respawn''' requires the unit to be local.<br>
+  MPRespawn EH expects the EH code to return an array in [[Position]] format which will be used to place the respawned unit at the desired coordinates.
+  For example: <sqf inline>player addMPEventHandler ["MPRespawn", { [1234, 1234, 0] }];</sqf> will place player at [1234,1234,0] immediately on respawn.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: corpse
+  desc: object the event handler was assigned to, aka the corpse/unit player was previously controlling.
+  type: Object
+argument_loc: Global
+effect_loc: Local
+examples:
+- "this addMPEventHandler [\"MPRespawn\", {\n\tparams [\"_unit\", \"_corpse\"];\n}];"
+--- # standard/CuratorFeedbackMessage
+id: CuratorFeedbackMessage
+desc: |-
+  Triggered when curator attempts invalid action in curator interface.
+
+  Each error has its own unique ID, recognized values are:
+  <spoiler text="show errors list">
+  * 003 - when trying to teleport camera outside of [[curatorCameraArea]]
+  * 101 - trying to place an object when placing is disabled using [[setCuratorCoef]] "place"
+  * 102 - trying to place an object which is too expensive (cost set in ''curatorObjectRegistered'' multiplied by [[setCuratorCoef]] "place" is larger than [[curatorPoints]])
+  * 103 - trying to place an object outside of [[curatorEditingArea]]
+  * 104 - items of a placed composition were skipped / could not be placed (since {{arma3}} v2.06)
+  * 201 - trying to place a waypoint when waypoint placing is disabled
+  * 202 - trying to place a waypoint which is too expensive (cost set by [[setCuratorWaypointCost]] multiplied by [[setCuratorCoef]] "place" is larger than [[curatorPoints]])
+  * 206 - trying to place a waypoint when no AI unit is selected
+  * 301 - trying to move or rotate an entity when editing is disabled using [[setCuratorCoef]] "edit"
+  * 302 - trying to move or rotate an entity when it is too expensive (entity cost multiplied by [[setCuratorCoef]] "edit" is larger than [[curatorPoints]])
+  * 303 - trying to move an entity outside of [[curatorEditingArea]]
+  * 304 - trying to move or rotate an entity which is outside of [[curatorEditingArea]]
+  * 307 - trying to move or rotate a player (players cannot be manipulated with)
+  * 401 - trying to delete an entity when deleting is disabled using [[setCuratorCoef]] "delete"
+  * 402 - trying to delete an entity which is too expensive (cost multiplied by [[setCuratorCoef]] "delete" is larger than [[curatorPoints]])
+  * 404 - trying to delete an entity which is outside of [[curatorEditingArea]]
+  * 405 - trying to delete an entity which has [[curatorEditableObjects|non-editable]] crew in it
+  * 407 - trying to delete a player (players cannot be manipulated with)
+  * 501 - trying to destroy an object when destroying is disabled using [[setCuratorCoef]] "destroy"
+  * 502 - trying to destroy an object which is too expensive (cost multiplied by [[setCuratorCoef]] "destroy" is larger than [[curatorPoints]])
+  * 504 - trying to destroy an object which is outside of [[curatorEditingArea]]
+  * 505 - trying to destroy an object which has [[curatorEditableObjects|non-editable]] crew in it
+  * 506 - trying to destroy an object when no object is selected
+  * 507 - trying to destroy a player (players cannot be manipulated with)
+  </spoiler>
+params:
+- name: curator
+  type: Object
+- name: errorID
+  type: Number
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorFeedbackMessage\", {\n\tparams [\"_curator\", \"_errorID\"];\n}];"
+--- # standard/CuratorGroupDoubleClicked
+id: CuratorGroupDoubleClicked
+desc: Triggered when a group is double-clicked on in curator interface.
+params:
+- name: curator
+  type: Object
+- name: group
+  type: Group
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorGroupDoubleClicked\", {\n\tparams [\"_curator\", \"_group\"];\n}];"
+--- # standard/CuratorGroupPlaced
+id: CuratorGroupPlaced
+desc: Triggered when new group is placed in curator interface.
+params:
+- name: curator
+  type: Object
+- name: group
+  type: Group
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorGroupPlaced\", {\n\tparams [\"_curator\", \"_group\"];\n}];"
+--- # standard/CuratorGroupSelectionChanged
+id: CuratorGroupSelectionChanged
+desc: Triggered when a group is selected in curator interface.
+params:
+- name: curator
+  type: Object
+- name: group
+  type: Group
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorGroupSelectionChanged\", {\n\tparams [\"_curator\", \"_group\"];\n}];"
+--- # standard/CuratorMarkerDeleted
+id: CuratorMarkerDeleted
+desc: Triggered when a marker is deleted in curator interface.
+params:
+- name: curator
+  type: Object
+- name: marker
+  type: String
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorMarkerDeleted\", {\n\tparams [\"_curator\", \"_marker\"];\n}];"
+--- # standard/CuratorMarkerDoubleClicked
+id: CuratorMarkerDoubleClicked
+desc: Triggered when a marker is double-clicked on in curator interface.
+params:
+- name: curator
+  type: Object
+- name: marker
+  type: String
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorMarkerDoubleClicked\", {\n\tparams [\"_curator\", \"_marker\"];\n}];"
+--- # standard/CuratorMarkerEdited
+id: CuratorMarkerEdited
+desc: Triggered when a marker is moved in curator interface.
+params:
+- name: curator
+  type: Object
+- name: marker
+  type: String
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorMarkerEdited\", {\n\tparams [\"_curator\", \"_marker\"];\n}];"
+--- # standard/CuratorMarkerPlaced
+id: CuratorMarkerPlaced
+desc: Triggered when new marker is placed in curator interface.
+params:
+- name: curator
+  type: Object
+- name: marker
+  type: String
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorMarkerPlaced\", {\n\tparams [\"_curator\", \"_marker\"];\n}];"
+--- # standard/CuratorMarkerSelectionChanged
+id: CuratorMarkerSelectionChanged
+desc: Triggered when a marker is selected in curator interface.
+params:
+- name: curator
+  type: Object
+- name: marker
+  type: String
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorMarkerSelectionChanged\", {\n\tparams [\"_curator\", \"_marker\"];\n}];"
+--- # standard/CuratorObjectDeleted
+id: CuratorObjectDeleted
+desc: Triggered when an object is deleted in curator interface.
+params:
+- name: curator
+  type: Object
+- name: entity
+  type: Object
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorObjectDeleted\", {\n\tparams [\"_curator\", \"_entity\"];\n}];"
+--- # standard/CuratorObjectDoubleClicked
+id: CuratorObjectDoubleClicked
+desc: Triggered when an object is double-clicked on in curator interface.
+params:
+- name: curator
+  type: Object
+- name: entity
+  type: Object
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorObjectDoubleClicked\", {\n\tparams [\"_curator\", \"_entity\"];\n}];"
+--- # standard/CuratorObjectEdited
+id: CuratorObjectEdited
+desc: Triggered when an object is moved or rotated in curator interface.
+params:
+- name: curator
+  type: Object
+- name: entity
+  type: Object
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorObjectEdited\", {\n\tparams [\"_curator\", \"_entity\"];\n}];"
+--- # standard/CuratorObjectPlaced
+id: CuratorObjectPlaced
+desc: |-
+  Triggered when new object is placed in curator interface.
+  This event handler will trigger individually for each unit in a placed group - excluding the crew in vehicles.
+params:
+- name: curator
+  type: Object
+- name: entity
+  type: Object
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorObjectPlaced\", {\n\tparams [\"_curator\", \"_entity\"];\n}];"
+--- # standard/CuratorObjectRegistered
+id: CuratorObjectRegistered
+desc: |-
+  Triggered when player enters curator interface. Assign curator cost to every object in the game.
+  This is the primary method that a mission designer can use to limit the objects a curator can place.
+  {{Feature|informative|See {{Link|Curator#Manual Assigning}}.}}
+params:
+- name: curator
+  type: Object
+- name: input
+  desc: 'all [[Arma 3: Assets|CfgVehicles]] classes'
+  type: !ArrayUnsized
+    value: String
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorObjectRegistered\", {\n\tparams [\"_curator\", \"_input\"];\n}];"
+--- # standard/CuratorObjectSelectionChanged
+id: CuratorObjectSelectionChanged
+desc: Triggered when an object is selected in curator interface.
+params:
+- name: curator
+  type: Object
+- name: entity
+  type: Object
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorObjectSelectionChanged\", {\n\tparams [\"_curator\", \"_entity\"];\n}];"
+--- # standard/CuratorPinged
+id: CuratorPinged
+desc: Triggered when a player pings his curator(s) by pressing the ''Zeus'' key.
+params:
+- name: curator
+  type: Object
+- name: player
+  type: Object
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorPinged\", {\n\tparams [\"_curator\", \"_player\"];\n}];"
+--- # standard/CuratorSelectionPresetLoaded
+id: CuratorSelectionPresetLoaded
+desc: Triggered when a selection preset is loaded using the respective number key or through script.
+params:
+- name: curator
+  type: Object
+- name: numkey
+  type: Number
+since:
+  arma3: '2.14'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorSelectionPresetLoaded\", {\n\tparams [\"_curator\", \"_numkey\"];\n}];"
+--- # standard/CuratorSelectionPresetSaved
+id: CuratorSelectionPresetSaved
+desc: Triggered when a selection preset is saved using the respective CTRL + number key or set through script.
+params:
+- name: curator
+  type: Object
+- name: numkey
+  type: Number
+since:
+  arma3: '2.14'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorSelectionPresetSaved\", {\n\tparams [\"_curator\", \"_numkey\"];\n}];"
+--- # standard/CuratorWaypointDeleted
+id: CuratorWaypointDeleted
+desc: Triggered when a waypoint is deleted in curator interface.
+params:
+- name: curator
+  type: Object
+- name: waypoint
+  type: !ArrayUnsized
+    value: Anything
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorWaypointDeleted\", {\n\tparams [\"_curator\", \"_waypoint\"];\n}];"
+--- # standard/CuratorWaypointDoubleClicked
+id: CuratorWaypointDoubleClicked
+desc: Triggered when a waypoint is double-clicked on in curator interface.
+params:
+- name: curator
+  type: Object
+- name: waypoint
+  type: !ArrayUnsized
+    value: Anything
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorWaypointDoubleClicked\", {\n\tparams [\"_curator\", \"_waypoint\"];\n}];"
+--- # standard/CuratorWaypointEdited
+id: CuratorWaypointEdited
+desc: Triggered when a waypoint is moved in curator interface.
+params:
+- name: curator
+  type: Object
+- name: group
+  type: Group
+- name: waypointID
+  type: Number
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorWaypointEdited\", {\n\tparams [\"_curator\", \"_group\", \"_waypointID\"];\n}];"
+--- # standard/CuratorWaypointPlaced
+id: CuratorWaypointPlaced
+desc: Triggered when new waypoint is placed in curator interface.
+params:
+- name: curator
+  type: Object
+- name: group
+  type: Group
+- name: waypointID
+  type: Number
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorWaypointPlaced\", {\n\tparams [\"_curator\", \"_group\", \"_waypointID\"];\n}];"
+--- # standard/CuratorWaypointSelectionChanged
+id: CuratorWaypointSelectionChanged
+desc: Triggered when a waypoint is selected in curator interface.
+params:
+- name: curator
+  type: Object
+- name: waypoint
+  type: !ArrayUnsized
+    value: Anything
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorWaypointSelectionChanged\", {\n\tparams [\"_curator\", \"_waypoint\"];\n}];"
+--- # user_action/Activate
+id: Activate
+desc: ''
+params:
+- name: activated
+  desc: always returns [[true]]
+  type: Boolean
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addUserActionEventHandler [\"KeyName\", \"Activate\", {\n\tparams [\"_activated\"];\n}];"
+--- # user_action/Deactivate
+id: Deactivate
+desc: ''
+params:
+- name: activated
+  desc: always returns [[false]]
+  type: Boolean
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addUserActionEventHandler [\"KeyName\", \"Deactivate\", {\n\tparams [\"_activated\"];\n}];"
+--- # user_action/Analog
+id: Analog
+desc: ''
+params:
+- name: value
+  desc: input device's analog value
+  type: Number
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addUserActionEventHandler [\"KeyName\", \"Analog\", {\n\tparams [\"_value\"];\n}];"
+--- # projectile/Deleted
+id: Deleted
+desc: ''
+params:
+- name: projectile
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"Deleted\", {\n\tparams [\"_projectile\"];\n}];"
+--- # projectile/Deflected
+id: Deflected
+desc: ''
+params:
+- name: projectile
+  type: Object
+- name: position
+  type: Position3dASL
+- name: velocity
+  type: Vector3d
+- name: hitObject
+  desc: the object that deflected the projectile
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"Deflected\", {\n\tparams [\"_projectile\", \"_position\", \"_velocity\", \"_hitObject\"];\n}];"
+--- # projectile/Explode
+id: Explode
+desc: ''
+params:
+- name: projectile
+  type: Object
+- name: position
+  type: Position3dASL
+- name: velocity
+  type: Vector3d
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"Explode\", {\n\tparams [\"_projectile\", \"_position\", \"_velocity\"];\n}];"
+--- # projectile/HitExplosion
+id: HitExplosion
+desc: ''
+params:
+- name: projectile
+  type: Object
+- name: hitEntity
+  type: Object
+- name: projectileOwner
+  type: Object
+- name: hitSelections
+  desc: |-
+    same list of FireGeometry components that {{Link|#HitPart (Entity)}} gets but only contains:
+    * position: [[Array]] format [[Position#PositionASL|PositionASL]] - position of impact
+    * vector: [[Array]] format [[Vector3D]] - vector that is orthogonal (perpendicular) to the surface struck. For example, if a wall was hit, vector would be pointing out of the wall at a 90 degree angle
+    * selection: [[String]] - named selection of the object that was hit, in the FireGeometry LOD.
+    * radius: [[Number]] - radius (size) of component hit
+    * surface: [[String]] - surface type struck
+  type: !ArrayUnsized
+    value: !ArrayUnsized
+      value: Anything
+- name: instigator
+  desc: shot instigator
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"HitExplosion\", {\n\tparams [\"_projectile\", \"_hitEntity\", \"_projectileOwner\", \"_hitSelections\", \"_instigator\"];\n}];"
+--- # projectile/HitPart
+id: HitPart
+desc: Triggered when the projectile hits any surface.
+params:
+- name: projectile
+  type: Object
+- name: hitEntity
+  type: Object
+- name: projectileOwner
+  type: Object
+- name: pos
+  type: Position3dASL
+- name: velocity
+  type: Vector3d
+- name: normal
+  type: Vector3d
+- name: components
+  desc: the selections that were hit, in the FireGeometry LOD.
+  type: !ArrayUnsized
+    value: String
+- name: radius
+  desc: radius (size) of the hitPoint
+  type: Number
+- name: surfaceType
+  type: String
+- name: instigator
+  desc: shot instigator
+  type: Object
+  since:
+    arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"HitPart\", {\n\tparams [\"_projectile\", \"_hitEntity\", \"_projectileOwner\", \"_pos\", \"_velocity\", \"_normal\", \"_components\", \"_radius\" ,\"_surfaceType\", \"_instigator\"];\n}];"
+--- # projectile/Init
+id: Init
+desc: Triggered whenever a projectile is created. Cannot be used in scripts, only inside class Eventhandlers in config.
+params:
+- name: projectile
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- init = "params ['_projectile'];";
+--- # projectile/MineActivated
+id: MineActivated
+desc: ''
+params:
+- name: projectile
+  type: Object
+- name: isActive
+  desc: new active state of the mine
+  type: Boolean
+since:
+  arma3: '2.14'
+argument_loc: Local
+effect_loc: Local
+examples:
+- "_projectile addEventHandler [\"MineActivated\", {\n\tparams [\"_projectile\", \"_isActive\"];\n}];"
+--- # projectile/Penetrated
+id: Penetrated
+desc: This event fires as many times as the projectile penetrates a surface.
+params:
+- name: projectile
+  type: Object
+- name: hitObject
+  type: Object
+- name: surfaceType
+  desc: see [[surfaceType]]
+  type: String
+- name: entryPoint
+  desc: the projectile's entry point
+  type: Position3dASL
+- name: exitPoint
+  desc: the projectile's exit point
+  type: Position3dASL
+- name: exitVector
+  desc: speed/angle exit vector (see [[vectorMagnitude]] to obtain the speed, in metre per second)
+  type: Vector3d
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"Penetrated\", {\n\tparams [\"_projectile\", \"_hitObject\", \"_surfaceType\", \"_entryPoint\", \"_exitPoint\", \"_exitVector\"];\n}];"
+--- # projectile/SubmunitionCreated
+id: SubmunitionCreated
+desc: This event fires as many times as submunitions are created.
+params:
+- name: projectile
+  type: Object
+- name: subMunitionProjectile
+  type: Object
+- name: position
+  type: Position3dASL
+- name: velocity
+  type: Vector3d
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_projectile addEventHandler [\"SubmunitionCreated\", {\n\tparams [\"_projectile\", \"_submunitionProjectile\", \"_position\", \"_velocity\"];\n}];"
+--- # group/CombatModeChanged
+id: CombatModeChanged
+desc: Triggers when the group's '''[[AI Behaviour|behaviour]]''' changes (see [[behaviour]], [[setBehaviour]])
+params:
+- name: group
+  type: Group
+- name: newMode
+  desc: see [[AI Behaviour]] ('''not''' [[Combat Modes]]!)
+  type: String
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"CombatModeChanged\", {\n\tparams [\"_group\", \"_newMode\"];\n}];"
+--- # group/CommandChanged
+id: CommandChanged
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newCommand
+  desc: 'can be one of: <spoiler>'
+  type: String
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"CommandChanged\", {\n\tparams [\"_group\", \"_newCommand\"];\n}];"
+--- # group/Deleted
+id: Deleted
+desc: ''
+params:
+- name: group
+  type: Group
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"Deleted\", {\n\tparams [\"_group\"];\n}];"
+--- # group/Empty
+id: Empty
+desc: ''
+params:
+- name: group
+  type: Group
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"Empty\", {\n\tparams [\"_group\"];\n}];"
+--- # group/EnableAttackChanged
+id: EnableAttackChanged
+desc: ''
+params:
+- name: group
+  type: Group
+- name: attackEnabled
+  type: Boolean
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"EnableAttackChanged\", {\n\tparams [\"_group\", \"_attackEnabled\"];\n}];"
+--- # group/EnemyDetected
+id: EnemyDetected
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newTarget
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"EnemyDetected\", {\n\tparams [\"_group\", \"_newTarget\"];\n}];"
+--- # group/Fleeing
+id: Fleeing
+desc: ''
+params:
+- name: group
+  type: Group
+- name: fleeingNow
+  type: Boolean
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"Fleeing\", {\n\tparams [\"_group\", \"_fleeingNow\"];\n}];"
+--- # group/FormationChanged
+id: FormationChanged
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newFormation
+  desc: see [[setFormation]]
+  type: String
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"FormationChanged\", {\n\tparams [\"_group\", \"_newFormation\"];\n}];"
+--- # group/GroupIdChanged
+id: GroupIdChanged
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newGroupId
+  type: String
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"GroupIdChanged\", {\n\tparams [\"_group\", \"_newGroupId\"];\n}];"
+--- # group/KnowsAboutChanged
+id: KnowsAboutChanged
+desc: ''
+params:
+- name: group
+  type: Group
+- name: targetUnit
+  type: Object
+- name: newKnowsAbout
+  type: Number
+- name: oldKnowsAbout
+  type: Number
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"KnowsAboutChanged\", {\n\tparams [\"_group\", \"_targetUnit\", \"_newKnowsAbout\", \"_oldKnowsAbout\"];\n}];"
+--- # group/LeaderChanged
+id: LeaderChanged
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newLeader
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"LeaderChanged\", {\n\tparams [\"_group\", \"_newLeader\"];\n}];"
+--- # group/Local
+id: Local
+desc: ''
+params:
+- name: group
+  type: Group
+- name: isLocal
+  desc: if the group is local on given computer
+  type: Boolean
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"Local\", {\n\tparams [\"_group\", \"_isLocal\"];\n}];"
+--- # group/SpeedModeChanged
+id: SpeedModeChanged
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newSpeedMode
+  desc: see [[setSpeedMode]]
+  type: String
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"SpeedModeChanged\", {\n\tparams [\"_group\", \"_newSpeedMode\"];\n}];"
+--- # group/UnitJoined
+id: UnitJoined
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newUnit
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"UnitJoined\", {\n\tparams [\"_group\", \"_newUnit\"];\n}];"
+--- # group/UnitKilled
+id: UnitKilled
+desc: Triggered when a unit in the group is killed.
+params:
+- name: group
+  desc: the group the event handler is assigned to
+  type: Group
+- name: unit
+  desc: the unit that was killed
+  type: Object
+- name: killer
+  desc: the object that killed the unit. Contains the unit itself in case of collisions.
+  type: Object
+- name: instigator
+  desc: the person who pulled the trigger
+  type: Object
+- name: useEffects
+  desc: same as ''useEffects'' in [[setDamage]] alt syntax
+  type: Boolean
+since:
+  arma3: '2.18'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"UnitKilled\", {\n\tparams [\"_group\", \"_unit\", \"_killer\", \"_instigator\", \"_useEffects\"];\n}];"
+--- # group/UnitLeft
+id: UnitLeft
+desc: ''
+params:
+- name: group
+  type: Group
+- name: oldUnit
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"UnitLeft\", {\n\tparams [\"_group\", \"_oldUnit\"];\n}];"
+--- # group/VehicleAdded
+id: VehicleAdded
+desc: ''
+params:
+- name: group
+  type: Group
+- name: newVehicle
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"VehicleAdded\", {\n\tparams [\"_group\", \"_newVehicle\"];\n}];"
+--- # group/VehicleRemoved
+id: VehicleRemoved
+desc: ''
+params:
+- name: group
+  type: Group
+- name: oldVehicle
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"VehicleRemoved\", {\n\tparams [\"_group\", \"_oldVehicle\"];\n}];"
+--- # group/WaypointComplete
+id: WaypointComplete
+desc: ''
+params:
+- name: group
+  type: Group
+- name: waypointIndex
+  type: Number
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "_group addEventHandler [\"WaypointComplete\", {\n\tparams [\"_group\", \"_waypointIndex\"];\n}];"
+--- # music/MusicStart
+id: MusicStart
+desc: Triggers when [[Description.ext#cfgMusic|CfgMusic]] sound starts playing, after being executed with [[playMusic]] command.
+params:
+- name: musicClassName
+  desc: '[[Description.ext#Music|CfgMusic]] class name of the music that started'
+  type: String
+- name: eventHandlerID
+  desc: EH id returned by [[addMusicEventHandler]]
+  type: Number
+- name: currentPosition
+  desc: 'current playback position in 0...1 range (see also: [[getMusicPlayedTime]])'
+  type: Number
+  since:
+    arma3: '2.18'
+- name: totalLength
+  desc: track total length in seconds
+  type: Number
+  since:
+    arma3: '2.18'
+since:
+  arma3: '0.50'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMusicEventHandler [\"MusicStart\", {\n\tparams [\"_musicClassname\", \"_eventHandlerID\", \"_currentPosition\", \"_totalLength\"];\n}];"
+--- # music/MusicStop
+id: MusicStop
+desc: |-
+  Triggers when [[Description.ext#cfgMusic|CfgMusic]] sound finished playing, after being executed with [[playMusic]] command.
+  {{GVI|arma3|2.14|size= 0.75}} <sqf inline>playMusic ""</sqf> triggers this event if a music is currently playing.
+params:
+- name: musicClassName
+  desc: '[[Description.ext#Music|CfgMusic]] class name of the music that stopped'
+  type: String
+- name: eventHandlerID
+  desc: EH id returned by [[addMusicEventHandler]]
+  type: Number
+- name: currentPosition
+  desc: 'current playback position in 0...1 range (see also: [[getMusicPlayedTime]])'
+  type: Number
+  since:
+    arma3: '2.18'
+- name: totalLength
+  desc: track total length in seconds
+  type: Number
+  since:
+    arma3: '2.18'
+since:
+  arma3: '0.50'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMusicEventHandler [\"MusicStop\", {\n\tparams [\"_musicClassname\", \"_eventHandlerID\", \"_currentPosition\", \"_totalLength\"];\n}];"

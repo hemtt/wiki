@@ -85,6 +85,25 @@ impl GitHub {
         Ok(None)
     }
 
+    /// Commit and push the deletion of dist files (already removed from the
+    /// working tree by arma3-wiki-parse), e.g. `commands/echo.yml`.
+    pub fn removal_commit(&self, paths: &[String], message: &str) -> Result<(), String> {
+        if paths.is_empty() {
+            return Ok(());
+        }
+        if std::env::var("CI").is_err() {
+            println!("Local, Skipping commit for {message}");
+            return Ok(());
+        }
+        command!(["checkout", "dist"]);
+        for path in paths {
+            command!(["rm", "-q", "--cached", "--ignore-unmatch", path.as_str()]);
+        }
+        command!(["commit", "-m", message]);
+        command!(["push", "origin", "dist"]);
+        Ok(())
+    }
+
     pub fn version_commit(&self) {
         if std::env::var("CI").is_err() {
             println!("Local, Skipping commit for version");

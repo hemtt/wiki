@@ -66,24 +66,10 @@ impl Outcome {
     /// candidate for a more precise type on the wiki.
     #[must_use]
     pub fn loose_types(&self) -> usize {
-        fn count(value: &serde_json::Value) -> usize {
-            match value {
-                serde_json::Value::Object(map) => {
-                    let here = usize::from(
-                        map.get("ArrayUnsized")
-                            .and_then(|a| a.get("value"))
-                            .is_some_and(|v| v == "Anything"),
-                    );
-                    here + map.values().map(count).sum::<usize>()
-                }
-                serde_json::Value::Array(items) => items.iter().map(count).sum(),
-                _ => 0,
-            }
-        }
         self.command
             .as_ref()
             .and_then(|c| serde_json::to_value(c.syntax()).ok())
-            .map_or(0, |v| count(&v))
+            .map_or(0, |v| count_loose(&v))
     }
 
     #[must_use]
@@ -91,6 +77,23 @@ impl Outcome {
         self.command
             .as_ref()
             .map(|c| serde_yaml::to_string(c).expect("commands always serialize"))
+    }
+}
+
+/// How many array-of-anything types are in a serialized value.
+#[must_use]
+pub fn count_loose(value: &serde_json::Value) -> usize {
+    match value {
+        serde_json::Value::Object(map) => {
+            let here = usize::from(
+                map.get("ArrayUnsized")
+                    .and_then(|a| a.get("value"))
+                    .is_some_and(|v| v == "Anything"),
+            );
+            here + map.values().map(count_loose).sum::<usize>()
+        }
+        serde_json::Value::Array(items) => items.iter().map(count_loose).sum(),
+        _ => 0,
     }
 }
 
@@ -121,7 +124,7 @@ pub fn parse(key: &str, content: &str) -> Outcome {
 }
 
 /// Run `f` with the panic hook silenced, so caught parser panics don't spam stderr.
-fn quietly<T>(f: impl FnOnce() -> T) -> T {
+pub fn quietly<T>(f: impl FnOnce() -> T) -> T {
     static LOCK: std::sync::Mutex<()> = std::sync::Mutex::new(());
     let _guard = LOCK.lock().unwrap_or_else(std::sync::PoisonError::into_inner);
     let previous = std::panic::take_hook();

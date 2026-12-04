@@ -1,0 +1,1153 @@
+--- # mission/ActionTargetChanged
+id: ActionTargetChanged
+desc: Executes when action target object changes under cursor. This event handler fires before user actions are processed and added to the player.
+params:
+- name: newActionTarget
+  type: Object
+- name: oldActionTarget
+  type: Object
+since:
+  arma3: '2.22'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ActionTargetChanged\", {\n\tparams [\"_newActionTarget\", \"_oldActionTarget\"];\n}];"
+--- # mission/ArtilleryShellFired
+id: ArtilleryShellFired
+desc: Global Mission Event Handler. Executes each time a vehicle classified as artillery (has an artillery computer) fires a shell.
+params:
+- name: vehicle
+  desc: artillery vehicle firing the shell
+  type: Object
+- name: weapon
+  desc: weapon name
+  type: String
+- name: ammo
+  desc: ammo name
+  type: String
+- name: gunner
+  desc: gunner
+  type: Object
+- name: instigator
+  desc: instigator
+  type: Object
+- name: artilleryTarget
+  desc: artillery target object
+  type: Object
+- name: targetPosition
+  desc: ground position the shell is aimed at
+  type: Position
+- name: shell
+  desc: the projectile
+  type: Object
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ArtilleryShellFired\", {\n\tparams [\"_vehicle\", \"_weapon\", \"_ammo\", \"_gunner\", \"_instigator\", \"_artilleryTarget\", \"_targetPosition\", \"_shell\"];\n}];"
+--- # mission/BuildingChanged
+id: BuildingChanged
+desc: Fired each time a building model changes, for example due to stages of destruction.
+params:
+- name: from
+  desc: building it changes from
+  type: Object
+- name: to
+  desc: building it changes to
+  type: Object
+- name: isRuin
+  desc: '[[true]] if changes to ruins'
+  type: Boolean
+since:
+  arma3: '1.68'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"BuildingChanged\", {\n\tparams [\"_from\", \"_to\", \"_isRuin\"];\n}];"
+--- # mission/CommandModeChanged
+id: CommandModeChanged
+desc: Executes assigned code when user switches to/from High Command mode ({{Controls|LShift|Space}}). Stackable version of [[onCommandModeChanged]].
+params:
+- name: isHighCommand
+  desc: same as {{hl|_isHighCommand}} param
+  type: Boolean
+- name: isForced
+  desc: '[[true]] if command mode was forced'
+  type: Boolean
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"CommandModeChanged\", {\n\tparams [\"_isHighCommand\", \"_isForced\"];\n}];"
+--- # mission/ControlsShifted
+id: ControlsShifted
+desc: Triggers when control of a vehicle is shifted (pilot->co-pilot, co-pilot->pilot), usually when user performs an [[action]] such as [[action/Arma_3_Actions_List#TakeVehicleControl | TakeVehicleControl]], [[action/Arma_3_Actions_List#SuspendVehicleControl | SuspendVehicleControl]], [[action/Arma_3_Actions_List#UnlockVehicleControl | UnlockVehicleControl]], [[action/Arma_3_Actions_List#LockVehicleControl | LockVehicleControl]], or when [[enableCopilot]] command is used. This event handler will always fire on the PC where [[action]] is triggered as well as where the vehicle is [[Multiplayer Scripting#Locality|local]] at the time. When control of the vehicle is shifted, the locality of the vehicle changes to the locality of the new controller. Since Arma 3 v1.96 this EH is extended with additional params.
+params:
+- name: newController
+  desc: unit currently controlling the vehicle
+  type: Object
+- name: oldController
+  desc: unit previously controlling the vehicle
+  type: Object
+- name: vehicle
+  desc: the vehicle for which controls shifted
+  type: Object
+- name: copilotEnabled
+  desc: '[[true]] if copilot is enabled'
+  type: Boolean
+- name: controlsUnlocked
+  desc: '[[true]] if controls are unlocked'
+  type: Boolean
+since:
+  arma3: '1.00'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ControlsShifted\", {\n\tparams [\"_newController\", \"_oldController\", \"_vehicle\", \"_copilotEnabled\", \"_controlsUnlocked\"];\n}];"
+--- # mission/DisplayOpened
+id: DisplayOpened
+desc: Executes when any display is opened.
+params:
+- name: display
+  type: Display
+- name: configClass
+  type: Config
+since:
+  arma3: '2.22'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"DisplayOpened\", {\n\tparams [\"_display\", \"_configClass\"];\n}];"
+--- # mission/Draw2D
+id: Draw2D
+desc: |-
+  Runs after all UI has been drawn. Runs the EH code each frame in unscheduled environment. Client side EH only (presence of UI).
+  Will stop executing when UI loses focus ({{Controls|Alt|Tab}} for example). Usually used with [[drawIcon]].
+params: []
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"Draw2D\", {\n\t// no params\n}];"
+--- # mission/Draw3D
+id: Draw3D
+desc: |-
+  Runs the EH code each frame in unscheduled environment. Client side EH only (presence of UI).
+  Will stop executing when UI loses focus ({{Controls|Alt|Tab}} for example). Usually used with [[drawIcon3D]], [[drawLine3D]].
+params: []
+since:
+  arma3: '0.50'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"Draw3D\", {\n\t// no params\n}];"
+--- # mission/Drowned
+id: Drowned
+desc: Runs when a vehicle gets drowned (the vehicle is submerged below 'maxFord' for longer than 'waterResistance'). This will cause engine damage and for some vehicles that will render engine unusable until the vehicle/engine is fully repared. Some vehicles can drown but would still be recoverable as they wouldn't be destroyed. The event handler will also fire when vehicle is removed from water, in which case 'drowned' param will change to [[false]]. To check if the engine was damaged by water use [[waterDamaged]] command.
+params:
+- name: vehicle
+  type: Anything
+- name: drowned
+  type: Anything
+since:
+  arma3: '2.14'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"Drowned\", {\n\tparams [\"_vehicle\", \"_drowned\"];\n}];"
+--- # mission/EachFrame
+id: EachFrame
+desc: Executes assigned code each frame. Stackable version of [[onEachFrame]].
+params: []
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"EachFrame\", {\n\t// no params\n}];"
+--- # mission/Ended
+id: Ended
+desc: 'Triggered when mission ends, either using trigger of type "End", [[endMission]] command, [[BIS_fnc_endMission]] function or [[Arma 3: Cheats#ENDMISSION|ENDMISSION]] cheat.'
+params:
+- name: endType
+  desc: mission end type. Used in [[Debriefing]] among other things
+  type: String
+since:
+  arma3: '0.50'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"Ended\", {\n\tparams [\"_endType\"];\n}];"
+--- # mission/MPEnded
+id: MPEnded
+desc: Triggered when the server switches off from "playing" state (mission ends, server closes, etc.) It's only for MP games, it is called on server and also on clients. It is not called on clients when client disconnects from server (and mission continues). This EH has no arguments passed to the code.
+params: []
+since:
+  arma3: '1.60'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"MPEnded\", {\n\t// no params\n}];"
+--- # mission/EntityCreated
+id: EntityCreated
+desc: |-
+  Triggered when an entity is created.
+  {{Feature|informative|Unlike most event handlers, the argument is entity [[Object]] and not an array containing the entity. However, it is recommended to use [[params]] to make sure the code remains compatible in case the event arguments are expanded in the future.}}
+  {{Feature|important|This event is called before variable namespace is copied to '''remote''' respawning entity, keep this in mind so your [[setVariable]]s are not overwritten in the next frame. [[#EntityRespawned|EntityRespawned]] always fires after variable namespace is copied to new entity regardless of locality.}}
+params:
+- name: entity
+  type: Anything
+since:
+  arma3: '2.10'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"EntityCreated\", {\n\tparams [\"_entity\"];\n}];"
+--- # mission/EntityDeleted
+id: EntityDeleted
+desc: |-
+  Triggered when an entity is deleted. It only triggers for objects that support the "Deleted" event handler, such as vehicles, soldiers, animals, and houses. Simple objects for example are not supported.
+  {{Feature|informative|Unlike most event handlers, the argument is entity [[Object]] and not an array containing the entity. However, it is recommended to use [[params]] to make sure the code remains compatible in case the event arguments are expanded in the future.}}
+params:
+- name: entity
+  type: Anything
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"EntityDeleted\", {\n\tparams [\"_entity\"];\n}];"
+--- # mission/EntityKilled
+id: EntityKilled
+desc: Triggered when an entity is killed.
+params:
+- name: unit
+  desc: entity that was killed
+  type: Object
+- name: killer
+  desc: the killer (vehicle or person)
+  type: Object
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: useEffects
+  desc: same as ''useEffects'' in [[setDamage]] alt syntax
+  type: Boolean
+  since:
+    arma3: '1.68'
+since:
+  arma3: '1.56'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"EntityKilled\", {\n\tparams [\"_unit\", \"_killer\", \"_instigator\", \"_useEffects\"];\n}];"
+--- # mission/EntityRespawned
+id: EntityRespawned
+desc: Triggered when an entity is respawned.
+params:
+- name: newEntity
+  desc: respawned entity
+  type: Object
+- name: oldEntity
+  desc: corpse/wreck
+  type: Object
+since:
+  arma3: '1.56'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"EntityRespawned\", {\n\tparams [\"_newEntity\", \"_oldEntity\"];\n}];"
+--- # mission/ExtensionCallback
+id: ExtensionCallback
+desc: Triggered when an [[callExtension | extension]] calls provided function pointer with 3 params.
+params:
+- name: name
+  desc: user provided param
+  type: String
+- name: function
+  desc: user provided param
+  type: String
+- name: data
+  desc: user provided param
+  type: String
+since:
+  arma3: '1.96'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ExtensionCallback\", {\n\tparams [\"_name\", \"_function\", \"_data\"];\n}];"
+--- # mission/GroupCreated
+id: GroupCreated
+desc: Triggered when a [[Group]] is created. Note that the group contains '''no''' units at that point!
+params:
+- name: group
+  desc: the created group
+  type: Group
+since:
+  arma3: '2.04'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"GroupCreated\", {\n\tparams [\"_group\"];\n}];"
+--- # mission/GroupDeleted
+id: GroupDeleted
+desc: Triggered when a [[Group]] is [[deleteGroup|manually]] or [[deleteGroupWhenEmpty|automatically]] deleted.
+params:
+- name: group
+  desc: the deleted group
+  type: Group
+since:
+  arma3: '2.04'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"GroupDeleted\", {\n\tparams [\"_group\"];\n}];"
+--- # mission/GroupIconClick
+id: GroupIconClick
+desc: Executes assigned code when user clicks on the HC group icon on the map. If [[groupIconSelectable]] is [[true]], LMB clicking (firing) at the HC group icon on the HUD will also trigger the event. To set group icon selectable use [[setGroupIconsSelectable]]. Stackable version of [[onGroupIconClick]].
+params:
+- name: is3D
+  desc: '[[true]] if HUD icon, [[false]] if main map icon'
+  type: Boolean
+- name: group
+  desc: group the icon belonds to
+  type: Group
+- name: waypointId
+  desc: waypoint ID
+  type: Number
+- name: mouseButton
+  desc: 'mouse button: 0 - {{Controls|LMB}}, 1 - {{Controls|RMB}} (only applicable to IconClick)'
+  type: Number
+- name: posX
+  desc: screen X of the mouse
+  type: Number
+- name: posY
+  desc: screen Y of the mouse
+  type: Number
+- name: shift
+  desc: '[[true]] if {{Controls|Shift}} key was pressed'
+  type: Boolean
+- name: control
+  desc: '[[true]] if {{Controls|Ctrl}} key was pressed'
+  type: Boolean
+- name: alt
+  desc: '[[true]] if {{Controls|Alt}} key was pressed'
+  type: Boolean
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"GroupIconClick\", {\n\tparams [\n\t\t\"_is3D\", \"_group\", \"_waypointId\",\n\t\t\"_mouseButton\", \"_posX\", \"_posY\",\n\t\t\"_shift\", \"_control\", \"_alt\"\n\t];\n}];"
+--- # mission/GroupIconOverEnter
+id: GroupIconOverEnter
+desc: '''''''Continuously'''''' executes assigned code when user hovers with pointer over the HC group icon, either on the HUD or the main map. [[groupIconSelectable]] must be set to [[true]] for this EH to work at all. To set group icon selectable use [[setGroupIconsSelectable]]. When EH fires over the HUD icon, X and Y coordinates will change depending on the position of the pointer in relation to the icon area. When over main map, the X and Y do not change and indicate icon center. Stackable version of [[onGroupIconOverEnter]].'
+params:
+- name: is3D
+  desc: '[[true]] if HUD icon, [[false]] if main map icon'
+  type: Boolean
+- name: group
+  desc: group the icon belonds to
+  type: Group
+- name: waypointId
+  desc: waypoint ID
+  type: Number
+- name: posX
+  desc: screen X of the mouse
+  type: Number
+- name: posY
+  desc: screen Y of the mouse
+  type: Number
+- name: shift
+  desc: '[[true]] if {{Controls|Shift}} key was pressed'
+  type: Boolean
+- name: control
+  desc: '[[true]] if {{Controls|Ctrl}} key was pressed'
+  type: Boolean
+- name: alt
+  desc: '[[true]] if {{Controls|Alt}} key was pressed'
+  type: Boolean
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"GroupIconOverEnter\", {\n\tparams [\n\t\t\"_is3D\", \"_group\", \"_waypointId\",\n\t\t\"_posX\", \"_posY\",\n\t\t\"_shift\", \"_control\", \"_alt\"\n\t];\n}];"
+--- # mission/GroupIconOverLeave
+id: GroupIconOverLeave
+desc: Executes assigned code when user moves the pointer away from HC group icon it was over. Fires either for on the HUD icons or the main map HC icons. [[groupIconSelectable]] must be set to [[true]] for this EH to work at all. To set group icon selectable use [[setGroupIconsSelectable]]. Stackable version of [[onGroupIconOverLeave]].
+params:
+- name: is3D
+  desc: '[[true]] if HUD icon, [[false]] if main map icon'
+  type: Boolean
+- name: group
+  desc: group the icon belonds to
+  type: Group
+- name: waypointId
+  desc: waypoint ID
+  type: Number
+- name: posX
+  desc: screen X of the mouse
+  type: Number
+- name: posY
+  desc: screen Y of the mouse (Y is always 0 when leaving HUD icon for some reason)
+  type: Number
+- name: shift
+  desc: '[[true]] if {{Controls|Shift}} key was pressed'
+  type: Boolean
+- name: control
+  desc: '[[true]] if {{Controls|Ctrl}} key was pressed'
+  type: Boolean
+- name: alt
+  desc: '[[true]] if {{Controls|Alt}} key was pressed'
+  type: Boolean
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"GroupIconOverLeave\", {\n\tparams [\n\t\t\"_is3D\", \"_group\", \"_waypointId\",\n\t\t\"_posX\", \"_posY\",\n\t\t\"_shift\", \"_control\", \"_alt\"\n\t];\n}];"
+--- # mission/HandleAccTime
+id: HandleAccTime
+desc: Fires when user changes time acceleration with +/- keys in SP or [[setAccTime]] command. If the code returns [[true]] the on-screen message confirming the change is not displayed. Doesn't fire if desired value is already set.
+params:
+- name: currentTimeAcc
+  desc: current value
+  type: Number
+- name: prevTimeAcc
+  desc: previous value
+  type: Number
+- name: messageSuppressed
+  desc: '[[true]] if on-screen message was suppressed'
+  type: Boolean
+since:
+  arma3: '1.90'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"HandleAccTime\", {\n\tparams [\"_currentTimeAcc\", \"_prevTimeAcc\", \"_messageSuppressed\"];\n}];"
+--- # mission/HandleChatMessage
+id: HandleChatMessage
+desc: |-
+  Fires when a message is received, before adding it to the chat feed. Fires clientside.
+
+  {{Feature|informative|
+  * On a dedicated server and headless client it fires only for global (channel 0) and system messages (channel 16).
+  * The HandleChatMessage EH can be used to disable/modify system messages like "Player NAME connecting/is losing connection".
+  }}
+
+  {{Feature|important|Does not trigger for any of the chat related script command such as [[systemChat]], [[sideChat]], or other {{Link|Category:Command Group: Radio and Chat|chat commands}}.}}
+
+  The output message could be overridden:
+  * Return [[true]] to block incoming chat message from being added to the chat feed.
+  * Return [[String]] to replace the chat message content but not the sender name.
+  * Return [[Array]] [from, text] to replace both the chat message content and the the sender's name.
+
+  {{Feature|important|Only the last added HandleChatMessage EH with override will be used to override the message.}}
+
+  {{Feature|warning|Do not put any of the chat related script command such as [[systemChat]], [[sideChat]], etc in this EH code as it would naturally cause recursion and the game will freeze.}}
+params:
+- name: channel
+  desc: see [[Description.ext#disableChannels|radio channel indices]] (16 for system chat message for example)
+  type: Number
+- name: owner
+  desc: |-
+    [[owner]] id of the sender:
+    * in SP: 0
+    * in MP with no sender: [[clientOwner]]
+    * in MP with sender: sender's [[clientOwner]], or if AI - creator id part of [[netId]] of the AI
+  type: Number
+- name: from
+  desc: sender's formatted name as appeared on the chat
+  type: String
+- name: text
+  desc: the chat message
+  type: String
+- name: person
+  desc: sender's object
+  type: Object
+- name: name
+  desc: sender's [[name]], could be different from {{hl|from}}
+  type: String
+- name: strID
+  desc: |-
+    sender's network player ID (marker id):
+    * "-1": means not available
+    * "0": means [[player | isPlayer]] in SP
+    * "1": means AI in SP or MP
+    * >1: [[getPlayerID]] in MP
+  type: String
+- name: forcedDisplay
+  desc: if the message should be displayed when the chat list is disabled (when [[enableRadio]] is set to [[false]] radio protocol messages won't display)
+  type: Boolean
+- name: isPlayerMessage
+  desc: if the message is addressed to [[player]]
+  type: Boolean
+- name: sentenceType
+  desc: '0: Normal type, 1: Protocol type'
+  type: Number
+- name: chatMessageType
+  desc: '0: Generic type, 1: SimpleMove type, 2: KillConfirmation type'
+  type: Number
+- name: params
+  desc: sentence parameters, if any
+  type: !ArrayUnsized
+    value: String
+since:
+  arma3: '2.00'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"HandleChatMessage\", {\n\tparams [\"_channel\", \"_owner\", \"_from\", \"_text\", \"_person\", \"_name\", \"_strID\", \"_forcedDisplay\", \"_isPlayerMessage\", \"_sentenceType\", \"_chatMessageType\", \"_params\"];\n}];"
+--- # mission/HandleDisconnect
+id: HandleDisconnect
+desc: |-
+  Triggered right after a player disconnects from the game, more accurately when a player-controlled unit changes ownership due to the owning player being disconnected (disconnected player information is no available through e.g [[getUserInfo]] anymore).
+  Similar to the {{Link|#PlayerDisconnected}} event but contains the unit occupied by the player before their disconnection.
+  Must be added on the server and triggers only on the server.
+  {{Feature|important|A player disconnecting while not controlling a unit (not spawned, deleted unit, etc) does '''not''' trigger this event.}}
+params:
+- name: unit
+  desc: unit formerly occupied by player
+  type: Object
+- name: id
+  desc: same as _id in [[onPlayerDisconnected]]
+  type: Number
+- name: uid
+  desc: same as _uid in [[onPlayerDisconnected]]
+  type: String
+- name: name
+  desc: same as _name in [[onPlayerDisconnected]]
+  type: String
+since:
+  arma3: '1.32'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"HandleDisconnect\", {\n\tparams [\"_unit\", \"_id\", \"_uid\", \"_name\"];\n\ttrue;\n}];"
+--- # mission/HCGroupSelectionChanged
+id: HCGroupSelectionChanged
+desc: Executes assigned code when user selects available HC group ({{hl|F1, F2…}}). Stackable version of [[onHCGroupSelectionChanged]].
+params:
+- name: group
+  desc: group selected (same as {{hl|_group}} param)
+  type: Group
+- name: isSelected
+  desc: '[[true]] if selected (same as {{hl|_isSelected}} param)'
+  type: Boolean
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"HCGroupSelectionChanged\", {\n\tparams [\"_group\", \"_isSelected\"];\n}];"
+--- # mission/Loaded
+id: Loaded
+desc: |-
+  Triggered when mission is loaded from save.
+  {{Feature|warning|"Loaded" event handler should be added <u>BEFORE</u> the mission is loaded from save. Placing it in a [[Arma 3: Functions Library|function]] with preInit {{=}} 1; usually does the trick.}}
+params:
+- name: saveType
+  desc: |-
+    one of "autosaveold", "autosave", "save", "save2", "save3", "save4", "save5", "save6", "continue" or "".
+    * "save" - custom save, achieved by pressing SAVE button in the pause menu
+    * "autosave" - automatic checkpoint, saved using [[saveGame]] command
+    * "continue" - saved when leaving a mission to the main menu
+  type: String
+since:
+  arma3: '0.50'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"Loaded\", {\n\tparams [\"_saveType\"];\n}];"
+--- # mission/Map
+id: Map
+desc: Triggered when map is opened or closed either by user action or script command [[openMap]].
+params:
+- name: mapIsOpened
+  desc: '[[true]] if map is opened'
+  type: Boolean
+- name: mapIsForced
+  desc: '[[true]] if map is forced'
+  type: Boolean
+since:
+  arma3: '1.62'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"Map\", {\n\tparams [\"_mapIsOpened\", \"_mapIsForced\"];\n}];"
+--- # mission/MapSingleClick
+id: MapSingleClick
+desc: Executes when the player clicks anywhere on the main map. Stackable version of [[onMapSingleClick]] with the limitation that it does not have the ability to override the click (e.g. to prevent the player from placing the [[customWaypointPosition|custom waypoint]] with {{Controls|LShift|LMB}}). Since the introduction of <sqf inline>_thisArgs</sqf> for [[addMissionEventHandler]] in {{GVI|arma3|2.04}}, this EH also supports custom arguments (just like [[onMapSingleClick]]).
+params:
+- name: units
+  desc: leader selected units, same as [[groupSelectedUnits]] (same as [[onMapSingleClick]]'s {{hl|_units}} variable)
+  type: !ArrayUnsized
+    value: Anything
+- name: pos
+  desc: world [[Position#Introduction|Position3D]] of the click in format {{hl|[x, y, 0]}} (same as [[onMapSingleClick]]'s {{hl|_pos}} variable)
+  type: !ArrayUnsized
+    value: Anything
+- name: alt
+  desc: '[[true]] if {{Controls|Alt}} key was pressed (same as [[onMapSingleClick]]''s {{hl|_alt}} variable)'
+  type: Boolean
+- name: shift
+  desc: '[[true]] if {{Controls|Shift}} key was pressed (same as [[onMapSingleClick]]''s {{hl|_shift}} variable)'
+  type: Boolean
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"MapSingleClick\", {\n\tparams [\"_units\", \"_pos\", \"_alt\", \"_shift\"];\n}];"
+--- # mission/MarkerCreated
+id: MarkerCreated
+desc: Executes when a marker is created either by a user or via script command.
+params:
+- name: marker
+  desc: the name of the created marker, can be used with the [[:Category:Command_Group:_Markers|marker commands]]
+  type: String
+- name: channelNumber
+  desc: '[[Channel IDs|channel]] in which the marker was created'
+  type: Number
+- name: owner
+  desc: player that created the marker or [[objNull]]
+  type: Object
+- name: local
+  desc: '[[true]] if the event originated locally, [[false]] if it came over the network'
+  type: Boolean
+  since:
+    arma3: '2.04'
+since:
+  arma3: '2.02'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"MarkerCreated\", {\n\tparams [\"_marker\", \"_channelNumber\", \"_owner\", \"_local\"];\n}];"
+--- # mission/MarkerDeleted
+id: MarkerDeleted
+desc: Executes immediately before a marker is deleted either by a user or via script command.
+params:
+- name: marker
+  desc: the name of the deleted marker
+  type: String
+- name: local
+  desc: '[[true]] if the event originated locally, [[false]] if it came over the network'
+  type: Boolean
+  since:
+    arma3: '2.04'
+- name: deleter
+  desc: the player/curator unit that deleted the marker
+  type: Object
+  since:
+    arma3: '2.20'
+since:
+  arma3: '2.02'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"MarkerDeleted\", {\n\tparams [\"_marker\", \"_local\", \"_deleter\"];\n}];"
+--- # mission/MarkerUpdated
+id: MarkerUpdated
+desc: |-
+  Executes when a marker is changed.
+  {{Feature|warning|Changing the marker in the EH code will lead to an infinite loop and the game will crash!}}
+params:
+- name: marker
+  desc: the name of the marker
+  type: String
+- name: local
+  desc: '[[true]] if the event originated locally, [[false]] if it came over the network'
+  type: Boolean
+  since:
+    arma3: '2.04'
+since:
+  arma3: '2.02'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"MarkerUpdated\", {\n\tparams [\"_marker\", \"_local\"];\n}];"
+--- # mission/OnUserConnected
+id: OnUserConnected
+desc: Executes assigned code on user joining server.
+params:
+- name: networkId
+  desc: user network id (see [[getPlayerID]], [[allUsers]])
+  type: String
+- name: clientStateNumber
+  desc: client state number (see [[getClientStateNumber]]) - always 1
+  type: Number
+- name: clientState
+  desc: client state (see [[getClientState]]) - always "CREATED"
+  type: String
+since:
+  arma3: '2.06'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"OnUserConnected\", {\n\tparams [\"_networkId\", \"_clientStateNumber\", \"_clientState\"];\n}];"
+--- # mission/OnUserDisconnected
+id: OnUserDisconnected
+desc: Executes assigned code on user leaving server.
+params:
+- name: networkId
+  desc: user network id (see [[getPlayerID]], [[allUsers]])
+  type: String
+- name: clientStateNumber
+  desc: client state number (see [[getClientStateNumber]]) - always 0
+  type: Number
+- name: clientState
+  desc: client state (see [[getClientState]]) - always "NONE"
+  type: String
+since:
+  arma3: '2.06'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"OnUserDisconnected\", {\n\t\tparams [\"_networkId\", \"_clientStateNumber\", \"_clientState\"];\n}];"
+--- # mission/OnUserClientStateChanged
+id: OnUserClientStateChanged
+desc: Executes assigned code for every stage of user client state change.
+params:
+- name: networkId
+  desc: user network id (see [[getPlayerID]], [[allUsers]])
+  type: String
+- name: clientStateNumber
+  desc: client state number (see [[getClientStateNumber]])
+  type: Number
+- name: clientState
+  desc: client state (see [[getClientState]])
+  type: String
+since:
+  arma3: '2.06'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"OnUserClientStateChanged\", {\n\tparams [\"_networkId\", \"_clientStateNumber\", \"_clientState\"];\n}];"
+--- # mission/OnUserAdminStateChanged
+id: OnUserAdminStateChanged
+desc: Executes assigned code after user logs in, gets voted in or logs out as admin.
+params:
+- name: networkId
+  desc: user network id (see [[getPlayerID]], [[allUsers]])
+  type: String
+- name: loggedIn
+  desc: '[[true]] if user logged in or got voted in as admin, [[false]] if logged out (see [[admin]])'
+  type: Boolean
+- name: votedIn
+  desc: '[[true]] if user got voted in as admin, [[false]] otherwise (see [[admin]])'
+  type: Boolean
+since:
+  arma3: '2.06'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"OnUserAdminStateChanged\", {\n\tparams [\"_networkId\", \"_loggedIn\", \"_votedIn\"];\n}];"
+--- # mission/OnUserSelectedPlayer
+id: OnUserSelectedPlayer
+desc: Executes assigned code after player object is selected for user to take over control, the ownership information is broadcast and request to sync is made but the object is still owned by previous owner for a short time.
+params:
+- name: networkId
+  desc: user network id (see [[getPlayerID]], [[allUsers]])
+  type: String
+- name: playerObject
+  desc: player object to be controlled by the user (see [[player]], [[selectPlayer]])
+  type: Object
+- name: attempts
+  desc: how many times server was trying to obtain non-null playerObject. Current threshold after which the event will fire anyway is 50.
+  type: Number
+  since:
+    arma3: '2.18'
+since:
+  arma3: '2.06'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"OnUserSelectedPlayer\", {\n\t\tparams [\"_networkId\", \"_playerObject\", \"_attempts\"];\n}];"
+--- # mission/OnUserKicked
+id: OnUserKicked
+desc: 'Executes assigned code after after a user has been kicked from the server providing kick reason. The possible values for ''kickTypeNumber'' and ''kickType'' are:<br>0 : {{hl|"TIMEOUT"}}, 1 : {{hl|"DISCONNECTED"}}, 2 : {{hl|"KICKED"}}, 3 : {{hl|"BANNED"}}, 4 : {{hl|"MISSING ADDON"}}, 5 : {{hl|"BAD CD KEY"}}, 6 : {{hl|"CD KEY IN USE"}}, 7 : {{hl|"SESSION LOCKED"}}, 8 : {{hl|"BATTLEYE"}}, 9 : {{hl|"STEAM CHECK"}}, 10 : {{hl|"DLC CONTENT"}}, 11 : {{hl|"GS TIMEOUT"}}, 12 : {{hl|"SCRIPT"}}, 13 : {{hl|"OTHER"}}'
+params:
+- name: networkId
+  desc: user network id (see [[getPlayerID]], [[allUsers]])
+  type: String
+- name: kickTypeNumber
+  desc: kick type number (see above)
+  type: Number
+- name: kickType
+  desc: kick type (see above)
+  type: String
+- name: kickReason
+  desc: reason given for the kick by the admin or by other means
+  type: String
+- name: kickMessageIncReason
+  desc: formatted engine message including the given reason
+  type: String
+since:
+  arma3: '2.06'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"OnUserKicked\", {\n\tparams [\"_networkId\", \"_kickTypeNumber\", \"_kickType\", \"_kickReason\", \"_kickMessageIncReason\"];\n}];"
+--- # mission/ParachuteLanded
+id: ParachuteLanded
+desc: Executes assigned code when steerable or non-steerable parachute lands.
+params:
+- name: parachute
+  desc: The parachute object
+  type: Object
+- name: driver
+  desc: Person that was in parachute driver seat or [[objNull]]
+  type: Object
+- name: attachedObjects
+  desc: Objects that were attached to the parachute or []
+  type: !ArrayUnsized
+    value: Object
+- name: onwater
+  desc: '[[true]] if water landing'
+  type: Boolean
+since:
+  arma3: '2.24'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ParachuteLanded\", {\n\tparams [\"_parachute\", \"_driver\", \"_attachedObjects\", \"_onwater\"];\n}];"
+--- # mission/PlayerConnected
+id: PlayerConnected
+desc: Executes assigned code when client joins the mission in MP. Stackable version of [[onPlayerConnected]].
+params:
+- name: id
+  desc: unique DirectPlay ID (very large number). It is also the same id used for user placed markers
+  type: Number
+- name: uid
+  desc: '[[getPlayerUID]] of the joining client. The same as Steam ID'
+  type: String
+- name: name
+  desc: '[[profileName]] of the joining client'
+  type: String
+- name: jip
+  desc: '[[didJIP]] of the joining client'
+  type: Boolean
+- name: owner
+  desc: '[[owner]] id of the joining client'
+  type: Number
+- name: idStr
+  desc: same as {{hl|_id}} but in string format, so it can be exactly compared to [[allMapMarkers|user marker]] ids
+  type: String
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"PlayerConnected\", {\n\tparams [\"_id\", \"_uid\", \"_name\", \"_jip\", \"_owner\", \"_idStr\"];\n}];"
+--- # mission/PlayerDisconnected
+id: PlayerDisconnected
+desc: Executes assigned code when client leaves the mission in MP. Stackable version of [[onPlayerDisconnected]].
+params:
+- name: id
+  desc: unique DirectPlay ID (very large number). It is also the same id used for user placed markers (same as {{hl|_id}} param)
+  type: Number
+- name: uid
+  desc: '[[getPlayerUID]] of the leaving client. The same as Steam ID (same as {{hl|_uid}} param)'
+  type: String
+- name: name
+  desc: '[[profileName]] of the leaving client (same as {{hl|_name}} param)'
+  type: String
+- name: jip
+  desc: '[[didJIP]] of the leaving client (same as {{hl|_jip}} param)'
+  type: Boolean
+- name: owner
+  desc: '[[owner]] id of the leaving client (same as {{hl|_owner}} param)'
+  type: Number
+- name: idstr
+  desc: same as id but in string format, so could be exactly compared to [[allMapMarkers | user marker]] ids
+  type: String
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"PlayerDisconnected\", {\n\tparams [\"_id\", \"_uid\", \"_name\", \"_jip\", \"_owner\", \"_idstr\"];\n}];"
+--- # mission/PlayerViewChanged
+id: PlayerViewChanged
+desc: Fired on player view change. Player view changes when player is changing body due to [[teamSwitch]], gets in out of a vehicle or operates UAV for example.
+params:
+- name: oldUnit
+  desc: player body before EH fired
+  type: Object
+- name: newUnit
+  desc: player body after EH fired
+  type: Object
+- name: vehicleIn
+  desc: vehicle player is in ([[objNull]] if not in vehicle)
+  type: Object
+- name: oldCameraOn
+  desc: '[[cameraOn]] before EH fired'
+  type: Object
+- name: newCameraOn
+  desc: '[[cameraOn]] after EH fired'
+  type: Object
+- name: uav
+  desc: UAV reference if player is operating one ([[objNull]] if not operating UAV)
+  type: Object
+since:
+  arma3: '1.66'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"PlayerViewChanged\", {\n\tparams [\n\t\t\"_oldUnit\", \"_newUnit\", \"_vehicleIn\",\n\t\t\"_oldCameraOn\", \"_newCameraOn\", \"_uav\"\n\t];\n}];"
+--- # mission/PreloadStarted
+id: PreloadStarted
+desc: |-
+  Executes assigned code before the mission preload screen. Stackable version of [[onPreloadStarted]].
+  {{Feature | important | This event handler also fires on client after user closes the main map. }}
+params: []
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"PreloadStarted\", {\n\t// no params\n}];"
+--- # mission/PreloadFinished
+id: PreloadFinished
+desc: |-
+  Executes assigned code after the mission preload screen. Stackable version of [[onPreloadFinished]].
+  {{Feature | important | This event handler also fires on client after user closes the main map. }}
+params: []
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"PreloadFinished\", {\n\t// no params\n}];"
+--- # mission/ProjectileCreated
+id: ProjectileCreated
+desc: Triggered when a projectile is created.
+params:
+- name: projectile
+  type: Anything
+since:
+  arma3: '2.10'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ProjectileCreated\", {\n\tparams [\"_projectile\"];\n}];"
+--- # mission/SaveGame
+id: SaveGame
+desc: Triggered just BEFORE the game saving process started but [[isSaving]] is already set to [[true]]. To know when the saving is finished check when [[isSaving]] returns [[false]].
+params:
+- name: saveType
+  desc: one of "autosaveold", "autosave", "save", "save2", "save3", "save4", "save5", "save6", "continue" or "".
+  type: String
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"SaveGame\", {\n\tparams [\"_saveType\"];\n}];"
+--- # mission/ScriptError
+id: ScriptError
+desc: |-
+  Triggered when a script error occurs. See also the {{hl|{{Link|Arma 3: Startup Parameters#Developer Options|-showScriptErrors}}}} {{Link|Arma 3: Startup Parameters|startup parameter}}.
+
+  {{Feature|informative|
+  Event Handlers have a recursion check. Most of them have a level limit set to '''1''';
+  '''ScriptError''' has it set to '''2''' - meaning that an error occuring inside the Event Handler will trigger once more the EH, but no more than two times total.
+  }}
+params:
+- name: errorText
+  desc: e.g. "Zero Divisor"
+  type: String
+- name: sourceFile
+  desc: empty string if spawned [[Code]]
+  type: String
+- name: lineNumber
+  desc: script's line number
+  type: Number
+- name: errorPos
+  desc: script's error byte position in the script ''content''
+  type: Number
+- name: content
+  desc: the whole script's [[Code]] as [[String]]
+  type: String
+- name: stackTraceOutput
+  desc: see [[diag_stacktrace]] output
+  type: !ArrayUnsized
+    value: Anything
+since:
+  arma3: '2.14'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ScriptError\", {\n\tparams [\"_errorText\", \"_sourceFile\", \"_lineNumber\", \"_errorPos\", \"_content\", \"_stackTraceOutput\"];\n}];"
+--- # mission/ScriptSpawned
+id: ScriptSpawned
+desc: Executes when any script is spawned.
+params:
+- name: data
+  type: !ArraySized
+  - name: fileName
+    type: String
+    default: null
+    desc: file name of the spawned script, empty when not available
+    since: null
+  - name: content
+    type: String
+    default: null
+    desc: content of the spawned script
+    since: null
+  - name: hash
+    type: String
+    default: null
+    desc: hash value of the [[Script Handle]]
+    since: null
+  - name: parentFileName
+    type: String
+    default: null
+    desc: file name of the parent script, empty when not available
+    since: null
+  - name: parentLine
+    type: Number
+    default: null
+    desc: line number of the parent script
+    since: null
+  - name: parentScript
+    type: String
+    default: null
+    desc: content of the parent script
+    since: null
+since:
+  arma3: '2.22'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"ScriptSpawned\", {\n\tparams [\"_data\"];\n}];"
+--- # mission/SelectedActionPerformed
+id: SelectedActionPerformed
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"SelectedActionPerformed\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # mission/SelectedActionChanged
+id: SelectedActionChanged
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"SelectedActionChanged\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # mission/SelectedRotorLibActionPerformed
+id: SelectedRotorLibActionPerformed
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"SelectedRotorLibActionPerformed\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # mission/SelectedRotorLibActionChanged
+id: SelectedRotorLibActionChanged
+desc: RTM helicopter user action event
+params:
+- name: caller
+  type: Anything
+- name: target
+  type: Anything
+- name: enumNumber
+  type: Anything
+- name: actionId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"SelectedRotorLibActionChanged\", {\n\tparams [\"_caller\", \"_target\", \"_enumNumber\", \"_actionId\"];\n}];"
+--- # mission/Service
+id: Service
+desc: Executes assigned code when a serviced vehicle gets rearmed, repaired or refueled. The code executes with interval while the serviced vehicle receives service. If the code returns [[true]] the default on-screen service message is not shown.
+params:
+- name: serviceVehicle
+  desc: service vehicle
+  type: Object
+- name: servicedVehicle
+  desc: vehicle receiving service
+  type: Object
+- name: serviceType
+  desc: 0 - MINOR REPAIR, 1 - REPAIR, 2 - REFUEL, 3 - REARM
+  type: Number
+- name: needsService
+  desc: how much serviced vehicle [[needService | needsSevice]], 0..1 where 0 - no need, 1 - need a lot
+  type: Number
+- name: autoSupply
+  desc: '[[true]] if supply started by proximity, [[false]] if supply started due to user action'
+  type: Boolean
+since:
+  arma3: '2.12'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"Service\", {\n\tparams [\"_serviceVehicle\", \"_servicedVehicle\", \"_serviceType\", \"_needsService\", \"_autoSupply\"];\n}];"
+--- # mission/TeamSwitch
+id: TeamSwitch
+desc: Executes assigned code when player teamswitches. Stackable version of [[onTeamSwitch]].
+params:
+- name: previousUnit
+  desc: switching from unit (same as {{hl|_from}} param)
+  type: Object
+- name: newUnit
+  desc: switching to unit (same as {{hl|_to}} param)
+  type: Object
+since:
+  arma3: '1.58'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"TeamSwitch\", {\n\tparams [\"_previousUnit\", \"_newUnit\"];\n}];"
+--- # mission/UAVCrewCreated
+id: UAVCrewCreated
+desc: Fires when UAV or UGV is assembled from Backpack after the AI crew is created
+params:
+- name: uav
+  desc: the assembled weapon
+  type: Object
+- name: driver
+  desc: AI driver
+  type: Object
+- name: gunner
+  desc: AI gunner
+  type: Object
+since:
+  arma3: '2.14'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "addMissionEventHandler [\"UAVCrewCreated\", {\n\tparams [\"_uav\", \"_driver\", \"_gunner\"];\n}];"

@@ -45,6 +45,19 @@ async fn main() {
         }
     }
 
+    let removed: Vec<String> = report
+        .removed_commands()
+        .iter()
+        .map(|key| format!("commands/{}.yml", key.replace('/', "%2F")))
+        .collect();
+    if let Err(e) = github.removal_commit(
+        &removed,
+        &format!("Remove commands no longer on the wiki: {}", report.removed_commands().join(", ")),
+    ) {
+        println!("Failed to remove commands: {e}");
+        failed = true;
+    }
+
     // for (command, reasons) in report.failed_commands() {
     //     match issues
     //         .failed_command_create(&github, command, reasons)
@@ -104,6 +117,22 @@ async fn main() {
     //         }
     //     }
     // }
+
+    let removed: Vec<String> = report
+        .removed_event_handlers()
+        .iter()
+        .map(|path_id| format!("events/{path_id}.yml"))
+        .collect();
+    if let Err(e) = github.removal_commit(
+        &removed,
+        &format!(
+            "Remove event handlers no longer on the wiki: {}",
+            report.removed_event_handlers().join(", ")
+        ),
+    ) {
+        println!("Failed to remove event handlers: {e}");
+        failed = true;
+    }
 
     // Commit report.json with updated version and outdated commands
     if let Err(e) = github.report_commit() {

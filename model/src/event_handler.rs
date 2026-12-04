@@ -1,7 +1,5 @@
 use std::str::FromStr;
 
-use crate::Version;
-
 use super::{Locality, ParamItem, Since};
 
 #[derive(Clone, Debug, PartialEq, Eq, PartialOrd, Ord, serde::Serialize, serde::Deserialize)]
@@ -34,7 +32,7 @@ pub struct ParsedEventHandler {
     pub(crate) effect_loc: Locality,
     #[serde(default)]
     #[serde(skip_serializing_if = "Vec::is_empty")]
-    examples: Vec<String>,
+    pub(crate) examples: Vec<String>,
 }
 
 impl PartialOrd for ParsedEventHandler {
@@ -91,156 +89,6 @@ impl ParsedEventHandler {
     #[must_use]
     pub fn examples(&self) -> &[String] {
         &self.examples
-    }
-
-    /// Parses a locality from the wiki.
-    ///
-    /// # Errors
-    /// Returns an error if the locality is unknown.
-    ///
-    /// # Panics
-    /// If the source is empty
-    pub fn from_wiki(source: &str) -> Result<Self, (String, String)> {
-        // match Self::_from_wiki(source) {
-        //     Ok(event_handler) => Ok(event_handler),
-        //     Err(error) => {
-        //         // determine the event handler ID
-        //         let id = if source.contains("====") {
-        //             source
-        //                 .lines()
-        //                 .find(|line| line.starts_with("===="))
-        //                 .map(|line| {
-        //                     line.trim_start_matches("==== ")
-        //                         .trim_end_matches(" ====")
-        //                         .to_string()
-        //                 })
-        //                 .unwrap_or_default()
-        //         } else {
-        //             println!("unable to determine event handler ID: {source}");
-        //             let (id, _) =
-        //                 Self::id_from_arg_title(source.lines().next().expect("not empty lines"))
-        //                     .unwrap_or_default();
-        //             println!("using ID from ArgTitle: {id}");
-        //             id
-        //         };
-        //         Err((id, error))
-        //     }
-        // }
-        todo!()
-    }
-
-    fn id_from_arg_title(source: &str) -> Result<(String, Option<Since>), String> {
-        let source = if source.contains("&nbsp;") {
-            source.split_once("&nbsp;").expect("Missing &nbsp;").0
-        } else {
-            source
-        };
-        let parts: Vec<&str> = source.split('|').collect();
-        let id = (*parts.get(2).ok_or("Missing param name")?).to_string();
-        let version = Version::parse(
-            parts
-                .get(5)
-                .ok_or_else(|| format!("Missing param since: {source}"))?
-                .trim_end_matches('}'),
-        )?;
-        let since = Some({
-            let mut since = Since::default();
-            since.set_arma_3(Some(version));
-            since
-        });
-        Ok((id, since))
-    }
-
-    fn _from_wiki(source: &str) -> Result<Self, String> {
-        // let mut id = None;
-        // let mut description = String::new();
-        // let mut params = Vec::new();
-        // let mut since = None;
-        // let mut argument_loc = Locality::Unspecified;
-        // let mut effect_loc = Locality::Unspecified;
-        // let mut examples = Vec::new();
-
-        // let mut lines = source.lines();
-        // while let Some(line) = lines.next() {
-        //     if line.starts_with("====") {
-        //         id = Some(
-        //             line.trim_start_matches("==== ")
-        //                 .trim_end_matches(" ====")
-        //                 .to_string(),
-        //         );
-        //     } else if line.starts_with("{{ArgTitle|") {
-        //         let (id_, since_) = Self::id_from_arg_title(line)?;
-        //         id = Some(id_);
-        //         since = since_;
-        //     } else if line.starts_with("<sqf>") {
-        //         if line.ends_with("</sqf>") {
-        //             examples.push(
-        //                 line.trim_start_matches("<sqf>")
-        //                     .trim_end_matches("</sqf>")
-        //                     .to_string(),
-        //             );
-        //         } else {
-        //             let mut code = String::new();
-        //             for line in lines.by_ref() {
-        //                 if line.starts_with("</sqf>") {
-        //                     break;
-        //                 }
-        //                 code.push_str(line);
-        //                 code.push('\n');
-        //             }
-        //             examples.push(code.trim_end().to_string());
-        //         }
-        //     } else if line.starts_with("* ") && !examples.is_empty() {
-        //         let (param, errors) = ParamItem::from_wiki(
-        //             id.as_ref().ok_or("Missing event handler ID")?,
-        //             line.trim_start_matches("* "),
-        //         )?;
-        //         params.push(param);
-        //         for error in errors {
-        //             println!("param error: {error}");
-        //         }
-        //     } else {
-        //         if line.contains("Argument|32") {
-        //             let word = line
-        //                 .split_once("Argument|32")
-        //                 .expect("Missing Argument|32")
-        //                 .0
-        //                 .split_once("{{Icon|")
-        //                 .expect("Missing {{Icon|")
-        //                 .1;
-        //             argument_loc = Locality::from_wiki(word)?;
-        //             continue;
-        //         }
-        //         if line.contains("Effect|32") {
-        //             let word = line
-        //                 .split_once("Effect|32")
-        //                 .expect("Missing Effect|32")
-        //                 .0
-        //                 .split_once("{{Icon|")
-        //                 .expect("Missing {{Icon|")
-        //                 .1;
-        //             effect_loc = Locality::from_wiki(word)?;
-        //             continue;
-        //         }
-        //         if !line.is_empty() {
-        //             description.push_str(line);
-        //             description.push('\n');
-        //         }
-        //     }
-        // }
-
-        // let id = id.ok_or("Missing event handler ID")?;
-        // let description = description.trim_end().to_string();
-        // Ok(Self {
-        //     id,
-        //     desc: description,
-        //     params,
-        //     since,
-        //     argument_loc,
-        //     effect_loc,
-        //     examples,
-        // })
-        todo!()
     }
 }
 
@@ -358,51 +206,5 @@ impl std::fmt::Display for EventHandlerNamespace {
             Self::Music => write!(f, "music"),
             Self::Eden => write!(f, "eden"),
         }
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    #[cfg(feature = "wiki")]
-    #[test]
-    fn anim_changed() {
-        use crate::model::{Locality, Value};
-
-        let source = r#"==== AnimChanged ====
-{{Icon|globalArgument|32}}<br>
-Triggered every time a new animation is started. This EH is only triggered for the 1st animation state in a sequence.
-<sqf>
-this addEventHandler ["AnimChanged", {
-	params ["_unit", "_anim"];
-}];
-</sqf>
-
-* unit: [[Object]] - object the event handler is assigned to
-* anim: [[String]] - name of the anim that is started
-"#;
-        let event_handler =
-            super::ParsedEventHandler::from_wiki(source).expect("Failed to parse event handler");
-        assert_eq!(event_handler.id, "AnimChanged");
-        assert_eq!(
-            event_handler.desc,
-            "Triggered every time a new animation is started. This EH is only triggered for the 1st animation state in a sequence."
-        );
-        assert_eq!(event_handler.params.len(), 2);
-        assert_eq!(event_handler.params[0].name, "unit");
-        assert_eq!(
-            event_handler.params[0].desc,
-            Some("object the event handler is assigned to".to_string())
-        );
-        assert_eq!(event_handler.params[0].typ, Value::Object);
-        assert_eq!(event_handler.params[1].name, "anim");
-        assert_eq!(
-            event_handler.params[1].desc,
-            Some("name of the anim that is started".to_string())
-        );
-        assert_eq!(event_handler.params[1].typ, Value::String);
-        assert_eq!(event_handler.since, None);
-        assert_eq!(event_handler.argument_loc, Locality::Global);
-        assert_eq!(event_handler.effect_loc, Locality::Unspecified);
-        assert_eq!(event_handler.examples.len(), 1);
     }
 }

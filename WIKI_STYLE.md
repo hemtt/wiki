@@ -127,3 +127,37 @@ the bullet above them.
 added in that version: a type in a list of alternatives, an element bullet, or
 an enum value. Valid games are `ofp`, `ofpe`, `arma1`, `arma2`, `arma2oa`,
 `tkoh`, `arma3` and `argo`.
+
+## Event handlers
+
+Event handler pages (`Arma 3: Event Handlers`, `Arma 3: Mission Event Handlers`,
+`Arma 3: Eden Editor Event Handlers`) document each handler as a heading
+followed by a description, an example and the arguments:
+
+```text
+{{ArgTitle|3|Assembled|{{GVI|arma3|2.18}}}}
+
+{{Icon|localArgument|32}}<br>
+Triggers when weapon that is moved out of the world is assembled again.
+
+<sqf>
+this addEventHandler ["Assembled", {
+	params ["_entity", "_unit"];
+}];
+</sqf>
+
+* entity: [[Object]] - weapon this event is assigned to
+* {{GVI|arma3|2.20}} unit: [[Object]] - person who assembled the weapon
+```
+
+- The `params [...]` in the example names every argument, in order. Each one
+  has a bullet with the same name (without the `_`), in the same order.
+- The bullets follow the parameter line format above: `name: [[Type]] - description`.
+  An array argument uses `[[Array]] with [a, b]` and `**` bullets for its
+  elements, and its elements are not listed in `params [...]`
+  (`_array params ["_a", "_b"];` on the next line if needed).
+- Use `{{ArgTitle|...|{{GVI|...}}}}` as the heading to give the version a handler
+  was added in, and `{{GVI|...}}` before an argument added later.
+- `User Interface Event Handlers` only names arguments in `params [...]`; they
+  are read with no type.
+

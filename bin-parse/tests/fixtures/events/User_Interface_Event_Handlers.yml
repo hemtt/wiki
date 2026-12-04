@@ -1,0 +1,875 @@
+--- # user_interface/Load
+id: Load
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' Fires when UI container is created, but no action is taken. The {{hl|onLoad}} event for display fires '''after''' the {{hl|onLoad}} events for all controls it contains are fired.
+  * '''Returns:''' Display or control, for controls it also returns the control's config (since {{GVI|arma3|1.56}}).
+params:
+- name: displayOrControl
+  type: Anything
+- name: config
+  type: Anything
+  optional: true
+  default: configNull
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_displayOrControl", ["_config", configNull]];
+--- # user_interface/Unload
+id: Unload
+desc: |-
+  * '''Use on:''' Display
+  * '''Fired on:''' Display is closed, but no controls are destroyed yet.
+  * '''Returns:''' Returns the display and exit code.
+params:
+- name: display
+  type: Anything
+- name: exitCode
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_display", "_exitCode"];
+--- # user_interface/ChildDestroyed
+id: ChildDestroyed
+desc: |-
+  * '''Use on:''' Display
+  * '''Fired on:''' Child display is closed.
+  * '''Returns:''' Returns the display, which child display was closed and exit code.
+params:
+- name: display
+  type: Anything
+- name: closedChildDisplay
+  type: Anything
+- name: exitCode
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_display", "_closedChildDisplay", "_exitCode"];
+--- # user_interface/Committed
+id: Committed
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' [[ctrlSetFade]], [[ctrlSetScale]], [[ctrlSetAngle]] and [[ctrlSetPosition]] in combination with [[ctrlCommit]].
+  * '''Returns:''' Returns the control, type of animation ({{hl|"alpha"}}, {{hl|"scale"}}, {{hl|"rotation"}} or {{hl|"position"}}) and the committed time.
+params:
+- name: control
+  type: Anything
+- name: animType
+  type: Anything
+- name: animTime
+  type: Anything
+since:
+  arma3: '2.14'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_animType", "_animTime"];
+--- # user_interface/EditChanged
+id: EditChanged
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' Any changes to the [[CT_EDIT]] text field content.
+  * '''Returns:''' Returns the control and the changed text.
+params:
+- name: control
+  type: Anything
+- name: newText
+  type: Anything
+since:
+  arma3: '2.14'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_newText"];
+--- # user_interface/MouseEnter
+id: MouseEnter
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' The mouse pointer enters the control area.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/MouseExit
+id: MouseExit
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' The mouse pointer exits the control area.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/SetFocus
+id: SetFocus
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' Input focus is on control. It now begins to accept keyboard input.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/KillFocus
+id: KillFocus
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' Input focus is no longer on control. It no longer accepts keyboard input.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/Timer
+id: Timer
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' N/A.
+  * '''Returns:''' N/A.
+  {{Feature|informative|This feature has yet to be implemented.}}
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+--- # user_interface/KeyDown
+id: KeyDown
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' Pressing any keyboard key. Fired before the [[#onKeyUp|{{hl|onKeyUp}}]] event.
+  * '''Returns:''' Returns the display or control, the [[DIK_KeyCodes|keyboard code]] and the state of {{Controls|Shift}}, {{Controls|Ctrl}} and {{Controls|Alt}}.
+params:
+- name: displayOrControl
+  type: Anything
+- name: key
+  type: Anything
+- name: shift
+  type: Anything
+- name: ctrl
+  type: Anything
+- name: alt
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- |-
+  params ["_displayOrControl", "_key", "_shift", "_ctrl", "_alt"];
+  true // Intercepts the default action, e.g. pressing Escape won't close the dialog.
+--- # user_interface/KeyUp
+id: KeyUp
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' Releasing any keyboard key. Fired after the [[#onKeyDown|onKeyDown]] event.
+  * '''Returns:''' Returns the display or control, the [[DIK_KeyCodes|keyboard code]] and the state of {{Controls|Shift}}, {{Controls|Ctrl}} and {{Controls|Alt}}.
+params:
+- name: displayOrControl
+  type: Anything
+- name: key
+  type: Anything
+- name: shift
+  type: Anything
+- name: ctrl
+  type: Anything
+- name: alt
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_displayOrControl", "_key", "_shift", "_ctrl", "_alt"];
+--- # user_interface/Char
+id: Char
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' When some readable characters is recognised.
+  * '''Returns:''' Returns the display or control and the {{Link|https://www.ascii-code.com/|char code}}.
+params:
+- name: displayOrControl
+  type: Anything
+- name: charCode
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_displayOrControl", "_charCode"];
+--- # user_interface/IMEChar
+id: IMEChar
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' When IME character is recognized (used in Korean and other eastern languages).
+  * '''Returns:''' Returns the control and the char code.
+params:
+- name: control
+  type: Anything
+- name: charCode
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_charCode"];
+--- # user_interface/IMEComposition
+id: IMEComposition
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' When partial IME character is recognized (used in Korean and other eastern languages).
+  * '''Returns:''' Returns the control and the char code.
+params:
+- name: control
+  type: Anything
+- name: charCode
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_charCode"];
+--- # user_interface/MouseButtonDown
+id: MouseButtonDown
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' Pressing a mouse button. Followed by the [[#onMouseButtonUp|{{hl|onMouseButtonUp}}]] event.
+  * '''Returns:''' Returns the display or control, the pressed button, the x and y coordinates and the state of {{Controls|Shift}}, {{Controls|Ctrl}} and {{Controls|Alt}}.
+params:
+- name: displayOrControl
+  type: Anything
+- name: button
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: shift
+  type: Anything
+- name: ctrl
+  type: Anything
+- name: alt
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_displayOrControl", "_button", "_xPos", "_yPos", "_shift", "_ctrl", "_alt"];
+--- # user_interface/MouseButtonUp
+id: MouseButtonUp
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' Releasing a mouse button. Follows the [[#onMouseButtonDown|{{hl|onMouseButtonDown}}]] event.
+  * '''Returns:''' Returns the display or control, the pressed button, the x and y coordinates and the state of {{Controls|Shift}}, {{Controls|Ctrl}} and {{Controls|Alt}}.
+params:
+- name: displayOrControl
+  type: Anything
+- name: button
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: shift
+  type: Anything
+- name: ctrl
+  type: Anything
+- name: alt
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_displayOrControl", "_button", "_xPos", "_yPos", "_shift", "_ctrl", "_alt"];
+--- # user_interface/MouseButtonClick
+id: MouseButtonClick
+desc: |-
+  * '''Use on:''' ListBox, ComboBox, TextBox, Button, ActiveText
+  * '''Fired on:''' Pressing and releasing a mouse button.
+  * '''Returns:''' Returns the control, the pressed button, the x and y coordinates and the state of {{Controls|Shift}}, {{Controls|Ctrl}} and {{Controls|Alt}}.
+params:
+- name: control
+  type: Anything
+- name: button
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: shift
+  type: Anything
+- name: ctrl
+  type: Anything
+- name: alt
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_button", "_xPos", "_yPos", "_shift", "_ctrl", "_alt"];
+--- # user_interface/MouseButtonDblClick
+id: MouseButtonDblClick
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' Pressing and releasing a mouse button twice within very short time.
+  * '''Returns:''' Returns the control, the pressed button, the x and y coordinates and the state of {{Controls|Shift}}, {{Controls|Ctrl}} and {{Controls|Alt}}.
+params:
+- name: control
+  type: Anything
+- name: button
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: shift
+  type: Anything
+- name: ctrl
+  type: Anything
+- name: alt
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_button", "_xPos", "_yPos", "_shift", "_ctrl", "_alt"];
+--- # user_interface/MouseMoving
+id: MouseMoving
+desc: |-
+  * '''Fired on:''' Fires continuously while moving the mouse with a certain interval.
+  <hr />
+  * '''Use on:''' Control, Display
+  * '''Returns:''' Returns the control, the x and y coordinates relative to the controls parent and mouseOver.<br>If the controls parent is its display then x and y will be the same as [[getMousePosition]] else it will be relative to its parent control (for instance if inside a [[CT_CONTROLS_GROUP]]).
+params:
+- name: control
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: mouseOver
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_xPos", "_yPos", "_mouseOver"];
+--- # user_interface/MouseHolding
+id: MouseHolding
+desc: |-
+  * '''Fired on:''' Fires continuously with a specific interval while mouse is stationary.
+  <hr />
+  * '''Use on:''' Control, Display
+  * '''Returns:''' Returns the control, the x and y coordinates relative to the controls parent and mouseOver.<br>If the controls parent is its display then x and y will be the same as [[getMousePosition]] else it will be relative to its parent control (for instance if inside a [[CT_CONTROLS_GROUP]]).
+params:
+- name: control
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: mouseOver
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_xPos", "_yPos", "_mouseOver"];
+--- # user_interface/MouseZChanged
+id: MouseZChanged
+desc: |-
+  * '''Use on:''' Display, Control
+  * '''Fired on:''' Fires when mouse wheel position is changed. Only fires on enabled controls.
+  * '''Returns:''' Returns the display or control and the change of the scrollwheel.
+params:
+- name: displayOrControl
+  type: Anything
+- name: scroll
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_displayOrControl", "_scroll"];
+--- # user_interface/CanDestroy
+id: CanDestroy
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' Ask this control if dialog can be closed (used for validation of contained data).
+  * '''Returns:''' Returns the control and exit code.
+params:
+- name: control
+  type: Anything
+- name: exitCode
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_exitCode"];
+--- # user_interface/Destroy
+id: Destroy
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' Destroying control
+  * '''Returns:''' Returns the control and exit code.
+params:
+- name: control
+  type: Anything
+- name: exitCode
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_exitCode"];
+--- # user_interface/ButtonClick
+id: ButtonClick
+desc: |-
+  * '''Use on:''' Button
+  * '''Fired on:''' The attached button action is performed. When returned value is [[true]], the engine behaviour is overridden.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/ButtonDblClick
+id: ButtonDblClick
+desc: |-
+  * '''Use on:''' Button
+  * '''Fired on:''' Button double clicked.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+since:
+  arma3: '1.00'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/ButtonDown
+id: ButtonDown
+desc: |-
+  * '''Use on:''' Button
+  * '''Fired on:''' The left mouse button is pressed over the button area or a key on the keyboard is pressed.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/ButtonUp
+id: ButtonUp
+desc: |-
+  * '''Use on:''' Button
+  * '''Fired on:''' When left mouse button is released outside the button area and the attached button action '''went unexecuted'''.
+  * '''Returns:''' Returns control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/LBSelChanged
+id: LBSelChanged
+desc: |-
+  * '''Use on:''' Listbox, Combobox, Table
+  * '''Fired on:''' The selection in a listbox is changed. The left mouse button has been released and the new selection is fully made.
+  {{Feature|warning|This EH will fire even if no new selection was made and the user clicked on existing selection}}
+  {{Feature|informative|Since {{GVI|arma3|2.11}} controls with the LB_MULTI style pass an additional <var>_lbSelection</var> parameter to the EH script (see [[lbCurSel]], [[lbSelection]]).}}
+  * '''Returns:''' Returns the control and the selected element index.
+params:
+- name: control
+  type: Anything
+- name: lbCurSel
+  type: Anything
+- name: lbSelection
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_lbCurSel", "_lbSelection"];
+--- # user_interface/LBListSelChanged
+id: LBListSelChanged
+desc: |-
+  * '''Use on:''' Combobox
+  * '''Fired on:''' When selection in XCombo box changed (but value has yet to be stored).
+  * '''Returns:''' Returns the control and the selected element index.
+params:
+- name: control
+  type: Anything
+- name: selectedIndex
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectedIndex"];
+--- # user_interface/LBDblClick
+id: LBDblClick
+desc: |-
+  * '''Use on:''' Listbox
+  * '''Fired on:''' Double click on some row in listbox.
+  * '''Returns:''' Returns the control and the selected element index.
+params:
+- name: control
+  type: Anything
+- name: selectedIndex
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectedIndex"];
+--- # user_interface/LBDrag
+id: LBDrag
+desc: |-
+  * '''Use on:''' Listbox
+  * '''Fired on:''' Drag & drop operation started.
+  * '''Returns:''' Returns the control and an array of arrays of information on the dragged item(s) (if listbox is of style LB_MULTI then multiple items can be dragged and dropped at the same time).<br>Control must have unique IDC and {{hl|canDrag}} parameter enabled in its class in order to work.
+params:
+- name: control
+  type: Anything
+- name: listboxInfo
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- |-
+  params ["_control", "_listboxInfo"];
+  // Get info of first item being dragged:
+  (_listboxInfo select 0) params ["_lbText", "_lbValue", "_lbData"];
+--- # user_interface/LBDragging
+id: LBDragging
+desc: |-
+  * '''Use on:''' Listbox
+  * '''Fired on:''' Drag & drop operation is in progress.
+  * '''Returns:''' Returns the control, the x and y coordinates in screen space, listbox IDC where item(s) were dragged from and an array of arrays of information on the dragged item(s) (if listbox is of style LB_MULTI then multiple items can be dragged and dropped at the same time).
+params:
+- name: control
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: listboxIDC
+  type: Anything
+- name: listboxInfo
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- |-
+  params ["_control", "_xPos", "_yPos", "_listboxIDC", "_listboxInfo"];
+  // Get info of first item being dragged:
+  (_listboxInfo select 0) params ["_lbText", "_lbValue", "_lbData"];
+--- # user_interface/LBDrop
+id: LBDrop
+desc: |-
+  * '''Use on:''' Listbox, Combobox, Textbox, ActiveText, Button, ControlsGroup
+  * '''Fired on:''' When a Drag & drop operation is finished.
+  * '''Returns:''' Returns the control, the x and y coordinates in screen space, listbox IDC where item(s) were dragged from and an array of arrays of information on the dropped item(s) (if listbox is of style LB_MULTI then multiple items can be dragged and dropped at the same time).<br>When the Listbox is inside a [[CT_CONTROLS_GROUP]] the Event Handler needs to be added to the [[CT_CONTROLS_GROUP]].<br>Will only work for a [[CT_CONTROLS_GROUP]] that is outside of any other group.
+params:
+- name: control
+  type: Anything
+- name: xPos
+  type: Anything
+- name: yPos
+  type: Anything
+- name: listboxIDC
+  type: Anything
+- name: listboxInfo
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- |-
+  params ["_control", "_xPos", "_yPos", "_listboxIDC", "_listboxInfo"];
+  //Get info of first item being dropped:
+  (_listboxInfo select 0) params ["_lbText", "_lbValue", "_lbData"];
+--- # user_interface/TreeSelChanged
+id: TreeSelChanged
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' Changing the selection in a tree.
+  * '''Returns:''' Returns the control and the new selection path.
+params:
+- name: control
+  type: Anything
+- name: selectionPath
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectionPath"];
+--- # user_interface/TreeLButtonDown
+id: TreeLButtonDown
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' Pressing and releasing left mouse button on a tree.
+  * '''Returns:''' Returns the control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/TreeDblClick
+id: TreeDblClick
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' Pressing and releasing twice on a tree entry.
+  * '''Returns:''' Returns the control and the current selection path.
+params:
+- name: control
+  type: Anything
+- name: selectionPath
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectionPath"];
+--- # user_interface/TreeExpanded
+id: TreeExpanded
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' The tree folder structure has been expanded.
+  * '''Returns:''' Returns the control and path.
+params:
+- name: control
+  type: Anything
+- name: selectionPath
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectionPath"];
+--- # user_interface/TreeCollapsed
+id: TreeCollapsed
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' The tree folder structure has been collapsed.
+  * '''Returns:''' Returns the control and path.
+params:
+- name: control
+  type: Anything
+- name: selectionPath
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectionPath"];
+--- # user_interface/TreeMouseMove
+id: TreeMouseMove
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' Fires continuously while moving the mouse with a certain interval.
+  * '''Returns:''' Returns the control. Also returns the path, probably since [[:Category:Eden Editor|Eden Editor]] update.
+params:
+- name: control
+  type: Anything
+- name: path
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_path"];
+--- # user_interface/TreeMouseHold
+id: TreeMouseHold
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' Fires continuously at a specific interval while mouse is still.
+  * '''Returns:''' Returns the control. Also returns the path, probably since [[:Category:Eden Editor|Eden Editor]] update.
+params:
+- name: control
+  type: Anything
+- name: path
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_path"];
+--- # user_interface/TreeMouseExit
+id: TreeMouseExit
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' The mouse pointer exits the tree control area
+  * '''Returns:''' Returns the control.
+params:
+- name: control
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];
+--- # user_interface/TreeFilterUpdated
+id: TreeFilterUpdated
+desc: |-
+  * '''Use on:''' Tree
+  * '''Fired on:''' A search/filter done on the tree
+  * '''Returns:''' Returns the control.
+params:
+- name: treeControl
+  type: Anything
+- name: searchControl
+  type: Anything
+- name: searchString
+  type: Anything
+since:
+  arma3: '2.12'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_treeControl", "_searchControl", "_searchString"];
+--- # user_interface/Checked
+id: Checked
+desc: |-
+  * '''Use on:''' Checkbox ([[CT_CHECKBOX]]).
+  * '''Fired on:''' N/A
+  * '''Returns:''' N/A
+  {{Feature|informative|This feature has yet to be implemented.}}
+params: []
+since:
+  arma3: '1.00'
+argument_loc: Unspecified
+effect_loc: Unspecified
+--- # user_interface/CheckedChanged
+id: CheckedChanged
+desc: |-
+  * '''Use on:''' Checkbox ([[CT_CHECKBOX]]).
+  * '''Fired on:''' Checked state of ctrlCheckBox / RscCheckBox changed.
+  * '''Returns:''' Returns control and the checked state ( 0 for unchecked, 1 for checked ).
+params:
+- name: control
+  type: Anything
+- name: checked
+  type: Anything
+since:
+  arma3: '1.00'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_checked"];
+--- # user_interface/CheckBoxesSelChanged
+id: CheckBoxesSelChanged
+desc: |-
+  * '''Use on:''' Checkboxes ([[CT_CHECKBOXES]]).
+  * '''Fired on:''' Changed the selection of checkboxes.
+  * '''Returns:''' Returns the control, the selected element index and the current state.
+params:
+- name: control
+  type: Anything
+- name: selectedIndex
+  type: Anything
+- name: currentState
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectedIndex", "_currentState"];
+--- # user_interface/ToolBoxSelChanged
+id: ToolBoxSelChanged
+desc: |-
+  * '''Use on:''' Toolbox
+  * '''Fired on:''' Changed the selection in a toolbox.
+  * '''Returns:''' Returns the control and the selected element index.
+params:
+- name: control
+  type: Anything
+- name: selectedIndex
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_selectedIndex"];
+--- # user_interface/HTMLLink
+id: HTMLLink
+desc: |-
+  * '''Use on:''' HTML
+  * '''Fired on:''' Pressing and releasing a HTML link.
+  * '''Returns:''' Returns the control and href.
+params:
+- name: control
+  type: Anything
+- name: url
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_url"];
+--- # user_interface/SliderPosChanged
+id: SliderPosChanged
+desc: |-
+  * '''Use on:''' Slider
+  * '''Fired on:''' Changing the position of a slider.
+  * '''Returns:''' Returns the control and the change.
+params:
+- name: control
+  type: Anything
+- name: newValue
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_newValue"];
+--- # user_interface/ObjectMoved
+id: ObjectMoved
+desc: |-
+  * '''Use on:''' Object
+  * '''Fired on:''' Moving an object.
+  * '''Returns:''' Returns the control and the offset on the x, y and z axes.
+params:
+- name: control
+  type: Anything
+- name: offset
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_offset"];
+--- # user_interface/MenuSelected
+id: MenuSelected
+desc: |-
+  * '''Use on:''' Context menu
+  * '''Fired on:''' Some item in context menu (used now only in new mission editor) was selected.
+  * '''Returns:''' Returns the control and the command id.
+params:
+- name: control
+  type: Anything
+- name: commandId
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control", "_commandId"];
+--- # user_interface/Draw
+id: Draw
+desc: |-
+  * '''Use on:''' Map, Display (only on [[Procedural_Textures#UI_On_Texture|UIOnTexture]] Display {{GVI|arma3|2.12}})
+  * '''Fired on:''' Fires when the map is drawn or the UI On Texture Display received a [[displayUpdate|draw request]] (can occur more than once per second).
+  * '''Returns:''' Returns the map control.
+  {{Feature|important|This event handler gets destroyed when the mission it was executed in ends.}}
+params:
+- name: controlOrDisplay
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_controlOrDisplay"];
+--- # user_interface/VideoStopped
+id: VideoStopped
+desc: |-
+  * '''Use on:''' Control
+  * '''Fired on:''' Activated every time the video ends (when looped, handler is executed after every finished loop).
+  * '''Returns:''' Returns the control.
+params:
+- name: control
+  type: Anything
+since:
+  arma2oa: '1.56'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- params ["_control"];

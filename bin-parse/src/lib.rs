@@ -2,4 +2,5 @@
 //! `arma3-wiki-edit` binaries.
 
 pub mod diff;
+pub mod events;
 pub mod pipeline;

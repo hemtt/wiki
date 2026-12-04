@@ -5,11 +5,13 @@ use arma3_wiki_github::report::Report;
 use clap::{Parser, Subcommand};
 use console::style;
 
-#[allow(dead_code)]
-mod event_handlers;
 mod version;
 
-use arma3_wiki_parse::pipeline::{self, Outcome, Status};
+use arma3_wiki_model::EventHandler;
+use arma3_wiki_parse::{
+    events::{self, EventOutcome},
+    pipeline::{self, Outcome, Status},
+};
 
 /// Parse the Arma 3 scripting command pages of the BI wiki into `dist/commands`.
 ///
@@ -25,7 +27,8 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Sync every command page, parse them all, write dist/ and the report (what CI runs)
+    /// Sync and parse every command and event handler page, write dist/ (removing
+    /// files for commands and handlers that are gone) and the report: what CI runs
     Run {
         /// Use only the cache, no network
         #[arg(long)]
@@ -96,6 +99,23 @@ enum Cmd {
         #[arg(long)]
         with_edits: bool,
     },
+    /// Parse the event handler pages: summary and failures, or the given handlers
+    Events {
+        /// Handlers to show (`id` or `namespace/id`), as YAML
+        ids: Vec<String>,
+        #[arg(long)]
+        offline: bool,
+        /// Don't write dist/events
+        #[arg(long)]
+        dry_run: bool,
+        /// List handlers with vague types: arguments with no documented type
+        /// (named only by the example) or an array of anything
+        #[arg(long)]
+        untyped: bool,
+        /// Apply the queued edits (edits/) to the pages first
+        #[arg(long)]
+        with_edits: bool,
+    },
     /// Save pages as regression fixtures: bin-parse/tests/fixtures/<key>.{wiki,yml}
     Fixture {
         #[arg(required = true)]
@@ -141,6 +161,13 @@ async fn main() {
             verbose,
             with_edits,
         } => failures(offline, partial, filter.as_deref(), names, verbose, with_edits).await,
+        Cmd::Events {
+            ids,
+            offline,
+            dry_run,
+            untyped,
+            with_edits,
+        } => events(&ids, offline, dry_run || !ids.is_empty() || with_edits, untyped, with_edits).await,
         Cmd::Fixture { pages, offline } => fixture(&pages, offline).await,
     };
     if let Err(e) = result {
@@ -255,6 +282,32 @@ async fn run(offline: bool) -> Result<(), String> {
     }
     summarize(&outcomes);
     eprintln!("outdated {}", report.outdated_commands().len());
+    for key in remove_stale_commands(&keys)? {
+        eprintln!("removed {}", pipeline::dist_path(&key).display());
+        report.add_removed_command(key);
+    }
+
+    let event_outcomes = parse_events(offline, with_edits).await?;
+    for outcome in &event_outcomes {
+        match &outcome.handler {
+            EventHandler::Parsed(handler) => {
+                report.add_passed_event_handler(outcome.namespace, handler.clone());
+                if events::write_dist(outcome)? {
+                    eprintln!("updated {}", events::dist_path(outcome.namespace, outcome.id()).display());
+                    report.add_outdated_event_handler(outcome.namespace, handler.clone());
+                }
+            }
+            EventHandler::Failed(..) => {
+                eprintln!("failed {}: {}", outcome.path_id(), outcome.error().unwrap_or_default());
+                report.add_failed_event_handler(outcome.namespace, outcome.handler.clone());
+            }
+        }
+    }
+    for path_id in remove_stale_events(&event_outcomes)? {
+        eprintln!("removed events/{path_id}.yml");
+        report.add_removed_event_handler(path_id);
+    }
+    summarize_events(&event_outcomes);
 
     report.sort();
     let json = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?;
@@ -266,6 +319,67 @@ async fn run(offline: bool) -> Result<(), String> {
         eprintln!("report written to {}", path.display());
     }
     Ok(())
+}
+
+/// Refuse to delete more than this share of dist's files in one run: a
+/// larger number means the page list is incomplete, not that commands went away.
+const MAX_REMOVED_SHARE: usize = 20;
+
+fn check_removal_count(removed: usize, existing: usize, what: &str) -> Result<(), String> {
+    if removed > 0 && removed * MAX_REMOVED_SHARE > existing {
+        return Err(format!(
+            "refusing to remove {removed} of {existing} {what} from dist/ (more than 1/{MAX_REMOVED_SHARE}); \
+             is the page list incomplete?"
+        ));
+    }
+    Ok(())
+}
+
+/// Delete `dist/commands` files for commands that are no longer parsed: not
+/// in the scripting commands category any more, or listed in broken.txt.
+fn remove_stale_commands(keys: &[String]) -> Result<Vec<String>, String> {
+    let dir = PathBuf::from("dist/commands");
+    let Ok(entries) = fs_err::read_dir(&dir) else {
+        return Ok(Vec::new());
+    };
+    let keys: std::collections::BTreeSet<&str> = keys.iter().map(String::as_str).collect();
+    let mut existing = 0;
+    let mut stale = Vec::new();
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().to_string();
+        let Some(key) = name.strip_suffix(".yml").map(|k| k.replace("%2F", "/")) else {
+            continue;
+        };
+        existing += 1;
+        if !keys.contains(key.as_str()) {
+            stale.push(key);
+        }
+    }
+    check_removal_count(stale.len(), existing, "commands")?;
+    for key in &stale {
+        fs_err::remove_file(pipeline::dist_path(key)).map_err(|e| e.to_string())?;
+    }
+    stale.sort();
+    Ok(stale)
+}
+
+/// Delete `dist/events` files for handlers no longer documented (a handler
+/// that fails to parse keeps its last good file).
+fn remove_stale_events(outcomes: &[EventOutcome]) -> Result<Vec<String>, String> {
+    let documented: std::collections::BTreeSet<String> =
+        outcomes.iter().map(EventOutcome::path_id).collect();
+    let existing = events::dist_ids();
+    let stale: Vec<_> = existing
+        .iter()
+        .filter(|(ns, id)| !documented.contains(&format!("{ns}/{id}")))
+        .collect();
+    check_removal_count(stale.len(), existing.len(), "event handlers")?;
+    let mut removed = Vec::new();
+    for (ns, id) in stale {
+        fs_err::remove_file(events::dist_path(*ns, id)).map_err(|e| e.to_string())?;
+        removed.push(format!("{ns}/{id}"));
+    }
+    Ok(removed)
 }
 
 async fn parse(
@@ -463,9 +577,19 @@ async fn loose(offline: bool, names: bool, with_edits: bool) -> Result<(), Strin
 async fn fixture(pages: &[String], offline: bool) -> Result<(), String> {
     let (cache, keys) = prepare(pages, offline).await?;
     let dir = PathBuf::from("bin-parse/tests/fixtures");
-    fs_err::create_dir_all(&dir).map_err(|e| e.to_string())?;
+    fs_err::create_dir_all(dir.join("events")).map_err(|e| e.to_string())?;
     for key in keys {
         let page = cache.get(&key).ok_or_else(|| format!("{key} is not cached"))?;
+        if events::is_event_page(&page.key) {
+            let outcomes = events::parse_page(&page.key, &page.content);
+            // no `:` in file names, for Windows checkouts
+            let path = dir.join("events").join(page.key.replace(':', "%3A"));
+            fs_err::write(path.with_extension("wiki"), &page.content).map_err(|e| e.to_string())?;
+            fs_err::write(path.with_extension("yml"), events::snapshot(&outcomes))
+                .map_err(|e| e.to_string())?;
+            println!("{} ({} handlers)", path.display(), outcomes.len());
+            continue;
+        }
         let outcome = pipeline::parse(&page.key, &page.content);
         let file = arma3_wiki_api::title::to_key(&page.title).replace('/', "%2F");
         fs_err::write(dir.join(format!("{file}.wiki")), &page.content).map_err(|e| e.to_string())?;
@@ -475,4 +599,77 @@ async fn fixture(pages: &[String], offline: bool) -> Result<(), String> {
         println!("{} ({})", dir.join(&file).display(), outcome.status());
     }
     Ok(())
+}
+
+/// Sync (unless offline) and parse the event handler pages.
+async fn parse_events(offline: bool, with_edits: bool) -> Result<Vec<EventOutcome>, String> {
+    let mut cache = Cache::open()?;
+    if !offline {
+        let stats = cache.sync(&Wiki::new()?, &events::titles(), false).await?;
+        report_sync(&stats);
+    }
+    events::parse_all(&cache, with_edits)
+}
+
+async fn events(
+    ids: &[String],
+    offline: bool,
+    dry_run: bool,
+    untyped: bool,
+    with_edits: bool,
+) -> Result<(), String> {
+    let outcomes = parse_events(offline, with_edits).await?;
+    if !ids.is_empty() {
+        for id in ids {
+            let matches: Vec<&EventOutcome> = outcomes
+                .iter()
+                .filter(|o| o.path_id().eq_ignore_ascii_case(id) || o.id().eq_ignore_ascii_case(id))
+                .collect();
+            if matches.is_empty() {
+                println!("{} no handler `{id}`", style("warning:").yellow());
+            }
+            for outcome in matches {
+                println!("{} ({})", style(outcome.path_id()).bold(), outcome.page);
+                match (outcome.error(), outcome.yaml()) {
+                    (Some(error), _) => println!("  {} {error}", style("failed:").red()),
+                    (None, Some(yaml)) => println!("{yaml}"),
+                    _ => {}
+                }
+            }
+        }
+        return Ok(());
+    }
+    if untyped {
+        for outcome in outcomes.iter().filter(|o| o.untyped() + o.loose_types() > 0) {
+            println!(
+                "{}  untyped {}  loose {}",
+                outcome.path_id(),
+                outcome.untyped(),
+                outcome.loose_types()
+            );
+        }
+        return Ok(());
+    }
+    for outcome in &outcomes {
+        if let Some(error) = outcome.error() {
+            println!("{} {}: {error}", style("failed").red(), outcome.path_id());
+        }
+        if !dry_run && events::write_dist(outcome)? {
+            println!("updated {}", events::dist_path(outcome.namespace, outcome.id()).display());
+        }
+    }
+    summarize_events(&outcomes);
+    Ok(())
+}
+
+fn summarize_events(outcomes: &[EventOutcome]) {
+    let failed = outcomes.iter().filter(|o| o.status() == Status::Failed).count();
+    let untyped = outcomes.iter().filter(|o| o.untyped() > 0).count();
+    println!(
+        "event handlers: {} {}  {} {}  ({untyped} with untyped arguments)",
+        style("passed").green(),
+        outcomes.len() - failed,
+        style("failed").red(),
+        failed,
+    );
 }

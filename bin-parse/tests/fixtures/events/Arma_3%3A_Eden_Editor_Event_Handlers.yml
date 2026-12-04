@@ -1,0 +1,655 @@
+--- # eden/Init
+id: Init
+desc: Is executed when [[Eden Editor]] display was created. Only happens when Eden Editor is opened for the first time during game session, only available through config modding.
+params:
+- name: display3DEN
+  type: Display
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- init = " params ['_display3DEN']; systemChat 'First Eden launch this session'; ";
+--- # eden/OnBeforeMissionPreview
+id: OnBeforeMissionPreview
+desc: Runs before the scenario preview is started. If an event handler of this type returns [[true]], the mission preview will not be initialised.
+params:
+- name: isPreviewMultiplayer
+  type: Anything
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnBeforeMissionPreview\", {\n\tparams [\"_isPreviewMultiplayer\"];\n}];"
+--- # eden/OnConnectingStart
+id: OnConnectingStart
+desc: 'When [[Eden Editor: Connecting|Connecting]] operation is initiated.'
+params:
+- name: class
+  desc: connection config class
+  type: Config
+- name: from
+  type: ArrayEdenEntities
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnConnectingStart\", {\n\tparams [\"_class\", \"_from\"];\n}];"
+--- # eden/OnConnectingEnd
+id: OnConnectingEnd
+desc: 'When [[Eden Editor: Connecting|Connecting]] operation is terminated, no matter if it was confirmed or canceled.'
+params:
+- name: class
+  type: !Unknown 'Not a type: ''Config - connection config class'''
+- name: from
+  type: !Unknown 'Not a type: ''Array of 3DEN entities'''
+- name: to
+  desc: (when connecting was successful) or [[nil]] (when connecting was terminated)
+  type: EdenEntity
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnConnectingEnd\", {\n\tparams [\"_class\", \"_from\", \"_to\"];\n}];"
+--- # eden/OnCopy
+id: OnCopy
+desc: |-
+  Fires when entities are copied.
+  Also fires when entities are cut, but unlike {{Link|#OnCut}}, {{Link|#OnCopy}} fires before the entities are deleted, meaning the entities are still accessible with [[get3DENSelected]].
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnCopy\", {\n\t// no arguments\n}];"
+--- # eden/OnCut
+id: OnCut
+desc: Fires when entities are cut (after the entities have been deleted).
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnCut\", {\n\t// no arguments\n}];"
+--- # eden/OnDeleteUnits
+id: OnDeleteUnits
+desc: When entities are deleted.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnDeleteUnits\", {\n\t// no arguments\n}];"
+--- # eden/OnEditableEntityAdded
+id: OnEditableEntityAdded
+desc: When an entity gets added to the scenario. When compositions are added, the event triggers for every entity in the composition.
+params:
+- name: entity
+  type: Anything
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnEditableEntityAdded\", {\n\tparams [\"_entity\"];\n}];"
+--- # eden/OnEditableEntityRemoved
+id: OnEditableEntityRemoved
+desc: When an entity gets removed from the scenario.
+params:
+- name: entity
+  type: Anything
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnEditableEntityRemoved\", {\n\tparams [\"_entity\"];\n}];"
+--- # eden/OnEntityAttributeChanged
+id: OnEntityAttributeChanged
+desc: When an entity's attribute got changed. Fires for each changed attribute separately.
+params:
+- name: entity
+  type: EdenEntity
+- name: property
+  desc: property name of the attribute that was changed
+  type: String
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnEntityAttributeChanged\", {\n\tparams [\"_entity\", \"_property\"];\n}];"
+--- # eden/OnEntityDragged
+id: OnEntityDragged
+desc: When an entity gets dragged. Fires continiously until the left mouse button is released.
+params:
+- name: entity
+  type: Anything
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnEntityDragged\", {\n\tparams [\"_entity\"];\n}];"
+--- # eden/OnEntityMenu
+id: OnEntityMenu
+desc: 'When [[Eden Editor: Entity Context Menu|Entity Context Menu]] is opened.'
+params:
+- name: position
+  desc: |-
+    [[Position]] where user clicked to open the menu.
+    * Entity position when clicked on an entity.
+    * Empty array when clicked on something that doesn't have position (i.e. abstract folder in Edit list like BLUFOR, Trigger, etc.)
+  type: !ArrayUnsized
+    value: Anything
+- name: entity
+  desc: '* Nil when clicked on empty space'
+  type: EdenEntity
+- name: listPath
+  desc: |-
+    UI tree path when clicked on entity in the entity list.
+    * Nil when clicked in the scene (we cannot use empty array, because that's a path to root item)
+  type: !ArrayUnsized
+    value: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnEntityMenu\", {\n\tparams [\"_position\", \"_entity\", \"_listPath\"];\n}];"
+--- # eden/OnEntityParentChanged
+id: OnEntityParentChanged
+desc: |-
+  Fires when the parent of an entity changes. For example, creating waypoints, moving entities into layers or out of layers.
+  It seems that this EH always fires twice. First event returns [[objNull]] for _newParentEntityID.
+params:
+- name: affectedEntity
+  type: !OneOf
+  - type: !ArrayUnsized
+      value: Anything
+    desc: waypoint
+    since: null
+  - type: Object
+    desc: trigger, unit, vehicle, logic
+    since: null
+  - type: String
+    desc: marker
+    since: null
+  - type: Number
+    desc: layer
+    since: null
+- name: newParentEntityID
+  desc: |-
+    * [[Number]]- the new parent entity
+    * [[objNull]] - If new parent entity is a system layer.
+  type: !Unknown 'Unknown simple type: objNull'
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnEntityParentChanged\", {\n\tparams [\"_affectedEntity\", \"_newParentEntityID\"]\n}];"
+--- # eden/OnGridChange
+id: OnGridChange
+desc: 'When grid changes, either using [[Eden Editor: Toolbar|Toolbar]] option, ot by scripting command [[set3DENGrid]].'
+params:
+- name: gridType
+  desc: can be "translation", "rotation" or "scaling"
+  type: String
+- name: gridValue
+  type: Number
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnGridChange\", {\n\tparams [\"_gridType\", \"_gridValue\"];\n}];"
+--- # eden/OnHistoryChange
+id: OnHistoryChange
+desc: When history changes.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnHistoryChange\", {\n\t// no arguments\n}];"
+--- # eden/OnMapClosed
+id: OnMapClosed
+desc: When map is closed.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMapClosed\", {\n\t// no arguments\n}];"
+--- # eden/OnMapOpened
+id: OnMapOpened
+desc: When map is opened.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMapOpened\", {\n\t// no arguments\n}];"
+--- # eden/OnMessage
+id: OnMessage
+desc: |-
+  Handler used for showing on-screen notifications, triggered by various range of events.
+  Message IDs:
+  * 0 - Mission saved
+  * 1 - Mission autosaved
+  * 2 - Trying to move a character into full vehicle
+  * 3 - Moved character into enemy vehicle
+  * 4 - Trying to run mission without any player
+  * 5 - Mission exported to SP
+  * 6 - Mission exported to MP
+  * 7 - Attempting to delete a default layer
+params:
+- name: messageID
+  type: Number
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMessage\", {\n\tparams [\"_messageID\"];\n}];"
+--- # eden/OnMissionAttributeChanged
+id: OnMissionAttributeChanged
+desc: When a mission attribute or the preferences are changed.
+params:
+- name: section
+  type: Anything
+- name: property
+  type: Anything
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionAttributeChanged\", {\n\tparams [\"_section\", \"_property\"];\n}];"
+--- # eden/OnMissionAutosave
+id: OnMissionAutosave
+desc: When scenario is autosaved.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionAutosave\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionExportSP
+id: OnMissionExportSP
+desc: When a scenario is exported to singleplayer.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionExportSP\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionExportMP
+id: OnMissionExportMP
+desc: When a scenario is exported to multiplayer.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionExportMP\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionListChange
+id: OnMissionListChange
+desc: When the current list of missions in the open/save mission dialog changes, i.e when first opened or a different folder is selected.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionListChange\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionLoad
+id: OnMissionLoad
+desc: |-
+  When scenario is loaded.
+
+  If a missing config is preventing the scenario from being loaded, this event handler will only be executed after pressing the "Force Load" button.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionLoad\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionNew
+id: OnMissionNew
+desc: When new scenario is started. Executed also when Eden is opened with an empty scenario.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionNew\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionPreview
+id: OnMissionPreview
+desc: When scenario preview is started. Executed when the scenario is already loaded, so entities in it can be accessed.
+params:
+- name: objects
+  type: !Unknown 'Not a type: ''Array'''
+- name: groups
+  type: !Unknown 'Not a type: ''Array'''
+- name: waypoints
+  type: !Unknown 'Not a type: ''Array'''
+- name: markers
+  type: !Unknown 'Not a type: ''Array'''
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionPreview\", {\n\tparams [\"_objects\", \"_groups\", \"_waypoints\", \"_markers\"];\n}];"
+--- # eden/OnMissionPreviewEnd
+id: OnMissionPreviewEnd
+desc: |-
+  When preview ends and user returns back to Eden Editor.
+  {{Feature|important|In order to manipulate entities during this event the code needs to be run [[spawn|scheduled]] with some [[sleep|delay]]!}}
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionPreviewEnd\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionSave
+id: OnMissionSave
+desc: When scenario is saved.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionSave\", {\n\t// no arguments\n}];"
+--- # eden/OnMissionSaveAs
+id: OnMissionSaveAs
+desc: When ''Save As'' action is triggered (i.e. Save window is opened, but the mission is not necessarily saved yet).
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMissionSaveAs\", {\n\t// no arguments\n}];"
+--- # eden/OnModeChange
+id: OnModeChange
+desc: When editing mode is changed (i.e. from Objects to Triggers).
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnModeChange\", {\n\t// no arguments\n}];"
+--- # eden/OnMoveGridDecrease
+id: OnMoveGridDecrease
+desc: '{{Wiki|TODO}}'
+params:
+- name: '?'
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMoveGridDecrease\", {\n\t// params [\"?\"];\n}];"
+--- # eden/OnMoveGridIncrease
+id: OnMoveGridIncrease
+desc: '{{Wiki|TODO}}'
+params:
+- name: '?'
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMoveGridIncrease\", {\n\t// params [\"?\"];\n}];"
+--- # eden/OnMoveGridToggle
+id: OnMoveGridToggle
+desc: When '''translation''' grid is toggled on or off.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnMoveGridToggle\", {\n\t// no arguments\n}];"
+--- # eden/OnPaste
+id: OnPaste
+desc: When entities are pasted.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnPaste\", {\n\t// no arguments\n}];"
+--- # eden/OnPasteUnitOrig
+id: OnPasteUnitOrig
+desc: When entities are pasted on their original positions.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnPasteUnitOrig\", {\n\t// no arguments\n}];"
+--- # eden/OnRedo
+id: OnRedo
+desc: When undo operation is redone.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnRedo\", {\n\t// no arguments\n}];"
+--- # eden/OnRotateGridDecrease
+id: OnRotateGridDecrease
+desc: '{{Wiki|TODO}}'
+params:
+- name: '?'
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnRotateGridDecrease\", {\n\t// params [\"?\"];\n}];"
+--- # eden/OnRotateGridIncrease
+id: OnRotateGridIncrease
+desc: '{{Wiki|TODO}}'
+params:
+- name: '?'
+  type: Anything
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnRotateGridIncrease\", {\n\t// params [\"?\"];\n}];"
+--- # eden/OnRotateGridToggle
+id: OnRotateGridToggle
+desc: When '''rotation''' grid is toggled on or off.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnRotateGridToggle\", {\n\t// no arguments\n}];"
+--- # eden/OnScaleGridToggle
+id: OnScaleGridToggle
+desc: When '''area scaling''' grid is toggled on or off.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnScaleGridToggle\", {\n\t// no arguments\n}];"
+--- # eden/OnSearchCreate
+id: OnSearchCreate
+desc: When "SearchCreate" action is triggered (e.g. when pressing Ctrl+Shift+F).
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnSearchCreate\", {\n\t// no arguments\n}];"
+--- # eden/OnSearchEdit
+id: OnSearchEdit
+desc: When "SearchEdit" action is triggered (e.g. when pressing Ctrl+F).
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnSearchEdit\", {\n\t// no arguments\n}];"
+--- # eden/OnSelectionChange
+id: OnSelectionChange
+desc: When entity selection changes. Use [[get3DENSelected]] to return currently selected entities.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnSelectionChange\", {\n\t// no arguments\n}];"
+--- # eden/OnServerToggle
+id: OnServerToggle
+desc: When server is created or destroyed from the preview.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnServerToggle\", {\n\t// no arguments\n}];"
+--- # eden/OnSubmodeChange
+id: OnSubmodeChange
+desc: When submode (e.g. BLUFOR or OFPOR for Objects, or Modules for Systems) changes.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnSubmodeChange\", {\n\t// no arguments\n}];"
+--- # eden/OnSurfaceSnapToggle
+id: OnSurfaceSnapToggle
+desc: When surface snap settings are changed.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnSurfaceSnapToggle\", {\n\t// no arguments\n}];"
+--- # eden/OnTerrainNew
+id: OnTerrainNew
+desc: When new terrain is loaded. Executed also when Eden is opened.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnTerrainNew\", {\n\t// no arguments\n}];"
+--- # eden/OnToggleMapIDs
+id: OnToggleMapIDs
+desc: When map IDs are toggled with <sqf inline>do3DENAction "ToggleMapIDs"</sqf>. Only triggers if map is open.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnToggleMapIDs\", {\n\t// no arguments\n}];"
+--- # eden/OnToggleMapTextures
+id: OnToggleMapTextures
+desc: When map textures are toggled on or off.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnToggleMapTextures\", {\n\t// no arguments\n}];"
+--- # eden/OnTogglePlaceEmptyVehicle
+id: OnTogglePlaceEmptyVehicle
+desc: When the ''Place vehicles with crew'' is toggled on/off in Objects mode.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnTogglePlaceEmptyVehicle\", {\n\t// no arguments\n}];"
+--- # eden/OnUndo
+id: OnUndo
+desc: When an operation is undone.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnUndo\", {\n\t// no arguments\n}];"
+--- # eden/OnVerticalToggle
+id: OnVerticalToggle
+desc: When vertical mode settings are changed.
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnVerticalToggle\", {\n\t// no arguments\n}];"
+--- # eden/OnWidgetArea
+id: OnWidgetArea
+desc: 'When [[Eden Editor: Transformation Widget|area widget]] is selected.'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnWidgetArea\", {\n\t// no arguments\n}];"
+--- # eden/OnWidgetNone
+id: OnWidgetNone
+desc: 'When no [[Eden Editor: Transformation Widget|widget]] is selected.'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnWidgetNone\", {\n\t// no arguments\n}];"
+--- # eden/OnWidgetRotation
+id: OnWidgetRotation
+desc: 'When [[Eden Editor: Transformation Widget|rotation widget]] is selected.'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnWidgetRotation\", {\n\t// no arguments\n}];"
+--- # eden/OnWidgetScale
+id: OnWidgetScale
+desc: 'When [[Eden Editor: Transformation Widget|scaling widget]] is selected.'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnWidgetScale\", {\n\t// no arguments\n}];"
+--- # eden/OnWidgetToggle
+id: OnWidgetToggle
+desc: 'When [[Eden Editor: Transformation Widget|widget]] is toggled (i.e. browsing through all widget types)'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnWidgetToggle\", {\n\t// no arguments\n}];"
+--- # eden/OnWidgetTranslation
+id: OnWidgetTranslation
+desc: 'When [[Eden Editor: Transformation Widget|translation widget]] is selected.'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnWidgetTranslation\", {\n\t// no arguments\n}];"
+--- # eden/OnWorkspacePartSwitch
+id: OnWorkspacePartSwitch
+desc: 'When [[Eden Editor: Scenario Phases|scenario phase]] is selected.'
+params: []
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "add3DENEventHandler [\"OnWorkspacePartSwitch\", {\n\t// no arguments\n}];"
+--- # standard/AttributesChanged3DEN
+id: AttributesChanged3DEN
+desc: |-
+  Fires when object's attributes are changed. Can happen when:
+  * Changing the attributes by dragging, rotating or using one of the widgets
+  * Changing and saving the attributes from within the attributes window
+  * When attributes get changed using scripting commands such as [[set3DENAttributes]] or [[set3DENAttribute]]
+  Unlike ''Dragged3DEN'' this event handler will not fire continuously but only when the attributes were changed '''and''' saved
+params:
+- name: object
+  desc: affected object
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "edenObject addEventHandler [\"AttributesChanged3DEN\", {\n\tparams [\"_object\"];\n}];"
+--- # standard/ConnectionChanged3DEN
+id: ConnectionChanged3DEN
+desc: 'When a [[Eden Editor: Connecting|connection]] is added or removed from an object.'
+params:
+- name: object
+  desc: affected object
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "edenObject addEventHandler [\"ConnectionChanged3DEN\", {\n\tparams [\"_object\"];\n}];"
+--- # standard/RegisteredToWorld3DEN
+id: RegisteredToWorld3DEN
+desc: When object is re-added to the scenario after undoing a delete operation.
+params:
+- name: object
+  desc: affected object
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "edenObject addEventHandler [\"RegisteredToWorld3DEN\", {\n\tparams [\"_object\"];\n}];"
+--- # standard/UnregisteredFromWorld3DEN
+id: UnregisteredFromWorld3DEN
+desc: 'When object is removed from the scenario. That happens when you delete it, but also when you undo [[Eden Editor: Entity Placing|placement]] operation.'
+params:
+- name: object
+  desc: affected object
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "edenObject addEventHandler [\"UnregisteredFromWorld3DEN\", {\n\tparams [\"_object\"];\n}];"
+--- # standard/Dragged3DEN
+id: Dragged3DEN
+desc: When object is '''dragged''' and/or '''rotated'''. Also triggers when widgets are used to manipulate position and orientation. Does not trigger when the object's size is changed.
+params:
+- name: object
+  desc: affected object
+  type: Object
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "edenObject addEventHandler [\"Dragged3DEN\", {\n\tparams [\"_object\"];\n}];"
