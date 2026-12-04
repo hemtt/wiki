@@ -1,0 +1,37 @@
+id: FiredNear
+desc: |-
+  Triggered when a weapon is fired somewhere ''near'' the unit or vehicle. It is also triggered if the unit itself is firing.
+  When "Manual Fire" is used, the ''gunner'' is [[objNull]] if gunner is not present or the ''gunner'' is not the one who fires.
+  To check if "Manual Fire" is on, use [[isManualFire]]. The actual shot instigator can be retrieved with [[getShotParents]] command.
+  {{GVI|arma3|1.30}} Works with thrown weapons (using the "Throw" weapon) like grenades.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: firer
+  desc: object which fires a weapon near the unit
+  type: Object
+- name: distance
+  desc: distance in meters between the ''unit'' and ''firer'' (max. distance ~69m)
+  type: Number
+- name: weapon
+  desc: fired weapon
+  type: String
+- name: muzzle
+  desc: muzzle that was used
+  type: String
+- name: mode
+  desc: current mode of the fired weapon
+  type: String
+- name: ammo
+  desc: ammo used
+  type: String
+- name: gunner
+  desc: gunner, whose weapons are fired
+  type: Object
+  since:
+    arma3: '1.66'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"FiredNear\", {\n\tparams [\"_unit\", \"_firer\", \"_distance\", \"_weapon\", \"_muzzle\", \"_mode\", \"_ammo\", \"_gunner\"];\n}];"
