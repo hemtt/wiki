@@ -1,11 +1,12 @@
-name: diag_list
+name: diag list
 desc: Returns an array of all diagnostic modes available in the game.
 groups:
 - Diagnostic
 syntax:
 - call: !Unary mode
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: '["Force", "Animation", "Mines", "HitPoints", "AnimSrcUnit", "AnimSrcTarget", "Suspension", "EPEForce", "EPEVehicle", "ParticleNames", "Particles", "SurfaceUnder", "AISkill", "AIDriving", "AIAiming", "AIBrain", "AIDynamicError", "AISuppression"] {{GVI|arma3|1.66}}'
   right: !Item
     name: mode
