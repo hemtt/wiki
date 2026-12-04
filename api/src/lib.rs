@@ -18,6 +18,8 @@ pub use client::{EditOutcome, Page, Wiki};
 
 /// The category that lists every scripting command page.
 pub const COMMANDS_CATEGORY: &str = "Category:Scripting_Commands";
+/// The base game functions (`BIS_fnc_*`).
+pub const FUNCTIONS_CATEGORY: &str = "Category:Arma_3:_Functions";
 
 pub type Result<T> = std::result::Result<T, String>;
 

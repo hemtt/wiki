@@ -10,7 +10,8 @@ const API: &str = "https://community.bistudio.com/wikidata/api.php";
 const BOT_AGENT: &str = "HEMTT Wiki Bot (+https://github.com/hemtt/wiki)";
 // Authenticated requests carry browser session cookies; keep the browser agent
 // they were issued to.
-const BROWSER_AGENT: &str = "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0";
+const BROWSER_AGENT: &str =
+    "Mozilla/5.0 (X11; Linux x86_64; rv:146.0) Gecko/20100101 Firefox/146.0";
 /// The API accepts at most 50 titles per query for normal accounts.
 const BATCH: usize = 50;
 const MAX_CONCURRENT: usize = 4;
@@ -121,7 +122,9 @@ impl Wiki {
                 Err(e) => last_error = e.to_string(),
             }
         }
-        Err(format!("request failed after {RETRIES} retries: {last_error}"))
+        Err(format!(
+            "request failed after {RETRIES} retries: {last_error}"
+        ))
     }
 
     async fn api_get(&self, params: &[(&str, &str)]) -> Result<Json> {

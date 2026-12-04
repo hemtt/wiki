@@ -39,10 +39,7 @@ pub fn try_simple_line(source: &str) -> Result<Option<ParamItem>, String> {
 /// and the description. Unknown types become [`Value::Unknown`].
 pub fn type_and_description_of(source: &str) -> (Value, Option<String>) {
     let clean = |rest: &str| {
-        let rest = rest
-            .trim()
-            .trim_start_matches(['-', ':', ',', ';'])
-            .trim();
+        let rest = rest.trim().trim_start_matches(['-', ':', ',', ';']).trim();
         (!rest.is_empty()).then(|| rest.to_string())
     };
     match crate::parser::types::parse_prefix(source) {
@@ -787,11 +784,19 @@ pub fn try_typed_bullets(source: &str) -> Result<Option<ParamItem>, String> {
             other => vec![other],
         };
         None
-    } else if header.to_lowercase().trim_end_matches(':').trim_end().ends_with("one of") {
+    } else if header
+        .to_lowercase()
+        .trim_end_matches(':')
+        .trim_end()
+        .ends_with("one of")
+    {
         Some(header.trim_end_matches(':').trim().to_string())
     } else if header.starts_with('*') {
         // the first bullet is on the header line: "|r1=* [[Array]] ..."
-        return try_typed_bullets(&format!("{name_part}:\n{header}\n{}", lines.collect::<Vec<_>>().join("\n")));
+        return try_typed_bullets(&format!(
+            "{name_part}:\n{header}\n{}",
+            lines.collect::<Vec<_>>().join("\n")
+        ));
     } else {
         return Ok(None);
     };
@@ -842,7 +847,11 @@ pub fn try_typed_bullets(source: &str) -> Result<Option<ParamItem>, String> {
             list.and_then(|list| {
                 let inner = format!(
                     "x: [[Array]] with {list}\n{}",
-                    nested.iter().map(|n| format!("* {n}")).collect::<Vec<_>>().join("\n")
+                    nested
+                        .iter()
+                        .map(|n| format!("* {n}"))
+                        .collect::<Vec<_>>()
+                        .join("\n")
                 );
                 try_array_with(&inner).ok().flatten()
             })
@@ -850,7 +859,11 @@ pub fn try_typed_bullets(source: &str) -> Result<Option<ParamItem>, String> {
         } else {
             value
         };
-        let mut desc = rest.trim().trim_start_matches(['-', ':']).trim().to_string();
+        let mut desc = rest
+            .trim()
+            .trim_start_matches(['-', ':'])
+            .trim()
+            .to_string();
         for n in nested {
             if !desc.is_empty() {
                 desc.push('\n');

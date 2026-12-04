@@ -35,7 +35,11 @@ fn fixtures() {
         let source = fs_err::read_to_string(&path).expect("readable fixture");
         let outcome = pipeline::parse(&key, &source);
         if outcome.status() != Status::Passed {
-            failures.push(format!("{key}: {}\n  {}", outcome.status(), outcome.problems().join("\n  ")));
+            failures.push(format!(
+                "{key}: {}\n  {}",
+                outcome.status(),
+                outcome.problems().join("\n  ")
+            ));
             continue;
         }
         let yaml = outcome.yaml().expect("passed outcomes have output");

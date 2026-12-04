@@ -25,6 +25,14 @@ jobs:
         uses: Swatinem/rust-cache@v2
         with:
           key: run
+      - name: Wiki and mod cache
+        # .cache/wiki: pages, re-downloaded only when their revision changes
+        # .cache/mods: shallow checkouts of the mods whose functions are parsed
+        uses: actions/cache@v4
+        with:
+          path: .cache
+          key: wiki-cache-${{ github.run_id }}
+          restore-keys: wiki-cache-
       - name: Parse Commands
         run: cargo run --release --bin arma3-wiki-parse
         env:

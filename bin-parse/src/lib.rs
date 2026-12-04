@@ -3,4 +3,5 @@
 
 pub mod diff;
 pub mod events;
+pub mod mods;
 pub mod pipeline;

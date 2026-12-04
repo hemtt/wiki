@@ -1,12 +1,19 @@
-use std::{
-    collections::HashMap, fs::File, io::Write, path::PathBuf, str::FromStr, time::SystemTime,
-};
+use std::{collections::HashMap, str::FromStr};
+#[cfg(feature = "remote")]
+use std::{fs::File, io::Write, path::PathBuf, time::SystemTime};
 
-use arma3_wiki_model::{BRANCH, Command, EventHandlerNamespace, ParsedEventHandler, Version};
+#[cfg(feature = "remote")]
+use arma3_wiki_model::BRANCH;
+use arma3_wiki_model::{Command, EventHandlerNamespace, Function, ParsedEventHandler, Version};
 use commands::Commands;
+use functions::Functions;
+#[cfg(feature = "remote")]
 use git2::Repository;
 
+pub use arma3_wiki_model as model;
+
 pub mod commands;
+pub mod functions;
 
 #[allow(clippy::disallowed_methods)]
 mod assets {
@@ -21,6 +28,7 @@ pub struct Wiki {
     // commands: HashMap<String, Command>,
     commands: Commands,
     event_handlers: HashMap<EventHandlerNamespace, Vec<ParsedEventHandler>>,
+    functions: Functions,
     custom: Vec<String>,
     /// Whether the wiki was just updated.
     updated: bool,
@@ -42,17 +50,31 @@ impl Wiki {
         &self.event_handlers
     }
 
+    /// Script functions: the base game's (package `arma3`) and the mods'.
+    #[must_use]
+    pub const fn functions(&self) -> &Functions {
+        &self.functions
+    }
+
+    /// Add a function, e.g. one of the project being linted.
+    pub fn add_custom_function(&mut self, package: &str, function: Function) {
+        self.functions.insert(package, function);
+    }
+
     #[must_use]
     pub const fn updated(&self) -> bool {
         self.updated
     }
 
     #[must_use]
+    /// Loads the latest wiki from the remote repository (with the `remote`
+    /// feature), falling back to the copy embedded at build time.
     pub fn load(force_pull: bool) -> Self {
         #[cfg(feature = "remote")]
         if let Ok(a3wiki) = Self::load_git(force_pull) {
             return a3wiki;
         }
+        let _ = force_pull;
         Self::load_dist()
     }
 
@@ -125,8 +147,8 @@ impl Wiki {
     /// Panics if the structure of the repository is invalid.
     fn attempt_load_git(force_pull: bool) -> Result<Self, String> {
         let appdata = get_appdata();
-        let mut validated = appdata.join("commands").exists()
-            && appdata.join("commands").is_dir()
+        let mut validated = appdata.join("commands").is_dir()
+            && appdata.join("functions").is_dir()
             && appdata.join("version.txt").exists()
             && appdata.join("version.txt").is_file();
         for ns in EventHandlerNamespace::iter() {
@@ -188,6 +210,33 @@ impl Wiki {
             }
             event_handlers.insert(*ns, handlers);
         }
+        let mut functions = Functions::default();
+        if let Ok(packages) = fs_err::read_dir(appdata.join("functions")) {
+            for package in packages.flatten() {
+                let package_path = package.path();
+                if !package_path.is_dir() {
+                    continue;
+                }
+                let package = package.file_name().to_string_lossy().to_string();
+                for entry in
+                    fs_err::read_dir(&package_path).expect("Failed to read functions directory")
+                {
+                    let path = entry.expect("Failed to read function entry").path();
+                    if path
+                        .extension()
+                        .is_some_and(|e| e.eq_ignore_ascii_case("yml"))
+                    {
+                        let function: Function = serde_yaml::from_reader(
+                            fs_err::File::open(&path).expect("Failed to open function file"),
+                        )
+                        .unwrap_or_else(|_| {
+                            panic!("Failed to parse function: {path}", path = path.display())
+                        });
+                        functions.insert(&package, function);
+                    }
+                }
+            }
+        }
         Ok(Self {
             version: Version::parse(
                 fs_err::read_to_string(appdata.join("version.txt"))
@@ -197,6 +246,7 @@ impl Wiki {
             .map_err(|e| format!("Failed to parse version: {e}"))?,
             commands: Commands::new(commands),
             event_handlers,
+            functions,
             updated,
             custom: Vec::new(),
         })
@@ -210,6 +260,7 @@ impl Wiki {
     pub fn load_dist() -> Self {
         let mut commands = HashMap::new();
         let mut event_handlers = HashMap::new();
+        let mut functions = Functions::default();
         for entry in assets::Asset::iter() {
             let path = entry.as_ref();
             if path.starts_with("commands/")
@@ -228,6 +279,25 @@ impl Wiki {
                 )
                 .expect("Failed to parse command");
                 commands.insert(command.name().to_lowercase(), command);
+            } else if path.starts_with("functions/") {
+                let parts: Vec<&str> = path.split('/').collect();
+                if parts.len() == 3
+                    && std::path::Path::new(parts[2])
+                        .extension()
+                        .is_some_and(|e| e.eq_ignore_ascii_case("yml"))
+                {
+                    let function: Function = serde_yaml::from_str(
+                        std::str::from_utf8(
+                            assets::Asset::get(path)
+                                .expect("Failed to get function asset")
+                                .data
+                                .as_ref(),
+                        )
+                        .expect("Failed to read function asset"),
+                    )
+                    .expect("Failed to parse function");
+                    functions.insert(parts[1], function);
+                }
             } else if path.starts_with("events/") {
                 let parts: Vec<&str> = path.split('/').collect();
                 if parts.len() == 3 {
@@ -264,11 +334,13 @@ impl Wiki {
             .expect("Failed to parse version"),
             commands: Commands::new(commands),
             event_handlers,
+            functions,
             updated: false,
             custom: Vec::new(),
         }
     }
 
+    #[cfg(feature = "remote")]
     fn update_git(repo: &Repository) -> Result<(), String> {
         repo.find_remote("origin")
             .and_then(|mut r| r.fetch(&[BRANCH], None, None))
@@ -308,6 +380,7 @@ impl Wiki {
         Ok(())
     }
 
+    #[cfg(feature = "remote")]
     fn recently_updated(path: &std::path::Path) -> bool {
         if let Ok(timestamp) = fs_err::read_to_string(path.join("last-update.timestamp"))
             && let Ok(timestamp) = timestamp.parse::<u64>()
@@ -322,6 +395,7 @@ impl Wiki {
     }
 }
 
+#[cfg(feature = "remote")]
 fn get_appdata() -> PathBuf {
     let dirs = directories::ProjectDirs::from("org", "hemtt", "wiki")
         .expect("Failed to find appdata directory");

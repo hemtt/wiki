@@ -1,8 +1,8 @@
 [package]
 name = "arma3-wiki"
-description = "A project to store data about Arma 3 commands in a useable format"
+description = "Arma 3 commands, event handlers and functions (base game and mods) in a usable format"
 license = "MIT"
-version = "0.7.0"
+version = "0.8.0"
 edition = "2024"
 
 [lints]
@@ -11,9 +11,6 @@ workspace = true
 [dependencies]
 arma3-wiki-model = { path = "../../model" }
 
-directories = "6.0.0"
-fs-err = { workspace = true }
-regex = "1.13.1"
 serde = { workspace = true, features = ["derive"] }
 serde_yaml = { workspace = true }
 
@@ -21,15 +18,16 @@ serde_yaml = { workspace = true }
 rust-embed = { version = "8.12.0", features = ["interpolate-folder-path"] }
 
 # Remote
+directories = { version = "6.0.0", optional = true }
+fs-err = { workspace = true, optional = true }
 git2 = { version = "0.21.0", optional = true }
 
 [features]
 default = ["remote"]
-remote = ["git2"]
+remote = ["git2", "directories", "fs-err"]
 
 [build-dependencies]
 arma3-wiki-model = { path = "../../model" }
-directories = "6.0.0"
 fs_extra = { version = "1.3.0" }
 fs-err = { workspace = true }
 git2 = { version = "0.21.0" }

@@ -22,7 +22,7 @@
 //! objects or groups) until another `[[Array]] of`, which starts a sibling
 //! alternative (`[[Array]] of [[String]]s or [[Array]] of [[Number]]s`).
 
-use crate::{ArraySizedElement, Arg, Call, OneOfValue, Since, Value};
+use crate::{Arg, ArraySizedElement, Call, OneOfValue, Since, Value};
 
 type Parsed<'a> = Result<Option<(Value, &'a str)>, String>;
 
@@ -45,7 +45,9 @@ pub fn parse_prefix(source: &str) -> Parsed<'_> {
 ///
 /// # Errors
 /// If a linked type is not a known type.
-pub fn parse_prefix_with_since(source: &str) -> Result<Option<(Value, Option<Since>, &str)>, String> {
+pub fn parse_prefix_with_since(
+    source: &str,
+) -> Result<Option<(Value, Option<Since>, &str)>, String> {
     let (since, rest) = parse_since(source);
     Ok(parse_prefix(rest)?.map(|(value, rest)| (value, since, rest)))
 }
@@ -57,7 +59,9 @@ pub fn parse_prefix_with_since(source: &str) -> Result<Option<(Value, Option<Sin
 pub fn parse_exact(source: &str) -> Result<Value, String> {
     let (value, rest) =
         parse_prefix(source)?.ok_or_else(|| format!("Not a type: '{}'", source.trim()))?;
-    let rest = rest.trim().trim_matches(|c: char| c == ':' || c == '.' || c == ',');
+    let rest = rest
+        .trim()
+        .trim_matches(|c: char| c == ':' || c == '.' || c == ',');
     if rest.trim().is_empty() {
         Ok(value)
     } else {
@@ -81,7 +85,15 @@ fn combine(mut alternatives: Vec<(Value, Option<Since>)>) -> Value {
     )
 }
 
-const SEPARATORS: &[&str] = &[", or ", ", and/or ", ",or ", " or ", " and/or ", ", ", " and "];
+const SEPARATORS: &[&str] = &[
+    ", or ",
+    ", and/or ",
+    ",or ",
+    " or ",
+    " and/or ",
+    ", ",
+    " and ",
+];
 
 type Alternatives<'a> = Result<Option<(Vec<(Value, Option<Since>)>, &'a str)>, String>;
 
@@ -152,8 +164,12 @@ fn starts_term(source: &str) -> bool {
 
 fn starts_array_of(source: &str) -> bool {
     let s = strip_bold(source);
-    s.get(..9).is_some_and(|p| p.eq_ignore_ascii_case("[[array]]"))
-        && s[9..].trim_start_matches('s').trim_start().starts_with("of ")
+    s.get(..9)
+        .is_some_and(|p| p.eq_ignore_ascii_case("[[array]]"))
+        && s[9..]
+            .trim_start_matches('s')
+            .trim_start()
+            .starts_with("of ")
 }
 
 /// A single linked type, with its suffixes (`s`, `of ...`, `in range ...`).
@@ -175,7 +191,7 @@ fn parse_term(source: &str) -> Parsed<'_> {
     let (target, text) = link.split_once('|').unwrap_or((link, link));
     let target_name = normalize(target);
 
-    if target_name == "array" && normalize(text) == "array" {
+    if target_name == "array" && matches!(normalize(text).as_str(), "array" | "arrays") {
         return parse_array(rest).map(Some);
     }
     if target_name == "number" {
@@ -216,7 +232,13 @@ fn parse_array(rest: &str) -> Result<(Value, &str), String> {
     }
     // "[[Array]] with [a, b]", "[[Array]] format [a, b]", "[[Array]] in format [a, b]",
     // "[[Array]] - format [a, b]"
-    for prefix in ["with [", "format [", "in format [", "- format [", "- in format ["] {
+    for prefix in [
+        "with [",
+        "format [",
+        "in format [",
+        "- format [",
+        "- in format [",
+    ] {
         if after.starts_with(prefix)
             && let Some((value, rest)) = sized_from_names(&after[prefix.len() - 1..])
         {
@@ -302,9 +324,7 @@ fn parse_number(rest: &str) -> Result<(Value, &str), String> {
         // the range ends at the first space not next to ".."
         let end = r
             .char_indices()
-            .find(|&(i, c)| {
-                c == ' ' && !r[..i].ends_with("..") && !r[i + 1..].starts_with("..")
-            })
+            .find(|&(i, c)| c == ' ' && !r[..i].ends_with("..") && !r[i + 1..].starts_with(".."))
             .map_or(r.len(), |(i, _)| i);
         (&r[..end], &r[end..])
     } else if let Some(r) = after.strip_prefix("in ")
@@ -398,7 +418,7 @@ pub fn simple(name: &str) -> Option<Value> {
         "netobject" => Value::NetObject,
         "nothing" | "nil" => Value::Nothing,
         "number" | "scalar" | "nan" => Value::Number,
-        "object" => Value::Object,
+        "object" | "logic" => Value::Object,
         "scripthandle" => Value::ScriptHandle,
         "side" => Value::Side,
         // [[netId]] links the command; its result is the string id.
@@ -476,7 +496,10 @@ mod tests {
             parse_exact("[[Position#Introduction|Position3D]]"),
             Ok(Value::Position3d)
         );
-        assert_eq!(parse_exact("[[Color|Color (RGBA)]]"), Ok(Value::ArrayColorRgba));
+        assert_eq!(
+            parse_exact("[[Color|Color (RGBA)]]"),
+            Ok(Value::ArrayColorRgba)
+        );
         assert_eq!(parse_exact("[[Objects]]"), Ok(Value::Object));
         assert!(parse_exact("[[UnknownType]]").is_err());
     }
@@ -492,8 +515,14 @@ mod tests {
             Ok(one_of(vec![Value::Number, Value::Boolean, Value::String]))
         );
         assert_eq!(
-            parse_exact("[[Object]], [[Position#PositionAGL|PositionAGL]] or [[Position#Introduction|Position2D]]"),
-            Ok(one_of(vec![Value::Object, Value::Position3dAGL, Value::Position2d]))
+            parse_exact(
+                "[[Object]], [[Position#PositionAGL|PositionAGL]] or [[Position#Introduction|Position2D]]"
+            ),
+            Ok(one_of(vec![
+                Value::Object,
+                Value::Position3dAGL,
+                Value::Position2d
+            ]))
         );
     }
 
@@ -504,12 +533,18 @@ mod tests {
             "[[Object]] or [[Array]] of [[Object]]s - if an array is given, only its first element is used",
         );
         assert_eq!(value, one_of(vec![Value::Object, array(Value::Object)]));
-        assert_eq!(rest, " - if an array is given, only its first element is used");
+        assert_eq!(
+            rest,
+            " - if an array is given, only its first element is used"
+        );
     }
 
     #[test]
     fn array_of() {
-        assert_eq!(parse_exact("[[Array]] of [[Number]]s"), Ok(array(Value::Number)));
+        assert_eq!(
+            parse_exact("[[Array]] of [[Number]]s"),
+            Ok(array(Value::Number))
+        );
         assert_eq!(
             parse_exact("[[Array]] of [[Object]]s or [[Group]]s"),
             Ok(array(one_of(vec![Value::Object, Value::Group])))
@@ -528,7 +563,10 @@ mod tests {
         );
         assert_eq!(
             parse_exact("[[Array]] of [[String]]s, or [[Array]] of [[Array]] of [[String]]s"),
-            Ok(one_of(vec![array(Value::String), array(array(Value::String))]))
+            Ok(one_of(vec![
+                array(Value::String),
+                array(array(Value::String))
+            ]))
         );
         assert_eq!(parse_exact("[[Array]]"), Ok(array(Value::Anything)));
     }
@@ -554,8 +592,14 @@ mod tests {
 
     #[test]
     fn ranges() {
-        assert_eq!(parse_exact("[[Number]] in range -1..+1"), Ok(Value::NumberRange(-1, 1)));
-        assert_eq!(parse_exact("[[Number]] in range 0..10"), Ok(Value::NumberRange(0, 10)));
+        assert_eq!(
+            parse_exact("[[Number]] in range -1..+1"),
+            Ok(Value::NumberRange(-1, 1))
+        );
+        assert_eq!(
+            parse_exact("[[Number]] in range 0..10"),
+            Ok(Value::NumberRange(0, 10))
+        );
         assert_eq!(
             parse_exact("[[Number]] in range 0.1 .. 120"),
             Ok(Value::NumberRange(0, 120))

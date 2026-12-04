@@ -50,7 +50,11 @@ impl EventOutcome {
     #[must_use]
     pub fn untyped(&self) -> usize {
         match &self.handler {
-            EventHandler::Parsed(h) => h.params().iter().filter(|p| p.typ == Value::Anything).count(),
+            EventHandler::Parsed(h) => h
+                .params()
+                .iter()
+                .filter(|p| p.typ == Value::Anything)
+                .count(),
             EventHandler::Failed(..) => 0,
         }
     }
@@ -59,8 +63,9 @@ impl EventOutcome {
     #[must_use]
     pub fn loose_types(&self) -> usize {
         match &self.handler {
-            EventHandler::Parsed(h) => serde_json::to_value(h.params())
-                .map_or(0, |v| crate::pipeline::count_loose(&v)),
+            EventHandler::Parsed(h) => {
+                serde_json::to_value(h.params()).map_or(0, |v| crate::pipeline::count_loose(&v))
+            }
             EventHandler::Failed(..) => 0,
         }
     }
@@ -130,7 +135,11 @@ pub fn parse_all(cache: &Cache, with_edits: bool) -> Result<Vec<EventOutcome>, S
         let page = cache
             .get(&page_title)
             .ok_or_else(|| format!("{page_title} is not in the cache; sync it first"))?;
-        let content = match with_edits.then(|| queue::load(&page.key)).transpose()?.flatten() {
+        let content = match with_edits
+            .then(|| queue::load(&page.key))
+            .transpose()?
+            .flatten()
+        {
             Some(edit) => edit
                 .apply(&page.content, page.revid)
                 .map_err(|e| format!("queued edit for {} does not apply: {e}", page.key))?,
@@ -145,7 +154,9 @@ pub fn parse_all(cache: &Cache, with_edits: bool) -> Result<Vec<EventOutcome>, S
 fn mark_duplicates(outcomes: &mut [EventOutcome]) {
     let mut seen: BTreeMap<String, Vec<usize>> = BTreeMap::new();
     for (i, outcome) in outcomes.iter().enumerate() {
-        seen.entry(outcome.path_id().to_lowercase()).or_default().push(i);
+        seen.entry(outcome.path_id().to_lowercase())
+            .or_default()
+            .push(i);
     }
     for indexes in seen.values().filter(|v| v.len() > 1) {
         let pages: Vec<String> = indexes.iter().map(|&i| outcomes[i].page.clone()).collect();

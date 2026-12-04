@@ -1,8 +1,17 @@
 # Arma 3 Wiki
 
-A project to store data about Arma 3 commands in a useable format.
+A project to store data about Arma 3 in a usable format, for tools like
+[HEMTT](https://github.com/BrettMayson/HEMTT) to lint SQF with.
 
-The [dist](https://github.com/hemtt/wiki/tree/dist) branch contains all the parsed files.
+The [dist](https://github.com/hemtt/wiki/tree/dist) branch contains all the parsed files:
+
+| Path | What | From |
+| --- | --- | --- |
+| `commands/<command>.yml` | scripting commands | [Category:Scripting Commands](https://community.bistudio.com/wiki/Category:Scripting_Commands) |
+| `events/<namespace>/<id>.yml` | event handlers | the event handler pages of the wiki |
+| `functions/arma3/<name>.yml` | base game functions (`BIS_fnc_*`, `BIN_fnc_*`) | [Category:Arma 3: Functions](https://community.bistudio.com/wiki/Category:Arma_3:_Functions) |
+| `functions/<mod>/<name>.yml` | functions of [ACE3](https://github.com/acemod/ace3) (`ace`), [CBA](https://github.com/CBATeam/CBA_A3) (`cba`), [ACRE2](https://github.com/idi-systems/acre2) (`acre`), [ZEN](https://github.com/zen-mod/ZEN) (`zen`) | the documentation headers of their source files |
+| `report.json` | the results of the last run | |
 
 Versions 0.4.x and below used the [dist](https://github.com/hemtt/wiki/tree/dist) branch.
 
@@ -27,20 +36,37 @@ Every PAGE argument below accepts a title (`a == b`), a file key
 ### Parsing
 
 ```sh
-cargo run --bin arma3-wiki-parse                  # what CI runs: sync, parse commands and event handlers, write dist/ and the report
+cargo run --bin arma3-wiki-parse                  # what CI runs: sync, parse everything, write dist/ and the report
 cargo run --bin arma3-wiki-parse -- sync          # update the cache
-cargo run --bin arma3-wiki-parse -- check setDir  # status, problems, and the change against dist/
+cargo run --bin arma3-wiki-parse -- check setDir  # status, problems, and the change against dist/ (also function pages)
 cargo run --bin arma3-wiki-parse -- failures      # failing pages grouped by problem (--partial, --verbose, --names)
 cargo run --bin arma3-wiki-parse -- failures --loose   # pages that pass but have vague types
 cargo run --bin arma3-wiki-parse -- parse --out /tmp/a # write every result elsewhere, to diff a parser change
 cargo run --bin arma3-wiki-parse -- events        # event handlers: write dist/events, list failures
 cargo run --bin arma3-wiki-parse -- events HandleDamage  # one handler's output (`id` or `namespace/id`)
 cargo run --bin arma3-wiki-parse -- events --untyped     # handlers with vague argument types
+cargo run --bin arma3-wiki-parse -- mods                 # mod functions: fetch the mods, write dist/functions/<mod>
+cargo run --bin arma3-wiki-parse -- mods CBA_fnc_addPerFrameHandler  # one function's output
+cargo run --bin arma3-wiki-parse -- mods --unknown       # header types that are not understood (--skipped: files without a header)
 ```
 
-`run` also deletes `dist/` files for commands that are no longer in the
-scripting commands category (or are listed in `bin-parse/src/broken.txt`) and
-for event handlers that are no longer documented, and lists them in the report.
+Function pages (`BIS_fnc_*`) use the same template as command pages, so `check`,
+`failures`, `parse`, fixtures and edits work for them as for commands; their
+output goes to `dist/functions/arma3`.
+
+Mod functions are read from shallow clones of the mods in `.cache/mods` (the
+list is `MODS` in `bin-parse/src/mods.rs`). A function is
+`<prefix>_<component>_fnc_<name>` for `addons/<component>/.../fnc_<name>.sqf`,
+or the name its header gives (`Function: CBA_fnc_x`). Its arguments are
+numbered in the header and named by the `params [...]` of the code; `public`
+is the header's `Public: Yes/No` (CBA: `Function:` or `Internal Function:`).
+The header parser is in `model/src/parser/function_header.rs`.
+
+`run` also deletes `dist/` files for commands and functions that are no longer
+in their wiki category (or are listed in `bin-parse/src/broken.txt`), for event
+handlers that are no longer documented and for mod functions that are gone,
+and lists them in the report. `bin-github` then commits each kind (commands,
+events, functions) as one commit.
 It refuses to delete more than 1 in 20 files at once.
 
 Event handlers come from the pages listed in

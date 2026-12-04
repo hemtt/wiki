@@ -1,6 +1,6 @@
 use std::{collections::BTreeMap, path::PathBuf};
 
-use arma3_wiki_api::{COMMANDS_CATEGORY, Cache, Wiki, title};
+use arma3_wiki_api::{COMMANDS_CATEGORY, Cache, FUNCTIONS_CATEGORY, Wiki, title};
 use arma3_wiki_github::report::Report;
 use clap::{Parser, Subcommand};
 use console::style;
@@ -10,6 +10,7 @@ mod version;
 use arma3_wiki_model::EventHandler;
 use arma3_wiki_parse::{
     events::{self, EventOutcome},
+    mods::{self, ModOutcome},
     pipeline::{self, Outcome, Status},
 };
 
@@ -27,8 +28,9 @@ struct Cli {
 
 #[derive(Subcommand)]
 enum Cmd {
-    /// Sync and parse every command and event handler page, write dist/ (removing
-    /// files for commands and handlers that are gone) and the report: what CI runs
+    /// Sync and parse every command, function and event handler page and the
+    /// mods' functions, write dist/ (removing files for those that are gone) and
+    /// the report: what CI runs
     Run {
         /// Use only the cache, no network
         #[arg(long)]
@@ -36,7 +38,7 @@ enum Cmd {
     },
     /// Update the cache from the wiki
     Sync {
-        /// Pages to sync (default: every command page)
+        /// Pages to sync (default: every command and function page)
         pages: Vec<String>,
         /// Re-download even if the revision is unchanged
         #[arg(long)]
@@ -116,6 +118,26 @@ enum Cmd {
         #[arg(long)]
         with_edits: bool,
     },
+    /// Parse the functions of mods (ACE3, CBA, ACRE2, ZEN) from their source
+    Mods {
+        /// Mods to parse (`ace`, `cba`, `acre`, `zen`; default: all)
+        #[arg(long = "mod")]
+        packages: Vec<String>,
+        /// Functions to show, as YAML (any case)
+        names: Vec<String>,
+        /// Use the checkouts in .cache/mods without updating them
+        #[arg(long)]
+        offline: bool,
+        /// Don't write dist/functions
+        #[arg(long)]
+        dry_run: bool,
+        /// List header types that are not understood, most used first
+        #[arg(long)]
+        unknown: bool,
+        /// List the function files that were skipped, and why
+        #[arg(long)]
+        skipped: bool,
+    },
     /// Save pages as regression fixtures: bin-parse/tests/fixtures/<key>.{wiki,yml}
     Fixture {
         #[arg(required = true)]
@@ -160,14 +182,48 @@ async fn main() {
             names,
             verbose,
             with_edits,
-        } => failures(offline, partial, filter.as_deref(), names, verbose, with_edits).await,
+        } => {
+            failures(
+                offline,
+                partial,
+                filter.as_deref(),
+                names,
+                verbose,
+                with_edits,
+            )
+            .await
+        }
         Cmd::Events {
             ids,
             offline,
             dry_run,
             untyped,
             with_edits,
-        } => events(&ids, offline, dry_run || !ids.is_empty() || with_edits, untyped, with_edits).await,
+        } => {
+            events(
+                &ids,
+                offline,
+                dry_run || !ids.is_empty() || with_edits,
+                untyped,
+                with_edits,
+            )
+            .await
+        }
+        Cmd::Mods {
+            packages,
+            names,
+            offline,
+            dry_run,
+            unknown,
+            skipped,
+        } => mod_functions(
+            &packages,
+            &names,
+            offline,
+            dry_run || !names.is_empty(),
+            unknown,
+            skipped,
+        ),
         Cmd::Fixture { pages, offline } => fixture(&pages, offline).await,
     };
     if let Err(e) = result {
@@ -176,12 +232,12 @@ async fn main() {
     }
 }
 
-/// The keys of every command page.
+/// The keys of every command and function page.
 async fn command_keys(cache: &Cache, wiki: Option<&Wiki>) -> Result<Vec<String>, String> {
     let broken: Vec<&str> = include_str!("broken.txt").lines().map(str::trim).collect();
-    Ok(cache
-        .category(wiki, COMMANDS_CATEGORY, false)
-        .await?
+    let mut titles = cache.category(wiki, COMMANDS_CATEGORY, false).await?;
+    titles.extend(cache.category(wiki, FUNCTIONS_CATEGORY, false).await?);
+    Ok(titles
         .iter()
         .map(|t| title::to_key(t))
         .filter(|k| !broken.contains(&k.as_str()))
@@ -217,7 +273,10 @@ fn report_sync(stats: &arma3_wiki_api::SyncStats) {
         );
     }
     for missing in &stats.missing {
-        eprintln!("{} page does not exist: {missing}", style("warning:").yellow());
+        eprintln!(
+            "{} page does not exist: {missing}",
+            style("warning:").yellow()
+        );
     }
 }
 
@@ -225,9 +284,19 @@ async fn sync(pages: &[String], force: bool) -> Result<Vec<String>, String> {
     let mut cache = Cache::open()?;
     let wiki = Wiki::new()?;
     let titles: Vec<String> = if pages.is_empty() {
-        cache.category(Some(&wiki), COMMANDS_CATEGORY, true).await?
+        let mut titles = cache.category(Some(&wiki), COMMANDS_CATEGORY, true).await?;
+        titles.extend(
+            cache
+                .category(Some(&wiki), FUNCTIONS_CATEGORY, true)
+                .await?,
+        );
+        titles.extend(events::titles());
+        titles
     } else {
-        pages.iter().map(|p| title::to_title(&title::normalize(p))).collect()
+        pages
+            .iter()
+            .map(|p| title::to_title(&title::normalize(p)))
+            .collect()
     };
     let stats = cache.sync(&wiki, &titles, force).await?;
     report_sync(&stats);
@@ -238,16 +307,26 @@ async fn sync(pages: &[String], force: bool) -> Result<Vec<String>, String> {
 }
 
 fn summarize(outcomes: &BTreeMap<String, Outcome>) {
-    let count = |s| outcomes.values().filter(|o| o.status() == s).count();
-    eprintln!(
-        "{} {}  {} {}  {} {}",
-        style("passed").green(),
-        count(Status::Passed),
-        style("partial").yellow(),
-        count(Status::Partial),
-        style("failed").red(),
-        count(Status::Failed),
-    );
+    for (label, functions) in [("commands", false), ("functions", true)] {
+        let count = |s| {
+            outcomes
+                .values()
+                .filter(|o| pipeline::is_function(&o.key) == functions && o.status() == s)
+                .count()
+        };
+        if count(Status::Passed) + count(Status::Partial) + count(Status::Failed) == 0 {
+            continue;
+        }
+        eprintln!(
+            "{label}: {} {}  {} {}  {} {}",
+            style("passed").green(),
+            count(Status::Passed),
+            style("partial").yellow(),
+            count(Status::Partial),
+            style("failed").red(),
+            count(Status::Failed),
+        );
+    }
 }
 
 async fn run(offline: bool) -> Result<(), String> {
@@ -261,6 +340,22 @@ async fn run(offline: bool) -> Result<(), String> {
     let outcomes = pipeline::parse_all(&cache, &keys, with_edits)?;
     let mut report = Report::new(version);
     for (key, outcome) in &outcomes {
+        if pipeline::is_function(key) {
+            let id = format!("{}/{key}", pipeline::ARMA3_PACKAGE);
+            match outcome.status() {
+                Status::Passed => report.add_passed_function(id.clone()),
+                Status::Partial => report.add_partial_function(id.clone()),
+                Status::Failed => {
+                    for error in &outcome.errors {
+                        report.add_failed_function(id.clone(), error.clone());
+                    }
+                }
+            }
+            if outcome.status() != Status::Failed && pipeline::write_dist(outcome)? {
+                report.add_outdated_function(id);
+            }
+            continue;
+        }
         match outcome.status() {
             Status::Passed => report.add_passed_command(key.clone()),
             Status::Partial => {
@@ -282,6 +377,18 @@ async fn run(offline: bool) -> Result<(), String> {
     }
     summarize(&outcomes);
     eprintln!("outdated {}", report.outdated_commands().len());
+    let function_keys: Vec<String> = keys
+        .iter()
+        .filter(|k| pipeline::is_function(k))
+        .cloned()
+        .collect();
+    for name in remove_stale_functions(pipeline::ARMA3_PACKAGE, &function_keys)? {
+        eprintln!(
+            "removed {}",
+            mods::dist_path(pipeline::ARMA3_PACKAGE, &name).display()
+        );
+        report.add_removed_function(format!("{}/{name}", pipeline::ARMA3_PACKAGE));
+    }
     for key in remove_stale_commands(&keys)? {
         eprintln!("removed {}", pipeline::dist_path(&key).display());
         report.add_removed_command(key);
@@ -293,12 +400,19 @@ async fn run(offline: bool) -> Result<(), String> {
             EventHandler::Parsed(handler) => {
                 report.add_passed_event_handler(outcome.namespace, handler.clone());
                 if events::write_dist(outcome)? {
-                    eprintln!("updated {}", events::dist_path(outcome.namespace, outcome.id()).display());
+                    eprintln!(
+                        "updated {}",
+                        events::dist_path(outcome.namespace, outcome.id()).display()
+                    );
                     report.add_outdated_event_handler(outcome.namespace, handler.clone());
                 }
             }
             EventHandler::Failed(..) => {
-                eprintln!("failed {}: {}", outcome.path_id(), outcome.error().unwrap_or_default());
+                eprintln!(
+                    "failed {}: {}",
+                    outcome.path_id(),
+                    outcome.error().unwrap_or_default()
+                );
                 report.add_failed_event_handler(outcome.namespace, outcome.handler.clone());
             }
         }
@@ -308,6 +422,27 @@ async fn run(offline: bool) -> Result<(), String> {
         report.add_removed_event_handler(path_id);
     }
     summarize_events(&event_outcomes);
+
+    let mod_outcomes = mods::parse_all(&[], offline)?;
+    for m in &mod_outcomes {
+        report.set_mod_commit(m.package.clone(), m.commit.clone());
+        for f in &m.functions {
+            match f.status() {
+                Status::Partial => report.add_partial_function(f.path_id()),
+                _ => report.add_passed_function(f.path_id()),
+            }
+            if mods::write_dist(f)? {
+                report.add_outdated_function(f.path_id());
+            }
+        }
+        let names: Vec<String> = m.functions.iter().map(|f| f.name().to_string()).collect();
+        for name in remove_stale_functions(&m.package, &names)? {
+            eprintln!("removed {}", mods::dist_path(&m.package, &name).display());
+            report.add_removed_function(format!("{}/{name}", m.package));
+        }
+    }
+    summarize_mods(&mod_outcomes);
+    eprintln!("outdated functions {}", report.outdated_functions().len());
 
     report.sort();
     let json = serde_json::to_string_pretty(&report).map_err(|e| e.to_string())?;
@@ -360,6 +495,22 @@ fn remove_stale_commands(keys: &[String]) -> Result<Vec<String>, String> {
         fs_err::remove_file(pipeline::dist_path(key)).map_err(|e| e.to_string())?;
     }
     stale.sort();
+    Ok(stale)
+}
+
+/// Delete `dist/functions/<package>` files for functions no longer parsed.
+fn remove_stale_functions(package: &str, names: &[String]) -> Result<Vec<String>, String> {
+    let current: std::collections::BTreeSet<&str> = names.iter().map(String::as_str).collect();
+    let existing = mods::dist_names(package);
+    let stale: Vec<String> = existing
+        .iter()
+        .filter(|n| !current.contains(n.as_str()))
+        .cloned()
+        .collect();
+    check_removal_count(stale.len(), existing.len(), &format!("{package} functions"))?;
+    for name in &stale {
+        fs_err::remove_file(mods::dist_path(package, name)).map_err(|e| e.to_string())?;
+    }
     Ok(stale)
 }
 
@@ -579,7 +730,9 @@ async fn fixture(pages: &[String], offline: bool) -> Result<(), String> {
     let dir = PathBuf::from("bin-parse/tests/fixtures");
     fs_err::create_dir_all(dir.join("events")).map_err(|e| e.to_string())?;
     for key in keys {
-        let page = cache.get(&key).ok_or_else(|| format!("{key} is not cached"))?;
+        let page = cache
+            .get(&key)
+            .ok_or_else(|| format!("{key} is not cached"))?;
         if events::is_event_page(&page.key) {
             let outcomes = events::parse_page(&page.key, &page.content);
             // no `:` in file names, for Windows checkouts
@@ -592,7 +745,8 @@ async fn fixture(pages: &[String], offline: bool) -> Result<(), String> {
         }
         let outcome = pipeline::parse(&page.key, &page.content);
         let file = arma3_wiki_api::title::to_key(&page.title).replace('/', "%2F");
-        fs_err::write(dir.join(format!("{file}.wiki")), &page.content).map_err(|e| e.to_string())?;
+        fs_err::write(dir.join(format!("{file}.wiki")), &page.content)
+            .map_err(|e| e.to_string())?;
         if let Some(yaml) = outcome.yaml() {
             fs_err::write(dir.join(format!("{file}.yml")), yaml).map_err(|e| e.to_string())?;
         }
@@ -640,7 +794,10 @@ async fn events(
         return Ok(());
     }
     if untyped {
-        for outcome in outcomes.iter().filter(|o| o.untyped() + o.loose_types() > 0) {
+        for outcome in outcomes
+            .iter()
+            .filter(|o| o.untyped() + o.loose_types() > 0)
+        {
             println!(
                 "{}  untyped {}  loose {}",
                 outcome.path_id(),
@@ -655,7 +812,10 @@ async fn events(
             println!("{} {}: {error}", style("failed").red(), outcome.path_id());
         }
         if !dry_run && events::write_dist(outcome)? {
-            println!("updated {}", events::dist_path(outcome.namespace, outcome.id()).display());
+            println!(
+                "updated {}",
+                events::dist_path(outcome.namespace, outcome.id()).display()
+            );
         }
     }
     summarize_events(&outcomes);
@@ -663,7 +823,10 @@ async fn events(
 }
 
 fn summarize_events(outcomes: &[EventOutcome]) {
-    let failed = outcomes.iter().filter(|o| o.status() == Status::Failed).count();
+    let failed = outcomes
+        .iter()
+        .filter(|o| o.status() == Status::Failed)
+        .count();
     let untyped = outcomes.iter().filter(|o| o.untyped() > 0).count();
     println!(
         "event handlers: {} {}  {} {}  ({untyped} with untyped arguments)",
@@ -672,4 +835,81 @@ fn summarize_events(outcomes: &[EventOutcome]) {
         style("failed").red(),
         failed,
     );
+}
+
+fn mod_functions(
+    packages: &[String],
+    names: &[String],
+    offline: bool,
+    dry_run: bool,
+    unknown: bool,
+    skipped: bool,
+) -> Result<(), String> {
+    let outcomes = mods::parse_all(packages, offline)?;
+    if !names.is_empty() {
+        for name in names {
+            let found: Vec<_> = outcomes
+                .iter()
+                .flat_map(|m| &m.functions)
+                .filter(|f| f.name().eq_ignore_ascii_case(name))
+                .collect();
+            if found.is_empty() {
+                println!("{} no function `{name}`", style("warning:").yellow());
+            }
+            for f in found {
+                println!("{} ({})\n{}", style(f.path_id()).bold(), f.path, f.yaml());
+            }
+        }
+        return Ok(());
+    }
+    if unknown {
+        let mut counts: BTreeMap<&str, usize> = BTreeMap::new();
+        for f in outcomes.iter().flat_map(|m| &m.functions) {
+            for t in &f.unknown_types {
+                *counts.entry(t).or_default() += 1;
+            }
+        }
+        let mut counts: Vec<_> = counts.into_iter().collect();
+        counts.sort_by_key(|c| std::cmp::Reverse(c.1));
+        for (t, n) in counts {
+            println!("{n:>5}  {t}");
+        }
+        return Ok(());
+    }
+    if skipped {
+        for m in &outcomes {
+            for s in &m.skipped {
+                println!("{}/{s}", m.package);
+            }
+        }
+        return Ok(());
+    }
+    for m in &outcomes {
+        if !dry_run {
+            for f in &m.functions {
+                mods::write_dist(f)?;
+            }
+        }
+    }
+    summarize_mods(&outcomes);
+    Ok(())
+}
+
+fn summarize_mods(outcomes: &[ModOutcome]) {
+    for m in outcomes {
+        let public = m.functions.iter().filter(|f| f.function.public()).count();
+        let partial = m
+            .functions
+            .iter()
+            .filter(|f| f.status() == Status::Partial)
+            .count();
+        eprintln!(
+            "{}: {} functions ({public} public)  {} {partial}  skipped {}  @ {}",
+            m.package,
+            m.functions.len(),
+            style("partial").yellow(),
+            m.skipped.len(),
+            &m.commit[..m.commit.len().min(8)],
+        );
+    }
 }

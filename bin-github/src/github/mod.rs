@@ -44,63 +44,17 @@ impl GitHub {
         ))
     }
 
-    pub fn command_commit(&self, command: &str) -> Result<Option<PullRequest>, String> {
+    /// Commit and push every change under `dir` of `dist/` (files written and
+    /// deleted by arma3-wiki-parse) as one commit.
+    pub fn commit_dir(&self, dir: &str, message: &str) -> Result<(), String> {
         if std::env::var("CI").is_err() {
-            println!("Local, Skipping commit for {command}");
-            return Ok(None);
-        }
-        command!(["checkout", "dist"]);
-        command!([
-            "add",
-            // `command` is the page key, already URL-encoded: use it as the
-            // file name the way arma3-wiki-parse does (only `/` is escaped)
-            format!("commands/{}.yml", command.replace('/', "%2F")).as_str()
-        ]);
-        command!([
-            "commit",
-            "-m",
-            format!("Update Command `{command}`").as_str()
-        ]);
-        command!(["push", "origin", "dist"]);
-        Ok(None)
-    }
-
-    pub fn event_handler_commit(
-        &self,
-        ns: &str,
-        handler: &str,
-    ) -> Result<Option<PullRequest>, String> {
-        if std::env::var("CI").is_err() {
-            println!("Local, Skipping commit for {ns}::{handler}");
-            return Ok(None);
-        }
-        command!(["checkout", "dist"]);
-        command!(["add", format!("events/{ns}/{handler}.yml").as_str()]);
-        command!([
-            "commit",
-            "-m",
-            format!("Update Event `{ns}::{handler}`").as_str()
-        ]);
-        command!(["push", "origin", "dist"]);
-        Ok(None)
-    }
-
-    /// Commit and push the deletion of dist files (already removed from the
-    /// working tree by arma3-wiki-parse), e.g. `commands/echo.yml`.
-    pub fn removal_commit(&self, paths: &[String], message: &str) -> Result<(), String> {
-        if paths.is_empty() {
-            return Ok(());
-        }
-        if std::env::var("CI").is_err() {
-            println!("Local, Skipping commit for {message}");
+            println!("Local, Skipping commit for {dir}: {message}");
             return Ok(());
         }
         command!(["checkout", "dist"]);
-        for path in paths {
-            command!(["rm", "-q", "--cached", "--ignore-unmatch", path.as_str()]);
-        }
-        command!(["commit", "-m", message]);
-        command!(["push", "origin", "dist"]);
+        command!(["add", "-A", "--", dir]);
+        command!(["commit", "--quiet", "-m", message]);
+        command!(["push", "--quiet", "origin", "dist"]);
         Ok(())
     }
 

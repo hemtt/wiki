@@ -180,7 +180,10 @@ pub fn try_optional(source: &str) -> Option<(Option<String>, String)> {
         .filter(|d| !d.is_empty());
     Some((
         default,
-        desc.trim().trim_start_matches(['-', ':', ',']).trim().to_string(),
+        desc.trim()
+            .trim_start_matches(['-', ':', ','])
+            .trim()
+            .to_string(),
     ))
 }
 
@@ -215,7 +218,10 @@ mod tests {
         // "Default" after the marker belongs to the description
         assert_eq!(
             try_optional("(Optional) max search radius. Default - unlimited range."),
-            Some((None, "max search radius. Default - unlimited range.".to_string()))
+            Some((
+                None,
+                "max search radius. Default - unlimited range.".to_string()
+            ))
         );
         assert_eq!(
             try_optional("(Optional, default [[objNull]]) the object"),

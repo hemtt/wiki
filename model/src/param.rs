@@ -54,12 +54,30 @@ impl Param {
                             .then(|| pool.iter().find(|p| p.name == format!("{stem}N")))
                             .flatten()
                     })
+                    .or_else(|| {
+                        // `''name''`, `(name)` (optional), or another case
+                        let loose = loose_name(name);
+                        pool.iter().find(|p| loose_name(&p.name) == loose)
+                    })
                     .cloned()
+                    .map(|mut item| {
+                        if name.trim().starts_with('(') && name.trim().ends_with(')') {
+                            item.optional = true;
+                        }
+                        item
+                    })
                     .ok_or_else(|| {
-                        let names = pool.iter().map(|p| format!("`{}`", p.name)).collect::<Vec<_>>();
+                        let names = pool
+                            .iter()
+                            .map(|p| format!("`{}`", p.name))
+                            .collect::<Vec<_>>();
                         format!(
                             "Param `{name}` from the syntax line has no p line; p lines are: {}",
-                            if names.is_empty() { "(none)".to_string() } else { names.join(", ") }
+                            if names.is_empty() {
+                                "(none)".to_string()
+                            } else {
+                                names.join(", ")
+                            }
                         )
                     })?,
             )),
@@ -279,4 +297,14 @@ impl ParamItem {
     pub fn has_unknown_type(&self) -> bool {
         self.typ.is_unknown()
     }
+}
+
+/// A parameter name without formatting (`''`, parentheses) or case, to match
+/// a syntax line's names to `p` lines written slightly differently.
+fn loose_name(name: &str) -> String {
+    name.chars()
+        .filter(|c| !matches!(c, '\'' | '(' | ')' | ':' | '.'))
+        .collect::<String>()
+        .trim()
+        .to_ascii_lowercase()
 }

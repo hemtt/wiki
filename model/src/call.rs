@@ -57,12 +57,20 @@ impl Arg {
             Self::Item(name) => name.trim().to_string(),
             Self::Array(items) => format!(
                 "[{}]",
-                items.iter().map(Self::to_text).collect::<Vec<_>>().join(",")
+                items
+                    .iter()
+                    .map(Self::to_text)
+                    .collect::<Vec<_>>()
+                    .join(",")
             ),
             Self::InfiniteItem(item) => format!("{},...", item.to_text()),
             Self::InfiniteFlat(items) => format!(
                 "{},...",
-                items.iter().map(Self::to_text).collect::<Vec<_>>().join(",")
+                items
+                    .iter()
+                    .map(Self::to_text)
+                    .collect::<Vec<_>>()
+                    .join(",")
             ),
         }
     }

@@ -188,7 +188,12 @@ pub fn changes_between(base: &str, new: &str) -> Vec<Change> {
             if let Some(last) = merged.last_mut()
                 && r.0 <= last.1
             {
-                *last = (last.0.min(r.0), last.1.max(r.1), last.2.min(r.2), last.3.max(r.3));
+                *last = (
+                    last.0.min(r.0),
+                    last.1.max(r.1),
+                    last.2.min(r.2),
+                    last.3.max(r.3),
+                );
             } else {
                 merged.push(r);
             }

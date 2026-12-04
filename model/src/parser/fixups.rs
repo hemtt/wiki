@@ -24,7 +24,10 @@ const FIXUPS: &[(&str, &[(&str, &str)])] = &[(
         ),
         ("\n* [[Boolean]] true/false", "\n* [[Boolean]] - true/false"),
         ("\n* [[Number]] 1-10", "\n* [[Number]] - 1-10"),
-        ("\n* [[String]] name of radio", "\n* [[String]] - name of radio"),
+        (
+            "\n* [[String]] name of radio",
+            "\n* [[String]] - name of radio",
+        ),
     ],
 )];
 
@@ -34,7 +37,7 @@ pub fn apply(command: &str, source: String) -> String {
     let Some((_, fixes)) = FIXUPS.iter().find(|(name, _)| *name == command) else {
         return source;
     };
-    fixes
-        .iter()
-        .fold(source, |source, (find, replace)| source.replacen(find, replace, 1))
+    fixes.iter().fold(source, |source, (find, replace)| {
+        source.replacen(find, replace, 1)
+    })
 }

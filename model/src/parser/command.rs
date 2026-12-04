@@ -41,6 +41,11 @@ impl CommandParser for Command {
                 (key, value)
             })
             .collect::<Vec<_>>();
+        // `exec` (function pages) can sit between a syntax and its parameters
+        let blocks: Vec<(&str, &str)> = blocks
+            .into_iter()
+            .filter(|(key, _)| *key != "exec")
+            .collect();
         let mut command = Self::default();
         command.set_name(get_cmd_name(name).to_string());
         let mut blocks = blocks.into_iter().peekable();
@@ -154,15 +159,28 @@ impl CommandParser for Command {
                         // // ==== End Of Special Cases ====
                         if let Some(other) = super::syntax::see_other(value) {
                             // filled in from the other page by the caller
-                            errors.push(ParseError::Syntax(format!("Invalid call: see [[{other}]]")));
+                            errors
+                                .push(ParseError::Syntax(format!("Invalid call: see [[{other}]]")));
                         }
                         if let Some(syntax) = Syntax::parse(command.name(), value, &mut blocks)? {
                             command.add_syntax(syntax);
                         }
                     } else if key.starts_with('x') {
                         command.add_example(value.trim().trim_start_matches('\n').to_string());
-                    } else if key == "sortKey" {
-                        // ignore
+                    } else if let Some(index) = key
+                        .strip_prefix('r')
+                        .and_then(|n| n.parse::<usize>().ok())
+                        .filter(|&n| n >= 1 && n <= command.syntax().len())
+                    {
+                        // an `rN` line after the examples, away from its syntax
+                        let mut syntax = command.syntax().to_vec();
+                        syntax[index - 1]
+                            .set_ret(super::syntax::parse_return(command.name(), value)?);
+                        command.set_syntax(syntax);
+                    } else if matches!(key, "sortKey" | "exec" | "MPeff") {
+                        // sortKey: page ordering. exec: `call` or `spawn`, on
+                        // function pages (read by the function pipeline).
+                        // MPeff: a note shown with the effect locality.
                     } else {
                         return Err(format!("Unknown key in command '{name}': {key}"));
                     }
@@ -209,7 +227,9 @@ fn unescape_nowiki(source: &str) -> String {
             break;
         };
         out.push_str(&rest[..start]);
-        let tag_end = lower[start..].find('>').map_or(rest.len(), |i| start + i + 1);
+        let tag_end = lower[start..]
+            .find('>')
+            .map_or(rest.len(), |i| start + i + 1);
         let self_closing = lower[start..tag_end].ends_with("/>");
         rest = &rest[tag_end..];
         if self_closing {
@@ -240,12 +260,50 @@ fn unescape_nowiki(source: &str) -> String {
 /// templates inside a value (which also start lines with `|`) stay intact.
 /// Stops at the end of the first top-level template: notes after it are not
 /// part of the command.
+/// Whether `text` starts with `key=` for a field of the `RV` template.
+fn starts_with_rv_key(text: &str) -> bool {
+    let Some((key, _)) = text.split_once('=') else {
+        return false;
+    };
+    let key = key.trim_end();
+    if key.is_empty() || !key.chars().all(char::is_alphanumeric) {
+        return false;
+    }
+    if matches!(
+        key,
+        "arg"
+            | "eff"
+            | "mp"
+            | "MPeff"
+            | "serverExec"
+            | "descr"
+            | "seealso"
+            | "pr"
+            | "exec"
+            | "sortKey"
+            | "alias"
+    ) {
+        return true;
+    }
+    let base = ["since", "effect", "exec"]
+        .iter()
+        .find_map(|suffix| key.strip_suffix(suffix))
+        .unwrap_or(key);
+    let letters = base.trim_end_matches(|c: char| c.is_ascii_digit());
+    letters.len() < base.len()
+        && matches!(
+            letters,
+            "game" | "version" | "branch" | "gr" | "s" | "p" | "r" | "x" | "title"
+        )
+}
+
 fn split_blocks(source: &str) -> Vec<&str> {
     const SPLIT_IN: &[&str] = &["RV", "TabView"];
     let bytes = source.as_bytes();
     let mut blocks = Vec::new();
     let mut templates: Vec<&str> = Vec::new();
     let mut table_depth = 0i32;
+    let mut link_depth = 0usize;
     let mut start: Option<usize> = None;
     let mut i = 0;
     while i < bytes.len() {
@@ -281,6 +339,25 @@ fn split_blocks(source: &str) -> Vec<&str> {
                 blocks.push(&source[s..i - 1]);
             }
             start = Some(i + 1);
+        } else if !line_start
+            && bytes[i] == b'|'
+            && table_depth == 0
+            && link_depth == 0
+            && templates.last() == Some(&"RV")
+            && starts_with_rv_key(&source[i + 1..])
+        {
+            // `|eff= global|gr1= Tasks`: two fields on one line
+            if let Some(s) = start {
+                blocks.push(source[s..i].trim_end());
+            }
+            start = Some(i + 1);
+        }
+        if at("[[") {
+            link_depth += 1;
+            i += 1;
+        } else if at("]]") {
+            link_depth = link_depth.saturating_sub(1);
+            i += 1;
         }
         i += 1;
     }

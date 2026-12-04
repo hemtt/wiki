@@ -43,7 +43,9 @@ pub struct OneOfValue {
 pub enum Value {
     Anything,
     ArraySized(Vec<ArraySizedElement>),
-    ArrayUnsized { value: Box<Self> },
+    ArrayUnsized {
+        value: Box<Self>,
+    },
     ArrayEmpty,
     ArrayDate,
     ArrayColor,

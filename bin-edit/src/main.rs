@@ -223,9 +223,14 @@ async fn bulk_replace(
     let mut cache = Cache::open()?;
     let wiki = if offline { None } else { Some(Wiki::new()?) };
     let titles: Vec<String> = if pages.is_empty() {
-        cache.category(wiki.as_ref(), COMMANDS_CATEGORY, false).await?
+        cache
+            .category(wiki.as_ref(), COMMANDS_CATEGORY, false)
+            .await?
     } else {
-        pages.iter().map(|p| title::to_title(&title::normalize(p))).collect()
+        pages
+            .iter()
+            .map(|p| title::to_title(&title::normalize(p)))
+            .collect()
     };
     if let Some(wiki) = &wiki {
         cache.sync(wiki, &titles, false).await?;
@@ -233,13 +238,18 @@ async fn bulk_replace(
     let mut queued = 0;
     for t in &titles {
         let key = title::to_key(t);
-        let Some(page) = cache.get(&key) else { continue };
+        let Some(page) = cache.get(&key) else {
+            continue;
+        };
         let existing = queue::load(&key)?;
         let current = match &existing {
             Some(e) => match e.apply(&page.content, page.revid) {
                 Ok(text) => text,
                 Err(err) => {
-                    eprintln!("{} {t}: queued edit no longer applies: {err}", style("skip").yellow());
+                    eprintln!(
+                        "{} {t}: queued edit no longer applies: {err}",
+                        style("skip").yellow()
+                    );
                     continue;
                 }
             },
@@ -303,7 +313,10 @@ fn selected(pages: &[String]) -> Result<Vec<Edit>, String> {
             return Err(format!("nothing queued for {}", title::to_title(key)));
         }
     }
-    Ok(all.into_iter().filter(|e| keys.contains(&e.key())).collect())
+    Ok(all
+        .into_iter()
+        .filter(|e| keys.contains(&e.key()))
+        .collect())
 }
 
 /// Print how an edit changes the parse result; returns the status after.
@@ -324,11 +337,16 @@ fn report_parse(
         pipeline::Status::Partial => style(s.to_string()).yellow(),
         pipeline::Status::Failed => style(s.to_string()).red(),
     };
-    println!("  parse: {} -> {}", paint(old.status()), paint(new.status()));
+    println!(
+        "  parse: {} -> {}",
+        paint(old.status()),
+        paint(new.status())
+    );
     for problem in new.problems() {
         println!("    {problem}");
     }
-    if !quiet && let (Some(a), Some(b)) = (old.yaml(), new.yaml())
+    if !quiet
+        && let (Some(a), Some(b)) = (old.yaml(), new.yaml())
         && a != b
     {
         println!("  {}", style("parsed output changes:").bold());
@@ -343,19 +361,30 @@ fn report_events(key: &str, before: &str, after: &str, quiet: bool) -> pipeline:
     let old = events::parse_page(key, before);
     let new = events::parse_page(key, after);
     let failed = |outcomes: &[events::EventOutcome]| {
-        outcomes.iter().filter(|o| o.status() == pipeline::Status::Failed).count()
+        outcomes
+            .iter()
+            .filter(|o| o.status() == pipeline::Status::Failed)
+            .count()
     };
     let (old_failed, new_failed) = (failed(&old), failed(&new));
     println!(
         "  parse: {} handlers, {} -> {} failed",
         new.len(),
         style(old_failed).red(),
-        if new_failed == 0 { style(new_failed).green() } else { style(new_failed).red() }
+        if new_failed == 0 {
+            style(new_failed).green()
+        } else {
+            style(new_failed).red()
+        }
     );
     let find = |outcomes: &[events::EventOutcome], id: &str| {
         outcomes.iter().find(|o| o.path_id() == id).cloned()
     };
-    let mut ids: Vec<String> = old.iter().chain(&new).map(events::EventOutcome::path_id).collect();
+    let mut ids: Vec<String> = old
+        .iter()
+        .chain(&new)
+        .map(events::EventOutcome::path_id)
+        .collect();
     ids.sort();
     ids.dedup();
     for id in ids {
@@ -363,7 +392,11 @@ fn report_events(key: &str, before: &str, after: &str, quiet: bool) -> pipeline:
         match (&a, &b) {
             (_, None) => println!("  {} {id}", style("removed").yellow()),
             (_, Some(b)) if b.error().is_some() => {
-                println!("  {} {id}: {}", style("failed").red(), b.error().unwrap_or_default());
+                println!(
+                    "  {} {id}: {}",
+                    style("failed").red(),
+                    b.error().unwrap_or_default()
+                );
             }
             (Some(a), Some(b)) if a.error().is_some() => {
                 println!("  {} {id}", style("fixed").green());
@@ -389,7 +422,11 @@ fn report_events(key: &str, before: &str, after: &str, quiet: bool) -> pipeline:
             }
         }
     }
-    if new_failed == 0 { pipeline::Status::Passed } else { pipeline::Status::Failed }
+    if new_failed == 0 {
+        pipeline::Status::Passed
+    } else {
+        pipeline::Status::Failed
+    }
 }
 
 async fn check(pages: &[String], offline: bool, quiet: bool) -> Result<(), String> {
@@ -444,10 +481,9 @@ async fn apply(pages: &[String], dry_run: bool) -> Result<(), String> {
     } else {
         let details = CommunityDetails::load()?;
         let wiki = Wiki::authenticated(&details)?;
-        let user = wiki
-            .user_name()
-            .await?
-            .ok_or("the wiki does not recognise the session in .community_details.yaml; refresh it")?;
+        let user = wiki.user_name().await?.ok_or(
+            "the wiki does not recognise the session in .community_details.yaml; refresh it",
+        )?;
         println!("editing as {}", style(user).bold());
         wiki
     };

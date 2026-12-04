@@ -1,13 +1,43 @@
 # Rust Client
 
+Reads the parsed data from the `dist` branch of this repository: commands,
+event handlers, and script functions of the base game and of mods.
+
 ## Usage
 
 ```toml
 [dependencies]
-arma3-wiki = "0.1"
+arma3-wiki = "0.8"
 ```
 
 ```rs
-let wiki = arma3_wiki::Wiki::load_git();
-let Some(setRain) = wiki.commands().get("setRain");
+use arma3_wiki::Wiki;
+
+// The latest data from GitHub (cached for 6 hours), or the copy embedded at
+// build time if that fails. `Wiki::load_dist()` uses only the embedded copy.
+let wiki = Wiki::load(false);
+
+// Commands, by name in any case
+let set_rain = wiki.commands().get("setRain");
+
+// Event handlers, by id: every namespace that has one
+for (namespace, handler) in wiki.event_handler("HandleDamage") {
+    println!("{namespace}: {} arguments", handler.params().len());
+}
+
+// Functions, by name in any case, from any package
+let spawn_group = wiki.functions().get("BIS_fnc_spawnGroup");
+// or with the package it is in: "arma3" (BIS_fnc_* / BIN_fnc_*), "ace", "cba", "acre", "zen"
+if let Some((package, function)) = wiki.functions().find("ace_common_fnc_isPlayer") {
+    // public: false for a mod's internal functions
+    println!("{package} {} public: {}", function.name(), function.public());
+}
+let pfh = wiki.functions().get_in("cba", "CBA_fnc_addPerFrameHandler");
 ```
+
+A function's `syntax()` uses the same model as a command's: the call is
+`Call::Unary` with the arguments passed to the function (`[a, b] call fnc`)
+as the right-hand side, or `Call::Nular` when it takes none.
+
+Without the default `remote` feature the client has no git dependency and
+uses only the embedded copy.

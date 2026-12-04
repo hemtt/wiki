@@ -10,11 +10,19 @@ impl Syntax {
         source: &str,
         blocks: &mut std::iter::Peekable<std::vec::IntoIter<(&str, &str)>>,
     ) -> Result<Option<Self>, String> {
-        let (source, trailing) = split_trailing(&clean_syntax_line(source));
+        let cleaned = clean_syntax_line(source);
+        let (source, trailing) = split_trailing(&function_call(&cleaned).unwrap_or(cleaned));
         // `[[private]] _x = value`: the assignment forms of local/private are
         // language syntax, not command calls. Skip them, with their blocks.
-        let skip = remove_links(&source).contains(" = ") || see_other(&source).is_some();
-        let call = if skip { Call::Nular } else { Call::parse(&source)? };
+        // `-` (or nothing): a function page whose syntax is not documented.
+        let skip = remove_links(&source).contains(" = ")
+            || see_other(&source).is_some()
+            || matches!(source.trim(), "" | "-");
+        let call = if skip {
+            Call::Nular
+        } else {
+            Call::parse(&source)?
+        };
         let mut params = HashMap::new();
         let mut ret = None;
         let mut since = None;
@@ -31,13 +39,16 @@ impl Syntax {
             }
             match block_type(key) {
                 // an unused placeholder left from the page template
-                ("p", _, "") if block.trim().is_empty() => {}
+                ("p", _, "") if matches!(block.trim(), "" | "-") => {}
                 ("p", id, "") => {
                     if let Some(item) = same_type_as(block, &params) {
                         params.insert(id, item);
                         continue;
                     }
                     let block = type_table(block).unwrap_or_else(|| block.to_string());
+                    let block = optional_in_name(&block).unwrap_or(block);
+                    // `|p2= [[Object]] - desc`: no name; take the syntax line's
+                    let block = nameless_param(&block, &call, id).unwrap_or(block);
                     let (item, parse_errs) =
                         ParamItem::parse(command, &debold(&remove_tables(&block)))?;
                     assert!(
@@ -53,17 +64,15 @@ impl Syntax {
                         return Err(format!("Found 'since' for unknown parameter p{id}"));
                     }
                 }
-                ("r", _, _) => {
-                    let (item, parse_errs) =
-                        ParamItem::parse(command, &debold(&format!("return: {block}")))?;
-                    assert!(
-                        parse_errs.is_empty(),
-                        "Return parsing errors: {parse_errs:?}"
-                    );
+                // a function page's undocumented return
+                ("r", _, _) if matches!(block.trim(), "" | "-") => {
                     ret = Some(Return {
-                        typ: item.typ,
-                        desc: item.desc,
+                        typ: crate::Value::Anything,
+                        desc: None,
                     });
+                }
+                ("r", _, _) => {
+                    ret = Some(parse_return(command, block)?);
                 }
                 ("s", _, "since") => {
                     if since.is_none() {
@@ -93,6 +102,15 @@ impl Syntax {
         if let Some(trailing) = &trailing {
             merge_trailing(&mut params, trailing)?;
         }
+        // a function page whose syntax names arguments it doesn't document
+        if params.is_empty() && command.contains("_fnc_") {
+            for (i, name) in positional_names(&call).into_iter().enumerate() {
+                params.insert(
+                    i16::try_from(i + 1).unwrap_or(i16::MAX),
+                    ParamItem::new(name, None, crate::Value::Anything, false, None, None),
+                );
+            }
+        }
         let param_pool = params
             .values()
             .cloned()
@@ -113,7 +131,15 @@ impl Syntax {
         };
         Ok(Some(Self {
             call,
-            ret: ret.ok_or_else(|| format!("Missing return type for command {command}"))?,
+            ret: match ret {
+                Some(ret) => ret,
+                // function pages often leave out the return line
+                None if command.contains("_fnc_") => Return {
+                    typ: crate::Value::Anything,
+                    desc: None,
+                },
+                None => return Err(format!("Missing return type for command {command}")),
+            },
             left,
             right,
             since,
@@ -121,6 +147,25 @@ impl Syntax {
             server_exec,
         }))
     }
+}
+
+/// An `rN` line's return type and description.
+pub(crate) fn parse_return(command: &str, block: &str) -> Result<Return, String> {
+    if matches!(block.trim(), "" | "-") {
+        return Ok(Return {
+            typ: crate::Value::Anything,
+            desc: None,
+        });
+    }
+    let (item, parse_errs) = ParamItem::parse(command, &debold(&format!("return: {block}")))?;
+    assert!(
+        parse_errs.is_empty(),
+        "Return parsing errors: {parse_errs:?}"
+    );
+    Ok(Return {
+        typ: item.typ,
+        desc: item.desc,
+    })
 }
 
 /// The call part of a syntax line: drops everything from a `<br>` on, and
@@ -321,6 +366,21 @@ fn split_trailing(source: &str) -> (String, Option<String>) {
     if name.is_empty() || !name.chars().all(|c| c.is_alphanumeric() || c == '_') {
         return (source.to_string(), None);
     }
+    // `[a1, a2, ..., aN]` or `[a1, a2, ..., a10]`: the end of the repetition,
+    // not one more element
+    let stem = |n: &str| {
+        n.trim_end_matches(|c: char| c.is_ascii_digit())
+            .trim_end_matches('N')
+            .to_string()
+    };
+    let before = source[..dots]
+        .rsplit([',', '['])
+        .next()
+        .unwrap_or_default()
+        .trim();
+    if !before.is_empty() && stem(before) == stem(name) {
+        return (format!("{}, ...{}", &source[..dots], &after[close..]), None);
+    }
     (
         format!("{}, ...{}", &source[..dots], &after[close..]),
         Some(name.to_string()),
@@ -360,11 +420,76 @@ fn merge_trailing(params: &mut HashMap<i16, ParamItem>, trailing: &str) -> Resul
     repeated.typ = Value::OneOf(values);
     repeated.optional = true;
     let note = format!("The last element can instead be {trailing}.");
-    repeated.desc = Some(match repeated.desc.take().filter(|d| !d.trim().is_empty()) {
-        Some(desc) => format!("{desc}\n{note}"),
-        None => note,
-    });
+    repeated.desc = Some(
+        match repeated.desc.take().filter(|d| !d.trim().is_empty()) {
+            Some(desc) => format!("{desc}\n{note}"),
+            None => note,
+        },
+    );
     Ok(())
+}
+
+/// The names of the arguments of a unary call, in order: `[a, b]` -> a, b.
+fn positional_names(call: &Call) -> Vec<String> {
+    match call {
+        Call::Unary(crate::Arg::Array(items)) => items
+            .iter()
+            .map(|item| match item {
+                crate::Arg::Item(name) => name.clone(),
+                other => other.to_text(),
+            })
+            .collect(),
+        Call::Unary(crate::Arg::Item(name)) => vec![name.clone()],
+        _ => Vec::new(),
+    }
+}
+
+/// `|p2= [[Object]] - desc` with no `name:`: name it after the second argument
+/// of the syntax line.
+fn nameless_param(block: &str, call: &Call, id: i16) -> Option<String> {
+    let trimmed = block.trim_start().trim_start_matches("'''");
+    if !trimmed.starts_with("[[") {
+        return None;
+    }
+    // `p21` is the first parameter of the second syntax
+    let index = usize::try_from(id).ok()?.checked_sub(1)? % 20;
+    let name = positional_names(call).into_iter().nth(index)?;
+    Some(format!("{name}: {}", block.trim_start()))
+}
+
+/// `height ''(Optional)'': [[Number]] - desc` (or `(Optional, default: 1)`):
+/// an optional marker in the parameter's name. Move it to the description,
+/// where it is read: `height: [[Number]] - (Optional) desc`.
+fn optional_in_name(block: &str) -> Option<String> {
+    let (name, rest) = block.split_once(':')?;
+    let open = name.find("(Optional").or_else(|| name.find("(optional"))?;
+    let close = name[open..].find(')').map_or(name.len(), |i| open + i + 1);
+    let marker = &name[open..close];
+    let mut rest = rest;
+    // `(Optional, default: 1)` splits at its own colon
+    let marker = if close == name.len() && !marker.ends_with(')') {
+        let end = rest.find(')')?;
+        let full = format!("{marker}:{}", &rest[..=end]);
+        rest = rest[end + 1..].trim_start_matches(':');
+        full
+    } else {
+        marker.to_string()
+    };
+    let name = format!("{}{}", &name[..open], &name[close..])
+        .replace("''", "")
+        .trim()
+        .to_string();
+    let rest = rest.trim_start();
+    let first_line_end = rest.find('\n').unwrap_or(rest.len());
+    let rest = match rest[..first_line_end].find(" - ") {
+        Some(dash) => format!("{} - {marker} {}", &rest[..dash], &rest[dash + 3..]),
+        None => format!(
+            "{} - {marker}{}",
+            &rest[..first_line_end],
+            &rest[first_line_end..]
+        ),
+    };
+    Some(format!("{name}: {rest}"))
 }
 
 /// Remove tables (`{| ... |}` and `{{{!}} ... {{!}}}`) that come before the
@@ -387,19 +512,66 @@ fn remove_tables(source: &str) -> String {
     lines.collect::<Vec<_>>().join("\n")
 }
 
+/// `[a, b] call [[BIS_fnc_x]]` (or `spawn`): a function page's syntax. Rewrite
+/// it as `[[BIS_fnc_x]] [a, b]`, a unary call whose argument is what is passed
+/// to the function (just `[[BIS_fnc_x]]` when nothing is).
+fn function_call(source: &str) -> Option<String> {
+    // `rainParams [[call]] [[BIS_fnc_setRain]]`
+    let source = source
+        .replace("[[call]]", "call")
+        .replace("[[spawn]]", "spawn");
+    let source = source.trim().trim_end_matches(';').trim_end();
+    let (args, target) = [" call ", " spawn "]
+        .iter()
+        .filter_map(|op| {
+            source
+                .rfind(op)
+                .map(|at| (&source[..at], &source[at + op.len()..]))
+        })
+        .chain(
+            ["call ", "spawn "]
+                .iter()
+                .filter_map(|op| source.strip_prefix(op).map(|rest| ("", rest))),
+        )
+        .next()?;
+    let target = target.trim();
+    let name = target
+        .strip_prefix("[[")
+        .and_then(|t| t.strip_suffix("]]"))
+        .map(|t| t.split('|').next().unwrap_or(t))
+        .or_else(|| {
+            target
+                .strip_prefix("'''")
+                .and_then(|t| t.strip_suffix("'''"))
+        })
+        .unwrap_or(target)
+        .trim();
+    if !name.contains("_fnc_") || name.contains(char::is_whitespace) {
+        return None;
+    }
+    let args = args.trim();
+    Some(if args.is_empty() {
+        format!("[[{name}]]")
+    } else {
+        format!("[[{name}]] {args}")
+    })
+}
+
 /// `see [[remoteExec]]`: the page documents its syntax on another page.
 #[must_use]
 pub fn see_other(source: &str) -> Option<&str> {
+    let source = source.trim();
     source
-        .trim()
-        .strip_prefix("see [[")?
+        .strip_prefix("see [[")
+        .or_else(|| source.strip_prefix("See [["))?
         .strip_suffix("]]")
         .map(|target| target.split('|').next().unwrap_or(target))
 }
 
 /// Whether `text` ends inside an unclosed `[[...`.
 fn inside_link(text: &str) -> bool {
-    text.rfind("[[").is_some_and(|open| !text[open..].contains("]]"))
+    text.rfind("[[")
+        .is_some_and(|open| !text[open..].contains("]]"))
 }
 
 fn remove_links(source: &str) -> String {

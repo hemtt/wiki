@@ -161,3 +161,20 @@ this addEventHandler ["Assembled", {
 - `User Interface Event Handlers` only names arguments in `params [...]`; they
   are read with no type.
 
+## Function pages
+
+Function pages (`BIS_fnc_*`) use the command page template. The syntax line
+is the call, with the arguments' names:
+
+```text
+|s1= [unit, target] call [[BIS_fnc_x]]
+|s2= [[BIS_fnc_y]]                      (no arguments: call [[BIS_fnc_y]] works too)
+|exec= spawn                             (when it must be spawned)
+```
+
+- Each `p` line starts with the argument's name from the syntax line,
+  then its type: `|p1= unit: [[Object]] - description`. (A `p` line with only a
+  type is named after the argument in the same position, but say the name.)
+- Undocumented returns may be `|r1= -`; they are read as "anything".
+- `|p21=` is the first argument of the second syntax (`|s2=`).
+

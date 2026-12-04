@@ -14,7 +14,9 @@ pub async fn version(wiki: &Wiki) -> Result<Option<Version>, String> {
         .map(|cap| cap[1].to_string())
         .collect::<Vec<_>>();
     if versions.len() != 1 {
-        return Err(format!("expected 1 version in Template:GVI, got {versions:?}"));
+        return Err(format!(
+            "expected 1 version in Template:GVI, got {versions:?}"
+        ));
     }
     let version_string = versions.pop().expect("checked length");
     let version = Version::parse(&version_string)?;

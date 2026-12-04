@@ -175,7 +175,9 @@ impl Entry {
         let (example, after_example) = match example_start {
             Some(start) => {
                 let end = (start..lines.len())
-                    .find(|&i| lines[i].contains("</sqf>") || lines[i].contains("</syntaxhighlight>"))
+                    .find(|&i| {
+                        lines[i].contains("</sqf>") || lines[i].contains("</syntaxhighlight>")
+                    })
                     .ok_or("example is not closed")?;
                 let text = lines[start..=end].join("\n");
                 (Some(strip_code_tags(&text)), end + 1)
@@ -193,7 +195,10 @@ impl Entry {
         for bullet in &bullets {
             params.push(parse_bullet(id, bullet)?);
         }
-        let named = example.as_deref().map(params_in_example).unwrap_or_default();
+        let named = example
+            .as_deref()
+            .map(super::sqf::params)
+            .unwrap_or_default();
         if params.is_empty() {
             // no bullets: name the arguments from the example
             params = named
@@ -237,7 +242,9 @@ fn heading(line: &str) -> Option<(u8, String, Option<Since>)> {
         let level = level.trim().parse().ok()?;
         let end = rest.find(['|', '}']).unwrap_or(rest.len());
         let title = rest[..end].trim().to_string();
-        let since = rest.find("{{GVI|").and_then(|at| gvi(&rest[at..]).map(|(s, _)| s));
+        let since = rest
+            .find("{{GVI|")
+            .and_then(|at| gvi(&rest[at..]).map(|(s, _)| s));
         return Some((level, title, since));
     }
     let level = line.chars().take_while(|&c| c == '=').count();
@@ -262,7 +269,9 @@ fn gvi(text: &str) -> Option<(Since, &str)> {
 fn strip_comments(source: &str) -> String {
     let mut out = source.to_string();
     while let Some(start) = out.find("<!--") {
-        let end = out[start..].find("-->").map_or(out.len(), |i| start + i + 3);
+        let end = out[start..]
+            .find("-->")
+            .map_or(out.len(), |i| start + i + 3);
         out.replace_range(start..end, "");
     }
     out
@@ -324,85 +333,6 @@ fn strip_code_tags(text: &str) -> String {
     text.trim_matches('\n').to_string()
 }
 
-/// The arguments named by `params [...]` in the example, with their
-/// defaults: `params ["_display", ["_config", configNull]]`.
-fn params_in_example(example: &str) -> Vec<(String, Option<String>)> {
-    let Some(at) = example.find("params [") else {
-        return Vec::new();
-    };
-    let inner = &example[at + "params [".len()..];
-    let Some(end) = closing_bracket(inner) else {
-        return Vec::new();
-    };
-    split_top_level(&inner[..end])
-        .into_iter()
-        .filter_map(|item| {
-            let item = item.trim();
-            if let Some(nested) = item.strip_prefix('[') {
-                let nested = nested.strip_suffix(']').unwrap_or(nested);
-                let parts = split_top_level(nested);
-                let name = unquote(parts.first()?)?;
-                let default = parts.get(1).map(|d| d.trim().to_string());
-                Some((name, default))
-            } else {
-                Some((unquote(item)?, None))
-            }
-        })
-        .collect()
-}
-
-fn unquote(item: &str) -> Option<String> {
-    let item = item.trim();
-    let inner = item
-        .strip_prefix('"')
-        .and_then(|i| i.strip_suffix('"'))
-        .or_else(|| item.strip_prefix('\'').and_then(|i| i.strip_suffix('\'')))?;
-    Some(inner.trim_start_matches('_').to_string())
-}
-
-/// Index of the `]` closing an array whose `[` has already been read.
-fn closing_bracket(text: &str) -> Option<usize> {
-    let mut depth = 0usize;
-    let mut quote = None;
-    for (i, c) in text.char_indices() {
-        match (quote, c) {
-            (Some(q), c) if c == q => quote = None,
-            (Some(_), _) => {}
-            (None, '"' | '\'') => quote = Some(c),
-            (None, '[') => depth += 1,
-            (None, ']') if depth == 0 => return Some(i),
-            (None, ']') => depth -= 1,
-            _ => {}
-        }
-    }
-    None
-}
-
-fn split_top_level(text: &str) -> Vec<&str> {
-    let mut parts = Vec::new();
-    let mut depth = 0usize;
-    let mut quote = None;
-    let mut start = 0;
-    for (i, c) in text.char_indices() {
-        match (quote, c) {
-            (Some(q), c) if c == q => quote = None,
-            (Some(_), _) => {}
-            (None, '"' | '\'') => quote = Some(c),
-            (None, '[' | '(' | '{') => depth += 1,
-            (None, ']' | ')' | '}') => depth = depth.saturating_sub(1),
-            (None, ',') if depth == 0 => {
-                parts.push(&text[start..i]);
-                start = i + 1;
-            }
-            _ => {}
-        }
-    }
-    if !text[start..].trim().is_empty() {
-        parts.push(&text[start..]);
-    }
-    parts
-}
-
 /// The name of a `* name: ...` argument bullet (after any version marker).
 fn bullet_name(line: &str) -> Option<String> {
     let rest = line.strip_prefix('*')?;
@@ -449,7 +379,11 @@ fn parse_bullet(id: &str, bullet: &str) -> Result<ParamItem, String> {
         }
         _ => first.to_string(),
     };
-    let mut source = first.trim_end().trim_end_matches("<br>").trim_end().to_string();
+    let mut source = first
+        .trim_end()
+        .trim_end_matches("<br>")
+        .trim_end()
+        .to_string();
     for line in lines {
         source.push('\n');
         source.push_str(&line[1..]);
@@ -472,8 +406,16 @@ fn check_names(named: &[(String, Option<String>)], params: &[ParamItem]) -> Resu
     }
     Err(format!(
         "the example's params [{}] don't match the bullets [{}]",
-        named.iter().map(|(n, _)| n.as_str()).collect::<Vec<_>>().join(", "),
-        params.iter().map(|p| p.name.as_str()).collect::<Vec<_>>().join(", ")
+        named
+            .iter()
+            .map(|(n, _)| n.as_str())
+            .collect::<Vec<_>>()
+            .join(", "),
+        params
+            .iter()
+            .map(|p| p.name.as_str())
+            .collect::<Vec<_>>()
+            .join(", ")
     ))
 }
 

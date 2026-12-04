@@ -34,46 +34,10 @@ async fn main() {
                 println!("Failed to close issue for {command}: {e}");
                 failed = true;
             }
-            Ok(Some(_)) => {
-                println!("Closed issue for {command}");
-            }
+            Ok(Some(_)) => println!("Closed issue for {command}"),
             _ => (),
         }
-        if let Err(e) = github.command_commit(command) {
-            println!("Failed to create PR for {command}: {e}");
-            failed = true;
-        }
     }
-
-    let removed: Vec<String> = report
-        .removed_commands()
-        .iter()
-        .map(|key| format!("commands/{}.yml", key.replace('/', "%2F")))
-        .collect();
-    if let Err(e) = github.removal_commit(
-        &removed,
-        &format!("Remove commands no longer on the wiki: {}", report.removed_commands().join(", ")),
-    ) {
-        println!("Failed to remove commands: {e}");
-        failed = true;
-    }
-
-    // for (command, reasons) in report.failed_commands() {
-    //     match issues
-    //         .failed_command_create(&github, command, reasons)
-    //         .await
-    //     {
-    //         Err(e) => {
-    //             println!("Failed to create issue for {command}: {e}");
-    //             failed = true;
-    //         }
-    //         Ok(Some(_)) => {
-    //             println!("Created / Updated issue for {command}");
-    //         }
-    //         _ => (),
-    //     }
-    // }
-
     for (ns, handlers) in report.outdated_event_handlers() {
         let ns = ns.to_string();
         for handler in handlers {
@@ -86,52 +50,43 @@ async fn main() {
                     println!("Failed to close issue for {ns}::{handler}: {e}");
                     failed = true;
                 }
-                Ok(Some(_)) => {
-                    println!("Closed issue for {ns}::{handler}");
-                }
+                Ok(Some(_)) => println!("Closed issue for {ns}::{handler}"),
                 _ => (),
-            }
-            if let Err(e) = github.event_handler_commit(&ns, handler) {
-                println!("Failed to create PR for {ns}::{handler}: {e}");
-                failed = true;
             }
         }
     }
 
-    // for (ns, handlers) in report.failed_event_handlers() {
-    //     let ns = ns.to_string();
-    //     for handler in handlers {
-    //         let handler = handler.id();
-    //         match issues
-    //             .failed_event_handler_create(&github, &ns, handler, "Unknown Error")
-    //             .await
-    //         {
-    //             Err(e) => {
-    //                 println!("Failed to create issue for {ns}::{handler}: {e}");
-    //                 failed = true;
-    //             }
-    //             Ok(Some(_)) => {
-    //                 println!("Created / Updated issue for {ns}::{handler}");
-    //             }
-    //             _ => (),
-    //         }
-    //     }
-    // }
-
-    let removed: Vec<String> = report
-        .removed_event_handlers()
+    // One commit per kind, for everything arma3-wiki-parse wrote or deleted.
+    let handlers: Vec<String> = report
+        .outdated_event_handlers()
         .iter()
-        .map(|path_id| format!("events/{path_id}.yml"))
+        .flat_map(|(ns, hs)| hs.iter().map(move |h| format!("{ns}/{}", h.id())))
         .collect();
-    if let Err(e) = github.removal_commit(
-        &removed,
-        &format!(
-            "Remove event handlers no longer on the wiki: {}",
-            report.removed_event_handlers().join(", ")
+    let commits = [
+        (
+            "commands",
+            report.outdated_commands(),
+            report.removed_commands(),
         ),
-    ) {
-        println!("Failed to remove event handlers: {e}");
-        failed = true;
+        (
+            "events",
+            handlers.as_slice(),
+            report.removed_event_handlers(),
+        ),
+        (
+            "functions",
+            report.outdated_functions(),
+            report.removed_functions(),
+        ),
+    ];
+    for (dir, updated, removed) in commits {
+        if updated.is_empty() && removed.is_empty() {
+            continue;
+        }
+        if let Err(e) = github.commit_dir(dir, &commit_message(dir, updated, removed)) {
+            println!("Failed to commit {dir}: {e}");
+            failed = true;
+        }
     }
 
     // Commit report.json with updated version and outdated commands
@@ -143,4 +98,31 @@ async fn main() {
     if failed {
         std::process::exit(1);
     }
+}
+
+/// `commands: update 3, remove 1` with the names in the body.
+fn commit_message(kind: &str, updated: &[String], removed: &[String]) -> String {
+    use std::fmt::Write;
+    const LISTED: usize = 100;
+    let mut title = Vec::new();
+    if !updated.is_empty() {
+        title.push(format!("update {}", updated.len()));
+    }
+    if !removed.is_empty() {
+        title.push(format!("remove {}", removed.len()));
+    }
+    let mut message = format!("{kind}: {}\n", title.join(", "));
+    for (label, names) in [("Updated", updated), ("Removed", removed)] {
+        if names.is_empty() {
+            continue;
+        }
+        let _ = write!(message, "\n{label}:\n");
+        for name in names.iter().take(LISTED) {
+            let _ = writeln!(message, "- {name}");
+        }
+        if names.len() > LISTED {
+            let _ = writeln!(message, "- ... and {} more", names.len() - LISTED);
+        }
+    }
+    message
 }
