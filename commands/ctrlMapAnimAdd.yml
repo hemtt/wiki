@@ -27,8 +27,16 @@ syntax:
     type: Number
   - !Item
     name: position
-    desc: ', [[Position#Introduction|Position3D]], [[Object]]'
-    type: Position2d
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
 argument_loc: Local
 effect_loc: Local
 since:
