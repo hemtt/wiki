@@ -1,13 +1,15 @@
-name: diag_stacktrace
+name: diag stacktrace
 desc: Returns an array containing the function name, line number, scope name and all local variables in form of a hashmap.
 groups:
 - Diagnostic
 syntax:
 - call: Nular
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: |-
-      of [[Array]]s, in format:
+      in format:
       * _functionName: [[String]] - function name
       * _lineNumber: [[Number]] - line number
       * _scopeName: [[String]] - scope name
