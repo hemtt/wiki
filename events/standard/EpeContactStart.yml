@@ -1,0 +1,35 @@
+id: EpeContactStart
+desc: Triggered when object collision (PhysX) starts.
+params:
+- name: object1
+  desc: object with attached handler
+  type: Object
+- name: object2
+  desc: object which is colliding with object1
+  type: Object
+- name: selection1
+  desc: selection of object1 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: selection2
+  desc: selection of object2 which is colliding - not in use at this moment, empty string is always returned
+  type: String
+- name: force
+  desc: force of collision
+  type: Number
+- name: reactForce
+  desc: impact reaction force vector
+  type: !ArrayUnsized
+    value: Anything
+  since:
+    arma3: '2.12'
+- name: worldPos
+  desc: point of impact in world coordinates
+  type: Position3dWorld
+  since:
+    arma3: '2.12'
+since:
+  arma3: '1.00'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"EpeContactStart\", {\n\tparams [\"_object1\", \"_object2\", \"_selection1\", \"_selection2\", \"_force\", \"_reactForce\", \"_worldPos\"];\n}];"
