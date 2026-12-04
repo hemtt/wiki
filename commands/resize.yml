@@ -12,8 +12,8 @@ syntax:
     type: Nothing
   left: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: count
     desc: the new array size
@@ -26,8 +26,8 @@ syntax:
     type: Nothing
   left: !Item
     name: array
-    desc: of [[Anything]]
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   right: !Array
   - !Item
     name: count
