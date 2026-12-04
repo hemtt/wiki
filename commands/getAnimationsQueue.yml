@@ -5,8 +5,18 @@ groups:
 syntax:
 - call: !Unary entity
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: in format [primaryQueue, secondaryQueue] where each queue is an [[Array]] of [[String]]s, the animation state names (all lower case).
+    type: !ArraySized
+    - name: primaryQueue
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: secondaryQueue
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: where each queue is an [[Array]] of [[String]]s, the animation state names (all lower case).
   right: !Item
     name: entity
     desc: Man or animal object.
