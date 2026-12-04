@@ -1,0 +1,74 @@
+id: HandleDamage
+desc: |-
+  Triggers when the unit is damaged and fires for each damaged selection separately
+  Works with all vehicles.
+  This EH can accept a remote unit as argument however it will only fire when the unit is [[Multiplayer Scripting#Locality|local]] to the PC this event handler was added on.
+  For example, you can add this event handler to one particular vehicle on every PC.
+  When this vehicle gets hit, only EH on PC where the vehicle is currently [[Multiplayer Scripting#Locality|local]] will fire.
+
+  If the provided code returns a numeric value, this value will overwrite the default damage of given selection after processing.
+  If no value is returned, the default damage processing will be done - this allows for safe stacking of this event handler.
+  Only the return value of the last added "HandleDamage" EH is considered.
+  {{Feature|important|
+  A return value of 0 will make the unit '''invulnerable''' if damage is not scripted in other ways (i.e using [[setDamage]] and/or [[setHit]] for additional damage handling).
+  The return value is the hit zone's '''absolute damage value''', '''not''' the damage to be ''added'' to it.
+  }}
+
+  '''Notes:'''
+  * Multiple "HandleDamage" EHs can be added to the same unit. If multiple EHs return damage value for custom damage handling, only last returned value will be considered by the engine.
+  EHs that do not return value can be safely added after EHs that do return value.
+  * You can save the last event as timestamp ([[diag_tickTime]]) onto the unit, as well as the current health of the unit/its selections, with [[setVariable]] and query it on each "HandleDamage" event with [[getVariable]] to define a system how to handle the "HandleDamage" event.
+  * "HandleDamage" will continue to trigger even if the unit is already dead.
+  * "HandleDamage" is persistent. If you add it to the [[player]] object, it will continue to exist after player respawned.
+  * "HandleDamage" can trigger "twice" per damage event. Once for direct damage, once for indirect damage (explosive damage). This can happen even in the same frame, but is unlikely.
+  * Use [[setMissionOptions]] to filter out no damage calls or fake head hit.
+
+  Additional {{Link|https://forums.bistudio.com/forums/topic/205515-handledamage-event-handler-explained/|Celery's explanation (Updated by ShadowRanger for {{arma3}})}}.
+params:
+- name: unit
+  desc: object the event handler is assigned to
+  type: Object
+- name: selection
+  desc: |-
+    name of the selection where the unit was damaged.
+    * "" for overall structural damage
+    * "?" for unknown selections
+  type: String
+- name: damage
+  desc: resulting level of damage for the selection
+  type: Number
+- name: source
+  desc: the source unit that caused the damage
+  type: Object
+- name: projectile
+  desc: classname of the projectile that caused inflicted the damage. ("" for unknown, such as fall damage)
+  type: String
+- name: hitPartIndex
+  desc: hit part index of the hit point, -1 otherwise
+  type: Number
+  since:
+    arma3: '1.50'
+- name: instigator
+  desc: person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: hitPoint
+  desc: hit point Cfg name
+  type: String
+  since:
+    arma3: '1.68'
+- name: directHit
+  desc: '[[true]] for direct projectile damage, [[false]] for explosion splash damage and all other kinds of damage like fall damage, fire damage, collision damage, etc.'
+  type: Boolean
+  since:
+    arma3: '2.12'
+- name: context
+  desc: 'some additional context for the event:'
+  type: Number
+  since:
+    arma3: '2.16'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"HandleDamage\", {\n\tparams [\"_unit\", \"_selection\", \"_damage\", \"_source\", \"_projectile\", \"_hitPartIndex\", \"_instigator\", \"_hitPoint\", \"_directHit\", \"_context\"];\n}];"
