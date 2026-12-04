@@ -5,8 +5,9 @@ groups:
 syntax:
 - call: !Unary obj
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s attached to the given object
+    type: !ArrayUnsized
+      value: Object
+    desc: attached to the given object
   right: !Item
     name: obj
     desc: given object
