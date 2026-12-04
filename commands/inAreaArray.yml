@@ -13,12 +13,24 @@ syntax:
   - positions
   - area
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s and/or [[Position]]s
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   left: !Item
     name: positions
-    desc: of [[Object]]s and/or [[Position]]s
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   right: !Item
     name: area
     desc: |-
@@ -45,17 +57,42 @@ syntax:
     - c
     - usePosWorld
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s and/or [[Position]]s
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   left: !Item
     name: positions
     desc: Places to check. [[Position]]s must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D (see note in description)
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   right: !Array
   - !Item
     name: centre
-    desc: ', [[Position#PositionAGL|PositionAGL]], {{GVI|arma3|2.14|size= 0.75}} [[Object]] or [[Group]]'
-    type: Position2d
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3dAGL
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since:
+        arma3: '2.14'
+    - type: Group
+      desc: null
+      since: null
   - !Item
     name: a
     desc: x axis (x / 2)
@@ -94,12 +131,25 @@ syntax:
   - positions
   - - posN
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Object]]s and/or [[Position]]s
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   left: !Item
     name: positions
     desc: places to check.
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   right: !Array
   - !Infinite
     - !Item
