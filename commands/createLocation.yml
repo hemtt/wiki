@@ -21,8 +21,16 @@ syntax:
     type: String
   - !Item
     name: position
-    desc: ', [[Position#Introduction|Position3D]] or [[Object]]'
-    type: Position2d
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
   - !Item
     name: sizeX
     desc: in meters
