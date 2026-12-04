@@ -59,15 +59,14 @@ syntax:
   - !Item
     name: type
     desc: type(s) to search for. See [[isKindOf]]
-    type: !ArrayUnsized
-      value: !OneOf
-      - type: String
-        desc: null
-        since: null
-      - type: !ArrayUnsized
-          value: String
-        desc: null
-        since: null
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
   - !Item
     name: radius
     desc: radius of the sphere
@@ -84,10 +83,6 @@ syntax:
     desc: not sorted
   left: !Item
     name: area
-    desc: |-
-      marker name
-      trigger
-      format [center, a, b, angle, isRectangular, c] or {{GVI|arma3|2.22|size= 0.75}} [center, a, b, angle, isRectangular, c, usePosWorld] (see [[inArea]])
     type: !OneOf
     - type: String
       desc: marker name
@@ -95,8 +90,38 @@ syntax:
     - type: Object
       desc: trigger
       since: null
-    - type: !Unknown 'Unknown simple type: array'
-      desc: format [center, a, b, angle, isRectangular, c] or {{GVI|arma3|2.22|size= 0.75}} [center, a, b, angle, isRectangular, c, usePosWorld] (see [[inArea]])
+    - type: !ArraySized
+      - name: center
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: a
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: b
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: angle
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: isRectangular
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: c
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      desc: or {{GVI|arma3|2.22|size= 0.75}} [center, a, b, angle, isRectangular, c, usePosWorld] (see [[inArea]])
       since: null
   right: !Array
   - !Item
