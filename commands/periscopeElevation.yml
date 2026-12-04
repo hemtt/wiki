@@ -8,9 +8,18 @@ syntax:
   - vehicle
   - turretPath
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArraySized
+    - name: elevation
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: isLocked
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: |-
-      format [elevation, isLocked]:
       * elevation: [[Number]] - current periscope elevation value. -1 in case of an invalid turret
       * isLocked: [[Boolean]] - whether or not user override is blocked
   left: !Item
