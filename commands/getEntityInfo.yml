@@ -1,0 +1,124 @@
+name: getEntityInfo
+desc: Returns various properties for the given entity. Most properties should be checked where entity is [[local]]
+groups:
+- Object Manipulation
+syntax:
+- call: !Unary entity
+  ret:
+    type: !ArraySized
+    - name: isMan
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity is a man'
+      since: null
+    - name: isAnimal
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity is an animal'
+      since: null
+    - name: isDeadSet
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity has dead flag set. Often has the same value as ![[alive]], but is not the same, as [[alive]] checks the total damage.'
+      since: null
+    - name: deadSetTime
+      type: Number
+      default: null
+      desc: for how long the entity was dead
+      since: null
+    - name: lastEntityCausingDamage
+      type: Object
+      default: null
+      desc: '[[objNull]] or the entity that last caused damage to this entity. Is not the same as the killer but could be the same. Killed entity might not have this set either. The entity does not have to be dead in order to have last entity that caused damage assigned.'
+      since: null
+    - name: lastDamageTime
+      type: Number
+      default: null
+      desc: how long ago was ''lastEntityCausingDamage'' assigned
+      since: null
+    - name: isUpsideDown
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity is upside down. The engine considers this to be <sqf inline>vectorUp ent select 2 < 0.3</sqf>'
+      since: null
+    - name: upsideDownTime
+      type: Number
+      default: null
+      desc: how long the entity was upside down.
+      since: null
+    - name: isStopped
+      type: Boolean
+      default: null
+      desc: '[[true]] when the entity does not need to be actively simulated.'
+      since: null
+    - name: canFloat
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity is able to float on water.'
+      since: null
+    - name: hasTerminalOpened
+      type: Boolean
+      default: null
+      desc: '[[true]] if the UAV terminal is opened for the given entity.'
+      since: null
+    - name: isWeaponholder
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity is weaponholder.'
+      since: null
+    - name: isWreck
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity is wreck.'
+      since: null
+    - name: isSmoking
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity has smoke and fire destruction effect active.'
+      since: null
+    - name: isSetForDeletion
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity was set for deletion, but is not yet removed from the simulation. Simple Object is supported.'
+      since: null
+    - name: isParachute
+      type: Boolean
+      default: null
+      desc: '[[true]] if the entity is either Steerable or Non-Steerable parachute. Parachutes available in game: <sqf inline>"Steerable_Parachute_F", "NonSteerable_Parachute_F", "B_Parachute_02_F", "O_Parachute_02_F", "I_Parachute_02_F", "SpaceshipCapsule_01_parachute_F"</sqf>'
+      since:
+        arma3: '2.24'
+  right: !Item
+    name: entity
+    type: Object
+- call: !Binary
+  - entity
+  - index
+  ret:
+    type: Anything
+    desc: depends on the requested property, or [[Nothing]]
+  left: !Item
+    name: entity
+    type: Object
+  right: !Item
+    name: index
+    desc: property index (see {{Link|Syntax 1|main syntax}})
+    type: Number
+argument_loc: Unspecified
+effect_loc: Unspecified
+since:
+  arma3: '2.18'
+examples:
+- "<sqf>\nprivate _entityInfo = getEntityInfo ent1;\n_entityInfo params [\n\t\"_isMan\",\n\t\"_isAnimal\",\n\t\"_isDeadSet\",\n\t\"_deadSetTime\",\n\t\"_lastEntityCausingDamage\",\n\t\"_lastDamageTime\",\n\t\"_isUpsideDown\",\n\t\"_upsideDownTime\",\n\t\"_isStopped\",\n\t\"_canFloat\",\n\t\"_hasTerminalOpened\",\n\t\"_isWeaponholder\",\n\t\"_isWreck\",\n\t\"_isSmoking\",\n\t\"_isSetForDeletion\",\n\t\"_isParachute\"\n];\n</sqf>"
+- <sqf>private _isMan = ent1 getEntityInfo 0;</sqf>
+see_also:
+- cursorObject
+- cursorTarget
+- createSimpleObject
+- getObjectType
+- getObjectTextures
+- objectParent
+- setVelocityTransformation
+- getUnitFreefallInfo
+- getModelInfo
+- getShotInfo
+- getRespawnVehicleInfo
