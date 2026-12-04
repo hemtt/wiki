@@ -5,8 +5,9 @@ groups:
 syntax:
 - call: !Unary control
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Vector3D]]s format [[[vectorDir]], [[vectorUp]]] or [[],[]]
+    type: !ArrayUnsized
+      value: Vector3d
+    desc: format [[[vectorDir]], [[vectorUp]]] or [[],[]]
   right: !Item
     name: control
     desc: 3D control
