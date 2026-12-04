@@ -1,0 +1,36 @@
+id: WeaponChanged
+desc: |-
+  Fires on weapon switch and firemode switch. Does not fire for player units inside vehicles (but does fire for vehicles with players in them).
+  The locality is unknown, but it is known that this EH behaves like [[currentWeapon]], [[currentWeaponMode]] and [[currentMuzzle]] in terms of locality.
+  {{GVI|arma3|2.22}} Fires for "Throw" muzzle changes too.
+params:
+- name: object
+  desc: the unit or vehicle the event handler is assigned to
+  type: Object
+- name: oldWeapon
+  desc: the class name of the previous weapon
+  type: String
+- name: newWeapon
+  desc: the class name of the new weapon (same as [[currentWeapon]])
+  type: String
+- name: oldMode
+  desc: the previous weapon mode
+  type: String
+- name: newMode
+  desc: the new weapon mode (same as [[currentWeaponMode]])
+  type: String
+- name: oldMuzzle
+  desc: the previous weapon muzzle
+  type: String
+- name: newMuzzle
+  desc: the new weapon muzzle (same as [[currentMuzzle]])
+  type: String
+- name: turretIndex
+  desc: the turret path, or empty array if <var>object</var> is not a transport vehicle
+  type: TurretPath
+since:
+  arma3: '2.18'
+argument_loc: Unspecified
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"WeaponChanged\", {\n\tparams [\"_object\", \"_oldWeapon\", \"_newWeapon\", \"_oldMode\", \"_newMode\", \"_oldMuzzle\", \"_newMuzzle\", \"_turretIndex\"];\n}];"
