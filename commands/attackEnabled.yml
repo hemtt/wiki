@@ -9,8 +9,13 @@ syntax:
     type: Boolean
   right: !Item
     name: name
-    desc: or [[Group]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
 argument_loc: Global
 effect_loc: Unspecified
 since:
