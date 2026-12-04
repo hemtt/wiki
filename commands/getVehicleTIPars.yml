@@ -5,8 +5,22 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: with [aliveFactor, movementFactor, metabolismFactor]
+    type: !ArraySized
+    - name: aliveFactor
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: movementFactor
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: metabolismFactor
+      type: Anything
+      default: null
+      desc: null
+      since: null
   right: !Item
     name: vehicle
     type: Object
