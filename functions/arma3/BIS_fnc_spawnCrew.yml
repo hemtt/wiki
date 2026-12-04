@@ -1,0 +1,59 @@
+name: BIS_fnc_spawnCrew
+desc: |-
+  Function to fill all crew positions in a vehicle, including turrets.
+  In dummy mode no objects are created and the returned array contains only ones; this mode can be used to count the actual crew of an existing vehicle or vehicle type (see also [[crew]], [[fullCrew]]).
+syntax:
+- call: !Unary
+  - vehicle
+  - group
+  - dummyMode
+  - dummyType
+  - crewType
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    desc: created crew objects or crew count
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: vehicle
+    type: Object
+  - !Item
+    name: group
+    desc: crew's group
+    type: Group
+  - !Item
+    name: dummyMode
+    desc: '[[true]] to enable dummy mode'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: dummyType
+    desc: dummy type
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: crewType
+    desc: crew type
+    type: String
+    optional: true
+    default: '""'
+groups:
+- Object Manipulation
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[BIS_vehicle, group player] call BIS_fnc_spawnCrew;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_spawnCrew

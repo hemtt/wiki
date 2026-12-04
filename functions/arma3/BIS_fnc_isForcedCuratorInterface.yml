@@ -1,0 +1,16 @@
+name: BIS_fnc_isForcedCuratorInterface
+desc: Return if curator interface is forced (user cannot leave it by pressing Zeus key).
+syntax:
+- call: !Unary []
+  ret:
+    type: Boolean
+    desc: '[[true]] if forced, else [[false]]'
+  right: !Array []
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>private _isForced = call BIS_fnc_isForcedCuratorInterface;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isForcedCuratorInterface

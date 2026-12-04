@@ -1,0 +1,31 @@
+name: BIS_fnc_curatorWaypointPlaced
+desc: Code executed when curator waypoint is placed.
+syntax:
+- call: !Unary
+  - object
+  - waypointGroup
+  - waypointID
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: object
+    desc: curator module Isn't used in the function
+    type: Object
+  - !Item
+    name: waypointGroup
+    desc: group owning the edited waypoint
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: waypointID
+    desc: ID of the edited waypoint
+    type: Number
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[curatorModule, group player, 5] call BIS_fnc_curatorWaypointPlaced;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_curatorWaypointPlaced

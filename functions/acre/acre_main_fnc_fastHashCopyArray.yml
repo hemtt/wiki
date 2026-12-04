@@ -1,0 +1,21 @@
+name: acre_main_fnc_fastHashCopyArray
+desc: Copies an array or an ACRE2 hash entry inside an ACRE 2 hash
+syntax:
+- call: !Unary
+  - acre2Hash
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Extracted array of values to be copied
+  right: !Array
+  - !Item
+    name: acre2Hash
+    desc: ACRE 2 Hash to be copied <HASH>/
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- |-
+  [["foo1", "foo2"]] call acre_main_fnc_fastHashCopyArray
+  [acreHash] call acre_sys_core_fnc_fastHashCopyArray
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/main/fnc_fastHashCopyArray.sqf

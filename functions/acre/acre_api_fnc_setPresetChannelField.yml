@@ -1,0 +1,39 @@
+name: acre_api_fnc_setPresetChannelField
+desc: |-
+  Sets the value of a given channel field for the given radio preset.
+  This function must be called on all clients and the server to work properly.
+syntax:
+- call: !Unary
+  - radioClass
+  - presetName
+  - channelReference
+  - fieldName
+  - value
+  ret:
+    type: Boolean
+    desc: Success on setting the channel field data
+  right: !Array
+  - !Item
+    name: radioClass
+    desc: Radio Base class
+    type: String
+  - !Item
+    name: presetName
+    desc: Preset name
+    type: String
+  - !Item
+    name: channelReference
+    desc: Channel number
+    type: Number
+  - !Item
+    name: fieldName
+    desc: Field name
+    type: String
+  - !Item
+    name: value
+    desc: value
+    type: Anything
+examples:
+- '["ACRE_PRC148", "default", 5, "label", "COY"] call acre_api_fnc_setPresetChannelField;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setPresetChannelField.sqf

@@ -1,0 +1,22 @@
+name: ace_pylons_fnc_canConfigurePylons
+desc: Checks if given unit can access the pylon configuration dialog for the given aircraft.
+syntax:
+- call: !Unary
+  - unit
+  - aircraft
+  ret:
+    type: Boolean
+    desc: Unit can configure the aircraft's pylons
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: aircraft
+    desc: Aircraft
+    type: Object
+examples:
+- '[ace_player, cursorObject] call ace_pylons_fnc_canConfigurePylons'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/pylons/functions/fnc_canConfigurePylons.sqf

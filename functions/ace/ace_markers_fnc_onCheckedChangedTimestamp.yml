@@ -1,0 +1,21 @@
+name: ace_markers_fnc_onCheckedChangedTimestamp
+desc: When the timestamp checkbox is toggled.
+syntax:
+- call: !Unary
+  - ''
+  - checked
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Checkbox
+    type: Control
+  - !Item
+    name: checked
+    desc: Value
+    type: Number
+examples:
+- '[controlNull, 1] call ACE_markers_fnc_onCheckedChangedTimestamp;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_onCheckedChangedTimestamp.sqf

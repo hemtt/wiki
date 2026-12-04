@@ -1,0 +1,29 @@
+name: ace_wardrobe_fnc_addActionsChildren
+desc: Function to create the action children, one for each possible variant of the current item.
+syntax:
+- call: !Unary
+  - target
+  - ''
+  - actionParams
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of ace child actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: ''
+    desc: Player (not used)
+    type: Object
+  - !Item
+    name: actionParams
+    desc: 'Child action parameters - 0: Current variant <CONFIG> - 1: Array of configs possible variants <ARRAY>'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, nil, [configFile >> "CfgWeapons" >> "U_B_CTRG_1", [configFile >> "CfgWeapons" >> "U_B_CTRG_3"]]] call ace_wardrobe_fnc_addActionsChildren'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_addActionsChildren.sqf

@@ -1,0 +1,49 @@
+name: BIS_fnc_findOverwatch
+desc: Selects a position that provides overwatch onto another position.
+syntax:
+- call: !Unary
+  - target
+  - maxDistance
+  - minDistance
+  - minHeightAbove
+  - searchCentre
+  ret:
+    type: Position
+    desc: '''''target'''' position if no result were found'
+  right: !Array
+  - !Item
+    name: target
+    desc: not an object
+    type: Position3d
+  - !Item
+    name: maxDistance
+    desc: maximum distance from target in meters
+    type: Number
+    optional: true
+    default: '500'
+  - !Item
+    name: minDistance
+    desc: minimum distance from target in meters
+    type: Number
+    optional: true
+    default: '100'
+  - !Item
+    name: minHeightAbove
+    desc: minimum height in relation to target in meters
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: searchCentre
+    desc: position to start looking from, if different from target pos
+    type: Position3d
+    optional: true
+    default: '''''target'''''
+groups:
+- Positions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[getPosATL enemyTank, 300, 75, 20, getPosATL player] call BIS_fnc_findOverwatch;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_findOverwatch

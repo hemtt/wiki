@@ -1,0 +1,22 @@
+name: ace_explosives_fnc_addDetonateHandler
+desc: |-
+  Add a explosive detonation handler.
+  Should be called on all machines.
+  Code needs to return BOOL: true (allowed) / false (blocked)
+  See https://ace3.acemod.org/wiki/framework/explosives-framework.html for an example.
+syntax:
+- call: !Unary
+  - code
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: code
+    desc: Code - Passed [Unit <OBJECT>, MaxRange <NUMBER>, Explosive <OBJECT>, FuseTime <NUMBER>, TriggerItem <STRING>]
+    type: Code
+    optional: true
+    default: '{true}'
+examples:
+- '[{false}] call ace_explosives_fnc_addDetonateHandler'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_addDetonateHandler.sqf

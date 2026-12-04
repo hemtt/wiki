@@ -1,0 +1,40 @@
+name: BIS_fnc_deleteInventory
+desc: Delete loadout saved using [[BIS_fnc_saveInventory]].
+syntax:
+- call: !Unary
+  - unit
+  - - target
+    - loadout
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit whose inventory should be saved
+    type: Object
+  - !Array
+    - !Item
+      name: target
+      desc: target where the loadout is stored
+      type: !OneOf
+      - type: Namespace
+        desc: null
+        since: null
+      - type: Group
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
+    - !Item
+      name: loadout
+      desc: loadout name
+      type: String
+groups:
+- Inventory
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, [missionNamespace, "BIS_inv"]] call BIS_fnc_deleteInventory;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_deleteInventory

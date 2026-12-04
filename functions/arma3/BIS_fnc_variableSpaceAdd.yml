@@ -1,0 +1,48 @@
+name: BIS_fnc_variableSpaceAdd
+desc: Add element to variable from someone's variable space.
+syntax:
+- call: !Unary
+  - object
+  - varName
+  - element
+  - global
+  - inArray
+  ret:
+    type: Anything
+    desc: updated variable
+  right: !Array
+  - !Item
+    name: object
+    desc: owner of variable space
+    type: Object
+  - !Item
+    name: varName
+    desc: name of variable
+    type: String
+  - !Item
+    name: element
+    desc: element which will be added (must be of same type as variable)
+    type: Anything
+  - !Item
+    name: global
+    desc: '[[true]] to save modified variable globally'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: inArray
+    desc: '[[true]] to check if element is already in variable (only for [[Array]]s)'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Variables
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player, "someVar", 1337, true, true] call BIS_fnc_variableSpaceAdd;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_variableSpaceAdd

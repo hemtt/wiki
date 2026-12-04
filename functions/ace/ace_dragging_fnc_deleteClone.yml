@@ -1,0 +1,27 @@
+name: ace_dragging_fnc_deleteClone
+desc: Drops a draggable / carryable clone of a dead unit.
+syntax:
+- call: !Unary
+  - unit
+  - clone
+  - inBuilding
+  ret:
+    type: Object
+    desc: Original unit
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit dragging / carrying
+    type: Object
+  - !Item
+    name: clone
+    desc: Clone
+    type: Object
+  - !Item
+    name: inBuilding
+    desc: If unit is in building
+    type: Boolean
+examples:
+- '[player, cursorObject, false] call ace_dragging_fnc_deleteClone;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_deleteClone.sqf

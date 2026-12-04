@@ -1,0 +1,37 @@
+name: CBA_settings_fnc_parse
+desc: Convert settings in file format into array.
+syntax:
+- call: !Unary
+  - info
+  - validate
+  - source
+  - isPreprocessed
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Settings with values and priority states.
+  right: !Array
+  - !Item
+    name: info
+    desc: Content of file or clipboard to parse.
+    type: String
+  - !Item
+    name: validate
+    desc: Check if settings are valid.
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: source
+    desc: Can be "client", "mission" or "server"
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: isPreprocessed
+    desc: If the contents have already been preprocessed or not
+    type: Boolean
+    optional: true
+    default: 'true'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_parse.sqf

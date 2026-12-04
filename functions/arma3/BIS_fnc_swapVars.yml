@@ -1,0 +1,33 @@
+name: BIS_fnc_swapVars
+desc: |-
+  Swaps the values of two variables '''passed as [[String]]'''.<br>
+  Nothing is returned as this function modifies the variables directly.
+syntax:
+- call: !Unary
+  - variableName1
+  - variableName2
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: variableName1
+    type: String
+  - !Item
+    name: variableName2
+    type: String
+groups:
+- Variables
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>private _a = 1;
+  _b = 2;
+  ["_a", "_b"] call BIS_fnc_swapVars;
+  _a == 2; // true
+  _b == 1; // true</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_swapVars

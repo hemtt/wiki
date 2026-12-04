@@ -1,0 +1,28 @@
+name: ace_missile_hud_fnc_getCurrentWeapon
+desc: Get the current weapon of the unit.
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  - turretPath
+  ret:
+    type: String
+    desc: Current weapon
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, vehicle player, [0]] call ace_missile_hud_fnc_getCurrentWeapon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_hud/functions/fnc_getCurrentWeapon.sqf

@@ -1,0 +1,28 @@
+name: BIS_fnc_getVehicleCustomization
+desc: Return vehicle customization settings.
+syntax:
+- call: !Unary
+  - object
+  - class
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'in format: [<texture>, <animations>], for example ([["wasp",1],["AddTread",0,"AddTread_Short",1]])'
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: class
+    desc: object class override
+    type: String
+    optional: true
+    default: '""'
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[vehicle player] call BIS_fnc_getVehicleCustomization;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getVehicleCustomization

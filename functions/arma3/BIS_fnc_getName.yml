@@ -1,0 +1,24 @@
+name: BIS_fnc_getName
+desc: |-
+  Returns name of a unit. Name of unit is stored in it is namespace so it can be retrieved later, mainly for when unit dies. Name is stored in the variable '''BIS_fnc_getName_name'''.
+
+  If the unit is alive, this function does [[name]] and returns the result, and saves the result to the variable on the unit. If the unit is dead, the function tries to retrieve the saved name from the variable on the unit, and returns "" if none is saved, unless forcedWhenDead is set to [[true]].
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: String
+    desc: unit's name
+  right: !Array
+  - !Item
+    name: object
+    desc: object whose name should be returned
+    type: Object
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player] call BIS_fnc_getName;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getName

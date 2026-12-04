@@ -1,0 +1,18 @@
+name: ace_chemlights_fnc_getShieldComponents
+desc: Check a unit for whether they're carrying a chemlight shield and a chemlight.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of carried chemlight classnames
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check
+    type: Object
+examples:
+- '[ACE_player] call ace_chemlights_fnc_getShieldComponents;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/chemlights/functions/fnc_getShieldComponents.sqf

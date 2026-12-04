@@ -1,0 +1,53 @@
+name: ace_missileguidance_fnc_gps_seekerOnFired
+desc: Sets up wireGuided state arrays (called from missileGuidance's onFired).
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - ''
+  - ''
+  - stateParams
+  - ''
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Fired EH arguments (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Launch Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Flight Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Seeker Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: stateParams
+    desc: State Parameters
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Target Data (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Navigation State Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call ace_missileguidance_fnc_gps_seekerOnFired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_gps_seekerOnFired.sqf

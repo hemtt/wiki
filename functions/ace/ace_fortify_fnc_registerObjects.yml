@@ -1,0 +1,33 @@
+name: ace_fortify_fnc_registerObjects
+desc: |-
+  Registers the given objects in the given side's player interaction menu.
+  Players on that side must have the pickaxe item in their inventory to access the menu.
+  MUST BE CALLED ON SERVER!
+syntax:
+- call: !Unary
+  - side
+  - budget
+  - objects
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+  - !Item
+    name: budget
+    desc: Budget
+    type: Number
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+examples:
+- |-
+  [west, 5000, [["Land_BagFence_Long_F", 5], ["Land_BagBunker_Small_F", 50]]] call ace_fortify_fnc_registerObjects
+  [west, 5000, [["Land_BagFence_Long_F", 5, "tan"], ["Land_BagFence_01_long_green_F", 5, "green"]]] call ace_fortify_fnc_registerObjects
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_registerObjects.sqf

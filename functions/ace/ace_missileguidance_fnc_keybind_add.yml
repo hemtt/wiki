@@ -1,0 +1,26 @@
+name: ace_missileguidance_fnc_keybind_add
+desc: Adds keybind handlers
+syntax:
+- call: !Unary
+  - type
+  - down
+  - up
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: type
+    desc: Type of keybind
+    type: String
+  - !Item
+    name: down
+    desc: Down handler code
+    type: Code
+  - !Item
+    name: up
+    desc: Up handler code
+    type: Code
+examples:
+- '["left", {hint "Down"}, {hint "Up"}] call ace_missileguidance_fnc_keybind_add'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_keybind_add.sqf

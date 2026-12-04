@@ -1,0 +1,20 @@
+name: BIS_fnc_taskSetCurrent
+desc: 'Set a task to current. Identical to assigning a task. {{Feature|informative| See [[Arma 3: Task Framework]].}}'
+syntax:
+- call: !Unary taskName
+  ret:
+    type: Boolean
+  right: !Item
+    name: taskName
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"BIS_task_01" call BIS_fnc_taskSetCurrent;</sqf>
+- <sqf>["BIS_task_01", false] call BIS_fnc_taskSetCurrent; //Assign without notificiation</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskSetCurrent

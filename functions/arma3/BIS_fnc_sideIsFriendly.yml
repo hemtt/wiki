@@ -1,0 +1,24 @@
+name: BIS_fnc_sideIsFriendly
+desc: 'Determines if side B is friendly to side A the way the game engine does it. The relationship table can be found here:  [[Side Relations]].'
+syntax:
+- call: !Unary
+  - sideA
+  - sideB
+  ret:
+    type: Boolean
+    desc: true if side B is friendly to side A.
+  right: !Array
+  - !Item
+    name: sideA
+    type: Side
+  - !Item
+    name: sideB
+    type: Side
+groups:
+- Sides
+since:
+  arma3: '1.56'
+examples:
+- <sqf>private _isFriendly = [west, east] call BIS_fnc_sideIsFriendly; //Checks if EAST is friendly to WEST.</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sideIsFriendly

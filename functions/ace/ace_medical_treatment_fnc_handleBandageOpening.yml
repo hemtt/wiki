@@ -1,0 +1,40 @@
+name: ace_medical_treatment_fnc_handleBandageOpening
+desc: Handles the bandage of a patient.
+syntax:
+- call: !Unary
+  - target
+  - impact
+  - part
+  - injuryIndex
+  - injury
+  - bandage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: The target
+    type: Object
+  - !Item
+    name: impact
+    desc: The impact
+    type: Number
+  - !Item
+    name: part
+    desc: Body part
+    type: String
+  - !Item
+    name: injuryIndex
+    desc: Injury index
+    type: Number
+  - !Item
+    name: injury
+    desc: Injury
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: bandage
+    desc: Used Bandage type
+    type: String
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_handleBandageOpening.sqf

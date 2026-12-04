@@ -1,0 +1,36 @@
+name: BIS_fnc_sideColor
+desc: Returns colour of define side either as [[Array]] in format RGBA or the name of the colour as [[String]]
+syntax:
+- call: !Unary
+  - side
+  - returnString
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: ArrayColorRgba
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: side
+    type: Side
+  - !Item
+    name: returnString
+    desc: |-
+      wanted output:
+      * [[false]]: [R, G ,B, A]
+      * [[true]]: "ColourName"
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[blufor, false] call BIS_fnc_sideColor; // returns [0,0.3,0.6,1]</sqf>
+- <sqf>[blufor, true] call BIS_fnc_sideColor; // returns "ColorWEST"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sideColor

@@ -1,0 +1,48 @@
+name: CBA_fnc_removeItemCargo
+desc: |-
+  Removes specific item(s) from cargo space.
+
+  Warning: All weapon attachments/magazines in containers in container will become detached.
+  Warning: Preset weapons without non-preset parents will get their attachments re-added (engine limitation).
+syntax:
+- call: !Unary
+  - container
+  - item
+  - count
+  - keepContents
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: container
+    desc: Object with cargo
+    type: Object
+  - !Item
+    name: item
+    desc: Classname of item(s) to remove
+    type: String
+  - !Item
+    name: count
+    desc: Number of item(s) to remove
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: keepContents
+    desc: Keep contents of the removed item (if uniform/vest)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  // Remove 1 GPS from a box
+  _success = [myCoolItemBox, "ItemGPS"] call CBA_fnc_removeItemCargo;
+
+  // Remove 2 Compasses from a box
+  _success = [myCoolItemBox, "ItemCompass", 2] call CBA_fnc_removeItemCargo;
+
+  // Remove 1 Vest from a box and keep contents
+  _success = [myCoolWeaponBox, "V_PlateCarrier1_rgr", 1, true] call CBA_fnc_removeItemCargo;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removeItemCargo.sqf

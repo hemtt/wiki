@@ -1,0 +1,34 @@
+name: CBA_fnc_mapRelPos
+desc: |-
+  Find a position relative to a known position on the map.
+
+  Passing strings in for the Northing and Easting is the preferred way.
+syntax:
+- call: !Unary
+  - pos
+  - dist
+  - dir
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: New grid reference (10 digit) in format [Easting, Northing]
+  right: !Array
+  - !Item
+    name: pos
+    desc: Position in 10 digit grid format [Easting, Northing] <ARRAY> "EEEEENNNNN" or ["EEEEE", "NNNNN"] or [12345, 67890]
+    type: String
+  - !Item
+    name: dist
+    desc: Distance from the starting position
+    type: Number
+  - !Item
+    name: dir
+    desc: Direction from the starting position
+    type: Number
+examples:
+- |-
+  _endPos = [[024,015], 20, 45] call CBA_fnc_mapRelPos;
+  // preferred
+  _endPos = [["024","015"], 20, 45] call CBA_fnc_mapRelPos;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_mapRelPos.sqf

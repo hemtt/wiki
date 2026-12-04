@@ -1,0 +1,21 @@
+name: ace_zeus_fnc_moduleGlobalSetSkill
+desc: PV event handler to update the AI skill on all machines when set by zeus module
+syntax:
+- call: !Unary
+  - varName
+  - varValue
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: varName
+    desc: Variable name
+    type: String
+  - !Item
+    name: varValue
+    desc: Variable new value
+    type: Anything
+examples:
+- '[LOGIC, [bob, kevin], true] call ace_zeus_fnc_moduleGlobalSetSkill'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleGlobalSetSkill.sqf

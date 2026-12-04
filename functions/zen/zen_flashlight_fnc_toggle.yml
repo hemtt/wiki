@@ -1,0 +1,16 @@
+name: zen_flashlight_fnc_toggle
+desc: Toggles the state of the Zeus camera flashlight.
+syntax:
+- call: !Unary
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: state
+    desc: State
+    type: Boolean
+examples:
+- '[true] call zen_flashlight_fnc_toggle'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/flashlight/functions/fnc_toggle.sqf

@@ -1,0 +1,16 @@
+name: ace_common_fnc_monitor
+desc: hint return value of given function every frame
+syntax:
+- call: !Unary
+  - codeToMonitor
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: codeToMonitor
+    desc: Code to monitor
+    type: Code
+examples:
+- '[{code}] call ace_common_fnc_monitor'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_monitor.sqf

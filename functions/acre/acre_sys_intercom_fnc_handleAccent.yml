@@ -1,0 +1,26 @@
+name: acre_sys_intercom_fnc_handleAccent
+desc: Handles setting up accent in the master station.
+syntax:
+- call: !Unary
+  - vehicle
+  - intercomNetwork
+  - accentActive
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle with intercom
+    type: Object
+  - !Item
+    name: intercomNetwork
+    desc: Intercom network
+    type: Number
+  - !Item
+    name: accentActive
+    desc: Accent active
+    type: Boolean
+examples:
+- '[(vehicle acre_player), "intercom1", true] call acre_sys_intercom_fnc_handleAccent'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_handleAccent.sqf

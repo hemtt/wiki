@@ -1,0 +1,31 @@
+name: ace_missileguidance_fnc_seekerType_MCLOS
+desc: MCLOS seeker
+syntax:
+- call: !Unary
+  - ''
+  - args
+  - seekerState
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Position of wanted missile pos relative to the camera direction
+  right: !Array
+  - !Item
+    name: ''
+    desc: Seeker Target PosASL, always [0, 0, 0] (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: seekerState
+    desc: Seeker State
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call ace_missileguidance_fnc_seekerType_MCLOS'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_seekerType_MCLOS.sqf

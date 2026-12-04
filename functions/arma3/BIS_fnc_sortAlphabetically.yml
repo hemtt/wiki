@@ -1,0 +1,21 @@
+name: BIS_fnc_sortAlphabetically
+desc: Alphabetically sort an array of strings without modifying the original. See also [[sort]].
+syntax:
+- call: !Unary arrayOfStrings
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: sorted alphabetically.
+  right: !Item
+    name: arrayOfStrings
+    type: !ArrayUnsized
+      value: String
+groups:
+- Arrays
+- Strings
+since:
+  arma3: '1.10'
+examples:
+- <sqf>private _sortedNames = ["John", "Jane", "Julia", "Geronimo"] call BIS_fnc_sortAlphabetically; // will return ["Geronimo", "Jane", "John", "Julia"]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sortAlphabetically

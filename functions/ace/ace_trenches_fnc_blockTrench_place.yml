@@ -1,0 +1,45 @@
+name: ace_trenches_fnc_blockTrench_place
+desc: Dig trenchline
+syntax:
+- call: !Unary
+  - start2d
+  - end2d
+  - force
+  - cutGrass
+  - dryRun
+  ret:
+    type: Anything
+    desc: 'Result <ARRAY> 0: Success <BOOL> 1: Failure reason <STRING> 2: Extra info'
+  right: !Array
+  - !Item
+    name: start2d
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: end2d
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: force
+    desc: Force - ignoring safety checks
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: cutGrass
+    desc: Cut Grass
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: dryRun
+    desc: Dry Run - Just test if possible (can run on clients)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[a, b] call ace_trenches_fnc_blockTrench_place'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/trenches/functions/fnc_blockTrench_place.sqf

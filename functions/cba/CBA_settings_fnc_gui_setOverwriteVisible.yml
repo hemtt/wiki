@@ -1,0 +1,22 @@
+name: CBA_settings_fnc_gui_setOverwriteVisible
+desc: |-
+  Shows the "overwrite" checkboxes that the source a settings menu row is
+  pointed at can use, and hides the rest.
+
+  Which of them a row has depends on that source, so this has to be reversible.
+  It also has to be repeatable: showing a row shows every control inside it,
+  the hidden checkboxes included, so whoever shows one puts them back.
+syntax:
+- call: !Unary
+  - controlsGroup
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Setting controls group
+    type: Control
+examples:
+- _ctrlSettingGroup call CBA_settings_fnc_gui_setOverwriteVisible;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_setOverwriteVisible.sqf

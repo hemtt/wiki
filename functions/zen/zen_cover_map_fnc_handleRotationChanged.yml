@@ -1,0 +1,26 @@
+name: zen_cover_map_fnc_handleRotationChanged
+desc: Handles changing the area's rotation using the slider or edit box.
+syntax:
+- call: !Unary
+  - ctrlSlider
+  - ''
+  - angle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlSlider
+    desc: Slider
+    type: Control
+  - !Item
+    name: ''
+    desc: Edit (not used)
+    type: Control
+  - !Item
+    name: angle
+    desc: Value
+    type: Number
+examples:
+- '[CONTROL, CONTROL, 90] call zen_cover_map_fnc_handleRotationChanged'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/cover_map/functions/fnc_handleRotationChanged.sqf

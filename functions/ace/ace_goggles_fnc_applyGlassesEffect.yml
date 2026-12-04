@@ -1,0 +1,24 @@
+name: ace_goggles_fnc_applyGlassesEffect
+desc: |-
+  Sets screen tint for glasses.
+  Sets screen overlay for glasses. (broken/fixed)
+  Sets dirt/rain overlay for glasses.
+syntax:
+- call: !Unary
+  - player
+  - glasses
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: glasses
+    desc: Glasses classname to be applied
+    type: String
+examples:
+- '[ace_player, goggles ace_player] call ace_goggles_fnc_applyGlassesEffect'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/goggles/functions/fnc_applyGlassesEffect.sqf

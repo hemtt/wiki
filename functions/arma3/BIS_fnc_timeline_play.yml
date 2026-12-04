@@ -1,0 +1,20 @@
+name: BIS_fnc_timeline_play
+desc: Play given timeline if currently not playing. If we are playing and paused, we unpause.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline] call BIS_fnc_timeline_play;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_play

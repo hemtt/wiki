@@ -1,0 +1,42 @@
+name: ace_towing_fnc_attachRopePFH
+desc: Called every frame by towStateMachinePFH; allows the user to attach a rope to the given target vehicle
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - ignoreParent
+  - ignoreRope
+  - source
+  - maxRange
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit wanting to attach rope
+    type: Object
+  - !Item
+    name: target
+    desc: Vehicle to attach rope to (objNull for any vehicle)
+    type: Object
+  - !Item
+    name: ignoreParent
+    desc: Parent vehicle to ignore
+    type: Object
+  - !Item
+    name: ignoreRope
+    desc: Rope to ignore
+    type: Object
+  - !Item
+    name: source
+    desc: Rope source position ASL ([0, 0, 0] to disable range limit)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: maxRange
+    desc: Maximum range from source
+    type: Number
+examples:
+- '[player, cursorObject, objNull, objNull, [0, 0, 0], 10] call ace_towing_fnc_attachRopePFH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/towing/functions/fnc_attachRopePFH.sqf

@@ -1,0 +1,133 @@
+name: BIS_fnc_findSafePos
+desc: |-
+  This function generates position on a map according to several given parameters (see diagram).
+  [[File:bis_fnc_findsafepos.jpg|600px|thumb|Diagram]]
+  The position '''pos''' will be generated inside an area which resides between '''minDist''' and '''maxDist''' from the given '''center'''. If '''objDist''' is also specified, the position will be selected '''objDist''' away from nearest terrain object. If '''maxGrad''' > 0 then the position will be also checked for how flat the area around is within '''objDist''' radius. The function can additionally be instructed to generate position specifically on water or land ('''waterMode''') or on a shoreline ('''shoreMode'''). The '''shoreLine''' param will be ignored if position is not requested specifically on land.<br><br>
+  Additionally, generated position could be checked against the list of blacklisted positions '''blacklistPos'''. If search for suitable position failed, '''defaultPos''' position will be used. The format for '''defaultPos''' is array with 2 positions: [posOnLand, posOnWater].
+syntax:
+- call: !Unary
+  - center
+  - minDist
+  - maxDist
+  - objDist
+  - waterMode
+  - maxGrad
+  - shoreMode
+  - blacklistPos
+  - defaultPos
+  ret:
+    type: !ArraySized
+    - name: x
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: on success. When position cannot be found at all, default map center position is returned, which will be in format [x,y,0]
+  right: !Array
+  - !Item
+    name: center
+    desc: |-
+      position in format [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]
+      object which position will be used
+      when passing empty array [] or nothing, the world's "safePositionAnchor" entry will be used
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: position in format [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]
+      since: null
+    - type: Object
+      desc: object which position will be used
+      since: null
+    - type: Nothing
+      desc: when passing empty array [] or nothing, the world's "safePositionAnchor" entry will be used
+      since: null
+  - !Item
+    name: minDist
+    desc: minimum distance from the center position
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: maxDist
+    desc: maximum distance from the center position. If -1, the world's "safePositionRadius" entry will be used
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: objDist
+    desc: 'minimum distance from the resulting position to the center of nearest object. Specifying quite large distance here will slow the function and might often fail to find suitable position. Recommended value: 0..10'
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: waterMode
+    desc: (Optional, default 0) water mode. Can be one of
+    type: !NumberEnum
+    - value: 0
+      desc: cannot be in water
+      since: null
+    - value: 1
+      desc: can either be in water or not
+      since: null
+    - value: 2
+      desc: must be in water
+      since: null
+  - !Item
+    name: maxGrad
+    desc: 'maximum terrain gradient (hill steepness). A quite small non-zero value could result in failure to find suitable position. Recommended: 0.1+'
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: shoreMode
+    desc: (Optional, default 0) shore mode. Can be one of
+    type: !NumberEnum
+    - value: 0
+      desc: does not have to be at a shore
+      since: null
+    - value: 1
+      desc: must be at a shore
+      since: null
+  - !Item
+    name: blacklistPos
+    desc: |-
+      list of blacklisted areas in format [area1, area2, area3... areaN]. Can be one of:
+      * [[Array]] - in format [topLeftCorner, bottomRightCorner] - top and bottom coordinates of blacklisted area
+      * [[Object]] - trigger area
+      * [[String]] - marker area
+      * [[Location]] - location
+      * [[Array]] - array in format [center, distance] or [center, a, b, angle, rect] or [center, a, b, angle, rect, height]
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: defaultPos
+    desc: |-
+      default position when no position is found. Array format is [landPosition, seaPosition], where:
+      * landPosition: [[Array]] - in format [x,y] or [x,y,z] - default position on land
+      * seaPosition: [[Array]] - in format [x,y] or [x,y,z] - default position on water
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Positions
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  Find position minimum 1m from from player but not further than 150m, not closer than 3m to any other object, not in the water, maximum gradient of 20, not on the shoreline:
+  <sqf>private _pos = [player, 1, 150, 3, 0, 20, 0] call BIS_fnc_findSafePos;</sqf>
+- <sqf>private _pos = [getPos player, 2000, 5000, 1, 0, 0.7, 0, [], [getPos player, getPos player]] call BIS_fnc_findSafePos;</sqf>
+- <sqf>private _pos = [[], 0, 1000] call BIS_fnc_findSafePos;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_findSafePos

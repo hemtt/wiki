@@ -1,0 +1,31 @@
+name: ace_arsenal_fnc_fireItemsChangedEvent
+desc: |-
+  Diffs two classname -> count HashMaps (as returned by FUNC(getLoadoutItemCounts))
+  and fires QGVAR(itemsChanged) with what actually changed, if anything did.
+syntax:
+- call: !Unary
+  - display
+  - panel
+  - oldCounts
+  - newCounts
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Arsenal display
+    type: Display
+  - !Item
+    name: panel
+    desc: Panel the change originated from (an IDC_button* constant)
+    type: Number
+  - !Item
+    name: oldCounts
+    desc: 'Item counts before the change (classname: count)'
+    type: HashMapUnknown
+  - !Item
+    name: newCounts
+    desc: 'Item counts after the change (classname: count)'
+    type: HashMapUnknown
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_fireItemsChangedEvent.sqf

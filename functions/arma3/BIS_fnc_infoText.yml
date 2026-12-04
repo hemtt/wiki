@@ -1,0 +1,25 @@
+name: BIS_fnc_infoText
+desc: '[[File:BIS_fnc_infoText.gif|thumb|right|Example (Click to enlarge)]] Display a text in the "mission" GUI area with some effects. Good for the beginning of a mission.<br>'
+syntax:
+- call: !Unary
+  - textN
+  ret:
+    type: Nothing
+  right: !Array
+  - !Infinite
+    - !Item
+      name: textN
+      desc: a line of text
+      type: String
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["Somewhere on Altis", format ["Year %1", date select 0], mapGridPosition player] spawn BIS_fnc_infoText;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_infoText

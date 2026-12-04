@@ -1,0 +1,58 @@
+name: BIS_fnc_destroyCity
+desc: Destroys building in given area based on input seed.
+syntax:
+- call: !Unary
+  - position
+  - '''''areaSize'''''
+  - '''''seed'''''
+  - '''''blacklist'''''
+  ret:
+    type: Boolean
+    desc: '[[true]] when completed'
+  right: !Array
+  - !Item
+    name: position
+    desc: |-
+      position of the object will be used
+      marker name
+      [[Position]]
+    type: !OneOf
+    - type: Object
+      desc: position of the object will be used
+      since: null
+    - type: String
+      desc: marker name
+      since: null
+    - type: Position
+      desc: null
+      since: null
+  - !Item
+    name: areaSize
+    desc: area radius
+    type: Number
+    optional: true
+    default: '1000'
+  - !Item
+    name: seed
+    desc: destruction's random seed
+    type: Number
+    optional: true
+    default: '1138'
+  - !Item
+    name: blacklist
+    desc: array of spared buildings
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Environment
+effect_loc: Global
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["destroyBase", 500, 42, [ourHouseInTheMiddleOfTheStreet]] call BIS_fnc_destroyCity;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_destroyCity

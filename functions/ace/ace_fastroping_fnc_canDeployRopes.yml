@@ -1,0 +1,34 @@
+name: ace_fastroping_fnc_canDeployRopes
+desc: Checks if the unit can deploy ropes from the helicopter.
+syntax:
+- call: !Unary
+  - vehicle
+  - player
+  - ropeClass
+  - defaultOption
+  ret:
+    type: Boolean
+    desc: Able to deploy ropes
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The helicopter itself
+    type: Object
+  - !Item
+    name: player
+    desc: Unit occupying the helicopter
+    type: Object
+  - !Item
+    name: ropeClass
+    desc: Rope classname
+    type: String
+  - !Item
+    name: defaultOption
+    desc: Default (show when setting disabled)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[vehicle player, player, "ACE_rope36"] call ace_fastroping_fnc_canDeployRopes'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_canDeployRopes.sqf

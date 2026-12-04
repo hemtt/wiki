@@ -1,0 +1,17 @@
+name: ace_artillerytables_fnc_turretPFEH
+desc: Shows real azimuth and elevation on hud
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: PFEH Args
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[...]] call ace_artillerytables_fnc_turretPFEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_turretPFEH.sqf

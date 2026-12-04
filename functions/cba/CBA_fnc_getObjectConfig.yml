@@ -1,0 +1,26 @@
+name: CBA_fnc_getObjectConfig
+desc: A function used to return the config of an object or class name.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Config
+    desc: Objects config.
+  right: !Array
+  - !Item
+    name: object
+    desc: Any kind of object or class name
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+examples:
+- |-
+  _config = player call CBA_fnc_getObjectConfig;
+  typeOf cameraOn call CBA_fnc_getObjectConfig;
+  [_projectile] call CBA_fnc_getObjectConfig;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getObjectConfig.sqf

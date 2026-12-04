@@ -1,0 +1,22 @@
+name: acre_ace_interact_fnc_arsenalStats_transmitPower
+desc: Shows arsenal stats
+syntax:
+- call: !Unary
+  - statsArray
+  - itemCfg
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: statsArray
+    desc: Stats Array of config strings
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: itemCfg
+    desc: Radio Cfg
+    type: Config
+examples:
+- '[["...power"], configFile >> "CfgWeapons" >> "ACRE_PRC117F"] call acre_ace_interact_fnc_arsenalStats_transmitPower'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/ace_interact/fnc_arsenalStats_transmitPower.sqf

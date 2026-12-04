@@ -1,0 +1,27 @@
+name: BIS_fnc_VRHitpart
+desc: "Initialize hit effects on VR targets.<br>\n\t<br>grey - undamaged\n\t<br>orange - damaged\n\t<br>red - destroyed"
+syntax:
+- call: !Unary
+  - object
+  - time
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: VR Object
+    type: Object
+  - !Item
+    name: time
+    desc: delay before hit parts are returned back to default
+    type: Number
+    optional: true
+    default: '30'
+groups:
+- VR
+since:
+  arma3: '1.24'
+examples:
+- <sqf>private _delta = [someObject, 60] call BIS_fnc_VRHitpart;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_VRHitpart

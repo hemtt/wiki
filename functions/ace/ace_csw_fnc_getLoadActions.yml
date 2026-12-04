@@ -1,0 +1,23 @@
+name: ace_csw_fnc_getLoadActions
+desc: Gets sub actions for what the player can load into the CSW.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Actions
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[cursorObject, player] call ace_csw_fnc_getLoadActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_getLoadActions.sqf

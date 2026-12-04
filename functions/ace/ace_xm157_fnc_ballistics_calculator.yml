@@ -1,0 +1,40 @@
+name: ace_xm157_fnc_ballistics_calculator
+desc: Calculates elevation and windage
+syntax:
+- call: !Unary
+  - targetRange
+  - directionOfFire
+  - inclinationAngle
+  - bank
+  - data
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Elevation and Windage in MRAD, Time Of Flight
+  right: !Array
+  - !Item
+    name: targetRange
+    desc: Range
+    type: Number
+  - !Item
+    name: directionOfFire
+    desc: Direction of Fire (deg) - Yaw
+    type: Number
+  - !Item
+    name: inclinationAngle
+    desc: Inlination (deg) - Pitch
+    type: Number
+  - !Item
+    name: bank
+    desc: Bank (deg) - Roll
+    type: Number
+  - !Item
+    name: data
+    desc: Custom Data
+    type: HashMapUnknown
+    optional: true
+    default: default data
+examples:
+- '[500, 90, 0, 0] call ace_xm157_fnc_ballistics_calculator'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/xm157/functions/fnc_ballistics_calculator.sqf

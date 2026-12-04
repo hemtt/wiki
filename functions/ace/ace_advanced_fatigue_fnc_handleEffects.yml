@@ -1,0 +1,36 @@
+name: ace_advanced_fatigue_fnc_handleEffects
+desc: Handles any audible, visual and physical effects of fatigue.
+syntax:
+- call: !Unary
+  - unit
+  - fatigue
+  - overexhausted
+  - fwdAngle
+  - sideAngle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: fatigue
+    desc: Fatigue
+    type: Number
+  - !Item
+    name: overexhausted
+    desc: Overexhausted
+    type: Boolean
+  - !Item
+    name: fwdAngle
+    desc: Forward Angle
+    type: Number
+  - !Item
+    name: sideAngle
+    desc: Side Angle
+    type: Number
+examples:
+- '[_player, 0.5, 3.3, true, 0, 0] call ace_advanced_fatigue_fnc_handleEffects'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_handleEffects.sqf

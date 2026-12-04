@@ -1,0 +1,30 @@
+name: ace_common_fnc_getDLC
+desc: Get the DLC information of a class.
+syntax:
+- call: !Unary
+  - class
+  - root
+  ret:
+    type: Number
+    desc: 'DLC Info <ARRAY> 0: DLC Classname <STRING> 1: Steam ID'
+  right: !Array
+  - !Item
+    name: class
+    desc: Classname or Config
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+  - !Item
+    name: root
+    desc: Config root, searches if unspecified or null
+    type: Config
+    optional: true
+    default: configNull
+examples:
+- '"launch_NLAW_F" call ace_common_fnc_getDLC'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getDLC.sqf

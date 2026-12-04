@@ -1,0 +1,31 @@
+name: CBA_fnc_substring
+desc: |-
+  Extracts the index-based substring from a string.
+  Reliably supports strings with ANSI characters only.
+syntax:
+- call: !Unary
+  - string
+  - startIndex
+  - endIndex
+  ret:
+    type: String
+    desc: String extracted
+  right: !Array
+  - !Item
+    name: string
+    desc: String to extract from
+    type: String
+  - !Item
+    name: startIndex
+    desc: Index to start the substring extraction
+    type: Number
+  - !Item
+    name: endIndex
+    desc: Index to end the substring extraction
+    type: Number
+examples:
+- |-
+  _str = ["Fish frog cheese fromage", 5, 8] call CBA_fnc_substring;
+  // => "frog"
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_substring.sqf

@@ -1,0 +1,21 @@
+name: zen_editor_fnc_handleSearchClick
+desc: Handles mouse button click event for custom search bar.
+syntax:
+- call: !Unary
+  - ctrlSearchCustom
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlSearchCustom
+    desc: Search box
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+examples:
+- '[CONTROL, 1] call zen_editor_fnc_handleSearchClick'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_handleSearchClick.sqf

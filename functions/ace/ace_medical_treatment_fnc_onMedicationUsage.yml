@@ -1,0 +1,28 @@
+name: ace_medical_treatment_fnc_onMedicationUsage
+desc: Handles the medication given to a patient.
+syntax:
+- call: !Unary
+  - target
+  - className
+  - incompatibleMedication
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Patient
+    type: Object
+  - !Item
+    name: className
+    desc: Medication Treatment classname
+    type: String
+  - !Item
+    name: incompatibleMedication
+    desc: Incompatible medication
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+examples:
+- '[player, "morphine", [["x", 1]]] call ace_medical_treatment_fnc_onMedicationUsage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_onMedicationUsage.sqf

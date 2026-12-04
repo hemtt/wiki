@@ -1,0 +1,30 @@
+name: BIS_fnc_uniqueClasses
+desc: Composes an array of classes with unique param (based on returned value of passed code). If class inherits the param from parent, it's not listed.
+syntax:
+- call: !Unary
+  - config
+  - code
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: |-
+      of classes with unique param in format [[config, value], ...] where:
+      * config: [[Config]] - config which defines the parameter value
+      * value: [[Anything]] - value returned by the specified {{hl|code}} parameter
+  right: !Array
+  - !Item
+    name: config
+    desc: class which is searched
+    type: Config
+  - !Item
+    name: code
+    desc: code executed on class, which is passed as <sqf inline>_this</sqf> or <sqf inline>_x</sqf>
+    type: Code
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>_aiClassTypes = [configFile >> "CfgVehicles", { getText (_this >> "aiBrainType") }] call BIS_fnc_uniqueClasses;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_uniqueClasses

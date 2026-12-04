@@ -1,0 +1,19 @@
+name: BIS_fnc_kbIsSpeaking
+desc: Check if speaker is locked for different conversation.
+syntax:
+- call: !Unary unit
+  ret:
+    type: Boolean
+  right: !Item
+    name: unit
+    desc: the speaker
+    type: Object
+groups:
+- Conversations
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>player call BIS_fnc_kbIsSpeaking;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_kbIsSpeaking

@@ -1,0 +1,19 @@
+name: ace_spectator_fnc_compat_zeus
+desc: |-
+  Handles compatibility with curator interface (i.e. re-opens spectator if applicable)
+
+  Called from the RscDisplayCurator XEH
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: RscDisplayCurator
+    type: Display
+examples:
+- _this call ace_spectator_fnc_compat_zeus
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_compat_zeus.sqf

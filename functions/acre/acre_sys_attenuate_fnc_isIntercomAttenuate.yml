@@ -1,0 +1,17 @@
+name: acre_sys_attenuate_fnc_isIntercomAttenuate
+desc: Checks if the unit should be heard on vehicle intercom or not for the local player.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is other unit speaking on intercom
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to be evaluated
+    type: Object
+examples:
+- '[unit] call acre_sys_attenuate_fnc_isIntercomAttenuate'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_attenuate/fnc_isIntercomAttenuate.sqf

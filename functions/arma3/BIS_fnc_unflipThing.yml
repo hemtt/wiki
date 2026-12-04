@@ -1,0 +1,26 @@
+name: BIS_fnc_unflipThing
+desc: Called by unflip thing action. Can be used to unflip vehicle without transition. The caller is made invincible during flipping and the original [[isDamageAllowed]] state is set afterward.
+syntax:
+- call: !Unary
+  - caller
+  - thing
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: caller
+    desc: the unit that called the action, used in context of the unflip action
+    type: Object
+  - !Item
+    name: thing
+    desc: the thing that should be flipped
+    type: Object
+groups:
+- Vehicles
+since:
+  arma3: '2.18'
+examples:
+- <sqf>[player, quad1] call BIS_fnc_unflipThing;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_unflipThing

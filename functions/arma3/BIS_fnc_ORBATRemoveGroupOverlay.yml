@@ -1,0 +1,26 @@
+name: BIS_fnc_ORBATRemoveGroupOverlay
+desc: Unregister texture(s) to be displayed over CfgORBAT group.
+syntax:
+- call: !Unary
+  - path
+  - displayID
+  ret:
+    type: Boolean
+    desc: '[[true]] if overlay entry was removed'
+  right: !Array
+  - !Item
+    name: path
+    desc: path to {{hl|CfgORBAT}} group config
+    type: Config
+  - !Item
+    name: displayID
+    desc: overlay ID returned by [[BIS_fnc_ORBATAddGroupOverlay]]
+    type: Number
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgORBAT" >> "BIS" >> "O_Brigade", 4] call BIS_fnc_ORBATRemoveGroupOverlay;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATRemoveGroupOverlay

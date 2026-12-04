@@ -1,0 +1,25 @@
+name: ace_arsenal_fnc_sortStatement_amount
+desc: Statement to sort items by the amount in inventory.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - quantity
+  ret:
+    type: Number
+    desc: Sorting Value
+  right: !Array
+  - !Item
+    name: ''
+    desc: Not used
+    type: Anything
+  - !Item
+    name: ''
+    desc: Not used
+    type: Anything
+  - !Item
+    name: quantity
+    desc: Quantity
+    type: Number
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_sortStatement_amount.sqf

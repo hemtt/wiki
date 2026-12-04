@@ -1,0 +1,21 @@
+name: zen_attributes_fnc_gui_loiter
+desc: Initializes the "loiter" attribute control type.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: String
+examples:
+- '[_controlsGroup, _defaultValue] call zen_attributes_fnc_gui_loiter'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_gui_loiter.sqf

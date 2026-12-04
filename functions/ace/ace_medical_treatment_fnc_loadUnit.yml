@@ -1,0 +1,28 @@
+name: ace_medical_treatment_fnc_loadUnit
+desc: Loads an unconscious or dead patient in the given or nearest vehicle.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[player, cursorObject] call ace_medical_treatment_fnc_loadUnit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_loadUnit.sqf

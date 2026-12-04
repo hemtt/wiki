@@ -1,0 +1,26 @@
+name: ace_dagr_fnc_handleRangeFinderData
+desc: Handles incoming data packets from the Vectronix Vector LRF
+syntax:
+- call: !Unary
+  - slopeDistance
+  - azimuth
+  - inclination
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: slopeDistance
+    desc: Slope distance (Meters)
+    type: Number
+  - !Item
+    name: azimuth
+    desc: Azimuth (Degrees)
+    type: Number
+  - !Item
+    name: inclination
+    desc: Inclination (Degrees)
+    type: Number
+examples:
+- '[1000, 45, 1] call ace_dagr_fnc_handleRangeFinderData'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dagr/functions/fnc_handleRangeFinderData.sqf

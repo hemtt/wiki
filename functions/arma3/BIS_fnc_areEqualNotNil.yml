@@ -1,0 +1,24 @@
+name: BIS_fnc_areEqualNotNil
+desc: |-
+  Compares all elements of passed array between each other and returns true is all are defined and identical.<br>
+  Very fast, different from [[BIS_fnc_areEqual]] in that [[nil]] values will not be considered equal to each other.
+syntax:
+- call: !Unary
+  - anythingN
+  ret:
+    type: Boolean
+  right: !Array
+  - !Infinite
+    - !Item
+      name: anythingN
+      desc: '[[nil]] values won''t be considered equal'
+      type: Anything
+groups:
+- Variables
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n[[1, 2, [3, [4, 5]]],\t[1, 2, [3, [4, 5]]]]\tcall BIS_fnc_areEqualNotNil; // true\n[[1, 2, [3, [4, nil]]],\t[1, 2, [3, [4, nil]]]]\tcall BIS_fnc_areEqualNotNil; // false\n</sqf>"
+- <sqf>[nil, nil] call BIS_fnc_areEqualNotNil; // false</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_areEqualNotNil

@@ -1,0 +1,17 @@
+name: acre_sys_external_fnc_radioCheckChildrenActions
+desc: Check if a given action is available for a specific radio external radio.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Boolean
+    desc: Action is available
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio ID
+    type: String
+examples:
+- '["ACRE_PRC_343_ID_1"] call acre_sys_external_fnc_radioCheckChildrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_radioCheckChildrenActions.sqf

@@ -1,0 +1,64 @@
+name: BIS_fnc_keyHold
+desc: Allows for hold button interactions. Hold action is started by pressing {{Controls|Space}}.
+syntax:
+- call: !Unary
+  - description
+  - duration
+  - condition
+  - arguments
+  - loaded
+  ret:
+    type: !OneOf
+    - type: ScriptHandle
+      desc: when [[spawn]]ed
+      since: null
+    - type: Boolean
+      desc: 'when [[call]]ed: [[true]] if action was successful or [[false]] if it was interrupted.'
+      since: null
+  right: !Array
+  - !Item
+    name: description
+    desc: description of the performed action, displayed inside the progress bar.
+    type: String
+  - !Item
+    name: duration
+    desc: action duration
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: condition
+    desc: condition that must be met for the action to display
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: <sqf inline>{ true }</sqf>
+  - !Item
+    name: arguments
+    desc: arguments passed to the condition
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: loaded
+    desc: defines if function is already loaded. This is handled by the function
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Interaction
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["Hold that key!", 2, { alive player }] spawn BIS_fnc_keyHold;</sqf>
+- "Function can be called in [[Scheduler#Scheduled_Environment|scheduled environment]] to return values and be used for further code execution.\n<sqf>\n0 spawn {\n\tprivate _success = [\"Hold that key!\", 2, { alive player }] call BIS_fnc_keyHold;\n\tif (_success) then { hint \"Function executed\" } else { hint \"Function interrupted\" };\n};\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_keyHold

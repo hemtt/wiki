@@ -1,0 +1,58 @@
+name: CBA_fnc_addKeyHandler
+desc: Adds an action to a keybind.
+syntax:
+- call: !Unary
+  - key
+  - settings
+  - code
+  - type
+  - hashKey
+  - allowHold
+  - holdDelay
+  ret:
+    type: String
+    desc: Key handler identifier. Used to remove or change the key handler.
+  right: !Array
+  - !Item
+    name: key
+    desc: Key (DIK-Code) to attach action to.
+    type: Number
+  - !Item
+    name: settings
+    desc: Shift, Ctrl, Alt required.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[false, false, false]'
+  - !Item
+    name: code
+    desc: Code to execute upon event.
+    type: Code
+  - !Item
+    name: type
+    desc: '"keydown" or "keyup".'
+    type: String
+    optional: true
+    default: '"keydown"'
+  - !Item
+    name: hashKey
+    desc: Key handler identifier. Randomly generated if not supplied.
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: allowHold
+    desc: Will the key fire every frame while hold down?
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: holdDelay
+    desc: How long after keydown will the key event fire, in seconds.
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- _id = [47, [true, false, false], {_this call myAction}] call CBA_fnc_addKeyHandler;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_addKeyHandler.sqf

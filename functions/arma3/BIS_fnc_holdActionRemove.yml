@@ -1,0 +1,25 @@
+name: BIS_fnc_holdActionRemove
+desc: Removes a hold action. This does exactly the same as [[removeAction]].
+syntax:
+- call: !Unary
+  - target
+  - ID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: object the action is attached to
+    type: Object
+  - !Item
+    name: ID
+    desc: action ID
+    type: Number
+groups:
+- Interaction
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[player,10] call BIS_fnc_holdActionRemove;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_holdActionRemove

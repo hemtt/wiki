@@ -1,0 +1,36 @@
+name: BIS_fnc_drawAO
+desc: Draws a dashed line around the outer edges of a trigger.
+syntax:
+- call: !Unary
+  - triggers
+  - distance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: triggers
+    desc: trigger or list of triggers that indicate AO
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: distance
+    desc: number that decides distance between each new line drawn
+    type: Number
+    optional: true
+    default: '50'
+groups:
+- Map and Markers
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[Trigger1] call BIS_fnc_drawAO; // draws a dashed line around trigger1's outer edge, with 50m between each line</sqf>
+- <sqf>[Trigger1, 10] call BIS_fnc_drawAO; // draws a dashed line around trigger1's outer edge, with 10m between each line</sqf>
+- <sqf>[[Trigger1, Trigger2]] call BIS_fnc_drawAO; // draws dashed lines around multiple triggers, useful for multiple AOs in one mission</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_drawAO

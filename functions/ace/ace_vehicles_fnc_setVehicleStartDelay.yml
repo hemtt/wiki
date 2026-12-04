@@ -1,0 +1,21 @@
+name: ace_vehicles_fnc_setVehicleStartDelay
+desc: Set engine startup delay to specific vehicle.
+syntax:
+- call: !Unary
+  - veh
+  - delay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: veh
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: delay
+    desc: Delay (seconds)
+    type: Number
+examples:
+- '[hemtt, 3.2] call ace_vehicles_fnc_setVehicleStartDelay'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicles/functions/fnc_setVehicleStartDelay.sqf

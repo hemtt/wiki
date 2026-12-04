@@ -1,0 +1,20 @@
+name: ace_medical_feedback_fnc_handleHUDIndicators
+desc: |-
+  Handles indication of the fractures, applied tourniquets and splints over Stance indicator.
+  Draws an icon if there is at least 1 fracture/splint/tourniquet applied.
+syntax:
+- call: !Unary
+  - dropAllIndicators
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: dropAllIndicators
+    desc: Flag to drop all indicators
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[false] call ace_medical_feedback_fnc_handleHUDIndicators'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_feedback/functions/fnc_handleHUDIndicators.sqf

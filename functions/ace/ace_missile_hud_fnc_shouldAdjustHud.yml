@@ -1,0 +1,30 @@
+name: ace_missile_hud_fnc_shouldAdjustHud
+desc: Whether or not we should adjust the HUD element down.
+syntax:
+- call: !Unary
+  - player
+  - vehicle
+  - turretPath
+  ret:
+    type: Boolean
+    desc: Whether or not to adjust hud
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: Driver turret
+examples:
+- '[player, player, [0]] call ace_missile_hud_fnc_shouldAdjustHud'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_hud/functions/fnc_shouldAdjustHud.sqf

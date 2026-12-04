@@ -1,0 +1,38 @@
+name: CBA_fnc_getArea
+desc: 'Returns the array form of any area construct: [center, a, b, angle, isRectangle]'
+syntax:
+- call: !Unary
+  - area
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Area (Empty array if invalid area was provided)
+  right: !Array
+  - !Item
+    name: area
+    desc: The area construct to process
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- |-
+  _area = [marker] call CBA_fnc_getArea;
+
+  _area = [trigger] call CBA_fnc_getArea;
+
+  _area = [location] call CBA_fnc_getArea;
+
+  _area = [[center, a, b, angle, isRectangle]] call CBA_fnc_getArea;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getArea.sqf

@@ -1,0 +1,31 @@
+name: BIS_fnc_paramDaytime
+desc: Sets time of the day to the hour. Minutes will always be zero.
+syntax:
+- call: !Unary datetime
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: set date
+  right: !Item
+    name: datetime
+    desc: |-
+      day hour. This will set the hour in the same day (unless 23 < ''hour'' < 0).<br>Float numbers are [[floor|floored]]
+      [[dayTime]] format: [year, month, day, hour, minute]
+    type: !OneOf
+    - type: Number
+      desc: day hour. This will set the hour in the same day (unless 23 < ''hour'' < 0).<br>Float numbers are [[floor|floored]]
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: '[[dayTime]] format: [year, month, day, hour, minute]'
+      since: null
+groups:
+- Mission Parameters
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _date = 12 call BIS_fnc_paramDaytime;</sqf>
+- <sqf>private _date = [2001, 01, 01, 12, 00] call BIS_fnc_paramDaytime;</sqf>
+- <sqf>private _date = call BIS_fnc_paramDaytime;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_paramDaytime

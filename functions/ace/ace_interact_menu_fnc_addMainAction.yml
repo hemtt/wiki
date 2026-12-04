@@ -1,0 +1,21 @@
+name: ace_interact_menu_fnc_addMainAction
+desc: Makes sure there is a ACE_MainActions on the object type
+syntax:
+- call: !Unary
+  - objectType
+  - typeNum
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objectType
+    desc: Object classname
+    type: String
+  - !Item
+    name: typeNum
+    desc: Type of action, 0 for actions, 1 for self-actions
+    type: Number
+examples:
+- '["Table", 0] call ace_interact_menu_fnc_addMainAction;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_addMainAction.sqf

@@ -1,0 +1,46 @@
+name: BIS_fnc_basicTask
+desc: |-
+  {{Feature|arma3|Internally used '''.fsm'''.}}
+  Compiled FSM that creates a predefined task for the [[player]] or changes its state. The only defined task type is "ATTACK"; its task ID is "ATTACK_" followed by the given number.
+  * If the task does not exist yet, it is created with [[BIS_fnc_taskCreate]] (title "Attack ''name''", description "Attack the location and neutralize all enemies.").
+  * If the task exists and its state is "Assigned" or "Created", its state is changed with [[BIS_fnc_taskSetState]].
+  {{Feature|informative|The state check is case-sensitive, while a task created as current is stored as "ASSIGNED"; such a task is therefore not updated by a second call.}}
+syntax:
+- call: !Unary
+  - taskType
+  - taskNumber
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: taskType
+    desc: '"ATTACK"; any other value logs an error'
+    type: String
+  - !Item
+    name: taskNumber
+    desc: number appended to the task ID
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: params
+    desc: |-
+      * when the task does not exist: [position, name, isCurrent]
+      ** position: anything accepted by [[BIS_fnc_position]] - (Optional, default <sqf inline>markerPos "BIS_attack"</sqf>) task destination; none is set if the position is [0,0,0]
+      ** name: [[String]] - (Optional, default "the location") name used in the task title
+      ** isCurrent: [[Boolean]] - (Optional, default [[true]]) set the task as current
+      * when the task exists: [state]
+      ** state: [[String]] - (Optional, default "succeeded") new task state
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Tasks
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["ATTACK", 1, [getMarkerPos "target", "Agia Marina"]] call BIS_fnc_basicTask; // creates task "ATTACK_1"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_basicTask

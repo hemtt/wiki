@@ -1,0 +1,33 @@
+name: ace_common_fnc_getInPosition
+desc: Move unit into given vehicle position or switch to that position if the unit is already inside the vehicle.
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  - position
+  - index
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: position
+    desc: Position ("Driver", "Pilot", "Gunner", "Commander", "Copilot", "Turret", "FFV", "Codriver", "Cargo")
+    type: String
+  - !Item
+    name: index
+    desc: Index (only applies to "Turret", "FFV", "Codriver", "Cargo")
+    type: Number
+    optional: true
+    default: next free index
+examples:
+- '[unit, vehicle, "Driver", 5] call ace_common_fnc_getInPosition'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getInPosition.sqf

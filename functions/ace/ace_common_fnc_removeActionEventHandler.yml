@@ -1,0 +1,26 @@
+name: ace_common_fnc_removeActionEventHandler
+desc: Remove an addAction event from a unit.
+syntax:
+- call: !Unary
+  - unit
+  - action
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit the action is assigned to
+    type: Object
+  - !Item
+    name: action
+    desc: Name of the action, e.g. "DefaultAction"
+    type: String
+  - !Item
+    name: id
+    desc: ID of the action
+    type: Number
+examples:
+- '[bob, "DefaultAction", 5] call ace_common_fnc_removeActionEventHandler'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_removeActionEventHandler.sqf

@@ -1,0 +1,21 @@
+name: CBA_fnc_removePlayerEventHandler
+desc: Removes a player event handler.
+syntax:
+- call: !Unary
+  - type
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: type
+    desc: Event handler type.
+    type: String
+  - !Item
+    name: id
+    desc: The ID of the event handler.
+    type: Number
+examples:
+- '["unit", _id] call CBA_fnc_removePlayerEventHandler;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_removePlayerEventHandler.sqf

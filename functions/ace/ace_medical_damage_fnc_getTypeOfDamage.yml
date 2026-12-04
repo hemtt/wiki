@@ -1,0 +1,17 @@
+name: ace_medical_damage_fnc_getTypeOfDamage
+desc: Get the type of damage based upon the projectile.
+syntax:
+- call: !Unary
+  - typeOfProjectile
+  ret:
+    type: String
+    desc: Type of damage
+  right: !Array
+  - !Item
+    name: typeOfProjectile
+    desc: The projectile classname OR the name of a damage type
+    type: String
+examples:
+- '"bullet" call ace_medical_damage_fnc_getTypeOfDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_damage/functions/fnc_getTypeOfDamage.sqf

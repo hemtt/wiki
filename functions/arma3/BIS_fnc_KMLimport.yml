@@ -1,0 +1,55 @@
+name: BIS_fnc_KMLimport
+desc: |-
+  Read positions from a {{Link|https://en.wikipedia.org/wiki/Keyhole_Markup_Language|KML file}}.
+  {{Feature|informative|Recommended to execute in loading screen.}}
+syntax:
+- call: !Unary filePath
+  ret:
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: type
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: positionXYZ
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: folder
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: name
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: description
+        type: Anything
+        default: null
+        desc: null
+        since: null
+    desc: |-
+      * type: [[Number]] - 0 for a point, 1 for a line, 2 for a polygon
+      * positionXYZ: [[Position]] - format [[Position#PositionAGL|PositionAGL]]
+      * folder: [[String]] - path to the value, "" if in the .kml root
+      * name: [[String]] - location's name
+      * description: [[String]] - location's description
+  right: !Item
+    name: filePath
+    desc: KML file path
+    type: String
+    optional: true
+    default: <sqf inline>"hsim\Doc_H\GoogleEarth\Missions\" + missionName + ".kml"</sqf>
+groups:
+- Map and Markers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _data = "subDir\myFile.kml" call BIS_fnc_KMLimport;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_KMLimport

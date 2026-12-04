@@ -1,0 +1,37 @@
+name: BIS_fnc_cargoTurretIndex
+desc: Return cargo index of a person turret and the other way around.
+syntax:
+- call: !Unary
+  - vehicle
+  - personOrTurretPath
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: (turret path) or [[Number]] (cargo index)
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: the vehicle to check
+    type: Object
+  - !Item
+    name: personOrTurretPath
+    desc: unit to find or turret path
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Number
+      desc: null
+      since: null
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>private _vehicle = vehicle player;
+  private _turretCargoIndex = [_vehicle, [0, 1]] call BIS_fnc_cargoTurretIndex;
+  private _playerTurretPath = [_vehicle, player] call BIS_fnc_cargoTurretIndex;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_cargoTurretIndex

@@ -1,0 +1,22 @@
+name: BIS_fnc_colorRGBAtoTexture
+desc: |-
+  Converts RGB color format to procedural texture, e.g {{hl|[0,0,0,1]}} becomes {{hl|"#(argb,8,8,3)color(0,0,0,1)"}}.<br>
+  Values are in range 0..1.
+syntax:
+- call: !Unary color
+  ret:
+    type: String
+    desc: 'procedural texture to format "#(argb,8,8,3)color(<span style{{=}}"color: red">R</span>,<span style{{=}}"color: green">G</span>,<span style{{=}}"color: blue">B</span>,<span style{{=}}"color: grey">A</span>)"'
+  right: !Item
+    name: color
+    desc: format [{{Color|red|R}},{{Color|green|G}},{{Color|blue|B}},{{Color|grey|A}}]
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Arrays
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _texture = [0,0,0,1] call BIS_fnc_colorRGBAtoTexture;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_colorRGBAtoTexture

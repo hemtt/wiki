@@ -1,0 +1,27 @@
+name: ace_interact_menu_fnc_removeActionFromObject
+desc: Removes an action from an object
+syntax:
+- call: !Unary
+  - object
+  - typeNum
+  - fullPath
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object the action is assigned to
+    type: Object
+  - !Item
+    name: typeNum
+    desc: Type of action, 0 for actions, 1 for self-actions
+    type: Number
+  - !Item
+    name: fullPath
+    desc: Full path of the action to remove
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[cursorTarget,0,["ACE_TapShoulderRight","VulcanPinch"]] call ace_interact_menu_fnc_removeActionFromObject;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_removeActionFromObject.sqf

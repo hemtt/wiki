@@ -1,0 +1,33 @@
+name: BIS_fnc_halo
+desc: |-
+  Makes a High Altitude Low Opening (HALO) parachute jump.
+  {{Feature|arma3|HALO feature is already implemented in {{arma3}}. Using this function will result in incorrect behaviour and animation.}}
+syntax:
+- call: !Unary
+  - unit
+  - altitude
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: the HALO-performing unit
+    type: Object
+  - !Item
+    name: altitude
+    desc: altitude added to the unit before HALO
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Systems
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player] call BIS_fnc_halo; // instantly parachutes the player object</sqf>
+- <sqf>[player, 100] call BIS_fnc_halo; // increases the altitude of player by 100 before HALO</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_halo

@@ -1,0 +1,17 @@
+name: ace_sitting_fnc_canStand
+desc: Check if the player can stand up (is in sitting position).
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Boolean
+    desc: Can Stand Up
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- player call ace_sitting_fnc_canStand
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/sitting/functions/fnc_canStand.sqf

@@ -1,0 +1,18 @@
+name: ace_microdagr_fnc_deviceDeleteWaypoint
+desc: |-
+  Deletes a waypoint from the "device"
+  Device saving not implemented yet, just save to player object
+syntax:
+- call: !Unary
+  - wpIndex
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: wpIndex
+    desc: Waypoint Index
+    type: Number
+examples:
+- '[0] call ace_microdagr_fnc_deviceDeleteWaypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/microdagr/functions/fnc_deviceDeleteWaypoint.sqf

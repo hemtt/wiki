@@ -1,0 +1,26 @@
+name: ace_rearm_fnc_rearmEntireVehicle
+desc: Starts progress bar for rearming an entire vehicle.
+syntax:
+- call: !Unary
+  - truck
+  - player
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: player
+    desc: Unit
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle to be armed
+    type: Object
+examples:
+- '[ammo_truck, player, tank] call ace_rearm_fnc_rearmEntireVehicle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_rearmEntireVehicle.sqf

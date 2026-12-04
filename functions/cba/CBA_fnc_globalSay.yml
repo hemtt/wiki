@@ -1,0 +1,35 @@
+name: CBA_fnc_globalSay
+desc: Says sound on all clients.
+syntax:
+- call: !Unary
+  - objects
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objects
+    desc: Object or array of objects that perform Say
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: params
+    desc: '[sound, maxTitlesDistance,speed] or "sound"'
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[[player], "Alarm"] call CBA_fnc_globalSay;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/network/fnc_globalSay.sqf

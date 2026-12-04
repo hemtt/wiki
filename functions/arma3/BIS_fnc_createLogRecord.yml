@@ -1,0 +1,33 @@
+name: BIS_fnc_createLogRecord
+desc: Create a dated, timed diary record in the owner's "Log" subject.
+syntax:
+- call: !Unary
+  - owner
+  - title
+  - text
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: owner
+    type: Object
+  - !Item
+    name: title
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: text
+    type: String
+    optional: true
+    default: '""'
+groups:
+- GUI
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, "Title", "This is a log entry. Have fun!"] call BIS_fnc_createLogRecord;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_createLogRecord

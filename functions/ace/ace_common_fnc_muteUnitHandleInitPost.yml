@@ -1,0 +1,16 @@
+name: ace_common_fnc_muteUnitHandleInitPost
+desc: Applies speaker changes on init post. Used because setSpeaker is broken on init.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[bob] call ace_common_fnc_muteUnitHandleInitPost'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_muteUnitHandleInitPost.sqf

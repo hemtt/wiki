@@ -1,0 +1,58 @@
+name: CBA_fnc_parseJSON
+desc: Deserializes a JSON string.
+syntax:
+- call: !Unary
+  - json
+  - objectType
+  ret:
+    type: !OneOf
+    - type: Location
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: HashMapUnknown
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: The deserialized JSON object or nil if JSON is invalid.
+  right: !Array
+  - !Item
+    name: json
+    desc: String containing valid JSON.
+    type: String
+  - !Item
+    name: objectType
+    desc: 'Selects the type used for deserializing objects 0, false: CBA namespace (default) 1, true:  CBA hash'
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+examples:
+- |-
+  private _json = "{ ""enabled"": true }";
+  private _settings = [_json] call CBA_fnc_parseJSON;
+  private _enabled = _settings getVariable "enabled";
+
+  loadFile "data\config.json" call CBA_fnc_parseJSON
+  [preprocessFile "data\config.json", true] call CBA_fnc_parseJSON
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_parseJSON.sqf

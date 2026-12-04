@@ -1,0 +1,50 @@
+name: BIS_fnc_doorOpen
+desc: |-
+  Open a door with an animated doorhandle.
+
+  {{Feature|informative|This function uses [[animate]] internally.}}
+syntax:
+- call: !Unary
+  - building
+  - doorAnimation
+  - upDownAnimation
+  - downUpAnimation
+  - animationPhase
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: building
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: doorAnimation
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: upDownAnimation
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: downUpAnimation
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: animationPhase
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Scripts
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_house, "door_1_rot", nil, nil, 0.25]  call BIS_fnc_doorOpen;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_doorOpen

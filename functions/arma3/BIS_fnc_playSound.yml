@@ -1,0 +1,28 @@
+name: BIS_fnc_playSound
+desc: Plays given sound. Identical to [[playSound]].
+syntax:
+- call: !Unary
+  - sound
+  - forced
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: sound
+    desc: sound name
+    type: String
+  - !Item
+    name: forced
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Sound
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"3DEN_visionMode" call BIS_fnc_playSound;</sqf>
+- <sqf>["3DEN_visionMode", true] call BIS_fnc_playSound;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_playSound

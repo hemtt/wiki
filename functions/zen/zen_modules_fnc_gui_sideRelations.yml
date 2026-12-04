@@ -1,0 +1,21 @@
+name: zen_modules_fnc_gui_sideRelations
+desc: Initializes the "Side Relations" Zeus module display.
+syntax:
+- call: !Unary
+  - display
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+examples:
+- '[DISPLAY, LOGIC] call zen_modules_fnc_gui_sideRelations'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_gui_sideRelations.sqf

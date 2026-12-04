@@ -1,0 +1,18 @@
+name: CBA_fnc_toBitMask
+desc: |-
+  Convert an array of booleans into a number.
+  Takes Input <ARRAY of BOOLs> (limited to float precision)
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: Number
+    desc: Bitmask Examples (begin example) [[true, false]] call CBA_fnc_toBitmask (end)
+  right: !Array
+  - !Item
+    name: input
+    desc: Array of bools (0 index is least significant bit)
+    type: !ArrayUnsized
+      value: Anything
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_toBitMask.sqf

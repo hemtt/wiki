@@ -1,0 +1,32 @@
+name: BIS_fnc_supplydrop
+desc: Script for para-drop of objects. Spawns waitUntil that handles ground hit (detaching of object from parachute). Used by supplydrop service.
+syntax:
+- call: !Unary
+  - airUnit
+  - class
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: airUnit
+    desc: air Unit
+    type: Object
+  - !Item
+    name: class
+    desc: |-
+      object class which is dropped, two default values are available:
+      *"reammobox": Drops and ammobox appropriate to airUnit's side
+      *"land": Drops a car appropriate to airUnit's side
+    type: String
+groups:
+- Supports
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[BIS_airDropVeh, "reammobox"] spawn BIS_fnc_supplydrop;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_supplydrop

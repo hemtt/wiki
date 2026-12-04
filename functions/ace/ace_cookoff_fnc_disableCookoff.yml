@@ -1,0 +1,16 @@
+name: ace_cookoff_fnc_disableCookoff
+desc: Disables cookoff for objects. Use in init fields.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- cursorObject call ace_cookoff_fnc_disableCookoff
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_disableCookoff.sqf

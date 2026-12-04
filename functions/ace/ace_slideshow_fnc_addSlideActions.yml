@@ -1,0 +1,48 @@
+name: ace_slideshow_fnc_addSlideActions
+desc: Adds controller slide actions.
+syntax:
+- call: !Unary
+  - objects
+  - images
+  - names
+  - controller
+  - currentSlideshow
+  - selection
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of actions
+  right: !Array
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: images
+    desc: Images
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: names
+    desc: Names
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: controller
+    desc: Controller
+    type: Object
+  - !Item
+    name: currentSlideshow
+    desc: Current Slideshow
+    type: Number
+  - !Item
+    name: selection
+    desc: Texture Selection
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[[object], ["image"], ["name"], controller, 1] call ace_slideshow_fnc_addSlideActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/slideshow/functions/fnc_addSlideActions.sqf

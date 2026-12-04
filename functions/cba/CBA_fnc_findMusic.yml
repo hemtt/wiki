@@ -1,0 +1,29 @@
+name: CBA_fnc_findMusic
+desc: A function used to return songs with given type and tags
+syntax:
+- call: !Unary
+  - searchType
+  - searchTags
+  - searchTracks
+  ret:
+    type: Anything
+    desc: array of classes that fit the bill.
+  right: !Array
+  - !Item
+    name: searchType
+    desc: A string or array of strings, defining music "type".
+    type: Anything
+  - !Item
+    name: searchTags
+    desc: A string or array of strings, defining tags/themes to look for.
+    type: Anything
+  - !Item
+    name: searchTracks
+    desc: Array of music to search. Uses all music in game by default. values can be either class or config
+    type: Anything
+    optional: true
+    default: ([] call CBA_fnc_compileMusic)
+examples:
+- _results = ["soundtrack", "stealth"] call CBA_fnc_searchMusic
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/music/fnc_findMusic.sqf

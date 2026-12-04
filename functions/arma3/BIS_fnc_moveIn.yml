@@ -1,0 +1,42 @@
+name: BIS_fnc_moveIn
+desc: Moves a unit into vehicle. Compatible with [[assignedVehicleRole]] output.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  - role
+  ret:
+    type: Boolean
+    desc: '[[true]] if moved in successfully'
+  right: !Array
+  - !Item
+    name: vehicle
+    type: Object
+  - !Item
+    name: unit
+    desc: the unit to move into ''vehicle'' - must be [[Multiplayer Scripting#Locality|local]]
+    type: Object
+  - !Item
+    name: role
+    desc: |-
+      wanted seat, in format [''"role"''] or [''"role"'', turretPath]. Can be one of:
+      * "driver"
+      * "gunner"
+      * "commander"
+      * "cargo"
+      * "turret"
+      * "": will load ''unit'' in the first available seat (using [[moveInAny]])
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Object Manipulation
+argument_loc: Local
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[myCar, player, "cargo"] call BIS_fnc_moveIn;</sqf>
+- <sqf>[myTank, player, ["turret", [0]]] call BIS_fnc_moveIn;</sqf>
+- <sqf>[myTank, player, ["turret", -1]] call BIS_fnc_moveIn; // will moveInDriver the player</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moveIn

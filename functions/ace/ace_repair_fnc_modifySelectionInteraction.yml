@@ -1,0 +1,32 @@
+name: ace_repair_fnc_modifySelectionInteraction
+desc: Modifies interaction icon color of vehicle selection to show its current damage.
+syntax:
+- call: !Unary
+  - target
+  - ''
+  - args
+  - actionData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: ''
+    desc: Player (not used)
+    type: Object
+  - !Item
+    name: args
+    desc: Args
+    type: Anything
+  - !Item
+    name: actionData
+    desc: Action Data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[cursorObject, ACE_player, [], []] call ace_repair_fnc_modifySelectionInteraction'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_modifySelectionInteraction.sqf

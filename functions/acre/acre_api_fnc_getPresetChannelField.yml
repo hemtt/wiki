@@ -1,0 +1,32 @@
+name: acre_api_fnc_getPresetChannelField
+desc: Returns the value of the channel field for the given radio preset.
+syntax:
+- call: !Unary
+  - radioClass
+  - presetName
+  - channelReference
+  - fieldName
+  ret:
+    type: Anything
+    desc: Value of the given field
+  right: !Array
+  - !Item
+    name: radioClass
+    desc: Radio Base class
+    type: String
+  - !Item
+    name: presetName
+    desc: Preset name
+    type: String
+  - !Item
+    name: channelReference
+    desc: Channel number
+    type: Number
+  - !Item
+    name: fieldName
+    desc: Field name
+    type: String
+examples:
+- '["ACRE_PRC148", "default", 2, "label"] call acre_api_fnc_getPresetChannelField;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getPresetChannelField.sqf

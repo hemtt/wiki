@@ -1,0 +1,31 @@
+name: ace_vehiclelock_fnc_lockpick
+desc: |-
+  Handles lockpick functionality.  Three different functions:
+  "canLockpick": returns BOOL if lockpick is possible
+  "startLockpick": starts the process
+  "finishLockpick": on completions, opens the lock
+syntax:
+- call: !Unary
+  - unit
+  - veh
+  - funcType
+  ret:
+    type: Boolean
+    desc: '"canLockpick"'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit (player)
+    type: Object
+  - !Item
+    name: veh
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: funcType
+    desc: Function Type
+    type: Object
+examples:
+- '[ACE_player, ACE_Interaction_Target, ''canLockpick''] call ACE_VehicleLock_fnc_lockpick'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehiclelock/functions/fnc_lockpick.sqf

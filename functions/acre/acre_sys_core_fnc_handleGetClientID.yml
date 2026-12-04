@@ -1,0 +1,22 @@
+name: acre_sys_core_fnc_handleGetClientID
+desc: Handles receipt of TS client ID alongside its objects network ID.
+syntax:
+- call: !Unary
+  - newTs3Id
+  - netId
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: newTs3Id
+    desc: TS client ID
+    type: String
+  - !Item
+    name: netId
+    desc: Net ID of object for TS client ID
+    type: String
+examples:
+- '["2","2:3"] call acre_sys_core_fnc_handleGetClientID'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_handleGetClientID.sqf

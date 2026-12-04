@@ -1,0 +1,16 @@
+name: acre_sys_gestures_fnc_stopGesture
+desc: Handles stopping the radio gesture.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to stop gesture
+    type: Object
+examples:
+- '[acre_player] call acre_sys_gesture_fnc_stopGesture'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gestures/fnc_stopGesture.sqf

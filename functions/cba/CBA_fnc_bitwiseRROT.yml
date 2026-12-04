@@ -1,0 +1,46 @@
+name: CBA_fnc_bitwiseRROT
+desc: |-
+  Performs a bitwise RIGHT-ROTATE-NO-CARRY operation on a given number.
+
+  * This function converts all inputs into positive integers.
+  * Values above 2^24 suffer inaccuracy at the hands of the Virtual Reality Engine. Inputs exceeding this value will error.
+syntax:
+- call: !Unary
+  - num
+  - numRot
+  - numBits
+  ret:
+    type: Number
+    desc: Rotated number on success, -1 otherwise.
+  right: !Array
+  - !Item
+    name: num
+    desc: the number to rotate
+    type: Number
+  - !Item
+    name: numRot
+    desc: the number of rotations to perform
+    type: Number
+  - !Item
+    name: numBits
+    desc: the number of bits this number should occupy
+    type: Number
+    optional: true
+examples:
+- |-
+  17 call CBA_fnc_bitwiseRROT; // returns 24
+  // 17's set bits                = 10001   (16,1)
+  // shift right by 1             = _1000|1
+  // move rightmost bit to front  = 11000   (16,8)
+  // sum of rotated bits = 24
+
+  [17,2] call CBA_fnc_bitwiseRROT; // returns 12
+  // rotates once to      11000 (24)
+  // rotates again to     01100 (12)
+
+  [17,2,7] call CBA_fnc_bitwiseRROT; // returns 36
+  // 17's set bits        0010001
+  // rotates once to      1001000 (72)
+  // rotates again to     0100100 (36)
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_bitwiseRROT.sqf

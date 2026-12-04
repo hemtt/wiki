@@ -1,0 +1,21 @@
+name: acre_sys_prc77_fnc_onBandSelectorKnobPress
+desc: 'Handles the event of turning the band selector radio knob: 32 to 50 MHz or 53-75 MHz.'
+syntax:
+- call: !Unary
+  - ''
+  - key
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unused
+    type: Anything
+  - !Item
+    name: key
+    desc: Left or right click identifier
+    type: Number
+examples:
+- '["", 1] call acre_sys_prc77_fnc_onBandSelectorKnobPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/functions/fnc_onBandSelectorKnobPress.sqf

@@ -1,0 +1,17 @@
+name: ace_arsenal_fnc_baseOptic
+desc: Returns base optic for CBA scripted optics (PIP and 2D)
+syntax:
+- call: !Unary
+  - optic
+  ret:
+    type: String
+    desc: Base optic
+  right: !Array
+  - !Item
+    name: optic
+    desc: Optic
+    type: String
+examples:
+- '"CUP_optic_Elcan_SpecterDR_black_PIP" call ace_arsenal_fnc_baseOptic'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_baseOptic.sqf

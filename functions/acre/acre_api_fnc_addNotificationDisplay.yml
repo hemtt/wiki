@@ -1,0 +1,17 @@
+name: acre_api_fnc_addNotificationDisplay
+desc: Adds notification system support to given display ID (IDD).
+syntax:
+- call: !Unary
+  - displayId
+  ret:
+    type: Number
+    desc: Display priority index
+  right: !Array
+  - !Item
+    name: displayId
+    desc: Display ID
+    type: Number
+examples:
+- '[3333] call acre_api_fnc_addNotificationDisplay'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_addNotificationDisplay.sqf

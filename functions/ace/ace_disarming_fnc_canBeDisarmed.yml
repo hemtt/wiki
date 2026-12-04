@@ -1,0 +1,17 @@
+name: ace_disarming_fnc_canBeDisarmed
+desc: Checks the conditions for being able to disarm a unit.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Boolean
+    desc: Can be disarmed
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- cursorObject call ace_disarming_fnc_canBeDisarmed
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/disarming/functions/fnc_canBeDisarmed.sqf

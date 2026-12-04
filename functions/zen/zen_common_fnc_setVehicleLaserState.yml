@@ -1,0 +1,31 @@
+name: zen_common_fnc_setVehicleLaserState
+desc: Sets the state (on/off) of the given vehicle turret's laser weapon.
+syntax:
+- call: !Unary
+  - vehicle
+  - state
+  - turretPath
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: state
+    desc: State - Toggles the laser's state when unspecified.
+    type: Boolean
+    optional: true
+    default: nil
+  - !Item
+    name: turretPath
+    desc: Turret Path - The primary gunner turret is used by default.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0]'
+examples:
+- '[_vehicle, true] call zen_common_fnc_setVehicleLaserState'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_setVehicleLaserState.sqf

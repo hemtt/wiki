@@ -1,0 +1,18 @@
+name: CBA_fnc_compileEventHandlers
+desc: Compiles all Extended EventHandlers in given config.
+syntax:
+- call: !Unary
+  - baseConfig
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'Compiled code of all Extended EventHandlers <ARRAY> format: [event1, event2, ..., eventN] <ARRAY> eventX format: [_className <STRING>, _eventName <STRING>, _eventFunc <CODE>, _allowInheritance <BOOLEAN>, _excludedClasses ]'
+  right: !Array
+  - !Item
+    name: baseConfig
+    desc: _baseConfig - What config file should be used.
+    type: Config
+examples:
+- configFile call CBA_fnc_compileEventHandlers;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/xeh/fnc_compileEventHandlers.sqf

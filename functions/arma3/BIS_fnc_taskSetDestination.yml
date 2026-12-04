@@ -1,0 +1,53 @@
+name: BIS_fnc_taskSetDestination
+desc: 'Set a task''s destination. {{Feature|informative|See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - taskName
+  - destination
+  ret:
+    type: String
+    desc: task ID
+  right: !Array
+  - !Item
+    name: taskName
+    type: String
+  - !Item
+    name: destination
+    desc: |-
+      task will be displayed on the object if player knows about it, otherwise it will be on estimated position or even hidden
+      [[Array]] format [object, forceRealPosition]:
+      task will be on given positon
+      marker name. Task will be at markers current position (Won't update if marker was moved)
+    type: !OneOf
+    - type: Object
+      desc: task will be displayed on the object if player knows about it, otherwise it will be on estimated position or even hidden
+      since: null
+    - type: !ArraySized
+      - name: object
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: forceRealPosition
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      desc: null
+      since: null
+    - type: Position
+      desc: task will be on given positon
+      since: null
+    - type: String
+      desc: marker name. Task will be at markers current position (Won't update if marker was moved)
+      since: null
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["BIS_task_01", [1337, 1337, 0]] call BIS_fnc_taskSetDestination;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskSetDestination

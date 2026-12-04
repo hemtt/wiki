@@ -1,0 +1,23 @@
+name: ace_repair_fnc_useItem
+desc: Use Equipment if any is available.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '[Had Item to Use <BOOL>, Unit <OBJECT>]'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: item
+    desc: Item classname
+    type: String
+examples:
+- '[unit, "classname"] call ace_repair_fnc_useItem'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_useItem.sqf

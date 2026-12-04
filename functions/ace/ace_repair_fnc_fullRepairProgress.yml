@@ -1,0 +1,47 @@
+name: ace_repair_fnc_fullRepairProgress
+desc: Handles full repair by periodically repairing damaged hitpoints.
+syntax:
+- call: !Unary
+  - args
+  - elapsedTime
+  - totalTime
+  ret:
+    type: Boolean
+    desc: Continue Repair
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Engineer
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Vehicle
+      since: null
+    - name: element2
+      type: String
+      default: null
+      desc: Hitpoint (unused)
+      since: null
+    - name: element3
+      type: String
+      default: null
+      desc: Repair action classname
+      since: null
+  - !Item
+    name: elapsedTime
+    desc: Elapsed Time
+    type: Number
+  - !Item
+    name: totalTime
+    desc: Total Time
+    type: Number
+examples:
+- '[[objNull, player], 5, 10] call ace_repair_fnc_fullRepairProgress'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_fullRepairProgress.sqf

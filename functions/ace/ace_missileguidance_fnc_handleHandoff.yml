@@ -1,0 +1,23 @@
+name: ace_missileguidance_fnc_handleHandoff
+desc: Not currently used
+syntax:
+- call: !Unary
+  - target
+  - args
+  ret:
+    type: Boolean
+    desc: Boolean
+  right: !Array
+  - !Item
+    name: target
+    desc: TARGET
+    type: Object
+  - !Item
+    name: args
+    desc: ARGS
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[bob, kevin] call ACE_missileguidance_fnc_handleHandoff'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_handleHandoff.sqf

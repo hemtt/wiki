@@ -1,0 +1,21 @@
+name: BIS_fnc_selectDiarySubject
+desc: "Selects a diary subject. \n{{Feature|informative|This was a temporary replacement for [[selectDiarySubject]] scripting command which '''had been broken''' until v2.04.}}"
+syntax:
+- call: !Unary
+  - diaryName
+  ret:
+    type: Boolean
+    desc: '[[true]] if the subject was found and selected'
+  right: !Array
+  - !Item
+    name: diaryName
+    desc: diary subject name
+    type: String
+groups:
+- Briefing
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["someSubject"] call BIS_fnc_selectDiarySubject;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_selectDiarySubject

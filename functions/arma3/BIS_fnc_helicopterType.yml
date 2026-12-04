@@ -1,0 +1,25 @@
+name: BIS_fnc_helicopterType
+desc: Returns helicopter type.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !NumberEnum
+    - value: -1
+      desc: Unknown
+      since: null
+    desc: one of
+  right: !Array
+  - !Item
+    name: object
+    desc: helicopter to be checked.
+    type: Object
+groups:
+- Helicopters
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _helicopterType = [vehicle player] call BIS_fnc_helicopterType;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_helicopterType

@@ -1,0 +1,65 @@
+name: BIS_fnc_GUIgrid
+desc: Returns grid params and stores it into [[uiNamespace]].
+syntax:
+- call: !Unary
+  - category
+  - grid
+  ret:
+    type: !ArraySized
+    - name: ''
+      type: !ArraySized
+      - name: x
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: y
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: w
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: h
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: gridW
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: gridH
+      type: Anything
+      default: null
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: category
+    desc: category name
+    type: String
+    optional: true
+    default: '"GUI"'
+  - !Item
+    name: grid
+    desc: grid name
+    type: String
+    optional: true
+    default: '"GRID"'
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>call BIS_fnc_GUIgrid; //[-0.452381,0.214286,1.2,1]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_GUIgrid

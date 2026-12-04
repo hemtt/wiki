@@ -1,0 +1,21 @@
+name: CBA_fnc_createTrigger
+desc: Create a trigger all at once.
+syntax:
+- call: !Unary
+  - pos
+  ret:
+    type: Anything
+    desc: 'Trigger and parameters given in an array: [_trigger, _parameters]'
+  right: !Array
+  - !Item
+    name: pos
+    desc: 'Position Optional Parameters: "AREA:" - e.g. [5, 5, 0, false] "ACT:" - e.g. ["CIV", "PRESENT", true] "STATE:" - e.g. ["this", "hint ''Civilian near player''", "hint ''no civilian near''"] "NAME:" - e.g. "VariableName"'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- |-
+  [_position] call CBA_fnc_createTrigger;
+
+  [_position, "AREA:", [5, 5, 0, false], "ACT:", ["CIV", "PRESENT", true]] call CBA_fnc_createTrigger;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_createTrigger.sqf

@@ -1,0 +1,42 @@
+name: BIS_fnc_dbClassSet
+desc: Add class to Scripted Database. The function modifies the passed array and returns a success flag.
+syntax:
+- call: !Unary
+  - database
+  - path
+  - (value)
+  ret:
+    type: Boolean
+    desc: True if class was added
+  right: !Array
+  - !Item
+    name: database
+    desc: database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: path to class
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: value
+    desc: the class' values
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  private _db = ["#MILLER", ["&KILLS", 1000], "#TERRA", ["&WEAPON", "MX 6.5mm"]];
+  [_db, ["kavala"], ["&POPULATION", 42]] call BIS_fnc_dbClassSet;
+  _db // ["#MILLER",["&KILLS",1000],"#TERRA",["&WEAPON","MX 6.5mm"],"#KAVALA",["&POPULATION",42]]
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbClassSet

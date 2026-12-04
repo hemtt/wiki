@@ -1,0 +1,22 @@
+name: ace_rangecard_fnc_canCopy
+desc: Checks if the target has a copyable range card.
+syntax:
+- call: !Unary
+  - target
+  - unit
+  ret:
+    type: Boolean
+    desc: Range card is copyable
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[cursorObject, player] call ace_rangecard_fnc_canCopy'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rangecard/functions/fnc_canCopy.sqf

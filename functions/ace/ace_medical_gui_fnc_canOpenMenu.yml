@@ -1,0 +1,22 @@
+name: ace_medical_gui_fnc_canOpenMenu
+desc: Checks if the player can open the Medical Menu for the target.
+syntax:
+- call: !Unary
+  - player
+  - target
+  ret:
+    type: Boolean
+    desc: Can open
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[player, cursorTarget] call ace_medical_gui_fnc_canOpenMenu'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_canOpenMenu.sqf

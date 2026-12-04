@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_getAlpha
+desc: Get's current alpha in given timeline.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Number
+    desc: current Alpha value
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _alpha = [timeline] call BIS_fnc_timeline_getAlpha;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getAlpha

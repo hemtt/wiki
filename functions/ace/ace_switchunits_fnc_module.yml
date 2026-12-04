@@ -1,0 +1,26 @@
+name: ace_switchunits_fnc_module
+desc: Initializes the SwitchUnits module
+syntax:
+- call: !Unary
+  - logic
+  - units
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: module logic
+    type: Object
+  - !Item
+    name: units
+    desc: list of affected units <ARRAY >
+    type: Object
+  - !Item
+    name: activated
+    desc: isActivated
+    type: Boolean
+examples:
+- None
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/switchunits/functions/fnc_module.sqf

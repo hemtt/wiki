@@ -1,0 +1,26 @@
+name: zen_comments_fnc_updateMouse
+desc: |-
+  Updates the mouse control to enable hover/drag interactions.
+  The given comment is set as the hovered comment and the mouse control is positioned over it.
+syntax:
+- call: !Unary
+  - id
+  - imageRect
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Comment ID - Empty string hovers no comment.
+    type: String
+  - !Item
+    name: imageRect
+    desc: Image Rectangle - Screen rectangle [x, y, w, h] of the comment's icon image, not used when no comment is given.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["zeus:0", [0.5, 0.5, 0.025, 0.033]] call zen_comments_fnc_updateMouse'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_updateMouse.sqf

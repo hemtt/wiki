@@ -1,0 +1,26 @@
+name: BIS_fnc_dirtEffect
+desc: "Screen dirt (texture) postprocess. \nDisplays dust PP according to damage obtained from near explosion; takes array from \"Explosion\" event handler."
+syntax:
+- call: !Unary
+  - unit
+  - damage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: who gets the damage. Unused and useless parameter
+    type: Object
+  - !Item
+    name: damage
+    desc: damage given to unit by explosion
+    type: Number
+groups:
+- Feedback
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[nil, 0.5] call BIS_fnc_dirtEffect;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dirtEffect

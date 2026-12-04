@@ -1,0 +1,22 @@
+name: ace_spectator_fnc_setFocus
+desc: Function used to set the camera focus
+syntax:
+- call: !Unary
+  - newFocus
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newFocus
+    desc: New focus (use true to auto-select)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+examples:
+- '[player] call ace_spectator_fnc_setFocus'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_setFocus.sqf

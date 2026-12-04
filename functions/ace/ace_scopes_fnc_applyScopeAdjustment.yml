@@ -1,0 +1,32 @@
+name: ace_scopes_fnc_applyScopeAdjustment
+desc: Applies the adjustment for the current scope
+syntax:
+- call: !Unary
+  - unit
+  - elevation
+  - windage
+  - zero
+  ret:
+    type: Boolean
+    desc: 'True'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: elevation
+    desc: Absolute elevation
+    type: Number
+  - !Item
+    name: windage
+    desc: Absolute windage
+    type: Number
+  - !Item
+    name: zero
+    desc: Absolute zero reference
+    type: Number
+examples:
+- '[player, 1.3, 0.3, 0.1] call ace_scopes_fnc_applyScopeAdjustment'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/scopes/functions/fnc_applyScopeAdjustment.sqf

@@ -1,0 +1,26 @@
+name: ace_atragmx_fnc_change_gun
+desc: Selects a new gun profile and updates the gun column and the result input/output fields
+syntax:
+- call: !Unary
+  - gunID
+  - restoreMemory
+  - updateDisplay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: gunID
+    desc: GunID
+    type: Number
+  - !Item
+    name: restoreMemory
+    desc: Restore workingMemory from gunList
+    type: Boolean
+  - !Item
+    name: updateDisplay
+    desc: Update display
+    type: Boolean
+examples:
+- call ace_atragmx_fnc_change_gun
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/atragmx/functions/fnc_change_gun.sqf

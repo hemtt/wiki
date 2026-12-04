@@ -1,0 +1,54 @@
+name: ace_medical_fnc_addDamageToUnit
+desc: Manually Apply Damage to a unit (can cause lethal damage)
+syntax:
+- call: !Unary
+  - unit
+  - damageToAdd
+  - bodyPart
+  - typeOfDamage
+  - instigator
+  - ''
+  - overrideInvuln
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: damageToAdd
+    desc: Damage to Add
+    type: Number
+  - !Item
+    name: bodyPart
+    desc: Body part ("Head", "Body", "LeftArm", "RightArm", "LeftLeg", "RightLeg")
+    type: String
+  - !Item
+    name: typeOfDamage
+    desc: Projectile Type
+    type: String
+  - !Item
+    name: instigator
+    desc: Source
+    type: Object
+  - !Item
+    name: ''
+    desc: Unused parameter maintained for backwards compatibility
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: overrideInvuln
+    desc: Override Invulnerability
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  [player, 0.8, "rightleg", "bullet"] call ace_medical_fnc_addDamageToUnit
+  [cursorTarget, 1, "body", "stab", player] call ace_medical_fnc_addDamageToUnit
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_addDamageToUnit.sqf

@@ -1,0 +1,21 @@
+name: zen_tour_fnc_handleEntryHover
+desc: Handles the mouse entering or exiting a sidebar entry.
+syntax:
+- call: !Unary
+  - ctrlMouse
+  - isHovered
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMouse
+    desc: Mouse Area
+    type: Control
+  - !Item
+    name: isHovered
+    desc: Hovered
+    type: Boolean
+examples:
+- '[CONTROL, true] call zen_tour_fnc_handleEntryHover'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_handleEntryHover.sqf

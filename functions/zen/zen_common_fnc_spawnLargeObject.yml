@@ -1,0 +1,41 @@
+name: zen_common_fnc_spawnLargeObject
+desc: |-
+  Allows Zeus to specify the position and direction before spawning a large object.
+  Will overwrite currently active spawnLargeObject.
+syntax:
+- call: !Unary
+  - helper
+  - code
+  - length
+  - width
+  - color
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: helper
+    desc: Helper object
+    type: Object
+  - !Item
+    name: code
+    desc: Code to run on confirmation
+    type: Code
+  - !Item
+    name: length
+    desc: Length
+    type: Number
+  - !Item
+    name: width
+    desc: Width
+    type: Number
+  - !Item
+    name: color
+    desc: Color
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[1, 0, 1, 1]'
+examples:
+- '[LOGIC, {systemChat "big object!"}, 100, 50] call zen_common_fnc_spawnLargeObject'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_spawnLargeObject.sqf

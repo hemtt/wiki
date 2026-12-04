@@ -1,0 +1,51 @@
+name: zen_attributes_fnc_gui_code
+desc: Initializes the "code" attribute control type.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - valueInfo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: String
+  - !Item
+    name: valueInfo
+    desc: Value Info
+    type: !ArraySized
+    - name: element0
+      type: String
+      default: null
+      desc: History Variable Name
+      since: null
+    - name: element1
+      type: String
+      default: null
+      desc: Mode Variable Name
+      since: null
+    - name: element2
+      type: String
+      default: null
+      desc: Editbox Tooltip
+      since: null
+    - name: element3
+      type: Number
+      default: null
+      desc: Maximum Statements
+      since: null
+    - name: element4
+      type: Number
+      default: null
+      desc: Maximum Characters
+      since: null
+examples:
+- '[_controlsGroup, _defaultValue, _valueInfo] call zen_attributes_fnc_gui_code'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_gui_code.sqf

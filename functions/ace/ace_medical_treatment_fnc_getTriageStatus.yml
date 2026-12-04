@@ -1,0 +1,18 @@
+name: ace_medical_treatment_fnc_getTriageStatus
+desc: Returns the current triage status of the unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'Triage Info <ARRAY> 0: Status ID <NUMBER> 1: Name <STRING> 2: Color <ARRAY> 3: Text Color'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_medical_treatment_fnc_getTriageStatus'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_getTriageStatus.sqf

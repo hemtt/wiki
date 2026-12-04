@@ -1,0 +1,18 @@
+name: ace_common_fnc_replaceRegisteredItems
+desc: |-
+  Handles replacing unit's items with their registered replacements.
+  Called by CBA Player Loadout Event, but can be used to replace items on AI.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ACE_player] call ace_common_fnc_replaceRegisteredItems'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_replaceRegisteredItems.sqf

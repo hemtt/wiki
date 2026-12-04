@@ -1,0 +1,38 @@
+name: ace_overheating_fnc_loadCoolestSpareBarrel
+desc: |-
+  Collect the temperature of all the spare barrels a unit has and load the
+  coolest on the unit weapon. Runs on the server.
+syntax:
+- call: !Unary
+  - assistant
+  - gunner
+  - weapon
+  - weaponTemp
+  - barrelMass
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: assistant
+    desc: Unit that has the spare barrels
+    type: Object
+  - !Item
+    name: gunner
+    desc: Unit that has the weapon
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: weaponTemp
+    desc: Weapon temp before switching
+    type: Number
+  - !Item
+    name: barrelMass
+    desc: Mass of the removed barrel
+    type: Number
+examples:
+- '[bob, bob, "weapon",5, 2] call ace_overheating_fnc_loadCoolestSpareBarrel'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_loadCoolestSpareBarrel.sqf

@@ -1,0 +1,23 @@
+name: BIS_fnc_zoomLock
+desc: Locks the camera in place when the map is open.
+syntax:
+- call: !Unary
+  - cameraCenter
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: cameraCenter
+    desc: position where the camera should be placed and locked
+    type: Position2d
+    optional: true
+    default: '[0, 0]'
+groups:
+- Map and Markers
+effect_loc: Local
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[[0, 0]] call BIS_fnc_zoomLock;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_zoomLock

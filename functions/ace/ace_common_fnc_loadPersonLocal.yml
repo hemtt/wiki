@@ -1,0 +1,37 @@
+name: ace_common_fnc_loadPersonLocal
+desc: Load a person, local
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  - caller
+  - preferredSeats
+  - reverseFill
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to be loaded
+    type: Object
+  - !Item
+    name: vehicle
+    desc: vehicle that will beloaded
+    type: Object
+  - !Item
+    name: caller
+    desc: caller that will load
+    type: Object
+  - !Item
+    name: preferredSeats
+    desc: preferred seats
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: reverseFill
+    desc: reverse fill
+    type: Boolean
+examples:
+- '[bob, car, kevin] call ace_common_fnc_loadPersonLocal'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_loadPersonLocal.sqf

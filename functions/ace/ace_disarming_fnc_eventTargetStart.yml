@@ -1,0 +1,34 @@
+name: ace_disarming_fnc_eventTargetStart
+desc: |-
+  Disarm Event Handler, Starting func, called on the target.
+  If target has to remove uniform/vest, this will add all uniform/vest items to the drop list.
+syntax:
+- call: !Unary
+  - caller
+  - target
+  - itemToRemove
+  - amountOfItem
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: caller
+    desc: Caller
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: itemToRemove
+    desc: Items to remove (even if it's 1 item, array is kept for BWC)
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: amountOfItem
+    desc: Amount of item to remove (not used)
+    type: Number
+examples:
+- '[player, cursorTarget, [vest cursorTarget], 1] call ace_disarming_fnc_eventTargetStart'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/disarming/functions/fnc_eventTargetStart.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_handleGetVOIPServerUID
+desc: Handler code for the VOIP server UID.
+syntax:
+- call: !Unary
+  - serverUID
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: serverUID
+    desc: VOIP Server UID from the plugin
+    type: String
+examples:
+- '["u24m5t67&"] call acre_sys_core_fnc_handleGetVOIPServerUID'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_handleGetVOIPServerUID.sqf

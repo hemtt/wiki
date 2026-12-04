@@ -1,0 +1,25 @@
+name: ace_spectator_fnc_ui_handleMouseButtonDblClick
+desc: |-
+  Function used to handle mouse button double clicks
+
+  Expected behaviour:
+  Double left click teleports free camera toward the unit, but does not focus
+syntax:
+- call: !Unary
+  - ''
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Control
+    type: Control
+  - !Item
+    name: button
+    desc: Mouse button pressed
+    type: Number
+examples:
+- _this call ace_spectator_fnc_ui_handleMouseButtonDblClick
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_ui_handleMouseButtonDblClick.sqf

@@ -1,0 +1,19 @@
+name: zen_common_fnc_hasDefaultInventory
+desc: |-
+  Checks if the given object's current inventory is the same as it's config defined one.
+  For infantry units, the loadout is compared (ignoring facewear).
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Boolean
+    desc: Has Default Inventory
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- '[_object] call zen_common_fnc_hasDefaultInventory'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_hasDefaultInventory.sqf

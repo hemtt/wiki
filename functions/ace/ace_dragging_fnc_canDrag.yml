@@ -1,0 +1,22 @@
+name: ace_dragging_fnc_canDrag
+desc: Checks if unit can drag the object. Doesn't check weight.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Boolean
+    desc: Can the unit drag the object?
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that should do the dragging
+    type: Object
+  - !Item
+    name: target
+    desc: Object to drag
+    type: Object
+examples:
+- '[player, cursorTarget] call ace_dragging_fnc_canDrag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_canDrag.sqf

@@ -1,0 +1,20 @@
+name: BIS_fnc_camera_getFOV
+desc: Gets FOV of camera.
+syntax:
+- call: !Unary
+  - camera
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera] call BIS_fnc_camera_getFOV;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_getFOV

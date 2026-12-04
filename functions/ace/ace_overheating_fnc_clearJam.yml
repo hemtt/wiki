@@ -1,0 +1,26 @@
+name: ace_overheating_fnc_clearJam
+desc: Make the unit clear the jam from a weapon
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - skipAnim
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: skipAnim
+    desc: Skip anim?
+    type: Boolean
+examples:
+- '[player, currentWeapon player, false] call ace_overheating_fnc_clearJam'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_clearJam.sqf

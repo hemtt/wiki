@@ -1,0 +1,53 @@
+name: BIS_fnc_shakeMapEH
+desc: |-
+  Event handler function of [[BIS_fnc_shakeMap]]. [[BIS_fnc_shakeMap]] adds it as a "Draw" [[User Interface Event Handlers|event handler]] to the main map control (display 12, control 51), so it runs every frame the map is drawn.
+  While the shake lasts, it moves the map view to a random point within ''magnitude'' metres of the shake center on both axes; the movement fades out during the last quarter of the duration. When the duration has elapsed, it removes the event handler whose ID is stored in the ''BIS_shakeMapEventId'' variable of [[missionNamespace]].
+  It is meant for internal use; use [[BIS_fnc_shakeMap]] to shake the map.
+syntax:
+- call: !Unary
+  - duration
+  - magnitude
+  - center
+  - startTime
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: duration
+    desc: duration of the shake in seconds
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: magnitude
+    desc: maximum offset of the map view, in metres
+    type: Number
+    optional: true
+    default: '20'
+  - !Item
+    name: center
+    desc: position around which the map shakes
+    type: Position
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: startTime
+    desc: '[[time]] at which the shake started'
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Map and Markers
+- Event  Handlers
+since:
+  arma3: '1.78'
+examples:
+- |-
+  How [[BIS_fnc_shakeMap]] adds the handler:
+  <sqf>
+  private _map = findDisplay 12 displayCtrl 51;
+  private _code = format ["[%1, %2, %3, %4] call BIS_fnc_shakeMapEH", 2, 20, getPosWorld player, time];
+  BIS_shakeMapEventId = _map ctrlAddEventHandler ["Draw", _code];
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_shakeMapEH

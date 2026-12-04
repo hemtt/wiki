@@ -1,0 +1,17 @@
+name: ace_common_fnc_getPitchBankYaw
+desc: Returns pitch, bank, yaw for given vehicle in degrees.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Number
+    desc: '0: pitch <NUMBER> 1: bank <NUMBER> 2: yaw'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Unit/Vehicle
+    type: Object
+examples:
+- '[plane] call ace_common_fnc_getPitchBankYaw'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getPitchBankYaw.sqf

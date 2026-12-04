@@ -1,0 +1,20 @@
+name: CBA_fnc_getAspectRatio
+desc: Used to determine the Aspect ratio of the screen.
+syntax:
+- call: !Unary
+  - output
+  ret:
+    type: Anything
+    desc: array, string or number of screenratio i.e. [16,9] or "16:9" or 1.333 ..
+  right: !Array
+  - !Item
+    name: output
+    desc: string with one of ["ARRAY","NUMBER","STRING"]
+    type: String
+examples:
+- |-
+  _ratio = "STRING" call CBA_fnc_getAspectRatio;
+  _ratio = "ARRAY" call CBA_fnc_getAspectRatio;
+  _ratio = "NUMBER" call CBA_fnc_getAspectRatio;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_getAspectRatio.sqf

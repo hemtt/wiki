@@ -1,0 +1,32 @@
+name: CBA_fnc_turretEvent
+desc: Raises a CBA event on the machine where the vehicle's turret is local.
+syntax:
+- call: !Unary
+  - eventName
+  - params
+  - vehicle
+  - turretPath
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: eventName
+    desc: Type of event to publish.
+    type: String
+  - !Item
+    name: params
+    desc: Parameters to pass to the event handlers.
+    type: Anything
+  - !Item
+    name: vehicle
+    desc: Vehicle to which the turret belongs.
+    type: Object
+  - !Item
+    name: turretPath
+    desc: The turret to execute on. Will accept both [] and [-1] for driver's turret.
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["test", ["turret"], cursorObject, [-1]] call CBA_fnc_turretEvent;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_turretEvent.sqf

@@ -1,0 +1,27 @@
+name: ace_common_fnc_deviceKeyFindValidIndex
+desc: Finds next valid index for the device array.
+syntax:
+- call: !Unary
+  - searchOffsetOrName
+  ret:
+    type: Number
+    desc: The new index (-1 if no valid)
+  right: !Array
+  - !Item
+    name: searchOffsetOrName
+    desc: Offset from currentIndex (use 1 to find next valid after current) or a displayName string
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+examples:
+- |-
+  [] call ace_common_fnc_deviceKeyFindValidIndex
+  ["kestral4500"] call ace_common_fnc_deviceKeyFindValidIndex
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_deviceKeyFindValidIndex.sqf

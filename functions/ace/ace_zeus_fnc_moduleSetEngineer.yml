@@ -1,0 +1,23 @@
+name: ace_zeus_fnc_moduleSetEngineer
+desc: Zeus module function to set unit engineer skill.
+syntax:
+- call: !Unary
+  - unit
+  - engineerN
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: engineerN
+    desc: Skill level (1 - Engineer, 2 - Adv. Engineer)
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[unit, 2] call ace_zeus_fnc_moduleSetEngineer'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleSetEngineer.sqf

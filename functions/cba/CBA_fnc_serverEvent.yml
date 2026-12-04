@@ -1,0 +1,23 @@
+name: CBA_fnc_serverEvent
+desc: Raises a CBA event on the server machine.
+syntax:
+- call: !Unary
+  - eventName
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: eventName
+    desc: Type of event to publish.
+    type: String
+  - !Item
+    name: params
+    desc: Parameters to pass to the event handlers.
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["test", ["server"]] call CBA_fnc_serverEvent;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_serverEvent.sqf

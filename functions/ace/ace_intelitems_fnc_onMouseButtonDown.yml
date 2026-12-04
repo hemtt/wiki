@@ -1,0 +1,31 @@
+name: ace_intelitems_fnc_onMouseButtonDown
+desc: Handles the mouse button down event for an intel control.
+syntax:
+- call: !Unary
+  - ctrlHeader
+  - button
+  - posX
+  - posY
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlHeader
+    desc: Header control
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+  - !Item
+    name: posX
+    desc: X position
+    type: Number
+  - !Item
+    name: posY
+    desc: Y position
+    type: Number
+examples:
+- '[CONTROL, 0, 0.5, 0.5] call ace_intelitems_fnc_onMouseButtonDown'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_onMouseButtonDown.sqf

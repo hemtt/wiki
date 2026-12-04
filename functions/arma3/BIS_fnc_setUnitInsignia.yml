@@ -1,0 +1,33 @@
+name: BIS_fnc_setUnitInsignia
+desc: 'Sets unit insignia (e.g., shoulder insignia on soldiers). See [[Arma 3: Unit Insignia]] for more details and a list of official insignias.'
+syntax:
+- call: !Unary
+  - target
+  - class
+  ret:
+    type: Boolean
+    desc: returns [[true]] if successful.
+  right: !Array
+  - !Item
+    name: target
+    desc: unit to which the insignia is going to be attached
+    type: Object
+  - !Item
+    name: class
+    desc: CfgUnitInsignia class name to use. Use an empty string to remove the current insignia.
+    type: String
+groups:
+- Object Manipulation
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.24'
+examples:
+- |-
+  Place insignia:
+  <sqf>[player, "111thID"] call BIS_fnc_setUnitInsignia;</sqf>
+- |-
+  Remove insignia:
+  <sqf>[player, ""] call BIS_fnc_setUnitInsignia;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setUnitInsignia

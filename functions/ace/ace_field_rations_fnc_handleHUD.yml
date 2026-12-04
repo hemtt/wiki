@@ -1,0 +1,25 @@
+name: ace_field_rations_fnc_handleHUD
+desc: Handles creating and updating the visuals of the HUD.
+syntax:
+- call: !Unary
+  - thirst
+  - hunger
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: thirst
+    desc: Thirst
+    type: Number
+    optional: true
+    default: getVariable from ACE_player
+  - !Item
+    name: hunger
+    desc: Hunger
+    type: Number
+    optional: true
+    default: getVariable from ACE_player
+examples:
+- '[_thirst, _hunger] call ace_field_rations_fnc_handleHUD'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_handleHUD.sqf

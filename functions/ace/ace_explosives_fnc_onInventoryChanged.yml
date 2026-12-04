@@ -1,0 +1,26 @@
+name: ace_explosives_fnc_onInventoryChanged
+desc: When a take/put event handler fires and a detonator changes hands, take/give "attached" explosives.
+syntax:
+- call: !Unary
+  - receiver
+  - giver
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: receiver
+    desc: Receiver
+    type: Object
+  - !Item
+    name: giver
+    desc: Giver
+    type: Object
+  - !Item
+    name: item
+    desc: Item
+    type: String
+examples:
+- '[player, cursorObject, "ACE_M26_Clacker"] call ace_explosives_fnc_onInventoryChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_onInventoryChanged.sqf

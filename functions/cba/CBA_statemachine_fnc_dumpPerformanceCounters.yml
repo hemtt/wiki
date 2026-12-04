@@ -1,0 +1,13 @@
+name: CBA_statemachine_fnc_dumpPerformanceCounters
+desc: |-
+  Dumps the performance counters for each statemachine
+  Requires `STATEMACHINE_PERFORMANCE_COUNTERS` in script_component.hpp
+  Note that diag_tickTime has very limited precision; results may become more accurate with longer test runtime.
+syntax:
+- call: Nular
+  ret:
+    type: Nothing
+examples:
+- '[] call CBA_statemachine_fnc_dumpPerformanceCounters;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statemachine/fnc_dumpPerformanceCounters.sqf

@@ -1,0 +1,30 @@
+name: ace_common_fnc_canInteractWith
+desc: Check if the unit can interact.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - exceptions
+  ret:
+    type: Boolean
+    desc: Unit can interact?
+  right: !Array
+  - !Item
+    name: unit
+    desc: The player.
+    type: Object
+  - !Item
+    name: target
+    desc: The interaction target. objNull to ignore.
+    type: Object
+  - !Item
+    name: exceptions
+    desc: Exceptions. What general conditions are to skip? (works like a permission system, if there is an exception, it will return true; e.g. "isNotSwimming" in the exceptions, the progress bar will work while swimming)
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[bob, target, []] call ace_common_fnc_canInteractWith'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_canInteractWith.sqf

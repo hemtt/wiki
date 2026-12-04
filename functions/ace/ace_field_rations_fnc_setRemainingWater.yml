@@ -1,0 +1,21 @@
+name: ace_field_rations_fnc_setRemainingWater
+desc: Sets the remaining water supply for given water source.
+syntax:
+- call: !Unary
+  - source
+  - water
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: source
+    desc: Water source
+    type: Object
+  - !Item
+    name: water
+    desc: Amount (-10 - Infinite, -1 - Disabled)
+    type: Number
+examples:
+- '[_source, 1000] call ace_field_rations_fnc_setRemainingWater'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_setRemainingWater.sqf

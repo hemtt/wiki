@@ -1,0 +1,78 @@
+name: BIS_fnc_advHint
+desc: Shows advanced hint to player.
+syntax:
+- call: !Unary
+  - classes
+  - duration1
+  - condition1
+  - duration2
+  - condition2
+  - showing
+  - onlyFullHint
+  - onlyOnce
+  - useSound
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: classes
+    desc: array in format ["hint main class", "hint class"]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: duration1
+    desc: duration of short hint in seconds
+    type: Number
+    optional: true
+    default: '15'
+  - !Item
+    name: condition1
+    desc: condition for hiding the short hint
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: duration2
+    desc: duration of full hint in seconds
+    type: Number
+    optional: true
+    default: '35'
+  - !Item
+    name: condition2
+    desc: condition for hiding the full hint
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: showing
+    desc: true shows hint even if tutorial hints are disabled in game settings
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: onlyFullHint
+    desc: true shows full hint without using of short hint
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: onlyOnce
+    desc: show the hint in mission only once (true) or multiple times (false)
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: useSound
+    desc: true plays a sound when the hint is opened
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[["Common", "GPS"]] call BIS_fnc_advHint;</sqf>
+- <sqf>[["Common", "GPS"], 15, "", 35, "", false, false, false, true] call BIS_fnc_advHint; // default</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_advHint

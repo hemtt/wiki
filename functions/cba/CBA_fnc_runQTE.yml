@@ -1,0 +1,98 @@
+name: CBA_fnc_runQTE
+desc: Runs a Quick-Time Event.
+syntax:
+- call: !Unary
+  - args
+  - failCondition
+  - onDisplay
+  - onFinish
+  - onFail
+  - qteSequence
+  - resetUponIncorrectInput
+  ret:
+    type: Boolean
+    desc: true if the QTE was started, false if it was already running
+  right: !Array
+  - !Item
+    name: args
+    desc: Extra arguments passed to the _on... callbacks
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: failCondition
+    desc: 'Code condition to fail the Quick-Time Event; arguments passed: [_args, _elapsedTime, _resetCount]'
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: '{false}'
+  - !Item
+    name: onDisplay
+    desc: 'Code or event callback on keypress; arguments passed: [_args, _qteSequence, _qteHistory, _resetCount, _incorrectInput]'
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: onFinish
+    desc: 'Code or event callback on Quick-Time Event completed; arguments passed: [_args, _elapsedTime, _resetCount]'
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: onFail
+    desc: 'Code or event callback on Quick-Time Event timeout/outranged; arguments passed: [_args, _elapsedTime, _resetCount]'
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: qteSequence
+    desc: Quick-Time sequence made up of ["^", "v", ">", "<"]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: resetUponIncorrectInput
+    desc: Reset Quick-Time keystroke history if input is incorrect
+    type: Boolean
+examples:
+- |-
+  [car,
+  {
+      params ["_args", "_elapsedTime", "_resetCount"];
+      player distance _args > 10 || _elapsedTime > 10 || _resetCount >= 3;
+  },
+  {
+      params ["_args", "_qteSequence", "_qteHistory", "_resetCount"];
+      hint format [
+          "%3/3 \n %1 \n %2",
+          [_qteSequence] call CBA_fnc_getFormattedQTESequence,
+          [_qteHistory] call CBA_fnc_getFormattedQTESequence,
+          _resetCount
+      ]
+  },
+  {
+      params ["_args", "_elapsedTime", "_resetCount"];
+      hint format ["Finished! %1s %2", _elapsedTime, _resetCount];
+  },
+  {
+      params ["_args", "_elapsedTime", "_resetCount"];
+      hint format ["Failure! %1s %2", _elapsedTime, _resetCount];
+  },
+  ["^", "v", ">", "<"]] call CBA_fnc_runQTE
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/quicktime/fnc_runQTE.sqf

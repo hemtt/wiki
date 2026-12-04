@@ -1,0 +1,41 @@
+name: BIS_fnc_removeRespawnInventory
+desc: Remove a respawn inventory added by [[BIS_fnc_addRespawnInventory]].
+syntax:
+- call: !Unary
+  - target
+  - id
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: target
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: id
+    type: Number
+groups:
+- Respawn
+effect_loc: Global
+since:
+  arma3: '1.60'
+examples:
+- <sqf>[west, 1] call BIS_fnc_removeRespawnInventory;</sqf>
+- |-
+  <sqf>
+  private _myRespawnInventory = [missionNamespace,"ATSniper"] call BIS_fnc_addRespawnInventory;
+  _myRespawnInventory call BIS_fnc_removeRespawnInventory;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeRespawnInventory

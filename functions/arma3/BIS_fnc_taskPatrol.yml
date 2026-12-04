@@ -1,0 +1,42 @@
+name: BIS_fnc_taskPatrol
+desc: |-
+  Create a random patrol of several [[Waypoint|waypoints]] around a given [[position]].
+  {{Feature|informative|In {{arma2}}, the [[Functions Library|Functions Module]] is required.}}
+syntax:
+- call: !Unary
+  - group
+  - position
+  - distance
+  - blacklist
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: group
+    desc: the [[group]] to patrol
+    type: Group
+  - !Item
+    name: position
+    desc: the [[position]] on which to base the patrol
+    type: Position
+  - !Item
+    name: distance
+    desc: maximum [[distance]] between waypoints in meters
+    type: Number
+  - !Item
+    name: blacklist
+    desc: blacklist of areas
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+groups:
+- Tasks
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[group _unit, getPos _unit, 1000] call BIS_fnc_taskPatrol;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskPatrol

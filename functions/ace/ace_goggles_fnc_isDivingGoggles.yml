@@ -1,0 +1,17 @@
+name: ace_goggles_fnc_isDivingGoggles
+desc: Determines whether passed goggles is diving goggles or a variant of them.
+syntax:
+- call: !Unary
+  - glasses
+  ret:
+    type: Boolean
+    desc: Check if these goggles are diving goggles
+  right: !Array
+  - !Item
+    name: glasses
+    desc: Glasses classname
+    type: String
+examples:
+- '[goggles ace_player] call ace_goggles_fnc_isDivingGoggles;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/goggles/functions/fnc_isDivingGoggles.sqf

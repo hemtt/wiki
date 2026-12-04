@@ -1,0 +1,55 @@
+name: CBA_fnc_error
+desc: |-
+  Logs an error message to the RPT log.
+
+  Should not be used directly, but rather via macros (<ERROR()>, <ERROR_WITH_TITLE()>
+  or the <Assertions>).
+syntax:
+- call: !Unary
+  - prefix
+  - component
+  - title
+  - message
+  - file
+  - lineNum
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: prefix
+    desc: Addon name
+    type: String
+    optional: true
+    default: '''PREFIX'''
+  - !Item
+    name: component
+    desc: Component name
+    type: String
+    optional: true
+    default: '"diagnostic"'
+  - !Item
+    name: title
+    desc: Title of the error
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: message
+    desc: Error message (use "\n" for newline)
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: file
+    desc: Name of file
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: lineNum
+    desc: Line of file
+    type: Number
+    optional: true
+    default: '-1'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/diagnostic/fnc_error.sqf

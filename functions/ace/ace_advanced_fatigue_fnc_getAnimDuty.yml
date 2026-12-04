@@ -1,0 +1,22 @@
+name: ace_advanced_fatigue_fnc_getAnimDuty
+desc: Calculates the duty ('postureWeight') of the current animation.
+syntax:
+- call: !Unary
+  - unit
+  - animName
+  ret:
+    type: Number
+    desc: Duty
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: animName
+    desc: Animation name
+    type: String
+examples:
+- '[player, "AidlPercMstpSlowWrflDnon_G05"] call ace_advanced_fatigue_fnc_getAnimDuty'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_getAnimDuty.sqf

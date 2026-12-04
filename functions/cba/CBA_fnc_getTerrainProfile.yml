@@ -1,0 +1,11 @@
+name: CBA_fnc_getTerrainProfile
+desc: A function used to find the terrain profile between two positions
+syntax:
+- call: Nular
+  ret:
+    type: Anything
+    desc: Array containing [2D Distance, Angle, Terrain Profile (in format [Relative Altitude, 2D Distance from, 3D Distance from])
+examples:
+- '[[0,0,0], [0,0,1000], 10] call CBA_fnc_getTerrainProfile'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getTerrainProfile.sqf

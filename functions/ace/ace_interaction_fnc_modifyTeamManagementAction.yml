@@ -1,0 +1,25 @@
+name: ace_interaction_fnc_modifyTeamManagementAction
+desc: Modifies the ACE_TeamManagement or join team action with given group color and icon.
+syntax:
+- call: !Unary
+  - teamColor
+  - icon
+  - actionData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: teamColor
+    desc: Team color
+    type: String
+  - !Item
+    name: icon
+    desc: Icon to show on action
+    type: String
+  - !Item
+    name: actionData
+    desc: Action Data to modifiy
+    type: !ArrayUnsized
+      value: Anything
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_modifyTeamManagementAction.sqf

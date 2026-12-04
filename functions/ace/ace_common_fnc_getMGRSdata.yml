@@ -1,0 +1,22 @@
+name: ace_common_fnc_getMGRSdata
+desc: |-
+  Gets the current map's MGRS grid zone designator and 100km square.
+  Also gets longitude, latitude and altitude offset for the map.
+  Writes return values to GVAR(MGRS_data) if run on the current map.
+syntax:
+- call: !Unary
+  - map
+  ret:
+    type: String
+    desc: '0: Grid zone designator <STRING> 1: 100km square <STRING> 2: GZD + 100km sq. as a single string'
+  right: !Array
+  - !Item
+    name: map
+    desc: Map name
+    type: String
+    optional: true
+    default: worldName
+examples:
+- '["worldName"] call ace_common_fnc_getMGRSdata'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getMGRSdata.sqf

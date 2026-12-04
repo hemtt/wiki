@@ -1,0 +1,37 @@
+name: ace_weather_fnc_setTemperatureShift
+desc: |-
+  Sets an additional temperature shift that is applied on top of the simulated temperature.
+  The shift can be applied instantly or transitioned linearly over time, similar to setOvercast.
+  Must be called on the server. Takes effect with the next weather update.
+  For an instant change, ace_weather_temperatureShiftAPI can also be set directly on the server (overwritten by an ongoing transition).
+syntax:
+- call: !Unary
+  - target
+  - duration
+  - uid
+  ret:
+    type: String
+    desc: UID
+  right: !Array
+  - !Item
+    name: target
+    desc: Temperature shift in degrees Celsius
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: duration
+    desc: Transition duration in seconds, less than 1 is instant
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: uid
+    desc: Unique identifier
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[-5, 600] call ace_weather_fnc_setTemperatureShift'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_setTemperatureShift.sqf

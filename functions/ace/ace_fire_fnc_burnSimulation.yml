@@ -1,0 +1,23 @@
+name: ace_fire_fnc_burnSimulation
+desc: |-
+  Simulates fire intensity over time on burning units.
+  Arbitrary values to ignite people. Assumed maximum is "10".
+syntax:
+- call: !Unary
+  - unit
+  - instigator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: instigator
+    desc: Instigator
+    type: Object
+examples:
+- '[player, player] call ace_fire_fnc_burnSimulation'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fire/functions/fnc_burnSimulation.sqf

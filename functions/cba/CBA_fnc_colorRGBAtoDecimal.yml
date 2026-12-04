@@ -1,0 +1,33 @@
+name: CBA_fnc_colorRGBAtoDecimal
+desc: Converts an RGBA coded color with transparency to the ingame decimal color format.
+syntax:
+- call: !Unary
+  - red
+  - green
+  - blue
+  - alpha
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Ingame color format
+  right: !Array
+  - !Item
+    name: red
+    desc: The red channel, 0-255
+    type: Number
+  - !Item
+    name: green
+    desc: The green channel, 0-255
+    type: Number
+  - !Item
+    name: blue
+    desc: The blue channel, 0-255
+    type: Number
+  - !Item
+    name: alpha
+    desc: The alpha/transparency channel, 0-255
+    type: Number
+examples:
+- '[186,38,25,255] call CBA_fnc_colorRGBAtoDecimal'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_colorRGBAtoDecimal.sqf

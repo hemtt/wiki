@@ -1,0 +1,60 @@
+name: zen_modules_fnc_moduleSpawnReinforcements
+desc: Zeus module function to spawn reinforcements.
+syntax:
+- call: !Unary
+  - vehicleType
+  - infantryTypes
+  - spawnPosition
+  - positionLZ
+  - positionRP
+  - despawnVehicle
+  - insertionMethod
+  - infantryBehaviour
+  - flyHeight
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicleType
+    desc: Vehicle Type
+    type: String
+  - !Item
+    name: infantryTypes
+    desc: Infantry Types
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: spawnPosition
+    desc: Spawn Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: positionLZ
+    desc: LZ Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: positionRP
+    desc: RP Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: despawnVehicle
+    desc: RTB and Despawn
+    type: Boolean
+  - !Item
+    name: insertionMethod
+    desc: Insertion Method
+    type: String
+  - !Item
+    name: infantryBehaviour
+    desc: 'Infantry Behaviour - 0: Default, 1: Relaxed, 2: Cautious, 3: Combat'
+    type: Number
+  - !Item
+    name: flyHeight
+    desc: Fly Height
+    type: Number
+examples:
+- '["B_MRAP_01_F", ["B_Soldier_F"], [0, 0, 0], [100, 100, 100], [200, 200, 200], true, 0, 0, 250] call zen_modules_fnc_moduleSpawnReinforcements'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleSpawnReinforcements.sqf

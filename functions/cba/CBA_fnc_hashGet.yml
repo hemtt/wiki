@@ -1,0 +1,30 @@
+name: CBA_fnc_hashGet
+desc: |-
+  Gets a value for a given key from a Hash.
+
+  See <CBA_fnc_hashCreate>.
+syntax:
+- call: !Unary
+  - hash
+  - key
+  - defaultOverwrite
+  ret:
+    type: Anything
+    desc: Value associated with the key, or Hash default value if key missing
+  right: !Array
+  - !Item
+    name: hash
+    desc: Hash to look for key in (CBA HASH)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: key
+    desc: Key to search for in Hash
+    type: Anything
+  - !Item
+    name: defaultOverwrite
+    desc: Default Overwrite if key is not defined
+    type: Anything
+    optional: true
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_hashGet.sqf

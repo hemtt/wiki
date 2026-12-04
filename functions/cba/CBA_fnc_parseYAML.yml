@@ -1,0 +1,18 @@
+name: CBA_fnc_parseYAML
+desc: |-
+  Parses a YAML file into a nested array/Hash structure.
+
+  See also: <CBA_fnc_dataPath>
+syntax:
+- call: !Unary
+  - file
+  ret:
+    type: Anything
+    desc: Data structure taken from the file, or nil if file had syntax errors.
+  right: !Array
+  - !Item
+    name: file
+    desc: Name of Yaml formatted file to parse .
+    type: String
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_parseYAML.sqf

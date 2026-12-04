@@ -1,0 +1,31 @@
+name: BIS_fnc_diagPreviewVehicleCrew
+desc: Creates vehicles with their crew.
+syntax:
+- call: !Unary
+  - class
+  - dimensions
+  - distance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: class
+    desc: vehicle class name
+    type: String
+  - !Item
+    name: dimensions
+    desc: number of vehicles in format [rows, columns] (number of vehicles = rows &times; columns)
+    type: !ArrayUnsized
+      value: Number
+  - !Item
+    name: distance
+    desc: distance between vehicles
+    type: Number
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["B_MRAP_01_F", [5,5], 10] call BIS_fnc_diagPreviewVehicleCrew;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagPreviewVehicleCrew

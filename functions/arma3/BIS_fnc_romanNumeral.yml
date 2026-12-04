@@ -1,0 +1,32 @@
+name: BIS_fnc_romanNumeral
+desc: Convert integer to roman numerals (e.g. 42 becomes "XLII").
+syntax:
+- call: !Unary integer
+  ret:
+    type: String
+    desc: roman numerals
+  right: !Item
+    name: integer
+    desc: same as [[BIS_fnc_parseNumber]] (used in this function) - any integer between 1 and 3999
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+groups:
+- Strings
+- Math
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n1 call BIS_fnc_romanNumeral;\t\t// returns \"I\"\n2035 call BIS_fnc_romanNumeral;\t// returns \"MMXXXV\"\n3999 call BIS_fnc_romanNumeral;\t// returns \"MMMCMXCIX\"\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_romanNumeral

@@ -1,0 +1,25 @@
+name: BIS_fnc_versionInfo
+desc: Fills the first passed control with game type and version number, and positions both controls according to the game type.
+syntax:
+- call: !Unary
+  - gameTypeVersionControl
+  - modControl
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: gameTypeVersionControl
+    desc: Control for indication of game type (Stable/Dev) and version number (RscText)
+    type: Control
+  - !Item
+    name: modControl
+    desc: Control for indication of modded game (RscActiveText)
+    type: Control
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_ctrlVersion, _ctrlModded] call BIS_fnc_versionInfo;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_versionInfo

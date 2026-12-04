@@ -1,0 +1,30 @@
+name: BIS_fnc_camera_getVisionMode
+desc: Returns camera vision mode.
+syntax:
+- call: !Unary
+  - camera
+  ret:
+    type: !NumberEnum
+    - value: 0
+      desc: normal vision
+      since: null
+    - value: 1
+      desc: night vision
+      since: null
+    - value: 2
+      desc: thermal imaging
+      since: null
+    desc: one of
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera] call BIS_fnc_camera_getVisionMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_getVisionMode

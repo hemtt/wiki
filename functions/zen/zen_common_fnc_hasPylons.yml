@@ -1,0 +1,23 @@
+name: zen_common_fnc_hasPylons
+desc: Checks if the given vehicle has configurable pylons.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Has Pylons
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[_vehicle] call zen_common_fnc_hasPylons'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_hasPylons.sqf

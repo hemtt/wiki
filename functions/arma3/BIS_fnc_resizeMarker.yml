@@ -1,0 +1,38 @@
+name: BIS_fnc_resizeMarker
+desc: Resize marker. Use either absolute values or proportional values.
+syntax:
+- call: !Unary
+  - marker
+  - size
+  - duration
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: marker
+    type: String
+  - !Item
+    name: size
+    desc: array in form of:<br>
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[1,1]'
+  - !Item
+    name: duration
+    desc: duration of the transition
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Map and Markers
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>["BIS_marker",[2,2],3] spawn BIS_fnc_resizeMarker;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_resizeMarker

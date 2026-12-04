@@ -1,0 +1,25 @@
+name: BIS_fnc_friendlySides
+desc: Returns sides allied to the given side / object.
+syntax:
+- call: !Unary toCheck
+  ret:
+    type: !ArrayUnsized
+      value: Side
+  right: !Item
+    name: toCheck
+    desc: Side or object whose friendly sides should be returned
+    type: !OneOf
+    - type: Side
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>player call BIS_fnc_friendlySides; // -can- return [FRIENDLY,WEST,GUER,CIV]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_friendlySides

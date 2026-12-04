@@ -1,0 +1,35 @@
+name: CBA_fnc_selectWeapon
+desc: |-
+  Selects a weapon including correctly selecting a weapon mode of specified.
+
+  Has to be executed on the machine where the unit is local.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - mode
+  ret:
+    type: Boolean
+    desc: Success or Failed
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit object to perform function on.
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon or muzzle to select
+    type: String
+  - !Item
+    name: mode
+    desc: Weapon mode to switch to
+    type: String
+    optional: true
+    default: '""'
+examples:
+- |-
+  _result = [player, secondaryWeapon player] call CBA_fnc_selectWeapon;
+  _result = [player, currentWeapon player, "FullAuto"] call CBA_fnc_selectWeapon;
+  _result = [player, "LMG_M200_body"] call CBA_fnc_selectWeapon;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_selectWeapon.sqf

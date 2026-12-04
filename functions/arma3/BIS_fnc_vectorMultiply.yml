@@ -1,0 +1,30 @@
+name: BIS_fnc_vectorMultiply
+desc: Multiplies 3D vector by a scalar. {{Feature|arma3|Use [[vectorMultiply]] instead.}}
+syntax:
+- call: !Unary
+  - vector
+  - factor
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: result vector
+  right: !Array
+  - !Item
+    name: vector
+    desc: to format [x,y,z]
+    type: !ArrayUnsized
+      value: Number
+  - !Item
+    name: factor
+    type: Number
+groups:
+- Vectors
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _newVector = [[1,2,3], 3] call BIS_fnc_vectorMultiply; // returns [3,6,9]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_vectorMultiply

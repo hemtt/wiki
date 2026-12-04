@@ -1,0 +1,17 @@
+name: acre_sys_external_fnc_getExternalRadioUser
+desc: Retrieves the end user of a radio that is being used externally.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Object
+    desc: End user (objNull if not in external use)
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio identity
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_external_fnc_getExternalRadioUser'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_getExternalRadioUser.sqf

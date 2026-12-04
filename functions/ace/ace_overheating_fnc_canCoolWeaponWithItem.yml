@@ -1,0 +1,22 @@
+name: ace_overheating_fnc_canCoolWeaponWithItem
+desc: Return true if the target's weapon can be cooled with an item in the player's inventory
+syntax:
+- call: !Unary
+  - unit
+  - player
+  ret:
+    type: Boolean
+    desc: Bool
+  right: !Array
+  - !Item
+    name: unit
+    desc: Target
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[cursorObject, player] call ace_overheating_fnc_canCoolWeaponWithItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_canCoolWeaponWithItem.sqf

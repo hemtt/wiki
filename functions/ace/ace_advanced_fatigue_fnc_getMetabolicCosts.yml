@@ -1,0 +1,34 @@
+name: ace_advanced_fatigue_fnc_getMetabolicCosts
+desc: |-
+  Calculates the current metabolic costs.
+  Calculation is done according to the Pandolf/Wojtowicz formulas.
+syntax:
+- call: !Unary
+  - gearMass
+  - terrainGradient
+  - terrainFactor
+  - speed
+  ret:
+    type: Number
+    desc: Metabolic cost
+  right: !Array
+  - !Item
+    name: gearMass
+    desc: Mass of unit
+    type: Number
+  - !Item
+    name: terrainGradient
+    desc: Terrain gradient
+    type: Number
+  - !Item
+    name: terrainFactor
+    desc: Terrain factor
+    type: Number
+  - !Item
+    name: speed
+    desc: Speed
+    type: Number
+examples:
+- '[840, 20, 1, 4] call ace_advanced_fatigue_fnc_getMetabolicCosts'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_getMetabolicCosts.sqf

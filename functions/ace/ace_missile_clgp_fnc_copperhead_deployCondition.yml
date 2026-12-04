@@ -1,0 +1,17 @@
+name: ace_missile_clgp_fnc_copperhead_deployCondition
+desc: 'Copperhead: submunition condition, checks if shell should become missile (wings deploy)'
+syntax:
+- call: !Unary
+  - projectile
+  ret:
+    type: Boolean
+    desc: Shell should deploy wings and become a missile
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+examples:
+- '[shell] call ace_missile_clgp_fnc_copperhead_deployCondition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_clgp/functions/fnc_copperhead_deployCondition.sqf

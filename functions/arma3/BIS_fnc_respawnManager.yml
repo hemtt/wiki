@@ -1,0 +1,121 @@
+name: BIS_fnc_respawnManager
+desc: |-
+  Respawn manager with checkpoints. Checkpoints are markers named "BIS_checkpointnr1", "BIS_checkpointnr2", ... (numbered without gaps); at least one must exist when the manager is initialised.
+  "Init" creates the global logic ''BIS_RespawnManager'' that holds the manager's data and adds "Killed" and "Respawn" event handlers to the given units:
+  * when a unit dies, the checkpoint nearest to it is stored for it;
+  * when it respawns, the new unit gets the old unit's weapons and magazines. If a vehicle named ''<unitName>_Vehicle'' exists, it is respawned, moved to a safe position near the stored checkpoint (see [[BIS_fnc_findSafePos]]) and its crew is restored.
+  Every mode except "Init" returns [[false]] while the manager is not initialised. The function is meant to be called by mission scripts; no {{arma3}} script calls it.
+
+  {{Feature|important|
+  * This is legacy {{arma2}} code: the event handlers are added through the {{arma2}} Multiplayer Framework function ''RE'', which is not part of {{arma3}}'s Functions Library.
+  * Parameters are passed on by [[format]] and [[compile]]: units must therefore have a [[vehicleVarName|variable name]].
+  }}
+syntax:
+- call: !Unary
+  - '"Init"'
+  - - respawners
+    - safePositions
+  - markerVisibility
+  ret:
+    type: Boolean
+    desc: '[[false]] if the manager was already initialised, otherwise [[true]]'
+  right: !Array
+  - !Item
+    name: '"Init"'
+    desc: initialises the manager
+    type: String
+  - !Array
+    - !Item
+      name: respawners
+      desc: respawning units
+      type: !ArrayUnsized
+        value: Object
+    - !Item
+      name: safePositions
+      desc: one position per unit, used when no safe position is found for its vehicle; when empty, [8179.12, 1881.57, 0] is used for every unit
+      type: !ArrayUnsized
+        value: Position
+  - !Item
+    name: markerVisibility
+    desc: '"", "true" or "false"; every value currently results in checkpoint marker type "EMPTY"'
+    type: String
+    optional: true
+    default: '""'
+- call: !Unary
+  - '"Destroy"'
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: '"Destroy"'
+    desc: deletes the manager logic
+    type: String
+- call: !Unary
+  - '"AddCheckpoint"'
+  - position
+  - markerName
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: '"AddCheckpoint"'
+    desc: creates a checkpoint marker and adds it to the list
+    type: String
+  - !Item
+    name: position
+    desc: checkpoint position
+    type: Position
+  - !Item
+    name: markerName
+    desc: marker name; if empty, the next free "BIS_checkpointnr''N''" name is used
+    type: String
+    optional: true
+    default: '""'
+- call: !Unary
+  - '"RemoveCheckpoint"'
+  - markerName
+  ret:
+    type: Boolean
+    desc: '[[true]] if removed, [[false]] if the marker is not a checkpoint or it is the last one'
+  right: !Array
+  - !Item
+    name: '"RemoveCheckpoint"'
+    desc: removes a checkpoint from the list and deletes its marker
+    type: String
+  - !Item
+    name: markerName
+    desc: checkpoint marker name
+    type: String
+- call: !Unary
+  - '"GetNearestCheckpoint"'
+  - unit
+  ret:
+    type: String
+    desc: marker name of the checkpoint stored for the unit, or the first checkpoint if none is stored
+  right: !Array
+  - !Item
+    name: '"GetNearestCheckpoint"'
+    desc: returns the checkpoint stored for a unit
+    type: String
+  - !Item
+    name: unit
+    desc: one of the respawning units
+    type: Object
+groups:
+- Respawn
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  // markers "BIS_checkpointnr1", "BIS_checkpointnr2" are placed in the mission
+  ["Init", [[BIS_player1, BIS_player2], []]] call BIS_fnc_respawnManager;
+  ["AddCheckpoint", getMarkerPos "BIS_village", "BIS_checkpointVillage"] call BIS_fnc_respawnManager;
+  ["RemoveCheckpoint", "BIS_checkpointnr1"] call BIS_fnc_respawnManager;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnManager

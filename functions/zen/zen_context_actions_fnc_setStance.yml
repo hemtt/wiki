@@ -1,0 +1,22 @@
+name: zen_context_actions_fnc_setStance
+desc: Sets the stance of AI units in the given objects list.
+syntax:
+- call: !Unary
+  - objects
+  - stance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: stance
+    desc: Stance
+    type: String
+examples:
+- '[_objects, "AUTO"] call zen_context_actions_fnc_setStance'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_actions/functions/fnc_setStance.sqf

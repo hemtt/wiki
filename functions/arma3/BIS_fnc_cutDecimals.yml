@@ -1,0 +1,33 @@
+name: BIS_fnc_cutDecimals
+desc: |-
+  Function that rounds specified number to specified amount of decimals.
+  {{Feature|arma3|Use [[toFixed]] instead.}}
+syntax:
+- call: !Unary
+  - number
+  - precision
+  ret:
+    type: Number
+    desc: rounded number.
+  right: !Array
+  - !Item
+    name: number
+    desc: decimal number to round.
+    type: Number
+  - !Item
+    name: precision
+    desc: amount of decimals to round to
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Math
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _cutDecimals = [33.3333, 1] call BIS_fnc_cutDecimals; // returns 33.3</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_cutDecimals

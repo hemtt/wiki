@@ -1,0 +1,17 @@
+name: acre_api_fnc_babelGetLanguageId
+desc: Gets the babel language key from the display name.
+syntax:
+- call: !Unary
+  - languageKey
+  ret:
+    type: String
+    desc: Language ID
+  right: !Array
+  - !Item
+    name: languageKey
+    desc: Language display name
+    type: String
+examples:
+- '["English"] call acre_api_fnc_babelGetLanguageId;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_babelGetLanguageId.sqf

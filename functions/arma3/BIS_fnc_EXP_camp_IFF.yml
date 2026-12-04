@@ -1,0 +1,31 @@
+name: BIS_fnc_EXP_camp_IFF
+desc: |-
+  Simple handling of the Support Team's scripted IFF.</br>
+
+  [[File: BIS_fnc_EXP_camp_IFF.png|350px]]
+
+  {{Feature|informative|See {{Link|#Example 2}} for icon and name options.}}
+syntax:
+- call: !Unary
+  - units
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Array
+  - !Item
+    name: units
+    desc: an array of units on which to apply IFF effect
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Campaign
+- GUI
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[units group player] call BIS_fnc_EXP_camp_IFF;</sqf>
+- "<sqf>\nindividualUnit setVariable [\"BIS_iconAlways\", true];\t// to always show the icon and name of a unit\nindividualUnit setVariable [\"BIS_iconShow\", false];\t\t// to hide the icon\nindividualUnit setVariable [\"BIS_iconName\", false];\t\t// to hide the name\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_IFF

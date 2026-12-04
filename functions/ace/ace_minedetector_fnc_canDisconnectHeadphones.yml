@@ -1,0 +1,17 @@
+name: ace_minedetector_fnc_canDisconnectHeadphones
+desc: Checks if headphones can be disconnected from the mine detector.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Can be disconnected
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- player call ace_minedetector_fnc_canDisconnectHeadphones
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/minedetector/functions/fnc_canDisconnectHeadphones.sqf

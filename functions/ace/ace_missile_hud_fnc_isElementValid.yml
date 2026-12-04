@@ -1,0 +1,18 @@
+name: ace_missile_hud_fnc_isElementValid
+desc: Returns if an element array is valid.
+syntax:
+- call: !Unary
+  - elementArray
+  ret:
+    type: Boolean
+    desc: If array is valid format
+  right: !Array
+  - !Item
+    name: elementArray
+    desc: Element array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[["TEXT", "My Test", [1, 0.4, 5]]] call ace_missile_hud_fnc_isElementValid'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_hud/functions/fnc_isElementValid.sqf

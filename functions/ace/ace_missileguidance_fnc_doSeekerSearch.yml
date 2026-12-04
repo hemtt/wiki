@@ -1,0 +1,44 @@
+name: ace_missileguidance_fnc_doSeekerSearch
+desc: |-
+  Do seeker search
+  Handles a nil/bad return and will attempt to use last known position if enabled on ammo
+syntax:
+- call: !Unary
+  - ''
+  - args
+  - ''
+  - lastKnownPosState
+  - timestep
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL
+  right: !Array
+  - !Item
+    name: ''
+    desc: Seeker Target PosASL, always [0, 0, 0]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Seeker State
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: lastKnownPosState
+    desc: Last known pos state array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: timestep
+    desc: Timestep
+    type: Number
+examples:
+- '[[], [], []] call ace_missileguidance_fnc_doSeekerSearch;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_doSeekerSearch.sqf

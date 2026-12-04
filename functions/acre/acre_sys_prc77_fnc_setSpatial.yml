@@ -1,0 +1,39 @@
+name: acre_sys_prc77_fnc_setSpatial
+desc: |-
+  Sets the spatial configuration of the radio. Possible values are -1 (left), 0 (center) and 1 (right).
+  Values are not checked in this function.
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - eventData
+  - ''
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "setSpatial" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data
+    type: Number
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC77_ID_1", "setSpatial", -1, [], false] call acre_sys_prc77_fnc_setSpatial'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/radio/fnc_setSpatial.sqf

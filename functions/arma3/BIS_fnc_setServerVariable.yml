@@ -1,0 +1,42 @@
+name: BIS_fnc_setServerVariable
+desc: Set variable stored only on server. Clients can the download it using [[BIS_fnc_getServerVariable]]. Used when you want to share variables only to specific clients to prevent large traffic.
+syntax:
+- call: !Unary
+  - namespace
+  - varName
+  - value
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: namespace
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    optional: true
+    default: missionNamespace
+  - !Item
+    name: varName
+    desc: variable name
+    type: String
+  - !Item
+    name: value
+    desc: variable value
+    type: Anything
+groups:
+- Variables
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[nil, "playerHealth", damage player] call BIS_fnc_setServerVariable;</sqf>
+- <sqf>[player, "playerHealth", damage player] call BIS_fnc_setServerVariable;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setServerVariable

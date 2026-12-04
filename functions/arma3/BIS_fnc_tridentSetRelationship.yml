@@ -1,0 +1,37 @@
+name: BIS_fnc_tridentSetRelationship
+desc: |-
+  Set relationship of competing Trident sides.
+  When the value reaches threshold, side relationship will change.
+  The value slowly decreases towards 0.
+syntax:
+- call: !Unary
+  - side1
+  - side2
+  - value
+  - absolute
+  ret:
+    type: Number
+    desc: relationship value after changes
+  right: !Array
+  - !Item
+    name: side1
+    type: Side
+  - !Item
+    name: side2
+    type: Side
+  - !Item
+    name: value
+    desc: changed value
+    type: Number
+  - !Item
+    name: absolute
+    desc: '[[true]] to add the value, [[false]] to set the value'
+    type: Boolean
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[west, east, 0.5, true] call BIS_fnc_tridentSetRelationship;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_tridentSetRelationship

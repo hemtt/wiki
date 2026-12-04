@@ -1,0 +1,17 @@
+name: ace_compat_cup_vehicles_fnc_onCutHC3
+desc: Function for retracting the hooks for CUP HC3 helos.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Number
+    desc: Amount of time to wait before cutting ropes
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Helicopter
+    type: Object
+examples:
+- '[_vehicle] call ace_compat_cup_vehicles_fnc_onCutHC3'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_cup_vehicles/functions/fnc_onCutHC3.sqf

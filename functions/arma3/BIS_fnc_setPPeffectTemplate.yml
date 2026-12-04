@@ -1,0 +1,45 @@
+name: BIS_fnc_setPPeffectTemplate
+desc: Apply post-process effects according to template from [[Description.ext#CfgPostprocessTemplates|CfgPostprocessTemplates]].
+syntax:
+- call: !Unary
+  - template
+  - transition
+  - global
+  ret:
+    type: Boolean
+    desc: true when done
+  right: !Array
+  - !Item
+    name: template
+    desc: |-
+      the template name. An invalid value will fall back to "Default".<br>
+      * "Default"
+      * "BlackAndWhite"
+      * "Mediterranean"
+      * "EastWind"
+      * "RealIsBrown"
+    type: String
+    optional: true
+    default: '"Default"'
+  - !Item
+    name: transition
+    desc: time to apply the post-process
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: global
+    desc: should the post-process be broadcast over the network
+    type: Boolean
+    optional: true
+    default: isMultiplayer
+groups:
+- Systems
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["Mediterranean", 3, false] call BIS_fnc_setPPeffectTemplate;</sqf>
+- <sqf>"RealIsBrown" call BIS_fnc_setPPeffectTemplate;</sqf>
+- <sqf>"MyPurplePP" call BIS_fnc_setPPeffectTemplate; // can use a template defined in Description.ext</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setPPeffectTemplate

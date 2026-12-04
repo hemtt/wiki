@@ -1,0 +1,28 @@
+name: ace_spectator_fnc_updateSides
+desc: |-
+  Adds or removes sides from the selection available to spectate. Local effect.
+
+  Default selection is [west,east,resistance,civilian]
+syntax:
+- call: !Unary
+  - addSides
+  - removeSides
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Sides available
+  right: !Array
+  - !Item
+    name: addSides
+    desc: Sides to add
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: removeSides
+    desc: Sides to remove
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[west], [east,civilian]] call ace_spectator_fnc_updateSides'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_updateSides.sqf

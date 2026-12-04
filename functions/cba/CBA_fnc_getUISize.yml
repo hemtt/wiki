@@ -1,0 +1,17 @@
+name: CBA_fnc_getUISize
+desc: Used to determine the UI size of the screen.
+syntax:
+- call: !Unary
+  - output
+  ret:
+    type: Anything
+    desc: 'If the desired output format is  "NUMBER": an index into ["verysmall","small","normal","large","verylarge"] "STRING": one of "verysmall", "small", "normal", "large" or "verylarge"  If an error occurs, the function returns either the number -1 or the string "error", depending on the desired output format.'
+  right: !Array
+  - !Item
+    name: output
+    desc: the desired output format, either ["NUMBER" or "STRING"]
+    type: String
+examples:
+- _uiSize = "STRING" call CBA_fnc_getUISize;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_getUISize.sqf

@@ -1,0 +1,33 @@
+name: ace_refuel_fnc_makeSource
+desc: |-
+  Makes an object into a refuel source.
+  Run on server only.
+syntax:
+- call: !Unary
+  - source
+  - fuelCargo
+  - hooks
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: source
+    desc: Fuel Source
+    type: Object
+  - !Item
+    name: fuelCargo
+    desc: Fuel amount (in liters)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: hooks
+    desc: Hooks positions
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[[0, 0, 0]]'
+examples:
+- '[cursorObject, 100] call ace_refuel_fnc_makeSource'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_makeSource.sqf

@@ -1,0 +1,29 @@
+name: BIS_fnc_dbClassCheck
+desc: Check if class exists in Scripted Database.
+syntax:
+- call: !Unary
+  - databaseArray
+  - path
+  ret:
+    type: Boolean
+    desc: True if class exists
+  right: !Array
+  - !Item
+    name: databaseArray
+    desc: An array in the Scripted Database format
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: Database path to be checked
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[["#MILLER", ["&NAME", "Miller", "&UID", "1234", "&MONEY", 1000], ["miller"]] call BIS_fnc_dbClassCheck // true</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbClassCheck

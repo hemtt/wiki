@@ -1,0 +1,28 @@
+name: ace_spectator_fnc_ui_handleMouseButtonDown
+desc: |-
+  Function used to handle mouse down event
+
+  Expected behaviour:
+  Left clicking a unit focuses the camera on that unit (in any camera mode)
+  Left clicking empty space removes the current camera focus in free camera
+  Right clicking removes the camera lock, but retains the focus in free camera
+  Right clicking and dragging orbits around the unit in follow camera
+syntax:
+- call: !Unary
+  - ''
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Control
+    type: Control
+  - !Item
+    name: button
+    desc: Mouse button pressed
+    type: Number
+examples:
+- _this call ace_spectator_fnc_ui_handleMouseButtonDown
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_ui_handleMouseButtonDown.sqf

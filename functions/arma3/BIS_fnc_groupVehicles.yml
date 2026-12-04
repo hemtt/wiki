@@ -1,0 +1,33 @@
+name: BIS_fnc_groupVehicles
+desc: Returns all vehicles a group possesses, assigned vehicles can be included.
+syntax:
+- call: !Unary
+  - target
+  - assignedVeh
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of all vehicles in control/assigned to the group, empty if group has none
+  right: !Array
+  - !Item
+    name: target
+    desc: the unit or group to check, if unit is given it is group is then used
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+  - !Item
+    name: assignedVeh
+    desc: if assigned vehicles should also be returned (vehicles that unit's may not be inside of but assigned to)
+    type: Boolean
+groups:
+- Vehicles
+since:
+  arma3: '0.76'
+examples:
+- <sqf>[group player, true] call BIS_fnc_groupVehicles;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_groupVehicles

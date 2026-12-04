@@ -1,0 +1,22 @@
+name: ace_hearing_fnc_explosion
+desc: Handles deafness due to explosions going off near the player.
+syntax:
+- call: !Unary
+  - projectile
+  - pos
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+  - !Item
+    name: pos
+    desc: Explosion position ASL
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_projectile, [0, 0, 0]] call ace_hearing_fnc_explosion'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_explosion.sqf

@@ -1,0 +1,22 @@
+name: ace_map_fnc_needPlaySound
+desc: Checks if sound needs to be played when flashlight is toggled.
+syntax:
+- call: !Unary
+  - unit
+  - flashlight
+  ret:
+    type: Boolean
+    desc: Need to play sound
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: flashlight
+    desc: Flashlight
+    type: String
+examples:
+- '[player, "acc_flashlight"] call ace_map_fnc_needPlaySound'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map/functions/fnc_needPlaySound.sqf

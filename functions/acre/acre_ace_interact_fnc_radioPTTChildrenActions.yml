@@ -1,0 +1,44 @@
+name: acre_ace_interact_fnc_radioPTTChildrenActions
+desc: Create and return ace actions for assigning Push-To-Talk buttons.
+syntax:
+- call: !Unary
+  - target
+  - ''
+  - params
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: ACE actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Target (Player)
+    type: Object
+  - !Item
+    name: ''
+    desc: Player
+    type: Object
+  - !Item
+    name: params
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: String
+      default: null
+      desc: Radio ID
+      since: null
+    - name: element1
+      type: Anything
+      default: null
+      desc: Unused
+      since: null
+    - name: element2
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: The array of radio ID’s which are assigned to each PTT key. These are returned in order, from key 1-3
+      since: null
+examples:
+- _this call acre_ace_interact_fnc_radioPTTChildrenActions
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/ace_interact/fnc_radioPTTChildrenActions.sqf

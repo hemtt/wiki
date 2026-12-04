@@ -1,0 +1,21 @@
+name: acre_sys_components_fnc_detachAllConnectorsFromComponent
+desc: Removes all connections between two components. This is particularly useful for racks and radios as they may have multiple connections.
+syntax:
+- call: !Unary
+  - firstComponentId
+  - secondComponentId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: firstComponentId
+    desc: Component ID to remove from
+    type: String
+  - !Item
+    name: secondComponentId
+    desc: Connector Index
+    type: Number
+examples:
+- '["ACRE_VRC110_ID_1","ACRE_PRC152_ID_1"] call acre_sys_components_fnc_detachAllConnectorsFromComponent'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_detachAllConnectorsFromComponent.sqf

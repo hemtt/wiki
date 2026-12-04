@@ -1,0 +1,28 @@
+name: ace_minedetector_fnc_getDetectedObject
+desc: Gets the distance to the nearest detectable object.
+syntax:
+- call: !Unary
+  - unit
+  - detectorType
+  - detectorConfig
+  ret:
+    type: Number
+    desc: 'Detection result <ARRAY> 0: If mine was detected <BOOL> 1: Detected mine <OBJECT> 2: Distance to mine'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: detectorType
+    desc: Mine detector
+    type: String
+  - !Item
+    name: detectorConfig
+    desc: Mine detector config
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, currentWeapon player, (currentWeapon player) call ace_minedetector_fnc_getDetectorConfig] call ace_minedetector_fnc_getDetectedObject'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/minedetector/functions/fnc_getDetectedObject.sqf

@@ -1,0 +1,56 @@
+name: BIS_fnc_counter
+desc: |-
+  Modify the given counter, create it if does not exist.
+  {{Feature|important|It is '''not''' possible to broadcast the counter (like [[setVariable]] does) with this function.}}
+syntax:
+- call: !Unary
+  - varName
+  - add
+  - modulo
+  ret:
+    type: Number
+    desc: the new counter value
+  right: !Array
+  - !Item
+    name: varName
+    desc: default namespace is [[missionNamespace]]
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArraySized
+      - name: varName
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: namespace
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      desc: null
+      since: null
+  - !Item
+    name: add
+    desc: the value to be added
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: modulo
+    desc: the [[mod]]ulo to use for counter cycle, applied after the addition
+    type: Number
+    optional: true
+    default: '-1'
+groups:
+- Systems
+argument_loc: Global
+effect_loc: Local
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[["TAG_Score", player], 1] call BIS_fnc_counter;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_counter

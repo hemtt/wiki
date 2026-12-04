@@ -1,0 +1,43 @@
+name: CBA_fnc_addEventHandlerArgs
+desc: |-
+  Registers an event handler for a specific CBA event with arguments.
+
+  A event added with this function will have the following variables defined:
+  _this     - Arguments passed by function calling the events. <ANY>
+  _thisArgs - Arguments added to event by this function. <ANY>
+  _thisId   - Same as the return value of this function. <NUMBER>
+  _thisType - Name of the event. (Same as _eventName passed to this function) <STRING>
+  _thisFnc  - Piece of code added to the event by this function <CODE>
+syntax:
+- call: !Unary
+  - eventName
+  - eventFunc
+  - arguments
+  ret:
+    type: Number
+    desc: Unique ID of the event handler (can be used with CBA_fnc_removeEventHandler).
+  right: !Array
+  - !Item
+    name: eventName
+    desc: Type of event to handle.
+    type: String
+  - !Item
+    name: eventFunc
+    desc: Function to call when event is raised.
+    type: Code
+  - !Item
+    name: arguments
+    desc: Arguments to pass to event handler.
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- |-
+  ["test1", {
+      systemChat str _thisArgs;
+      [_thisType, _thisId] call CBA_fnc_removeEventHandler
+  }, "hello world"] call CBA_fnc_addEventHandlerArgs;
+
+  "test1" call CBA_fnc_localEvent;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_addEventHandlerArgs.sqf

@@ -1,0 +1,22 @@
+name: ace_dragging_fnc_startCarryPFH
+desc: Checks for carrying conditions. If these are met, the unit will start carrying. Called from ace_dragging_fnc_startCarry.
+syntax:
+- call: !Unary
+  - args
+  - idPFH
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: 'Arguments - 0: Unit <OBJECT> - 1: Target <OBJECT> - 2: Timeout <NUMBER>'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: idPFH
+    desc: PFEH Id
+    type: Number
+examples:
+- '[[player, cursorTarget, 10], _idPFH] call ace_dragging_fnc_startCarryPFH;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_startCarryPFH.sqf

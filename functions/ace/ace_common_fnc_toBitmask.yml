@@ -1,0 +1,19 @@
+name: ace_common_fnc_toBitmask
+desc: |-
+  Convert an array of booleans into a number.
+  Takes Input <ARRAY of BOOLs> (limited to float precision)
+syntax:
+- call: !Unary
+  - boolean
+  ret:
+    type: Number
+    desc: Bitmask
+  right: !Array
+  - !Item
+    name: boolean
+    desc: Boolean (least significant bit)
+    type: Boolean
+examples:
+- '[[true, false]] call ace_common_fnc_toBitmask'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_toBitmask.sqf

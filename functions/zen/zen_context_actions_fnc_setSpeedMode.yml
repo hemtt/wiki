@@ -1,0 +1,22 @@
+name: zen_context_actions_fnc_setSpeedMode
+desc: Sets the speed mode of the given groups.
+syntax:
+- call: !Unary
+  - groups
+  - speedMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: groups
+    desc: Groups
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: speedMode
+    desc: Speed Mode
+    type: String
+examples:
+- '[_groups, "NORMAL"] call zen_context_actions_fnc_setSpeedMode'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_actions/functions/fnc_setSpeedMode.sqf

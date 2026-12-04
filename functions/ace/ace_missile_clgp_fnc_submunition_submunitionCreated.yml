@@ -1,0 +1,33 @@
+name: ace_missile_clgp_fnc_submunition_submunitionCreated
+desc: Generic handler for submunitionCreated
+syntax:
+- call: !Unary
+  - projectile
+  - submunitionProjectile
+  - ''
+  - velocity
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Old Projectile
+    type: Object
+  - !Item
+    name: submunitionProjectile
+    desc: New Projectile
+    type: Object
+  - !Item
+    name: ''
+    desc: PositionASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: velocity
+    desc: Velocity
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[a, b, [], [1,0,-1]] call ace_missile_clgp_fnc_submunition_submunitionCreated'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_clgp/functions/fnc_submunition_submunitionCreated.sqf

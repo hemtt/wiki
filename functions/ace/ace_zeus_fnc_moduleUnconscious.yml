@@ -1,0 +1,27 @@
+name: ace_zeus_fnc_moduleUnconscious
+desc: Flips the unconscious state of the unit the module is placed on.
+syntax:
+- call: !Unary
+  - logic
+  - synchronizedUnits
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: The module logic
+    type: Object
+  - !Item
+    name: synchronizedUnits
+    desc: Synchronized units
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: activated
+    desc: Activated
+    type: Boolean
+examples:
+- '[LOGIC, [bob, kevin], true] call ace_zeus_fnc_moduleUnconscious'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleUnconscious.sqf

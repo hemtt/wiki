@@ -1,0 +1,17 @@
+name: ace_frag_fnc_getFragInfo
+desc: This function returns fragmentation parameters for a specific ammo type.
+syntax:
+- call: !Unary
+  - ammo
+  ret:
+    type: Number
+    desc: '_ammoInfo <ARRAY> 0: Search range for fragments in meters <NUMBER> 1: Gurney equation calculated speed <NUMBER> 2: Array of fragment types <ARRAY> 3: Mass of fragmenting metal modified for frag count'
+  right: !Array
+  - !Item
+    name: ammo
+    desc: Ammo classname
+    type: String
+examples:
+- '"B_556x45_Ball" call ace_frag_fnc_getFragInfo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_getFragInfo.sqf

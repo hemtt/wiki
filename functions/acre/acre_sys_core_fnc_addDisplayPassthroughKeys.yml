@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_addDisplayPassthroughKeys
+desc: Adds key handling compatibility to a custom display, which otherwise does not pass through CBA keybinds.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Boolean
+    desc: Successfully added passthrough key handling
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[display] call acre_sys_core_fnc_addDisplayPassthroughKeys'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_addDisplayPassthroughKeys.sqf

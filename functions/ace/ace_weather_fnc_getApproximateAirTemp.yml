@@ -1,0 +1,16 @@
+name: ace_weather_fnc_getApproximateAirTemp
+desc: Returns an approximate representation of temperature at a unit's location.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ACE_player] call ace_weather_fnc_getApproximateAirTemp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_getApproximateAirTemp.sqf

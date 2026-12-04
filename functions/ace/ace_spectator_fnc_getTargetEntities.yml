@@ -1,0 +1,22 @@
+name: ace_spectator_fnc_getTargetEntities
+desc: |-
+  Gets the possible entities to spectate based on settings.
+  Optionally includes dead units for the list and switching.
+syntax:
+- call: !Unary
+  - includeDead
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Valid entities
+  right: !Array
+  - !Item
+    name: includeDead
+    desc: Include dead
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[true] call ace_spectator_fnc_getTargetEntities'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_getTargetEntities.sqf

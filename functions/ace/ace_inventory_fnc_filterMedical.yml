@@ -1,0 +1,17 @@
+name: ace_inventory_fnc_filterMedical
+desc: Filter condition for the Medical filter list
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: Boolean
+    desc: Item should appear in this list?
+  right: !Array
+  - !Item
+    name: config
+    desc: Item config entry
+    type: Config
+examples:
+- '[CONFIG] call ace_inventory_fnc_filterMedical'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/inventory/functions/fnc_filterMedical.sqf

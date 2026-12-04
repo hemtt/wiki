@@ -1,0 +1,21 @@
+name: ace_advanced_throwing_fnc_pickUp
+desc: Picks up a throwable from the ground.
+syntax:
+- call: !Unary
+  - helper
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: helper
+    desc: Pick Up Helper
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[helper, player] call ace_advanced_throwing_fnc_pickUp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_throwing/functions/fnc_pickUp.sqf

@@ -1,0 +1,22 @@
+name: acre_sys_modes_fnc_sc_muting
+desc: Checks if two radios in singleChannel or singleChannelPRR mode can "hear" eachother
+syntax:
+- call: !Unary
+  - radioId1
+  - radioId2
+  ret:
+    type: Boolean
+    desc: TRUE if match
+  right: !Array
+  - !Item
+    name: radioId1
+    desc: Radio ID one
+    type: String
+  - !Item
+    name: radioId2
+    desc: Radio ID two
+    type: String
+examples:
+- '["_radioId1","_radioId2"] call acre_sys_modes_fnc_sc_muting'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_modes/fnc_sc_muting.sqf

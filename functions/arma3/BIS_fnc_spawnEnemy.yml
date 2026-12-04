@@ -1,0 +1,60 @@
+name: BIS_fnc_spawnEnemy
+desc: Constantly spawns enemies around a player according to array of enemy classes. The units will try to hunt down the player.
+syntax:
+- call: !Unary
+  - aPlayer
+  - target
+  - side
+  - classes
+  - maxEnemies
+  - delay
+  - code
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aPlayer
+    desc: a unit that [[isPlayer|is a player]]
+    type: Object
+  - !Item
+    name: target
+    desc: reference object (enemies will be spawned on same direction in respect to the player)
+    type: Object
+  - !Item
+    name: side
+    desc: side of the spawned enemies
+    type: Side
+  - !Item
+    name: classes
+    desc: list of enemy classes (units will form a group together)
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: maxEnemies
+    desc: maximum number of enemies at once
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: delay
+    desc: time between spawn waves
+    type: Number
+    optional: true
+    default: '30'
+  - !Item
+    name: code
+    desc: code to execute on each unit (referenced by [[Magic Variables#this|_this]])
+    type: Code
+    optional: true
+    default: '{}'
+groups:
+- Object Manipulation
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player, player, opfor, ["O_Soldier_F"]] spawn BIS_fnc_spawnEnemy;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_spawnEnemy

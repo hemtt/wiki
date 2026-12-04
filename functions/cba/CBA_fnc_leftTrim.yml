@@ -1,0 +1,29 @@
+name: CBA_fnc_leftTrim
+desc: |-
+  Trims specified characters (all whitespace by default) from the left end of a string.
+
+  See <CBA_fnc_rightTrim> and <CBA_fnc_trim>.
+syntax:
+- call: !Unary
+  - string
+  - trim
+  ret:
+    type: String
+    desc: Trimmed string
+  right: !Array
+  - !Item
+    name: string
+    desc: String to trim
+    type: String
+  - !Item
+    name: trim
+    desc: Characters to trim
+    type: String
+    optional: true
+    default: '""'
+examples:
+- |-
+  _result = [" frogs are fishy   "] call CBA_fnc_leftTrim;
+  // _result => "frogs are fishy   "
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_leftTrim.sqf

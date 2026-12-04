@@ -1,0 +1,36 @@
+name: BIS_fnc_VRDrawGrid
+desc: |-
+  Visualizes surface grid (used primarily for VR missions).<br>
+  {{Feature|informative|Only one instance of grid visualisation can run at any given time. Calling this function multiple times will only move the grid center.}}
+syntax:
+- call: !Unary
+  - location
+  - colour
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: location
+    type: !OneOf
+    - type: Boolean
+      desc: use [[false]] to disable grid visualisation
+      since: null
+    - type: Position
+      desc: center position (should be multiple of 4 in both axis to correspond with the tiles on the ground, like [1000,1000] or [2400,2400])
+      since: null
+  - !Item
+    name: colour
+    desc: to format [{{Color|red|R}},{{Color|green|G}},{{Color|blue|B}},{{Color|grey|A}}]
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0,0,0,1]'
+groups:
+- VR
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[getPosATL player, [0.078, 0.3647, 0.0]] call BIS_fnc_VRDrawGrid;</sqf>
+- <sqf>[false] call BIS_fnc_VRDrawGrid;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_VRDrawGrid

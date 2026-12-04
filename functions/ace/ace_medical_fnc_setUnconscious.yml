@@ -1,0 +1,40 @@
+name: ace_medical_fnc_setUnconscious
+desc: Sets a unit in the unconscious state.
+syntax:
+- call: !Unary
+  - unit
+  - knockOut
+  - minWaitingTime
+  - forcedWakup
+  ret:
+    type: Nothing
+    desc: Success? <BOOL> or if called before settings are initialized
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit that will be put in an unconscious state
+    type: Object
+  - !Item
+    name: knockOut
+    desc: Set unconscious
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: minWaitingTime
+    desc: Minimum unconscious time (set to 0 to ignore)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: forcedWakup
+    desc: Force wakeup at given time if vitals are stable
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  [bob, true] call ace_medical_fnc_setUnconscious;
+  [player, true, 5, true] call ace_medical_fnc_setUnconscious;
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_setUnconscious.sqf

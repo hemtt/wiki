@@ -1,0 +1,45 @@
+name: BIS_fnc_deleteTask
+desc: 'Deletes given task. {{Feature|informative| See [[Arma 3: Task Framework]].}}'
+syntax:
+- call: !Unary
+  - taskID
+  - owner
+  - removeFromJIP
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: taskID
+    desc: ID of the task
+    type: String
+  - !Item
+    name: owner
+    desc: |-
+      owner of the task. Can be:
+      * [[Boolean]] - true to use all playable units
+      * [[Object]] - specific object
+      * [[Group]] - all objects in the group
+      * [[Side]] - all objects of the given side
+      * [[Array]] - collection of above types
+    type: String
+    optional: true
+  - !Item
+    name: removeFromJIP
+    desc: '[[true]] to also remove task from JIP queue'
+    type: Boolean
+    optional: true
+    default: 'false'
+    since:
+      arma3: '2.08'
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.06'
+examples:
+- <sqf>["task_1"] call BIS_fnc_deleteTask;</sqf>
+- <sqf>["task_1", west] call BIS_fnc_deleteTask;</sqf>
+- <sqf>["task_1", [west, player, group soldier]] call BIS_fnc_deleteTask;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_deleteTask

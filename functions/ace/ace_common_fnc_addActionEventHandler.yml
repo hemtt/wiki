@@ -1,0 +1,44 @@
+name: ace_common_fnc_addActionEventHandler
+desc: Add an addAction event to a unit. Used to handle multiple addAction events. Global arguments, local effects. Does only work for player controlled units.
+syntax:
+- call: !Unary
+  - unit
+  - action
+  - condition
+  - statement
+  ret:
+    type: Number
+    desc: ID of the action (used to remove it later)
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit the action should be assigned to
+    type: Object
+  - !Item
+    name: action
+    desc: Name of the action, e.g. "DefaultAction"
+    type: String
+  - !Item
+    name: condition
+    desc: Condition
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: statement
+    desc: Code to execute
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[bob, "DefaultAction", "condition", "execute"] call ace_common_fnc_addActionEventHandler'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addActionEventHandler.sqf

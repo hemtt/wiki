@@ -1,0 +1,36 @@
+name: CBA_fnc_insert
+desc: |-
+  Inserts an array of elements to given array at the specified index.
+
+  Modifies the original array (Thanks BaerMitUmlaut)
+syntax:
+- call: !Unary
+  - array
+  - index
+  - elements
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: The modified array
+  right: !Array
+  - !Item
+    name: array
+    desc: Array to insert at
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: index
+    desc: Index of the insertion
+    type: Number
+  - !Item
+    name: elements
+    desc: Elements to be inserted
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- |-
+  _arr = ["a", "b", "e"];
+  [_arr, 2, ["c", "d"]] call CBA_fnc_insert;
+  // _arr is now ["a", "b", "c", "d", "e"]
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_insert.sqf

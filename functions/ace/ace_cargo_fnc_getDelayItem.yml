@@ -1,0 +1,28 @@
+name: ace_cargo_fnc_getDelayItem
+desc: Gets the delay duration an item should take to load/unload.
+syntax:
+- call: !Unary
+  - item
+  - isParadrop
+  ret:
+    type: Number
+    desc: Item load/unload duration
+  right: !Array
+  - !Item
+    name: item
+    desc: Item
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: isParadrop
+    desc: If delay is for paradrop context
+    type: Boolean
+examples:
+- '[cursorObject, false] call ace_cargo_fnc_getDelayItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_getDelayItem.sqf

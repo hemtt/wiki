@@ -1,0 +1,36 @@
+name: ace_concertina_wire_fnc_handleDamage
+desc: Handles wire damage
+syntax:
+- call: !Unary
+  - wire
+  - ''
+  - damage
+  - source
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: wire
+    desc: wire
+    type: Object
+  - !Item
+    name: ''
+    desc: selectionName
+    type: String
+  - !Item
+    name: damage
+    desc: damage
+    type: Number
+  - !Item
+    name: source
+    desc: source
+    type: Object
+  - !Item
+    name: ''
+    desc: projectile
+    type: String
+examples:
+- '[wire, "selection", 5, source, "scrap"] call ace_concertina_wire_fnc_handleDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/concertina_wire/functions/fnc_handleDamage.sqf

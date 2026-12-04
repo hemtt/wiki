@@ -1,0 +1,20 @@
+name: BIS_fnc_bloodEffect
+desc: Adds the bleeding effect post-processing effect to the players screen.
+syntax:
+- call: !Unary
+  - '10'
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: '10'
+    desc: duration in (milli?)seconds in which effect should be visible.
+    type: Number
+groups:
+- Feedback
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[10] call BIS_fnc_bloodEffect; // Adds the blood effect for 10 (milli)seconds.</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_bloodEffect

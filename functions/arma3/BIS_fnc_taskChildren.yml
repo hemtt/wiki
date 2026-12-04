@@ -1,0 +1,28 @@
+name: BIS_fnc_taskChildren
+desc: 'Return a task''s sub-tasks. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskID
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    desc: array with sub tasks or [[objNull]] if parent task ID does not exist
+  right: !Item
+    name: taskID
+    desc: ID of the task
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"task_1" call BIS_fnc_taskChildren;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskChildren

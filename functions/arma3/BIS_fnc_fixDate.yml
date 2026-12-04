@@ -1,0 +1,20 @@
+name: BIS_fnc_fixDate
+desc: Checks the array with date data and makes sure the values are within the boundries.
+syntax:
+- call: !Unary date
+  ret:
+    type: ArrayDate
+    desc: resulting date
+  right: !Item
+    name: date
+    desc: date to be checked
+    type: ArrayDate
+groups:
+- Math
+- Environment
+since:
+  arma3: '1.10'
+examples:
+- <sqf>private _fixedDate = [2033, -2, 89, 25, 75] call BIS_fnc_fixDate;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_fixDate

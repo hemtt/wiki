@@ -1,0 +1,22 @@
+name: ace_common_fnc_stringCompare
+desc: Determines whether one string matches another and how many characters match. Case insensitive.
+syntax:
+- call: !Unary
+  - string
+  - searchTerm
+  ret:
+    type: Number
+    desc: Number of matching characters
+  right: !Array
+  - !Item
+    name: string
+    desc: stringA
+    type: String
+  - !Item
+    name: searchTerm
+    desc: stringB
+    type: String
+examples:
+- '["a", "b"] call ace_common_fnc_stringCompare'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_stringCompare.sqf

@@ -1,0 +1,22 @@
+name: ace_laser_fnc_laserTargetPFH
+desc: Maintains the tracked lasers, deleting any laser that is turned off
+syntax:
+- call: !Unary
+  - ''
+  - pfhuid
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: PFH arguments (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: pfhuid
+    desc: PFH handle
+    type: Number
+examples:
+- '[[], 1] call ace_laser_fnc_laserTargetPFH;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_laserTargetPFH.sqf

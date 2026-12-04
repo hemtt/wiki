@@ -1,0 +1,33 @@
+name: BIS_fnc_markerToTrigger
+desc: Makes an existing or new marker cover a trigger area.
+syntax:
+- call: !Unary
+  - markerName
+  - trigger''
+  - localChange''
+  ret:
+    type: String
+    desc: marker name or "" if marker couldn't be moved or created or if provided ''markerName'' is ""
+  right: !Array
+  - !Item
+    name: markerName
+    desc: marker name - if no marker uses the name, a marker will be created
+    type: String
+  - !Item
+    name: trigger
+    desc: trigger that will be covered by the marker
+    type: Object
+  - !Item
+    name: localChange
+    desc: are changes local (local marker creation and/or local marker changes)
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Map and Markers
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _createdMarker = ["marker1", myTrigger] call BIS_fnc_markerToTrigger;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_markerToTrigger

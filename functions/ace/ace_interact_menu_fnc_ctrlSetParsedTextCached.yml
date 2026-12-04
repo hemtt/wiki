@@ -1,0 +1,26 @@
+name: ace_interact_menu_fnc_ctrlSetParsedTextCached
+desc: Sets the controls structured text if it isn't already set.
+syntax:
+- call: !Unary
+  - ctrl
+  - index
+  - text
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Structured Text Ctrl
+    type: Control
+  - !Item
+    name: index
+    desc: Index
+    type: Number
+  - !Item
+    name: text
+    desc: Text
+    type: String
+examples:
+- '[CONTROL, 5, "text"] call ACE_interact_menu_fnc_ctrlSetParsedTextCached'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_ctrlSetParsedTextCached.sqf

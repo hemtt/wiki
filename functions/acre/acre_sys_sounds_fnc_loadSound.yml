@@ -1,0 +1,26 @@
+name: acre_sys_sounds_fnc_loadSound
+desc: Function to send a b64 sound to the teamspeak plugin to be loaded. Once loaded the sound will always be available.
+syntax:
+- call: !Unary
+  - className
+  - returnFunction
+  - force
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: className
+    desc: Sound classname (in CfgAcreSounds)
+    type: String
+  - !Item
+    name: returnFunction
+    desc: Return function
+    type: Code
+  - !Item
+    name: force
+    desc: Force - Forces the sound to be loaded again.
+    type: Boolean
+examples:
+- '["Acre_GenericClick"] call acre_sys_sounds_fnc_loadSound'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_sounds/fnc_loadSound.sqf

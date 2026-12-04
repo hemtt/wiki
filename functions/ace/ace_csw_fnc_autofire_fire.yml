@@ -1,0 +1,26 @@
+name: ace_csw_fnc_autofire_fire
+desc: Fires the weapon.
+syntax:
+- call: !Unary
+  - csw
+  - weapon
+  - muzzle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: csw
+    desc: CSW
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: Muzzle to shoot
+    type: String
+examples:
+- '[csw, "weapon", "muzzle"] call ace_csw_fnc_autofire_fire'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_autofire_fire.sqf

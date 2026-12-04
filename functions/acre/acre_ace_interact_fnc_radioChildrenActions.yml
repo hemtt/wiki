@@ -1,0 +1,44 @@
+name: acre_ace_interact_fnc_radioChildrenActions
+desc: Generates a list of actions for using a radio in the player's inventory or externally used radios
+syntax:
+- call: !Unary
+  - target
+  - ''
+  - params
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Unit with ACRE2 radios
+    type: Object
+  - !Item
+    name: ''
+    desc: Player
+    type: Object
+  - !Item
+    name: params
+    desc: Array with additional parameters
+    type: !ArraySized
+    - name: element0
+      type: String
+      default: null
+      desc: Unique radio ID
+      since: null
+    - name: element1
+      type: Boolean
+      default: null
+      desc: Is Active
+      since: null
+    - name: element2
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: PTT assigned radio IDs
+      since: null
+examples:
+- '[acre_player, acre_player, ["ACRE_PRC343_ID_1"]] call acre_ace_interact_fnc_radioChildrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/ace_interact/fnc_radioChildrenActions.sqf

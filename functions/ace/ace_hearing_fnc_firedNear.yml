@@ -1,0 +1,51 @@
+name: ace_hearing_fnc_firedNear
+desc: Handles deafness due to large-caliber weapons going off near the player.
+syntax:
+- call: !Unary
+  - ''
+  - firer
+  - distance
+  - weapon
+  - muzzle
+  - mode
+  - ammo
+  - gunner
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Object the event handler is assigned to (unused)
+    type: Object
+  - !Item
+    name: firer
+    desc: Object which fires a weapon near the unit
+    type: Object
+  - !Item
+    name: distance
+    desc: Distance in meters between the unit and firer
+    type: Number
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: Muzzle
+    type: String
+  - !Item
+    name: mode
+    desc: Current mode of the fired weapon
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+  - !Item
+    name: gunner
+    desc: Unit that fired the weapon
+    type: Object
+examples:
+- '[player, player, 10, "arifle_MX_ACO_pointer_F", "arifle_MX_ACO_pointer_F", "single", "B_65x39_Caseless", player] call ace_hearing_fnc_firedNear'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_firedNear.sqf

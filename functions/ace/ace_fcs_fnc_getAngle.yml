@@ -1,0 +1,47 @@
+name: ace_fcs_fnc_getAngle
+desc: Calculates the angle offset necessary to hit the current target.
+syntax:
+- call: !Unary
+  - distance
+  - angleTarget
+  - maxElev
+  - initSpeed
+  - airFriction
+  - timeToLive
+  - simulationStep
+  ret:
+    type: Number
+    desc: offset from the current angle necessary to hit the target
+  right: !Array
+  - !Item
+    name: distance
+    desc: distance to target in meters
+    type: Number
+  - !Item
+    name: angleTarget
+    desc: current angle of the turret
+    type: Number
+  - !Item
+    name: maxElev
+    desc: maximum elevation of the turret
+    type: Number
+  - !Item
+    name: initSpeed
+    desc: initSpeed of the projectile
+    type: Number
+  - !Item
+    name: airFriction
+    desc: airFriction of the projectile
+    type: Number
+  - !Item
+    name: timeToLive
+    desc: maximum timeToLive of the projectile
+    type: Number
+  - !Item
+    name: simulationStep
+    desc: simulationStep of the projectile
+    type: Number
+examples:
+- '[1, 2, 3, 4, 5, 6, 7] call ace_fcs_fnc_getAngle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_getAngle.sqf

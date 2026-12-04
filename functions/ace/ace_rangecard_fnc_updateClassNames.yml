@@ -1,0 +1,21 @@
+name: ace_rangecard_fnc_updateClassNames
+desc: Updates the ammo and weapon class names.
+syntax:
+- call: !Unary
+  - target
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player, player] call ace_rangecard_fnc_updateClassNames'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rangecard/functions/fnc_updateClassNames.sqf

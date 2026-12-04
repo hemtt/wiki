@@ -1,0 +1,21 @@
+name: ace_fortify_fnc_createObjectMarker
+desc: Creates a map marker for a created static object but only for sides friendly to the creator side.
+syntax:
+- call: !Unary
+  - unit
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit placing
+    type: Object
+  - !Item
+    name: object
+    desc: Created fortify object
+    type: Object
+examples:
+- '[player, cursorObject] call ace_fortify_fnc_createObjectMarker'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_createObjectMarker.sqf

@@ -1,0 +1,28 @@
+name: BIS_fnc_taskReal
+desc: |-
+  Find the actual task associated with a task name assigned to a unit.
+  {{Feature|informative|See [[Arma 3: Task Framework]] for more information.}}
+syntax:
+- call: !Unary
+  - taskName
+  - owner
+  ret:
+    type: Task
+    desc: task
+  right: !Array
+  - !Item
+    name: taskName
+    type: String
+  - !Item
+    name: owner
+    desc: task owner
+    type: Object
+groups:
+- Tasks
+argument_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["testTask", player] call BIS_fnc_taskReal; // returns "Task testTask (id 0)"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskReal

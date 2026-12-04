@@ -1,0 +1,25 @@
+name: BIS_fnc_boatRack01ActionRemove
+desc: |-
+  Part of the boat recovery system: removes the "Recover Boat" hold action that [[BIS_fnc_boatRack01ActionAdd]] added for the given boat rack trigger.
+  It takes the boat stored on the trigger in the variable {{hl|"bis_loadedVehicle"}}, looks in the boat's {{hl|"bis_attachedActionID"}} list for the entry of this boat and trigger, removes that action with [[BIS_fnc_holdActionRemove]] and deletes the entry from the list.
+  The function is the on-deactivation statement of the trigger that [[BIS_fnc_boatRack01Init]] creates around the boat rack; it is meant for internal use.
+syntax:
+- call: !Unary
+  - trigger
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: trigger
+    desc: the boat rack's trigger
+    type: Object
+groups:
+- Boat Recovery
+since:
+  arma3: '1.84'
+examples:
+- |-
+  On-deactivation statement of the boat rack's trigger:
+  <sqf>[thisTrigger] call BIS_fnc_boatRack01ActionRemove;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_boatRack01ActionRemove

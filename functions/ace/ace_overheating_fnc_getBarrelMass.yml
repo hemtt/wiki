@@ -1,0 +1,17 @@
+name: ace_overheating_fnc_getBarrelMass
+desc: Get the mass of the weapons barrel.
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: Number
+    desc: Barrel Mass
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+examples:
+- '[currentWeapon ACE_player] call ace_overheating_fnc_getBarrelMass'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_getBarrelMass.sqf

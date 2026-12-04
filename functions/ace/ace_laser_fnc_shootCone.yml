@@ -1,0 +1,46 @@
+name: ace_laser_fnc_shootCone
+desc: Shoots multiple rays in a dispersion pattern.
+syntax:
+- call: !Unary
+  - pos
+  - vec
+  - divergence
+  - count
+  - ignoreObj1
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '[_longestReturn, _shortestReturn, _resultPositions]'
+  right: !Array
+  - !Item
+    name: pos
+    desc: Origin position ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: vec
+    desc: Direction (normalized)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: divergence
+    desc: Divergence (mils)
+    type: Number
+    optional: true
+    default: '0.3'
+  - !Item
+    name: count
+    desc: Count at each divergence level
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: ignoreObj1
+    desc: Ignore vehicle 1 (e.g. Player's vehicle)
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[getPosASL player, [0,1,0]] call ace_laser_fnc_shootCone'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_shootCone.sqf

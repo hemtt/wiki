@@ -1,0 +1,21 @@
+name: ace_laser_fnc_addLaserTarget
+desc: Adds a vanilla laser target to the tracker PFH and globaly turns it on
+syntax:
+- call: !Unary
+  - targetObject
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: targetObject
+    desc: TargetObject (vanilla laser)
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[laserTarget player, player] call ace_laser_fnc_addLaserTarget;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_addLaserTarget.sqf

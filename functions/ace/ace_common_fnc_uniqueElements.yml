@@ -1,0 +1,19 @@
+name: ace_common_fnc_uniqueElements
+desc: Make a copy of an array with only the unique elements.
+syntax:
+- call: !Unary
+  - array
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Copy of original array
+  right: !Array
+  - !Item
+    name: array
+    desc: array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[array]] call ace_common_fnc_uniqueElements'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_uniqueElements.sqf

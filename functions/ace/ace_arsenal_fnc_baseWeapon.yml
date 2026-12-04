@@ -1,0 +1,19 @@
+name: ace_arsenal_fnc_baseWeapon
+desc: |-
+  Returns base weapon (weapon without any attachments), but it returns it in config sensitive case.
+  Same as BIS_fnc_baseWeapon, except config case and uses cache.
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: String
+    desc: Base weapon
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+examples:
+- '["arifle_AK12_GL_lush_arco_pointer_F"] call ace_arsenal_fnc_baseWeapon'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_baseWeapon.sqf

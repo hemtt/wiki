@@ -1,0 +1,23 @@
+name: acre_sys_gui_fnc_inventoryListMouseUp
+desc: |-
+  Handle mouse up on inventory display, restarting "ItemRadio" check after possible inventory manipulation.
+  Primary idea is to handle right-click movement of radios from ground or container into player's inventory.
+syntax:
+- call: !Unary
+  - ''
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Display Control
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+examples:
+- display ctrlAddEventHandler ["MouseButtonDown", {call acre_sys_gui_fnc_inventoryListMouseUp}];
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gui/fnc_inventoryListMouseUp.sqf

@@ -1,0 +1,42 @@
+name: acre_sys_bf888s_fnc_getState
+desc: Function to obtain the content of the radio data hash for the event data key
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - radioData
+  - ''
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Radio data content for the event data key
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "getState" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data key
+    type: String
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- |-
+  ["ACRE_BF888S_ID_1", "getState", "radioOn", _radioData, false] call acre_sys_BF888S_fnc_getState
+  ["ACRE_BF888S_ID_1", "getState", "currentChannel", _radioData, false] call acre_sys_BF888S_fnc_getState
+  ["ACRE_BF888S_ID_1", "getState", "volume", _radioData, false] call acre_sys_BF888S_fnc_getState
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_bf888s/radio/fnc_getState.sqf

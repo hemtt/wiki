@@ -1,0 +1,26 @@
+name: ace_fastroping_fnc_deployRopes
+desc: Deploy ropes from the helicopter.
+syntax:
+- call: !Unary
+  - vehicle
+  - player
+  - ropeClass
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The helicopter itself
+    type: Object
+  - !Item
+    name: player
+    desc: The unit that called the action (may be remote)
+    type: Object
+  - !Item
+    name: ropeClass
+    desc: Rope classname
+    type: String
+examples:
+- '[vehicle player, player, "ACE_rope36"] call ace_fastroping_fnc_deployRopes'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_deployRopes.sqf

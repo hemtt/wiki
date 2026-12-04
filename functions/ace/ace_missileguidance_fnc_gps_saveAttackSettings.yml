@@ -1,0 +1,18 @@
+name: ace_missileguidance_fnc_gps_saveAttackSettings
+desc: Saves all textboxes to whatever settings say for PB mode
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Attack settings [position, impact angle, attack heading]
+  right: !Array
+  - !Item
+    name: mode
+    desc: PB mode to save to, -1 to not save
+    type: Number
+examples:
+- '[-1] call ace_missileguidance_fnc_gps_saveAttackSettings'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_gps_saveAttackSettings.sqf

@@ -1,0 +1,51 @@
+name: zen_common_fnc_updateEditableObjects
+desc: Updates editable objects for the given (or all) curators.
+syntax:
+- call: !Unary
+  - objects
+  - mode
+  - curators
+  - includeCrew
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objects
+    desc: Object(s)
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: mode
+    desc: 'Mode - true: add objects, false: remove objects.'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: curators
+    desc: Curator(s) - When given [] or objNull, changes are applied to all curators.
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: '[]'
+  - !Item
+    name: includeCrew
+    desc: Include Crew
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[_objects, true] call zen_common_fnc_updateEditableObjects'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_updateEditableObjects.sqf

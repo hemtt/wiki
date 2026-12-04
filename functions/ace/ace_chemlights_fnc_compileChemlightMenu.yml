@@ -1,0 +1,27 @@
+name: ace_chemlights_fnc_compileChemlightMenu
+desc: Compile list of chemlight classnames and add to the "Chemlight shield" parent menu.
+syntax:
+- call: !Unary
+  - ''
+  - player
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: args
+    desc: Parameters
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_player, _player, []] call ace_chemlights_fnc_compileChemlightMenu;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/chemlights/functions/fnc_compileChemlightMenu.sqf

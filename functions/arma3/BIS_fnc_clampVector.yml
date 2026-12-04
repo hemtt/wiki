@@ -1,0 +1,42 @@
+name: BIS_fnc_clampVector
+desc: |-
+  Clamps vector values between provided min/max boundaries.
+
+  {{Feature|informative|This function can be used to clamp any [[Array]] of [[Number]]s (even though it is not its main usage).}}
+syntax:
+- call: !Unary
+  - vector
+  - min
+  - max
+  ret:
+    type: Vector3d
+    desc: the clamped ''vector''
+  right: !Array
+  - !Item
+    name: vector
+    desc: the vector to be clamped
+    type: Vector3d
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: min
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: max
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Vectors
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  private _newVelocity = [velocity vehicle player, -100, 100] call BIS_fnc_clampVector;
+  vehicle player setVelocity _newVelocity;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_clampVector

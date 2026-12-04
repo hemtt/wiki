@@ -1,0 +1,37 @@
+name: BIS_fnc_spawnOrdered
+desc: Spawns given function and executes it in the order it was called in case multiple calls are made. If mutex name is not specified, function name is used.
+syntax:
+- call: !Unary
+  - params
+  - functionName
+  - mutexName
+  ret:
+    type: Boolean
+    desc: returns [[false]] if function name is empty, otherwise [[true]]
+  right: !Array
+  - !Item
+    name: params
+    desc: function parameters
+    type: Anything
+  - !Item
+    name: functionName
+    desc: function name in current namespace
+    type: String
+  - !Item
+    name: mutexName
+    desc: this is a reference to group of spawns. It's saved in the [[missionNamespace]] variable BIS_fnc_spawnOrdered_mutexName
+    type: String
+    optional: true
+    default: functionName
+groups:
+- Program Flow
+since:
+  arma3: '1.96'
+examples:
+- |-
+  <sqf>
+  myFnc = { diag_log [_this, canSuspend] };
+  for "_i" from 0 to 1000 do { [_i, "myFnc"] call BIS_fnc_spawnOrdered };
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_spawnOrdered

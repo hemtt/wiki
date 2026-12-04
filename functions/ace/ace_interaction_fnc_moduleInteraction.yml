@@ -1,0 +1,27 @@
+name: ace_interaction_fnc_moduleInteraction
+desc: Initializes the Interaction module.
+syntax:
+- call: !Unary
+  - logic
+  - ''
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+  - !Item
+    name: ''
+    desc: Units
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: activated
+    desc: Activation State
+    type: Boolean
+examples:
+- '[logic, ???, activationState] call ace_interaction_fnc_moduleInteraction'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_moduleInteraction.sqf

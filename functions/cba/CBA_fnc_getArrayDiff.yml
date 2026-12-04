@@ -1,0 +1,25 @@
+name: CBA_fnc_getArrayDiff
+desc: A function used to return the differences between two arrays.
+syntax:
+- call: !Unary
+  - arrayA
+  - arrayB
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array Differences (pair of arrays)
+  right: !Array
+  - !Item
+    name: arrayA
+    desc: First array of strings (must not contain scalars)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: arrayB
+    desc: Second array of strings (must not contain scalars)
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- _distance = [[0, 0, 1], [0, 0, 0]] call CBA_fnc_getArrayDiff; // return is [[1], [0]]
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_getArrayDiff.sqf

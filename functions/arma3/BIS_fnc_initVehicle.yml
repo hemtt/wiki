@@ -1,0 +1,95 @@
+name: BIS_fnc_initVehicle
+desc: |-
+  This function changes the textures, animation sources and/or mass of a given vehicle.<br>
+  Unless explicitly mentioned , the function will restore the initial state of every animation sources of the given object (see {{Link|#Example 3}}).
+syntax:
+- call: !Unary
+  - vehicle
+  - variant
+  - animations
+  - mass
+  ret:
+    type: Boolean
+    desc: function success or not
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: vehicle to customize
+    type: Object
+  - !Item
+    name: variant
+    desc: |-
+      * [[Boolean]] - [[true]] to restore default texture source, [[false]] to skip texture source change
+      * [[Array]] - texture sources with their probability in format <sqf inline>["textureSource1", 0.5, "textureSource2", 0.5]</sqf>
+      * [[String]] - variant class name - from <sqf inline>configFile >> "CfgVehicles"</sqf> or <sqf inline>missionConfigFile >> "CfgVehicleTemplates"</sqf> (see [[Description.ext#CfgVehicleTemplates|CfgVehicleTemplates]])
+      * [[Number]] - index of the texture source (same as the old system)
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: 'false'
+  - !Item
+    name: animations
+    desc: |-
+      * [[Boolean]] - [[true]] to restore init phase of every animation sources
+      * [[Array]] - animation sources with their probability in format <sqf inline>["animationSource1", 0.5, "animationSource2", 0.5]</sqf>{{Feature|important|
+      * [[String]] - variant class name - from <sqf inline>configFile >> "CfgVehicles"</sqf> or <sqf inline>missionConfigFile >> "CfgVehicleTemplates"</sqf> (see [[Description.ext#CfgVehicleTemplates|CfgVehicleTemplates]])
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: 'false'
+  - !Item
+    name: mass
+    desc: |-
+      (Optional, default [[false]])
+      * [[Boolean]] - [[true]] to set the default mass, [[false]] to disable the mass change
+      * [[Number]] - mass to remove/add to the vehicle
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+groups:
+- Vehicles
+argument_loc: Local
+effect_loc: Global
+since:
+  arma3: '1.42'
+examples:
+- <sqf>result = [this, "", []] call BIS_fnc_initVehicle;</sqf>
+- <sqf>result = [this, ["MyTextureSource1", 0.5, "MyTextureSource2", 0.6], []] call BIS_fnc_initVehicle;</sqf>
+- <sqf>result = [this, nil, ["MyAnimationSource1", 0.5, "MyAnimationSource2", 0.7]] call BIS_fnc_initVehicle;</sqf>
+- |-
+  <sqf>
+  // randomise camo net options with 50% probability
+  [vehicle player, false, ["showcamonethull", 0.5, "showcamonetturret", 0.5, "showcamonetcannon", 0.5, "showslathull", 0.5]] call BIS_fnc_initVehicle;
+  </sqf>
+- |-
+  <sqf>
+  // force show all camo net options. Use animationNames to get all available animation sources. Vehicles that don't support certain animations are simply ignored.
+  [vehicle player, false, ["showcamonethull", 1, "showcamonetturret", 1, "showcamonetcannon", 1, "showslathull", 1]] call BIS_fnc_initVehicle;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initVehicle

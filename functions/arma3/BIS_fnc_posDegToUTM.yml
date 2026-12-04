@@ -1,0 +1,34 @@
+name: BIS_fnc_posDegToUTM
+desc: |-
+  Generate a {{Link|https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system#UTM_zone|UTM Zone}}, Easting and Northing from lat and long fields.
+  It uses {{Link|https://en.wikipedia.org/wiki/North_American_Datum|NAD83 constants}}.
+syntax:
+- call: !Unary
+  - longitude
+  - latitude''
+  - zone''
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: format [easting, northing, zone]
+  right: !Array
+  - !Item
+    name: longitude
+    type: Number
+  - !Item
+    name: latitude
+    type: Number
+  - !Item
+    name: zone
+    type: Number
+    optional: true
+    default: <sqf inline>31 + floor (_longitude / 6)</sqf>
+groups:
+- Map and Markers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _utmZone = [47.63959,-122.127249] call BIS_fnc_posDegToUTM;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_posDegToUTM

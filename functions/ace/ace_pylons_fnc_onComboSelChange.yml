@@ -1,0 +1,21 @@
+name: ace_pylons_fnc_onComboSelChange
+desc: Handles various UI changes when a combobox' selection changes.
+syntax:
+- call: !Unary
+  - ctrl
+  - index
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Combobox
+    type: Control
+  - !Item
+    name: index
+    desc: Selected index
+    type: Number
+examples:
+- '[_combo, 5] call ace_pylons_fnc_onComboSelChange'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/pylons/functions/fnc_onComboSelChange.sqf

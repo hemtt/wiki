@@ -1,0 +1,29 @@
+name: BIS_fnc_ORBATConfigPreview
+desc: |-
+  Opens config viewer and shows CfgORBAT. Used to retrieve CfgOrbat data
+  {{Feature|warning|This function seems to be broken {{GVI|arma3|1.82}}}}
+syntax:
+- call: !Unary
+  - class
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: class
+    desc: path to group in CfgORBAT
+    type: Config
+groups:
+- Strategic
+- Broken Functions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgORBAT" >> "BIS" >> "B_1_A_1"] call BIS_fnc_ORBATConfigPreview;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATConfigPreview

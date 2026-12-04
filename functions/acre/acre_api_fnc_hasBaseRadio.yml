@@ -1,0 +1,17 @@
+name: acre_api_fnc_hasBaseRadio
+desc: Checks whether the given unit has a base radio.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Has base radio
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- _result = [player] call acre_api_fnc_hasBaseRadio;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_hasBaseRadio.sqf

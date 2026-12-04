@@ -1,0 +1,26 @@
+name: CBA_fnc_isAlive
+desc: A function used to find out if the group or object is alive.
+syntax:
+- call: !Unary
+  - entity
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: entity
+    desc: Array, Group or Unit
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- _alive = (units player) call CBA_fnc_isAlive
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_isAlive.sqf

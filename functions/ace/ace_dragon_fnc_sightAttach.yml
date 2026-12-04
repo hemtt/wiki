@@ -1,0 +1,28 @@
+name: ace_dragon_fnc_sightAttach
+desc: Attaches the sighting unit to the Dragon missile.
+syntax:
+- call: !Unary
+  - target
+  - unit
+  - event
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit Performing Action
+    type: Object
+  - !Item
+    name: event
+    desc: Is event (function recursives globaly to set weapon where turret is local)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorObject, player] call ace_dragon_fnc_sightAttach'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragon/functions/fnc_sightAttach.sqf

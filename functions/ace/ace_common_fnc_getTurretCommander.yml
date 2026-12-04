@@ -1,0 +1,18 @@
+name: ace_common_fnc_getTurretCommander
+desc: Get the turret index of a vehicles commander.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Vehicle commander turret indices
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[car] call ace_common_fnc_getTurretCommander'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getTurretCommander.sqf

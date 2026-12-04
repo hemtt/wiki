@@ -1,0 +1,18 @@
+name: BIS_fnc_groupFromNetId
+desc: Extends MP-only [[groupFromNetId]] functionality to SP
+syntax:
+- call: !Unary netId
+  ret:
+    type: Group
+    desc: existing group or [[grpNull]]
+  right: !Item
+    name: netId
+    type: String
+groups:
+- Multiplayer
+since:
+  arma3: '1.58'
+examples:
+- <sqf>private _grp = "0:3" call BIS_fnc_groupFromNetId;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_groupFromNetId

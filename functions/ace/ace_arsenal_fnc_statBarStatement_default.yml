@@ -1,0 +1,28 @@
+name: ace_arsenal_fnc_statBarStatement_default
+desc: Generic bar statement for stats.
+syntax:
+- call: !Unary
+  - stat
+  - config
+  - args
+  ret:
+    type: Number
+    desc: Bar statement
+  right: !Array
+  - !Item
+    name: stat
+    desc: Stat
+    type: String
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+  - !Item
+    name: args
+    desc: 'Args for configExtreme - 0: Stat limits <ARRAY of BOOLs> - 1: Bar limits <ARRAY of NUMBERs> - 2: Evaluate as a logarithmic number <BOOL>'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["ACE_maxZeroing", _config, [[0, 2500], [0.01, 1], false]] call ace_arsenal_fnc_statBarStatement_default'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_statBarStatement_default.sqf

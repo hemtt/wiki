@@ -1,0 +1,23 @@
+name: ace_reloadlaunchers_fnc_addMissileReloadActions
+desc: Create one action per reloadable missile.
+syntax:
+- call: !Unary
+  - target
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Children actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Unit equipped with the launcher
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit wanting to execute the reload
+    type: Object
+examples:
+- '[cursorTarget, player] call ace_reloadlaunchers_fnc_addMissileReloadActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reloadlaunchers/functions/fnc_addMissileReloadActions.sqf

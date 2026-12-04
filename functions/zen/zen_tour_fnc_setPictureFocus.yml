@@ -1,0 +1,26 @@
+name: zen_tour_fnc_setPictureFocus
+desc: Sets how far a picture is zoomed and how strongly the area around its focus area is dimmed.
+syntax:
+- call: !Unary
+  - ctrlPicture
+  - zoom
+  - highlight
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlPicture
+    desc: Picture
+    type: Control
+  - !Item
+    name: zoom
+    desc: Zoom - Fraction of the way from showing the picture in full to being fully zoomed.
+    type: Number
+  - !Item
+    name: highlight
+    desc: Highlight - Fraction of the strength of the dims.
+    type: Number
+examples:
+- '[CONTROL, 1, 1] call zen_tour_fnc_setPictureFocus'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_setPictureFocus.sqf

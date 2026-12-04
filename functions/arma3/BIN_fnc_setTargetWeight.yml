@@ -1,0 +1,57 @@
+name: BIN_fnc_setTargetWeight
+desc: |-
+  Sets the target priority (weight) of a unit, vehicle, group or side for the weapons of the alien drone. The weight is stored in the object variable "#bTargetPrio" (default 1 when not set) and is later read by:
+  * [[BIN_fnc_findTargetWeight]], which picks the drone's target among nearby entities with [[selectRandomWeighted]]; entities with weight 0 are excluded
+  * [[BIN_fnc_missileSwarm]], which picks missile targets among [[allUnits]] within 200 m; units with weight 0 or lower are excluded
+  The higher the weight, the more likely the target is to be selected. Objects initialised with [[BIN_fnc_behaviorInit]] and the drone module ([[BIN_fnc_initDroneModule]]) get weight 0.
+
+  Nothing in the Contact functions calls this function; it is meant to be used in mission scripts.
+
+  {{Feature|important|
+  * A vehicle passed as ''target'' gets the weight on the vehicle object only, not on its crew. [[BIN_fnc_findTargetWeight]] uses this value for the vehicle, but [[BIN_fnc_missileSwarm]] reads the weight of the units.
+  * For a unit that is inside a vehicle, the code runs <sqf inline>crew _x</sqf> where {{hl|_x}} is not defined by the function, so the weight is not set on that unit.
+  * A [[Side]] only affects units that exist at the moment of the call.}}
+
+  {{Feature|arma3contact}}
+syntax:
+- call: !Unary
+  - target
+  - weight
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: |-
+      * [[Object]] - a unit on foot or a vehicle; the weight is set on that object
+      * [[Group]] - the weight is set on every unit of the group
+      * [[Side]] - the weight is set on every unit of [[allUnits]] that belongs to this side
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    optional: true
+    default: objNull
+  - !Item
+    name: weight
+    desc: target weight; 0 excludes the target from selection
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Behavior
+effect_loc: Local
+since:
+  arma3: '1.94'
+examples:
+- <sqf>[west, 0] call BIN_fnc_setTargetWeight; // all current BLUFOR units are ignored by the drone's weapons</sqf>
+- <sqf>[player, 10] call BIN_fnc_setTargetWeight; // the player is much more likely to be targeted</sqf>
+- <sqf>[group player, 0] call BIN_fnc_setTargetWeight; // the player's group is ignored</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_setTargetWeight

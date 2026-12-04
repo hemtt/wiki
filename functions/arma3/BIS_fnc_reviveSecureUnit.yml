@@ -1,0 +1,25 @@
+name: BIS_fnc_reviveSecureUnit
+desc: Make player secured (killed without execution penalties) by _source unit.
+syntax:
+- call: !Unary
+  - unit
+  - source
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to be checked
+    type: Object
+  - !Item
+    name: source
+    desc: reviving unit
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[player_1,player2] call BIS_fnc_reviveSecureUnit;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveSecureUnit

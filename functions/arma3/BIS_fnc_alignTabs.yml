@@ -1,0 +1,19 @@
+name: BIS_fnc_alignTabs
+desc: Align two columns divided by tabs. A tab counts for 8 characters.
+syntax:
+- call: !Unary array
+  ret:
+    type: String
+  right: !Item
+    name: array
+    desc: in format
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Strings
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>[\n\t[\"Player:\", str player],\n\t[\"Name:\", name player],\n\t[\"Type:\", typeOf player],\n\t[\"Location:\", str getPosATL player],\n\t[\"Direction:\", str getDir player]\n] call BIS_fnc_alignTabs;</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_alignTabs

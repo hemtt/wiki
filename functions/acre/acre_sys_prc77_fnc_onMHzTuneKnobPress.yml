@@ -1,0 +1,36 @@
+name: acre_sys_prc77_fnc_onMHzTuneKnobPress
+desc: Handles the event of turning the MHz radio knob.
+syntax:
+- call: !Unary
+  - unused
+  - leftOrRight
+  - unused
+  - unused
+  - isShiftPressed
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unused
+    desc: Unused
+    type: Anything
+  - !Item
+    name: leftOrRight
+    desc: Left or right click identifier
+    type: Number
+  - !Item
+    name: unused
+    desc: Unused
+    type: Anything
+  - !Item
+    name: unused
+    desc: Unused
+    type: Anything
+  - !Item
+    name: isShiftPressed
+    desc: Is shift pressed
+    type: Boolean
+examples:
+- '["", 1, "", "", true] call acre_sys_prc77_fnc_onMHzTuneKnobPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/functions/fnc_onMHzTuneKnobPress.sqf

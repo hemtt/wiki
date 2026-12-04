@@ -1,0 +1,38 @@
+name: BIS_fnc_flies
+desc: Spawns flies around position.
+syntax:
+- call: !Unary
+  - position
+  - '''''interval'''''
+  - '''''areaSize'''''
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of particle source objects
+  right: !Array
+  - !Item
+    name: position
+    desc: (in format [[position]])
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: interval
+    desc: particle refresh time (default is 0.1)
+    type: Number
+    optional: true
+  - !Item
+    name: areaSize
+    desc: area radius (default is 1)
+    type: Number
+    optional: true
+groups:
+- Environment
+effect_loc: Local
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _flies = [position deadBody, 0.05, 1.5] call BIS_fnc_flies;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_flies

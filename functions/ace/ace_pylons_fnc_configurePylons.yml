@@ -1,0 +1,22 @@
+name: ace_pylons_fnc_configurePylons
+desc: Recursively shows the progress bar for each configured pylon.
+syntax:
+- call: !Unary
+  - pylonsToConfigure
+  - currentPylon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: pylonsToConfigure
+    desc: Indexes of pylons to configure
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: currentPylon
+    desc: Current index
+    type: Number
+examples:
+- '[_pylonsToConfigure, 0] call ace_pylons_fnc_configurePylons'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/pylons/functions/fnc_configurePylons.sqf

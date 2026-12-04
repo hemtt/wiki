@@ -1,0 +1,17 @@
+name: ace_interaction_fnc_canBecomeLeader
+desc: Check if can become group leader.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Able to become leader of group
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- player call ace_interaction_fnc_canBecomeLeader
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_canBecomeLeader.sqf

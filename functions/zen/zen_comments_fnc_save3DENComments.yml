@@ -1,0 +1,18 @@
+name: zen_comments_fnc_save3DENComments
+desc: Saves 3DEN comments into the scenario attribute.
+syntax:
+- call: !Unary
+  - event
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: event
+    desc: Event - The event that triggered this save (for debug purposes).
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '["onMissionSave"] call zen_comments_fnc_save3DENComments'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_save3DENComments.sqf

@@ -1,0 +1,27 @@
+name: ace_common_fnc_moduleLSDVehicles
+desc: Nothing to see here, move along.
+syntax:
+- call: !Unary
+  - ''
+  - units
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Logic
+    type: Object
+  - !Item
+    name: units
+    desc: Synchronized Units
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: activated
+    desc: Module Activated
+    type: Boolean
+examples:
+- '[_logic, [car], true] call ace_common_fnc_moduleLSDVehicles'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_moduleLSDVehicles.sqf

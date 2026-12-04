@@ -1,0 +1,21 @@
+name: acre_sys_server_fnc_acknowledgeId
+desc: Acknowledges that a radio of with the ID has been created.
+syntax:
+- call: !Unary
+  - class
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: class
+    desc: Radio class name
+    type: String
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '["acre_prc343_id_1", acre_player] call acre_sys_server_fnc_acknowledgeId'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_acknowledgeId.sqf

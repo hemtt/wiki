@@ -1,0 +1,22 @@
+name: ace_missileguidance_fnc_keybind_pressed
+desc: Handles keybind press/release events
+syntax:
+- call: !Unary
+  - type
+  - action
+  ret:
+    type: Boolean
+    desc: Block Input
+  right: !Array
+  - !Item
+    name: type
+    desc: Type of keybind
+    type: String
+  - !Item
+    name: action
+    desc: Action ("down" or "up")
+    type: String
+examples:
+- '["left", "down"] call ace_missileguidance_fnc_keybind_pressed'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_keybind_pressed.sqf

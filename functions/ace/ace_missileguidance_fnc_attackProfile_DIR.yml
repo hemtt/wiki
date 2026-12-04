@@ -1,0 +1,21 @@
+name: ace_missileguidance_fnc_attackProfile_DIR
+desc: |-
+  Attack profile: DIR
+  Returns target position with no modifications
+syntax:
+- call: !Unary
+  - seekerTargetPos
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL
+  right: !Array
+  - !Item
+    name: seekerTargetPos
+    desc: Seeker Target PosASL
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[1,2,3], [], []] call ace_missileguidance_fnc_attackProfile_DIR;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_attackProfile_DIR.sqf

@@ -1,0 +1,52 @@
+name: zen_tasks_fnc_update
+desc: Handles creating/updating the task associated with the given logic.
+syntax:
+- call: !Unary
+  - logic
+  - taskData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+  - !Item
+    name: taskData
+    desc: Task Data
+    type: !ArraySized
+    - name: element0
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Owners
+      since: null
+    - name: element1
+      type: String
+      default: null
+      desc: State
+      since: null
+    - name: element2
+      type: Boolean
+      default: null
+      desc: Show Destination
+      since: null
+    - name: element3
+      type: String
+      default: null
+      desc: Type
+      since: null
+    - name: element4
+      type: String
+      default: null
+      desc: Title
+      since: null
+    - name: element5
+      type: String
+      default: null
+      desc: Description
+      since: null
+examples:
+- '[_logic, _taskData] call zen_tasks_fnc_update'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tasks/functions/fnc_update.sqf

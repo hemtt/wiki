@@ -1,0 +1,26 @@
+name: acre_api_fnc_godModeConfigureAccess
+desc: Configures the access to God Mode.
+syntax:
+- call: !Unary
+  - accessChatChannel
+  - accessGroups
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: accessChatChannel
+    desc: Access to the BI Chat Channel functionality
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: accessGroups
+    desc: Access to Group presets functionality
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[true, false] call acre_api_fnc_godModeConfigureAccess'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_godModeConfigureAccess.sqf

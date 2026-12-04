@@ -1,0 +1,17 @@
+name: ace_common_fnc_toHex
+desc: Converts number to hexadecimal number
+syntax:
+- call: !Unary
+  - number
+  ret:
+    type: String
+    desc: A hexadecimal number as string
+  right: !Array
+  - !Item
+    name: number
+    desc: A number between 0 and 255
+    type: Number
+examples:
+- '[154] call ace_common_fnc_toHex'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_toHex.sqf

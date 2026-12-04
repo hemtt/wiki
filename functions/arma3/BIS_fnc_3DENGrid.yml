@@ -1,0 +1,31 @@
+name: BIS_fnc_3DENGrid
+desc: Handles action when grid button is pressed in the toolbar in [[:Category:Eden Editor|Eden Editor]].
+syntax:
+- call: !Unary
+  - mode
+  - input
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: |-
+      can be:
+      *"increase"
+      *"decrease"
+      *"init"
+      *"OnGridChange"
+    type: String
+  - !Item
+    name: input
+    desc: array in form:<br>
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Eden Editor
+since:
+  arma3: '1.58'
+examples:
+- '-'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENGrid

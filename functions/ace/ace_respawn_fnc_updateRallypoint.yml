@@ -1,0 +1,29 @@
+name: ace_respawn_fnc_updateRallypoint
+desc: Updates marker position and texts.
+syntax:
+- call: !Unary
+  - rallypoint
+  - side
+  - position
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: rallypoint
+    desc: Rallypoint
+    type: Object
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+  - !Item
+    name: position
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: getPos Rallypoint
+examples:
+- '[marker_name, side ACE_Player, getPos ACE_Player] call ace_respawn_fnc_updateRallypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/respawn/functions/fnc_updateRallypoint.sqf

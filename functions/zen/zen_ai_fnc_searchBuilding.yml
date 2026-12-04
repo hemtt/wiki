@@ -1,0 +1,21 @@
+name: zen_ai_fnc_searchBuilding
+desc: Makes the given group search the specified building.
+syntax:
+- call: !Unary
+  - group
+  - building
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: building
+    desc: Building
+    type: Object
+examples:
+- '[_group, _building] call zen_ai_fnc_searchBuilding'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/ai/functions/fnc_searchBuilding.sqf

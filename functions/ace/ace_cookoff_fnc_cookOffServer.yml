@@ -1,0 +1,93 @@
+name: ace_cookoff_fnc_cookOffServer
+desc: |-
+  Start a cook-off in the given vehicle.
+  Spews flames in multiple directions at the same time (ring) or from the turret towards the sky (jet).
+syntax:
+- call: !Unary
+  - vehicle
+  - intensity
+  - source
+  - instigator
+  - delayBetweenSmokeAndFire
+  - ammoDetonationChance
+  - detonateAfterCookoff
+  - fireSelection
+  - canRing
+  - canJet
+  - maxIntensity
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: intensity
+    desc: Intensity of fire
+    type: Number
+  - !Item
+    name: source
+    desc: Source
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: instigator
+    desc: Instigator
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: delayBetweenSmokeAndFire
+    desc: Delay between smoke and fire enabled
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: ammoDetonationChance
+    desc: Ammo detonation chance
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: detonateAfterCookoff
+    desc: Detonate after cook-off
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: fireSelection
+    desc: Selection for fire source
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+  - !Item
+    name: canRing
+    desc: Can spawn fire ring
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: canJet
+    desc: Can spawn fire jet
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: maxIntensity
+    desc: Maximum intensity
+    type: Number
+    optional: true
+    default: MAX_COOKOFF_INTENSITY
+examples:
+- '[cursorObject, 3] call ace_cookoff_fnc_cookOffServer'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_cookOffServer.sqf

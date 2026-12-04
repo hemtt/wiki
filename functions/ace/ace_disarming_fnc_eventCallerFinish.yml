@@ -1,0 +1,26 @@
+name: ace_disarming_fnc_eventCallerFinish
+desc: Receives a possible error code from FUNC(eventTargetFinish).
+syntax:
+- call: !Unary
+  - caller
+  - target
+  - errorMsg
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: caller
+    desc: Caller
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: errorMsg
+    desc: Error message
+    type: String
+examples:
+- '[player, cursorTarget, "Something fucked up"] call ace_disarming_fnc_eventCallerFinish'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/disarming/functions/fnc_eventCallerFinish.sqf

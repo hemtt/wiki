@@ -1,0 +1,107 @@
+name: BIS_fnc_fireSupportCluster
+desc: Virtual fire support - cluster shell.
+syntax:
+- call: !Unary
+  - position
+  - ammo
+  - radius
+  - rounds
+  - delay
+  - conditionEnd
+  - safezone
+  - altitude
+  - velocity
+  - sounds
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: position
+    desc: can be position, an object, or a marker
+    type: !OneOf
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: ammo
+    desc: ammunition class, [[nil]] or empty string to use 40mm HEDP shells
+    type: String
+    optional: true
+    default: '"G_40mm_HEDP"'
+  - !Item
+    name: radius
+    desc: radius of the area in metres
+    type: Number
+    optional: true
+    default: '100'
+  - !Item
+    name: rounds
+    desc: |-
+      number of rounds to be fired, can be:
+      * 0: Number of shells
+      * 1: Number of submunition
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[1,20]'
+  - !Item
+    name: delay
+    desc: delay between rounds in seconds, can be [[Number]] for precise delay or [[Array]] to set min and max delay
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: '10'
+  - !Item
+    name: conditionEnd
+    desc: condition to end fire support
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: safeZone
+    desc: safezone radius in metres
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: altitude
+    desc: altitude in metres where the submunition will be spawned
+    type: Number
+    optional: true
+    default: '100'
+  - !Item
+    name: velocity
+    desc: descending velocity, in m/s
+    type: Number
+    optional: true
+    default: '100'
+  - !Item
+    name: sounds
+    desc: strings of sounds to be played on the incoming submunition
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[""]'
+groups:
+- Supports
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_Player, "G_40mm_HEDP", 100, [4,10], 10] spawn BIS_fnc_fireSupportCluster;</sqf>
+- <sqf>[BIS_Victim,"G_40mm_HEDP", 100, [5,25], 10, { dayTime > 20 }, 75, 500, 150, ["shell1", "shell2"]] spawn BIS_fnc_fireSupportCluster;</sqf>
+- <sqf>["BIS_mrkTargetArea", "", 100, [4,10], 10, { BIS_Player distance BIS_EscapeZone < 100 }] spawn BIS_fnc_fireSupportCluster;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_fireSupportCluster

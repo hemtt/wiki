@@ -1,0 +1,33 @@
+name: acre_sys_modes_fnc_sem70akw_speaking
+desc: Initiates the signal calculation function for a transmission between two radios in sem70AKW mode. This is done on the receiving client
+syntax:
+- call: !Unary
+  - ''
+  - txRadioId
+  - ''
+  - rxRadioId
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Signal Calculation Paramteres
+  right: !Array
+  - !Item
+    name: ''
+    desc: Transmitter
+    type: Object
+  - !Item
+    name: txRadioId
+    desc: Transmitter Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: Receiver
+    type: Object
+  - !Item
+    name: rxRadioId
+    desc: Receiver Radio ID
+    type: String
+examples:
+- '[unit1, "_txRadioId", acre_player, "_rxRadioId"] call acre_sys_modes_fnc_sem70akw_speaking'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_modes/fnc_sem70akw_speaking.sqf

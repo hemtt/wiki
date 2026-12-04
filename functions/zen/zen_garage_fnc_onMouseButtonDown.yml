@@ -1,0 +1,31 @@
+name: zen_garage_fnc_onMouseButtonDown
+desc: Handles the MouseButtonDown event for the garage display.
+syntax:
+- call: !Unary
+  - ''
+  - button
+  - mouseX
+  - mouseY
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Display (not used)
+    type: Display
+  - !Item
+    name: button
+    desc: Button pressed
+    type: Number
+  - !Item
+    name: mouseX
+    desc: Mouse X position
+    type: Number
+  - !Item
+    name: mouseY
+    desc: Mouse Y position
+    type: Number
+examples:
+- '[DISPLAY, 1, 0.5, 0.5] call zen_garage_fnc_onMouseButtonDown'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_onMouseButtonDown.sqf

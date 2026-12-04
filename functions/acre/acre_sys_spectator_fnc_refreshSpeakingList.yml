@@ -1,0 +1,16 @@
+name: acre_sys_spectator_fnc_refreshSpeakingList
+desc: Refreshes the speaking list control based on the current spectator radio speakers.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[DISPLAY] call acre_sys_spectator_fnc_refreshSpeakingList'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_spectator/fnc_refreshSpeakingList.sqf

@@ -1,0 +1,31 @@
+name: zen_common_fnc_canFire
+desc: Checks if the given unit or vehicle can fire its current weapon.
+syntax:
+- call: !Unary
+  - unit
+  - ignoreAmmo
+  - ignoreReload
+  ret:
+    type: Boolean
+    desc: Can Fire
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit or Vehicle
+    type: Object
+  - !Item
+    name: ignoreAmmo
+    desc: Ignore Ammo
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: ignoreReload
+    desc: Ignore Reload
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[_unit] call zen_common_fnc_canFire'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_canFire.sqf

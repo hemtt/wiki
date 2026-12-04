@@ -1,0 +1,39 @@
+name: BIS_fnc_shakeCuratorCamera
+desc: Shake curator camera.
+syntax:
+- call: !Unary
+  - strength
+  - duration
+  - area
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: strength
+    desc: shaking strength
+    type: Number
+    optional: true
+    default: '0.01'
+  - !Item
+    name: duration
+    desc: duration in seconds
+    type: Number
+    optional: true
+    default: '0.7'
+  - !Item
+    name: area
+    desc: shake only when camera is in given distance from center. In format:<br>
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[] spawn BIS_fnc_shakeCuratorCamera;</sqf>
+- <sqf>[0.1, 5, [BIS_explosion_center,500]] spawn BIS_fnc_shakeCuratorCamera;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_shakeCuratorCamera

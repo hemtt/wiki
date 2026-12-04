@@ -1,0 +1,34 @@
+name: zen_attributes_fnc_open
+desc: Opens the given attributes display type for the entity.
+syntax:
+- call: !Unary
+  - entity
+  - type
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: entity
+    desc: Entity
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: type
+    desc: Display Type
+    type: String
+examples:
+- '[_object, "Object"] call zen_attributes_fnc_open'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_open.sqf

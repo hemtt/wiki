@@ -1,0 +1,17 @@
+name: ace_medical_status_fnc_hasStableVitals
+desc: Check if a unit has stable vitals (required to become conscious)
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Has stable vitals
+  right: !Array
+  - !Item
+    name: unit
+    desc: The patient
+    type: Object
+examples:
+- '[player] call ace_medical_status_fnc_hasStableVitals'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_hasStableVitals.sqf

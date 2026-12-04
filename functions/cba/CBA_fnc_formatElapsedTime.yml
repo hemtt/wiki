@@ -1,0 +1,25 @@
+name: CBA_fnc_formatElapsedTime
+desc: |-
+  Formats time in seconds according to a format.
+
+  Intended to show time elapsed, rather than time-of-day.
+syntax:
+- call: !Unary
+  - seconds
+  - format
+  ret:
+    type: String
+    desc: Formatted time
+  right: !Array
+  - !Item
+    name: seconds
+    desc: Number of seconds to format, for example from 'time' command
+    type: Number
+  - !Item
+    name: format
+    desc: Format to put time into [one of "H:MM:SS", "M:SS", "H:MM:SS.mmm" or "M:SS.mmm"]
+    type: String
+    optional: true
+    default: s to "H:MM:SS"
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_formatElapsedTime.sqf

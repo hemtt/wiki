@@ -1,0 +1,30 @@
+name: BIS_fnc_getNetMode
+desc: Returns the current net mode as a string.
+syntax:
+- call: Nular
+  ret:
+    type: !StringEnum
+    - value: DedicatedServer
+      desc: null
+      since: null
+    - value: Server
+      desc: null
+      since: null
+    - value: HeadlessClient
+      desc: null
+      since: null
+    - value: Client
+      desc: null
+      since: null
+    - value: SinglePlayer
+      desc: null
+      since: null
+    desc: ''
+groups:
+- Multiplayer
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _netMode = call BIS_fnc_getNetMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getNetMode

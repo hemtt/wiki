@@ -1,0 +1,27 @@
+name: BIS_fnc_camera_setCinemaBordersEnabled
+desc: Sets cinema borders.
+syntax:
+- call: !Unary
+  - camera
+  - enabled
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+  - !Item
+    name: enabled
+    desc: '[[true]] to show cinema borders, [[false]] to hide them.'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera, true] call BIS_fnc_camera_setCinemaBordersEnabled;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_setCinemaBordersEnabled

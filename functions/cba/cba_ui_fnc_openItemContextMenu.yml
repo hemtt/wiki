@@ -1,0 +1,32 @@
+name: cba_ui_fnc_openItemContextMenu
+desc: Opens the item context menu on the inventory screen.
+syntax:
+- call: !Unary
+  - display
+  - container
+  - item
+  - slot
+  ret:
+    type: Anything
+    desc: Nothing/Undefined.
+  right: !Array
+  - !Item
+    name: display
+    desc: RscDisplayInventory display
+    type: Display
+  - !Item
+    name: container
+    desc: Container
+    type: Object
+  - !Item
+    name: item
+    desc: Item classname
+    type: String
+  - !Item
+    name: slot
+    desc: Slot type
+    type: String
+examples:
+- call cba_ui_fnc_openItemContextMenu;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_openItemContextMenu.sqf

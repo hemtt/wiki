@@ -1,0 +1,23 @@
+name: ace_tagging_fnc_parseConfigTag
+desc: Parses tags from ACE_Tags config.
+syntax:
+- call: !Unary
+  - cfg
+  - isMission
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Tag Information
+  right: !Array
+  - !Item
+    name: cfg
+    desc: The config class
+    type: Config
+  - !Item
+    name: isMission
+    desc: Is Mission
+    type: Boolean
+examples:
+- '[_x, false] call ace_tagging_fnc_parseConfigTag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_parseConfigTag.sqf

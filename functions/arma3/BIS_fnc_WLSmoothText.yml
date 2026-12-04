@@ -1,0 +1,51 @@
+name: BIS_fnc_WLSmoothText
+desc: Display given text smoothly.
+syntax:
+- call: !Unary
+  - text
+  - nbOfLines
+  - duration
+  - color
+  - outline
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: text
+    desc: text to display
+    type: String
+  - !Item
+    name: nbOfLines
+    desc: maximum number of lines to be shown at the same time
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: duration
+    desc: on-screen duration
+    type: Number
+    optional: true
+    default: '5'
+  - !Item
+    name: color
+    desc: text color
+    type: ArrayColorRgba
+    optional: true
+    default: '[1,1,1,1]'
+  - !Item
+    name: outline
+    desc: '[[true]] to outline the text, [[false]] not to'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Warlords
+- GUI
+effect_loc: Local
+since:
+  arma3: '1.86'
+examples:
+- <sqf>["Hello, hidden FX", 2, 3, [1,0,0,1], true] spawn BIS_fnc_WLSmoothText; // no sounds, letters appear in a smooth transition</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_WLSmoothText

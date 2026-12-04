@@ -1,0 +1,30 @@
+name: CBA_fnc_inheritsFrom
+desc: |-
+  Checks whether a config entry inherits, directly or indirectly, from another
+  one.
+
+  For objects, it is probably simpler to use the *isKindOf* command.
+syntax:
+- call: !Unary
+  - config
+  - baseConfig
+  ret:
+    type: Boolean
+    desc: true if _config is a decendent of _baseConfig
+  right: !Array
+  - !Item
+    name: config
+    desc: Class to check if it is a descendent of _baseConfig
+    type: Config
+  - !Item
+    name: baseConfig
+    desc: Ancestor config class
+    type: Config
+examples:
+- |-
+  _rifle = configFile >> "CfgWeapons" >> "m16a4_acg_gl";
+  _baseRifle = configFile >> "CfgWeapons" >> "RifleCore";
+  _inherits = [_rifle, _baseRifle] call CBA_fnc_inheritsFrom;
+  // => true in this case, since all rifles are descended from RifleCore.
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_inheritsFrom.sqf

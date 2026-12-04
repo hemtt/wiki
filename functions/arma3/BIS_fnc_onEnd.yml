@@ -1,0 +1,35 @@
+name: BIS_fnc_onEnd
+desc: |-
+  Register code to be executed after mission end.
+  {{Feature|arma3|
+  Replaced by [[Arma 3: Mission Event Handlers#Ended|"Ended" mission event handler]].<br>
+  This function now exists only because of backward compatibility.
+  }}
+syntax:
+- call: !Unary argument
+  ret:
+    type: Number
+    desc: index of onEnd code
+  right: !Item
+    name: argument
+    type: !OneOf
+    - type: Code
+      desc: code to be executed
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: code with arguments in format [code, arguments]
+      since: null
+    - type: Number
+      desc: remove code at given index
+      since: null
+groups:
+- Event Handlers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _onEndIndex = { player addRating 10000; } call BIS_fnc_onEnd;</sqf>
+- <sqf>private _onEndIndex = [{ { _x addRating 10000; } forEach _this; }, units group player] call BIS_fnc_onEnd;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_onEnd

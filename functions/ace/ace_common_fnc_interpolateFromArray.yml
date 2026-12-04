@@ -1,0 +1,23 @@
+name: ace_common_fnc_interpolateFromArray
+desc: Interpolates between two set points in a curve.
+syntax:
+- call: !Unary
+  - array
+  - value
+  ret:
+    type: Number
+    desc: Interpolation result
+  right: !Array
+  - !Item
+    name: array
+    desc: List of numbers to interpolate from
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: value
+    desc: Value / index
+    type: Number
+examples:
+- '[[0,1], 5] call ace_common_fnc_interpolateFromArray'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_interpolateFromArray.sqf

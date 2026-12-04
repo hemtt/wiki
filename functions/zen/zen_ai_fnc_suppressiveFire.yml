@@ -1,0 +1,57 @@
+name: zen_ai_fnc_suppressiveFire
+desc: |-
+  Makes the given unit or group perform suppressive fire on the target
+  for the specified amount of time.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - duration
+  - fireMode
+  - stance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit or Group
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+  - !Item
+    name: target
+    desc: Target - Position must be in ATL format.
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: duration
+    desc: Duration
+    type: Number
+    optional: true
+    default: '20'
+  - !Item
+    name: fireMode
+    desc: 'Fire Mode - 0: Single shots (slow). - 1: Single shots (fast). - 2: Three round bursts (slow). - 3: Three round bursts (fast). - 4: Fully automatic (with pauses). - 5: Fully automatic (uninterrupted). - May not apply to weapons limited by long ammo reloading times.'
+    type: Number
+    optional: true
+    default: '4'
+  - !Item
+    name: stance
+    desc: Stance - Must be one of the modes used by the setUnitPos command.
+    type: String
+    optional: true
+    default: '"AUTO"'
+examples:
+- '[_unit, _target, 20, "MIDDLE"] call zen_ai_fnc_suppressiveFire'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/ai/functions/fnc_suppressiveFire.sqf

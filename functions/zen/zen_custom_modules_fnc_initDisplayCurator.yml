@@ -1,0 +1,16 @@
+name: zen_custom_modules_fnc_initDisplayCurator
+desc: Adds custom modules to the Zeus modules tree.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[DISPLAY] call zen_custom_modules_fnc_addModules'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/custom_modules/functions/fnc_initDisplayCurator.sqf

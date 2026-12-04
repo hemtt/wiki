@@ -1,0 +1,40 @@
+name: CBA_fnc_setVarNet
+desc: |-
+  Broadcast a object variable value to all machines. Used to reduce network traffic.
+
+  Does only broadcast the new value if it doesn't exist in the object namespace or
+  if the new value is different to the one in object namespace.
+  Nil as value gets always broadcasted.
+syntax:
+- call: !Unary
+  - object
+  - varName
+  - value
+  ret:
+    type: Boolean
+    desc: True if if broadcasted, otherwise false
+  right: !Array
+  - !Item
+    name: object
+    desc: Object namespace
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+  - !Item
+    name: varName
+    desc: Name of the public variable
+    type: String
+  - !Item
+    name: value
+    desc: Value to broadcast
+    type: Anything
+examples:
+- |-
+  // This will only broadcast "somefish" if it either doesn't exist yet in the variable space or the value is not 50
+  _broadcasted = [player, "somefish", 50] call CBA_fnc_setVarNet;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/network/fnc_setVarNet.sqf

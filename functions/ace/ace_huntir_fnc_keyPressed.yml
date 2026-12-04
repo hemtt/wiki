@@ -1,0 +1,22 @@
+name: ace_huntir_fnc_keyPressed
+desc: Handles the HuntIR monitor key interaction
+syntax:
+- call: !Unary
+  - display
+  - keyCode
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: keyCode
+    desc: Key code (DIK)
+    type: Number
+examples:
+- '[findDisplay 46, 30] call ace_huntir_fnc_keyPressed'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/huntir/functions/fnc_keyPressed.sqf

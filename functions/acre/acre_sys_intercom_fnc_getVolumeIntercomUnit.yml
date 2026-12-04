@@ -1,0 +1,17 @@
+name: acre_sys_intercom_fnc_getVolumeIntercomUnit
+desc: Get the volume of a unit in intercom. If a unit is transmitting simultaneously through multiple intercoms, the maximum volume is returned.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: Maximum volume
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to be evaluated
+    type: Object
+examples:
+- '[unit] call acre_sys_intercom_fnc_getVolumeIntercomUnit'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_getVolumeIntercomUnit.sqf

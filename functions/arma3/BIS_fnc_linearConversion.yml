@@ -1,0 +1,47 @@
+name: BIS_fnc_linearConversion
+desc: |-
+  Linear conversion of a value from one set to another
+  {{Feature|arma3|This function became obsolete with the introduction of [[linearConversion]].}}
+syntax:
+- call: !Unary
+  - - minFrom
+    - maxFrom
+  - value
+  - - minTo
+    - maxTo
+  ret:
+    type: Number
+    desc: '''''value'''' adapted to [''''minTo'''', ''''maxTo''''] range'
+  right: !Array
+  - !Array
+    - !Item
+      name: minFrom
+      type: Number
+    - !Item
+      name: maxFrom
+      type: Number
+  - !Item
+    name: value
+    type: Number
+  - !Array
+    - !Item
+      name: minTo
+      type: Number
+    - !Item
+      name: maxTo
+      type: Number
+groups:
+- Math
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  [[-50, 50], -50, [0, 1]] call BIS_fnc_linearConversion; // returns 0
+  [[-50, 50],   0, [0, 1]] call BIS_fnc_linearConversion; // returns 0.5
+  [[-50, 50], +50, [0, 1]] call BIS_fnc_linearConversion; // returns 1
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_linearConversion

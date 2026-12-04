@@ -1,0 +1,17 @@
+name: ace_markers_fnc_canTimestamp
+desc: Checks whether a unit is able to timestamp.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Whether unit is able to timestamp
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ACE_Player] call ace_markers_fnc_canTimestamp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_canTimestamp.sqf

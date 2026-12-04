@@ -1,0 +1,27 @@
+name: BIS_fnc_timeline_setInterpMode
+desc: Set's the interpolation mode of the timeline.
+syntax:
+- call: !Unary
+  - timeline
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+  - !Item
+    name: mode
+    desc: interpolation mode, see [[BIS_fnc_timeline_getInterpMode]]'s return value for possible values
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline,15] call BIS_fnc_timeline_setInterpMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_setInterpMode

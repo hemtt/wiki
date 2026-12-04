@@ -1,0 +1,22 @@
+name: ace_compat_sog_fnc_handlePunjiTrapDamage
+desc: Manually triggers punji trap damage.
+syntax:
+- call: !Unary
+  - trap
+  - affectedUnits
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: trap
+    desc: Punji trap
+    type: Object
+  - !Item
+    name: affectedUnits
+    desc: Affected units
+    type: !ArrayUnsized
+      value: Object
+examples:
+- '[trap] call ace_compat_sog_fnc_handlePunjiTrapDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_sog/functions/fnc_handlePunjiTrapDamage.sqf

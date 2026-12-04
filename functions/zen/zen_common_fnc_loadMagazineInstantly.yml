@@ -1,0 +1,32 @@
+name: zen_common_fnc_loadMagazineInstantly
+desc: Instantly loads the given magazine into the specified vehicle's turret weapon.
+syntax:
+- call: !Unary
+  - vehicle
+  - turretPath
+  - weapon
+  - magazine
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+examples:
+- '[_vehicle, [0, 0], "HMG_127_MBT", "200Rnd_127x99_mag_Tracer_Red"] call zen_common_fnc_loadMagazineInstantly'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_loadMagazineInstantly.sqf

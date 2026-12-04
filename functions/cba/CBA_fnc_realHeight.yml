@@ -1,0 +1,17 @@
+name: CBA_fnc_realHeight
+desc: Real z coordinate of an object, for placing stuff on roofs, etc.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Number
+    desc: The z coordinate of the top of that object.
+  right: !Array
+  - !Item
+    name: object
+    desc: an object
+    type: Object
+examples:
+- _height = _house call CBA_fnc_realHeight;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_realHeight.sqf

@@ -1,0 +1,16 @@
+name: ace_explosives_fnc_tripflare_init
+desc: Spawns a flare on the ground for tripflare trigger.
+syntax:
+- call: !Unary
+  - mine
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mine
+    desc: Tripflare
+    type: Object
+examples:
+- '[cursorObject] call ace_explosives_fnc_tripflare_init'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_tripflare_init.sqf

@@ -1,0 +1,16 @@
+name: ace_respawn_fnc_handlePlayerChanged
+desc: Handle player changed event. Updates visibility of Rallypoint markers.
+syntax:
+- call: !Unary
+  - newUnit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newUnit
+    desc: New Unit
+    type: Object
+examples:
+- '[ACE_player] call ace_respawn_fnc_handlePlayerChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/respawn/functions/fnc_handlePlayerChanged.sqf

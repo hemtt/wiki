@@ -1,0 +1,53 @@
+name: BIS_fnc_setCuratorCamera
+desc: Move curator camera to a position and direction. Finished when animation ends.
+syntax:
+- call: !Unary
+  - camPos
+  - targetPos
+  - time
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: camPos
+    desc: position, for supported types see [[BIS_fnc_position]]
+    type: Position
+    optional: true
+    default: getPosATL]] [[curatorCamera
+  - !Item
+    name: targetPos
+    desc: vector dir or target object/position
+    type: !OneOf
+    - type: Vector3d
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: vectorDir]] [[curatorCamera
+  - !Item
+    name: time
+    desc: commit time or [[true]] to calculate time automatically
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[nil, player, 5] spawn BIS_fnc_setCuratorCamera;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setCuratorCamera

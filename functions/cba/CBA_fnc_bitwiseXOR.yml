@@ -1,0 +1,33 @@
+name: CBA_fnc_bitwiseXOR
+desc: |-
+  Performs a bitwise XOR operation between two numbers. Bits that are different than each other are summed.
+
+  * This function converts all inputs into positive integers.
+  * This function also sorts the input array. Despite the naming of _min and _max, the input array does not have to be presorted.
+  * Values above 2^24 suffer inaccuracy at the hands of the Virtual Reality Engine. Inputs exceeding this value will error.
+syntax:
+- call: !Unary
+  - min
+  - max
+  ret:
+    type: Number
+    desc: Resulting number on success, -1 otherwise.
+  right: !Array
+  - !Item
+    name: min
+    desc: a number
+    type: Number
+  - !Item
+    name: max
+    desc: another number to compare to the first
+    type: Number
+examples:
+- |-
+  [55,15] call CBA_fnc_bitwiseXOR; // returns 56
+  // 55's set bits   = 110111 (32,16,4,2,1)
+  // 15's set bits   = 001111 (8,4,2,1)
+  // common set bits = 000111 (4,2,1)
+  // unique set bits = 111000 (32,16,8)
+  // sum of unique bits = 56
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_bitwiseXOR.sqf

@@ -1,0 +1,39 @@
+name: acre_sys_prc343_fnc_handleBeginTransmission
+desc: Function called when starting a transmission. For the PRC343 it does nothing.
+syntax:
+- call: !Unary
+  - radioId
+  - event
+  - eventData
+  - radioData
+  - remote
+  ret:
+    type: Boolean
+    desc: 'True'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: event
+    desc: 'Event: "handleBeginTransmission" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: remote
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", "handleBeginTransmission", [], [], false] call acre_sys_prc343_fnc_handleBeginTransmission'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_handleBeginTransmission.sqf

@@ -1,0 +1,24 @@
+name: BIS_fnc_invSlots
+desc: Returns config inventory slots of given unit (total numbers of available slots in array).
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array with total available slots of all types that are given by config
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+groups:
+- Inventory
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- "<sqf>\n[player] call BIS_fnc_invSlots;\t// returns [1,1,1,8,12,1,0,12] for \"B_T_Recon_TL_F\" class\n\t\t\t\t\t\t\t\t// means: 1 x WeaponSlotPrimary, 1 x WeaponSlotHangun, ... , 12 x WeaponSlotInventory\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_invSlots

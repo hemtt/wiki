@@ -1,0 +1,22 @@
+name: ace_interact_menu_fnc_compileMenu
+desc: Compile the action menu from config for an object's class
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Object or class name
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[bob] call ACE_interact_menu_fnc_compileMenu'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_compileMenu.sqf

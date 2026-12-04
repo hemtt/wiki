@@ -1,0 +1,36 @@
+name: BIS_fnc_showMarker
+desc: Gradual revealing of a marker by setting its alpha to its original alpha or to a user-specified alpha.
+syntax:
+- call: !Unary
+  - marker
+  - duration
+  - finalAlpha
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: marker name
+    type: String
+  - !Item
+    name: duration
+    desc: duration of revealing
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: finalAlpha
+    desc: final alpha while showing is finished
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Map and Markers
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>["BIS_marker",2] spawn BIS_fnc_showMarker;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showMarker

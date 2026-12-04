@@ -1,0 +1,21 @@
+name: zen_area_markers_fnc_onVisibilityPFH
+desc: Handles updating the visibility of area marker icons.
+syntax:
+- call: !Unary
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Boolean
+      default: null
+      desc: Current Visibility
+      since: null
+examples:
+- '[[false]] call zen_area_markers_fnc_onVisibilityPFH'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/area_markers/functions/fnc_onVisibilityPFH.sqf

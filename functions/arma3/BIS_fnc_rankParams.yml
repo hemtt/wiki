@@ -1,0 +1,49 @@
+name: BIS_fnc_rankParams
+desc: "Return information about military rank.\n\n\t1: STRING - requited data, can be one of following:\n\t\t\"displayName\" - full localized name (e.g. \"Major\")\n\t\t\"displayNameShort\" - short localized name (e.g. \"Maj.\")\n\t\t\"classname\" - system name (e.g. \"MAJOR\")\n\t\t\"texture\" - path to rank insignia"
+syntax:
+- call: !Unary
+  - source
+  - infoType
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: source
+    desc: |-
+      rank ID
+      rank system name (e.g. "PRIVATE", "CORPORAL", …)
+      person whose rank is checked
+    type: !OneOf
+    - type: Number
+      desc: rank ID
+      since: null
+    - type: String
+      desc: rank system name (e.g. "PRIVATE", "CORPORAL", …)
+      since: null
+    - type: Object
+      desc: person whose rank is checked
+      since: null
+  - !Item
+    name: infoType
+    desc: ''
+    type: !StringEnum
+    - value: displayName
+      desc: full localized name (e.g. "Major")
+      since: null
+    - value: displayNameShort
+      desc: short localized name (e.g. "Maj.")
+      since: null
+    - value: classname
+      desc: system name (e.g. "MAJOR")
+      since: null
+    - value: texture
+      desc: path to rank insignia
+      since: null
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _shortRank = [player, "displayNameShort"] call BIS_fnc_rankParams;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_rankParams

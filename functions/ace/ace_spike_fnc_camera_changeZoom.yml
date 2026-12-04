@@ -1,0 +1,21 @@
+name: ace_spike_fnc_camera_changeZoom
+desc: Decreases zoom of current camera
+syntax:
+- call: !Unary
+  - cameraNamespace
+  - increase
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: cameraNamespace
+    desc: Camera
+    type: Object
+  - !Item
+    name: increase
+    desc: Increase
+    type: Boolean
+examples:
+- '[cam, true] call ace_spike_fnc_camera_changeZoom'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_camera_changeZoom.sqf

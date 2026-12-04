@@ -1,0 +1,21 @@
+name: ace_nightvision_fnc_onVisionModeChanged
+desc: Disables turning on NVGs while the player aims down his sight.
+syntax:
+- call: !Unary
+  - unit
+  - visionMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: visionMode
+    desc: New vision mode
+    type: Number
+examples:
+- '[player, 1] call ace_nightvision_fnc_onVisionModeChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nightvision/functions/fnc_onVisionModeChanged.sqf

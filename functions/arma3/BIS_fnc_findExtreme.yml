@@ -1,0 +1,33 @@
+name: BIS_fnc_findExtreme
+desc: Returns the minimum or maximum value in an array of numbers.
+syntax:
+- call: !Unary
+  - numbers
+  - mode
+  ret:
+    type: Number
+  right: !Array
+  - !Item
+    name: numbers
+    desc: a set of numbers
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: mode
+    desc: 0 (find minimum) or 1 (find maximum)
+    type: Number
+groups:
+- Arrays
+- Math
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  private _result = [[1,4,5,8,3,7], 1] call BIS_fnc_findExtreme; // returns 8
+  _result = [[1,4,5,8,3,7], 0] call BIS_fnc_findExtreme; // returns 1
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_findExtreme

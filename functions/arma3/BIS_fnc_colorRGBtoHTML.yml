@@ -1,0 +1,23 @@
+name: BIS_fnc_colorRGBtoHTML
+desc: Converts RGB color format to HTML color format.
+syntax:
+- call: !Unary colorArray
+  ret:
+    type: String
+    desc: 'format #{{Color|red|RR}}{{Color|green|GG}}{{Color|blue|BB}}'
+  right: !Item
+    name: colorArray
+    desc: can be [r, g, b, a] or [r, g, b], alpha value will be ignored in both cases
+    type: ArrayColorRgba
+groups:
+- Arrays
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- '<sqf>private _htmlColor = [0,0,0,1] call BIS_fnc_colorRGBtoHTML; // will return #000000</sqf>'
+- '<sqf>private _htmlColor = [2,93,0,1] call BIS_fnc_colorRGBtoHTML; // will return #025D00</sqf>'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_colorRGBtoHTML

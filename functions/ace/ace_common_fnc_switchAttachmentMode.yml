@@ -1,0 +1,39 @@
+name: ace_common_fnc_switchAttachmentMode
+desc: |-
+  Switch attachment from one mode to another - based on CBA_accessory_fnc_switchAttachment
+  ToDo: Port this to CBA?
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - currItem
+  - switchItem
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon (String or CBA-Weapon-Index (not ace's getWeaponIndex))
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+  - !Item
+    name: currItem
+    desc: From
+    type: String
+  - !Item
+    name: switchItem
+    desc: To
+    type: String
+examples:
+- '[player, 0, "ACE_DBAL_A3_Green_VP", "ACE_DBAL_A3_Green"] call ace_common_fnc_switchAttachmentMode'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_switchAttachmentMode.sqf

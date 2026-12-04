@@ -1,0 +1,16 @@
+name: ace_common_fnc_resetAllDefaults
+desc: reset all variables that have been defined
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[bob] call ace_common_fnc_resetAllDefaults'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_resetAllDefaults.sqf

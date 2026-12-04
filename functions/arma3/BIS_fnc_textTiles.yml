@@ -1,0 +1,93 @@
+name: BIS_fnc_textTiles
+desc: |-
+  [[File:BIS_fnc_textTiles.gif|right|400px]]
+  Shows an animated text with background tiles.
+syntax:
+- call: !Unary
+  - content
+  - position
+  - tileSize
+  - duration
+  - fadeInOutTime
+  - tileTransparency
+  ret:
+    type: Boolean
+    desc: returns always [[true]]
+  right: !Array
+  - !Item
+    name: content
+    type: !OneOf
+    - type: String
+      desc: path to texure
+      since: null
+    - type: StructuredText
+      desc: formatted text
+      since: null
+  - !Item
+    name: position
+    desc: |-
+      (Optional, default [0, 0, 1, 1])
+      * [[Boolean]] - [[true]] to use ''mission area'' set in the layout options, [[false]] for full screen
+      * [[Array]] - screen space coordinates in format [x, y, w, h]
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: tileSize
+    desc: |-
+      * [[Number]] - tile size in screen space coordinates. Tile will be square
+      * [[Array]] - tile size in screen space coordinates in format [w, h]
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+    default: 10 ([10,10])
+  - !Item
+    name: duration
+    desc: duration in seconds
+    type: Number
+    optional: true
+    default: '5'
+  - !Item
+    name: fadeInOutTime
+    desc: |-
+      duration of the fade effect in seconds
+      * [[Array]] - format [fadeIn, fadeOut]
+      * [[Number]] - duration of the fadeIn/Out effect
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+  - !Item
+    name: tileTransparency
+    desc: transparency or alpha value of the tiles. 0 means invisible and 1 fully visible
+    type: Number
+    optional: true
+    default: '0.3'
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[parseText "<t font='PuristaBold' size='1.6'>MyMission</t><br />by Username", true, nil, 7, 0.7, 0] spawn BIS_fnc_textTiles;</sqf>
+- <sqf>["path\to\image.paa"] spawn BIS_fnc_textTiles;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_textTiles

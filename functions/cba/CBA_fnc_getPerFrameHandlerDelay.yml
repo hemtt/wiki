@@ -1,0 +1,17 @@
+name: CBA_fnc_getPerFrameHandlerDelay
+desc: Returns the current delay of an existing perFrameHandler.
+syntax:
+- call: !Unary
+  - handle
+  ret:
+    type: Number
+    desc: _return current Delay of perFrameHandler. Will return -1 if failed.
+  right: !Array
+  - !Item
+    name: handle
+    desc: The existing perFrameHandler's handle.
+    type: Number
+examples:
+- _currentDelay = [_handle] call CBA_fnc_getPerFrameHandlerDelay;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getPerFrameHandlerDelay.sqf

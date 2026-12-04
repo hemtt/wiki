@@ -1,0 +1,28 @@
+name: CBA_fnc_vect2Polar
+desc: Converts a 3d vector to polar
+syntax:
+- call: !Unary
+  - vx
+  - vy
+  - vz
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: a vector in the form [magnitude, azimuth, elevation].
+  right: !Array
+  - !Item
+    name: vx
+    desc: vector direction in x
+    type: Number
+  - !Item
+    name: vy
+    desc: vector direction in y
+    type: Number
+  - !Item
+    name: vz
+    desc: vector direction in z
+    type: Number
+examples:
+- '[5, 5, 10] call CBA_fnc_vect2Polar'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/vectors/fnc_vect2polar.sqf

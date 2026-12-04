@@ -1,0 +1,19 @@
+name: ace_dragging_fnc_getWeight
+desc: |-
+  Returns the weight of the given object.
+  Weight is calculated from the object's mass, its current inventory, and PhysX mass if applicable.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Number
+    desc: Weight
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- cursorTarget call ace_dragging_fnc_getWeight
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_getWeight.sqf

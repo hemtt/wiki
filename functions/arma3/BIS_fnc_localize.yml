@@ -1,0 +1,25 @@
+name: BIS_fnc_localize
+desc: Checks if passed string is localization key and if so, return the localized text. Else, returns the passed string itself.
+syntax:
+- call: !Unary localizationString
+  ret:
+    type: String
+    desc: the localized text behind the key or the key itself (if not localized).
+  right: !Item
+    name: localizationString
+    type: String
+groups:
+- Strings
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  // assuming the stringtable contains a key "STR_someString" with the value "Hello world"
+  "STR_someString" call BIS_fnc_localize; // returns "Hello world"
+
+  // assuming the stringtable does not contain a key "STR_anotherString"
+  "STR_anotherString" call BIS_fnc_localize; // returns "STR_anotherString"
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_localize

@@ -1,0 +1,26 @@
+name: ace_fortify_fnc_parseSide
+desc: Parses the given text and returns a side.
+syntax:
+- call: !Unary
+  - side
+  ret:
+    type: Side
+    desc: Side
+  right: !Array
+  - !Item
+    name: side
+    desc: Text
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+examples:
+- |-
+  ["blufor"] call ace_fortify_fnc_parseSide;
+  ["west"] call ace_fortify_fnc_parseSide;
+  ["b"] call ace_fortify_fnc_parseSide;
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_parseSide.sqf

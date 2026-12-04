@@ -1,0 +1,21 @@
+name: ace_overheating_fnc_coolWeaponWithWaterSource
+desc: Cool a weapon with an AceX water source.
+syntax:
+- call: !Unary
+  - player
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Target
+    type: Object
+  - !Item
+    name: target
+    desc: Player
+    type: Object
+examples:
+- '[ACE_player, WaterTank] call ace_overheating_fnc_coolWeaponWithWaterSource'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_coolWeaponWithWaterSource.sqf

@@ -1,0 +1,41 @@
+name: acre_sys_core_fnc_hasAccessToVehicleSystem
+desc: Checks if the given unit can have access to a vehicle system like intercom or vehicle racks.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  - allowedPositions
+  - forbiddenPositions
+  - maxDistance
+  ret:
+    type: Boolean
+    desc: True if the system is available, false otherwise
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: allowedPositions
+    desc: Allowed positions
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: forbiddenPositions
+    desc: Forbidden positions
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: maxDistance
+    desc: Maximum distance for external use
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[cursorTarget, player, ["driver", "commander"], ["gunner"]] call acre_sys_core_fnc_hasAccessToVehicleSystem'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_hasAccessToVehicleSystem.sqf

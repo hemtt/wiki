@@ -1,0 +1,38 @@
+name: BIS_fnc_keyCode
+desc: Returns DIK code of a given key.
+syntax:
+- call: !Unary input
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  right: !Item
+    name: input
+    type: !OneOf
+    - type: Number
+      desc: Key code
+      since: null
+    - type: String
+      desc: Key name
+      since: null
+    - type: Boolean
+      desc: Return key definitions
+      since: null
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>13 call BIS_fnc_keyCode; // Returns "EQUALS"</sqf>
+- <sqf>"EQUALS" call BIS_fnc_keyCode; // returns 13</sqf>
+- <sqf>true call BIS_fnc_keyCode; // returns ["ESCAPE",1,"1",2,"2",3,"3",4,"4",5,"5",6,"6",7,"7",8,"8",9,"9",10,"0",11,"MINUS",12,"EQUALS",13...]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_keyCode

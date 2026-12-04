@@ -1,0 +1,16 @@
+name: ace_common_fnc_focusWindow
+desc: Focuses the Arma window
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: Mode 1 = Focus window 2 = Flash window
+    type: Number
+examples:
+- 1 call ace_common_fnc_focusWindow
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_focusWindow.sqf

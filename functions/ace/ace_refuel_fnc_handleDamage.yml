@@ -1,0 +1,27 @@
+name: ace_refuel_fnc_handleDamage
+desc: Restores vanilla fuel cargo when refuel vehicle is destroyed.
+syntax:
+- call: !Unary
+  - source
+  - selection
+  - damage
+  ret:
+    type: Nothing
+    desc: Nothing, so the engine applies its default damage
+  right: !Array
+  - !Item
+    name: source
+    desc: Fuel source
+    type: Object
+  - !Item
+    name: selection
+    desc: Selection
+    type: String
+  - !Item
+    name: damage
+    desc: New level of damage
+    type: Number
+examples:
+- call ace_refuel_fnc_handleDamage
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_handleDamage.sqf

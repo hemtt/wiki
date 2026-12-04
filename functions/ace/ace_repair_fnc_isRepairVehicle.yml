@@ -1,0 +1,17 @@
+name: ace_repair_fnc_isRepairVehicle
+desc: Check if vehicle is a engineering vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Is engineering vehicle
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- cursorObject call ace_repair_fnc_isRepairVehicle
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_isRepairVehicle.sqf

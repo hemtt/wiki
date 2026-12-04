@@ -1,0 +1,17 @@
+name: acre_sys_radio_fnc_radioExists
+desc: Checks if the given unique radio ID exits.
+syntax:
+- call: !Unary
+  - class
+  ret:
+    type: Boolean
+    desc: Radio exists?
+  right: !Array
+  - !Item
+    name: class
+    desc: Unique Radio ID
+    type: String
+examples:
+- '[ARGUMENTS] call acre_sys_radio_fnc_radioExists'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_radioExists.sqf

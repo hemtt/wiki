@@ -1,0 +1,31 @@
+name: CBA_fnc_standardDeviation
+desc: |-
+  Returns the standard deviation, a measure of the spread of a distribution,
+  of the array elements.
+syntax:
+- call: !Unary
+  - numbers
+  - ddof
+  ret:
+    type: Number
+    desc: The standard deviation
+  right: !Array
+  - !Item
+    name: numbers
+    desc: The array from which the standard deviation is computed
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ddof
+    desc: The delta degrees of freedom _ddof = 0 - Population standard deviation _ddof = 1 - Sample standard deviation
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- |-
+  // returns roughly 5.564
+  [[1,4,16,4,1]] call CBA_fnc_standardDeviation;
+  // returns roughly 6.221
+  [[1,4,16,4,1], 1] call CBA_fnc_standardDeviation;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_standardDeviation.sqf

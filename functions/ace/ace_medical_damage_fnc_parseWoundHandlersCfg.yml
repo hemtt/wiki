@@ -1,0 +1,18 @@
+name: ace_medical_damage_fnc_parseWoundHandlersCfg
+desc: Read a list of wound handler entries from config, accounting for inheritance.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Wound Handlers
+  right: !Array
+  - !Item
+    name: config
+    desc: The config class containing the entries
+    type: Config
+examples:
+- '[configFile >> "ace_medical_injuries" >> "damageTypes" >> "woundHandlers"] call ace_medical_damage_fnc_parseWoundHandlersCfg'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_damage/functions/fnc_parseWoundHandlersCfg.sqf

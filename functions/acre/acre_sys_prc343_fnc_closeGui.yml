@@ -1,0 +1,38 @@
+name: acre_sys_prc343_fnc_closeGui
+desc: Close radio GUI. Event raised by onUnload (PRC343_RadioDialog).
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - ''
+  - ''
+  - ''
+  ret:
+    type: Boolean
+    desc: 'True'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "closeGui" (Unused)'
+    type: String
+  - !Item
+    name: ''
+    desc: Event data (Unused)
+    type: Number
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", "closeGui", [], [], false] call acre_sys_prc343_fnc_closeGui'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_closeGui.sqf

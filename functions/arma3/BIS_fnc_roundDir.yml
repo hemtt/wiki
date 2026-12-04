@@ -1,0 +1,32 @@
+name: BIS_fnc_roundDir
+desc: Round direction to nearest set rounding; used for determining cardinal direction.
+syntax:
+- call: !Unary
+  - rawDirection
+  - rounding
+  ret:
+    type: Number
+    desc: rounded direction, depending on input. Can be negative or over 360
+  right: !Array
+  - !Item
+    name: rawDirection
+    desc: direction to round
+    type: Number
+  - !Item
+    name: rounding
+    desc: rounding value. With 90° possible return values are 0, 90, 180 and 270
+    type: Number
+    optional: true
+    default: '90'
+groups:
+- Math
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>player setDir ([getDir player, 45] call BIS_fnc_roundDir);</sqf>
+- <sqf>[204.2, 10] call BIS_fnc_roundDir; // will return 200</sqf>
+- <sqf>[271, 180] call BIS_fnc_roundDir; // will return 360</sqf>
+- <sqf>70 call BIS_fnc_roundDir; // will return 90</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_roundDir

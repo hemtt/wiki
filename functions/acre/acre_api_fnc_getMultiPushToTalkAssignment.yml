@@ -1,0 +1,12 @@
+name: acre_api_fnc_getMultiPushToTalkAssignment
+desc: Returns the current radios assigned to Multiple Push-to-Talk keys, or Alternate PTT keys.
+syntax:
+- call: Nular
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: The array of radio ID’s which are assigned to each PTT talk key. These are returned in order, from key 1-3
+examples:
+- _mpttRadioList = [] call acre_api_fnc_getMultiPushToTalkAssignment;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getMultiPushToTalkAssignment.sqf

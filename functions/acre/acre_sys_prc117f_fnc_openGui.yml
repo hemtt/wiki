@@ -1,0 +1,41 @@
+name: acre_sys_prc117f_fnc_openGui
+desc: |-
+  Opens the GUI of the radio. This is trigered by either double-click in the inventory,
+  through the ACE interact menu (if available) or through the keybinding "open radio".
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - ''
+  - ''
+  - ''
+  ret:
+    type: Boolean
+    desc: Success
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "openGui" (Unused)'
+    type: String
+  - !Item
+    name: ''
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC117F_ID_1"] call acre_sys_prc117f_fnc_openGui'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc117f/fnc_openGui.sqf

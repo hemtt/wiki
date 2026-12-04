@@ -1,0 +1,21 @@
+name: acre_sys_core_fnc_addLanguageType
+desc: Babel add a new language.
+syntax:
+- call: !Unary
+  - languageKey
+  - languageName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: languageKey
+    desc: Language key name
+    type: String
+  - !Item
+    name: languageName
+    desc: Language display name
+    type: String
+examples:
+- '["en", "English"] call acre_sys_core_fnc_addLanguageType'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_addLanguageType.sqf

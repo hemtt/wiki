@@ -1,0 +1,16 @@
+name: ace_hearing_fnc_updateHearingProtection
+desc: Updates the hearing protection and volume attenuation for player on earbuds/helmet change.
+syntax:
+- call: !Unary
+  - slot
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: slot
+    desc: Slot
+    type: Number
+examples:
+- UPDATE_HEARING call ace_hearing_fnc_updateHearingProtection
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_updateHearingProtection.sqf

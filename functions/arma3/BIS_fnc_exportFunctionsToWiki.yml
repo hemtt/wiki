@@ -1,0 +1,42 @@
+name: BIS_fnc_exportFunctionsToWiki
+desc: |-
+  Export function descriptions to Community Wiki. Exported text will be copied to clipboard in XML format.<br>
+  '''Wiki Admins''' can import them using '''[[Special:Import]]'''.<br>
+  If the page already exists, it will be replaced only when ''timestamp'' is newer.
+  {{Feature|warning|<div style{{=}}"font-weight: bold; padding: 2em; text-align: center">This function should no longer be used to mass-import functions since the template for function pages has changed drastically!</div>}}
+syntax:
+- call: !Unary
+  - filter
+  - timestamp
+  ret:
+    type: String
+    desc: exported text
+  right: !Array
+  - !Item
+    name: filter
+    desc: |-
+      functions filter in format [tags, categories, functions]:
+      * tags: [[String]] or [[Array]] of [[String]]s - CfgFunctions tags (e.g., "A3_Oldman"). Use empty string for all of them
+      * categories: [[String]] or [[Array]] of [[String]]s - categories (e.g., "Debug"). Use empty string for all of them
+      * functions: [[String]] or [[Array]] of [[String]]s - specific function names (e.g., "BIS_fnc_log"). Use empty string for all of them
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: timestamp
+    desc: in format "2013-09-12T16:00:00Z"
+    type: String
+    optional: true
+    default: '"2006-04-03T17:42:00Z"'
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[] spawn BIS_fnc_exportFunctionsToWiki; // export all functions</sqf>
+- <sqf>[["", "Arrays"]] spawn BIS_fnc_exportFunctionsToWiki; // export all Array functions</sqf>
+- <sqf>[["", "", ["BIS_fnc_log", "BIS_fnc_param"]]] spawn BIS_fnc_exportFunctionsToWiki; // export specific functions</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportFunctionsToWiki

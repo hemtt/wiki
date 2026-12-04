@@ -1,0 +1,28 @@
+name: ace_overheating_fnc_handleTakeEH
+desc: |-
+  Handle "take" event
+  I think it fixs jams when manually dragging a new magazine in from player's inventory
+syntax:
+- call: !Unary
+  - unit
+  - container
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit - Object the event handler is assigned to
+    type: Object
+  - !Item
+    name: container
+    desc: container
+    type: Object
+  - !Item
+    name: item
+    desc: item
+    type: String
+examples:
+- '[bob, thing, "thing"] call ace_overheating_fnc_handleTakeEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_handleTakeEH.sqf

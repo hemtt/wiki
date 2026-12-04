@@ -1,0 +1,35 @@
+name: CBA_fnc_substr
+desc: |-
+  Retrieves a substring of this instance.
+  The substring starts at a specified character position and has a specified length.
+
+  Reliably supports strings with ANSI characters only.
+syntax:
+- call: !Unary
+  - string
+  - startIndex
+  - length
+  ret:
+    type: String
+    desc: String extracted
+  right: !Array
+  - !Item
+    name: string
+    desc: String to extract from
+    type: String
+  - !Item
+    name: startIndex
+    desc: Index to start the substring extraction
+    type: Number
+  - !Item
+    name: length
+    desc: length of the extracted substring if is not set than from _startIndex to end
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- |-
+  _str = ["Fish frog cheese fromage", 5, 4] call CBA_fnc_substr;
+  // => "frog"
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_substr.sqf

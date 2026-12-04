@@ -1,0 +1,26 @@
+name: acre_sys_server_fnc_setSpectator
+desc: Updates the ACRE_SPECTATORS_LIST global variable.
+syntax:
+- call: !Unary
+  - ts3Id
+  - tsStatus
+  - clientOwner
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ts3Id
+    desc: TeamSpeak ID
+    type: Number
+  - !Item
+    name: tsStatus
+    desc: Specatator status (1 = on, 0 = off)
+    type: Number
+  - !Item
+    name: clientOwner
+    desc: Arma 3 Client ID
+    type: Number
+examples:
+- '[23,1] call acre_sys_server_fnc_setSpectator'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_setSpectator.sqf

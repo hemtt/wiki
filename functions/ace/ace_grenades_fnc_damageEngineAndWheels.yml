@@ -1,0 +1,22 @@
+name: ace_grenades_fnc_damageEngineAndWheels
+desc: Damage a vehicle's wheels and engine.
+syntax:
+- call: !Unary
+  - vehicle
+  - position
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: position
+    desc: Incendiary position AGL
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[cursorObject, position cursorObject] call ace_grenades_fnc_damageEngineAndWheels'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/grenades/functions/fnc_damageEngineAndWheels.sqf

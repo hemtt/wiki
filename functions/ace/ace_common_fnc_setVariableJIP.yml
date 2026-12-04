@@ -1,0 +1,26 @@
+name: ace_common_fnc_setVariableJIP
+desc: Sets a public object namespace variable that gets reset with the same value after respawn, so JIP clients keep the value.
+syntax:
+- call: !Unary
+  - unit
+  - varName
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Object
+    type: Object
+  - !Item
+    name: varName
+    desc: Variable name
+    type: String
+  - !Item
+    name: value
+    desc: Any value
+    type: Anything
+examples:
+- '[bob, "varname", 5] call ace_common_fnc_setVariableJIP'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setVariableJIP.sqf

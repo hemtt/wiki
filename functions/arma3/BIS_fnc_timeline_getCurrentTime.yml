@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_getCurrentTime
+desc: The current time of this timeline.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Number
+    desc: current time value
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _time = [timeline] call BIS_fnc_timeline_getCurrentTime;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getCurrentTime

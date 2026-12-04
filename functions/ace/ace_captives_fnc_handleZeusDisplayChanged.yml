@@ -1,0 +1,23 @@
+name: ace_captives_fnc_handleZeusDisplayChanged
+desc: |-
+  Handles ZeusDisplayChanged event
+  Need to reset showHUD after closing zeus
+syntax:
+- call: !Unary
+  - unit
+  - displayIsNow
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: displayIsNow
+    desc: Display is now open
+    type: Boolean
+examples:
+- '[bob1, false] call ACE_captives_fnc_handleZeusDisplayChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_handleZeusDisplayChanged.sqf

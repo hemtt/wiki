@@ -1,0 +1,21 @@
+name: ace_ui_fnc_onAnimChanged
+desc: Handle player unit animation changes.
+syntax:
+- call: !Unary
+  - unit
+  - currentAnimation
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: currentAnimation
+    desc: Current animation
+    type: String
+examples:
+- '[newbob, "amovpercmtacslowwrfldf_ver2"] call ace_ui_fnc_onAnimChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/ui/functions/fnc_onAnimChanged.sqf

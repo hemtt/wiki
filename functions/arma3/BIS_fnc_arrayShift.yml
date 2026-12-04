@@ -1,0 +1,29 @@
+name: BIS_fnc_arrayShift
+desc: |-
+  This function removes the first (leftmost) element of an array and returns it.<br>
+  The array is passed by reference so changes inside the function will be reflected outside of it.
+
+  {{Feature|arma3|In {{arma3}}, use <sqf inline>array deleteAt 0</sqf>.}}
+syntax:
+- call: !Unary
+  - array
+  ret:
+    type: Anything
+    desc: the removed element
+  right: !Array
+  - !Item
+    name: array
+    desc: 'NOTE: given array must be within an array (e.g <sqf inline>[[10, 20, 30]] call BIS_fnc_arrayShift</sqf>)'
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Arrays
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- "<sqf>\nprivate _myArray = [\"2\", \"report\", \"status\"];\n_removedElement = [_myArray] call BIS_fnc_arrayShift;\t// array is -within an array-\n_removedElement == \"2\";\t\t\t\t\t\t\t\t\t// true\n_myArray isEqualTo [\"report\", \"status\"];\t\t\t\t// true\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_arrayShift

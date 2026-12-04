@@ -1,0 +1,22 @@
+name: ace_zeus_fnc_handleZeusUnitAssigned
+desc: |-
+  Contextually removes addons (given in ACE_Curator) from zeus based on their required addon(s)
+
+  ACE_Curator format:
+  ModuleAddon = "RequiredAddon";
+  OR
+  ModuleAddon[] = {"RequiredAddon1","RequiredAddon2",...}
+syntax:
+- call: !Unary
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: The zeus (curator) logic
+    type: Object
+examples:
+- '[myCurator] call ace_zeus_fnc_handleZeusUnitAssigned'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_handleZeusUnitAssigned.sqf

@@ -1,0 +1,52 @@
+name: BIS_fnc_addToPairs
+desc: |-
+  Adds given value to pair array, stored under unique key.<br><br>
+
+   If value is found:<br>
+   a) both values are scalars: values are added and stored as a single scalar<br>
+   b) one or both values are array: values are added and stored as a single array<br>
+   c) anything else: an array is created and both values are stored there<br><br>
+
+  {{Feature|informative|Function by default modifies the input array. This can be overrriden by setting '_copyArray' param to true.}}
+syntax:
+- call: !Unary
+  - array
+  - key
+  - value
+  - copyArray
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: resulting modified array or a copy
+  right: !Array
+  - !Item
+    name: array
+    desc: array to search through
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: key
+    desc: key to search for
+    type: String
+  - !Item
+    name: value
+    desc: default return value if no match was found
+    type: Number
+    optional: true
+    default: nil
+  - !Item
+    name: copyArray
+    desc: '[[true]] to copy the array and return it, [[false]] to modify the original array'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Arrays
+since:
+  arma3: '0.76'
+examples:
+- <sqf>[[["apple",3],["pear",2]],"pear",10] call BIS_fnc_addToPairs; // Returns [["apple",3],["pear",12]]</sqf>
+- <sqf>[[["apple",3],["pear",2]],"apple",-2] call BIS_fnc_addToPairs; // Returns [["apple",1],["pear",2]]</sqf>
+- <sqf>[[["greetings","Hello!"],["rudewords",""]],"greetings","Hi!"] call BIS_fnc_addToPairs; // Returns [["greetings",["Hello!","Hi!"]],["rudewords",""]]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addToPairs

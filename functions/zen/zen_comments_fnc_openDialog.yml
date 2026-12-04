@@ -1,0 +1,23 @@
+name: zen_comments_fnc_openDialog
+desc: Opens the dialog for creating or editing a comment.
+syntax:
+- call: !Unary
+  - positionOrID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: positionOrID
+    desc: Position ASL (create) or Comment ID (edit)
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '["zeus:0"] call zen_comments_fnc_openDialog'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_openDialog.sqf

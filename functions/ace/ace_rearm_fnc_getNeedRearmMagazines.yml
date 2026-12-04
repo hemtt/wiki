@@ -1,0 +1,20 @@
+name: ace_rearm_fnc_getNeedRearmMagazines
+desc: |-
+  Returns information about every magazine that can be rearmed in the vehicle. Multiple mags of
+  same class in the same turret are grouped together for practical reasons.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: 'Magazine info <ARRAY of ARRAYs> Child arrays: 0: Magazine class <STRING> 1: Turret path <ARRAY> 2: Is pylon magazine <BOOL> 3: Pylon index (-1 if not pylon) <NUMBER> 4: Max magazines <NUMBER> 5: Current magazines <NUMBER> 6: Max rounds per magazine <NUMBER> 7: Current rounds in magazines'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[tank] call ace_rearm_fnc_getNeedRearmMagazines'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_getNeedRearmMagazines.sqf

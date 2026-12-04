@@ -1,0 +1,22 @@
+name: acre_sys_sem52sl_fnc_getChannelDescription
+desc: SHORT DESCRIPTION
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: radioId
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: ''
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_sem52sl_fnc_getChannelDescription'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_sem52sl/radio/fnc_getChannelDescription.sqf

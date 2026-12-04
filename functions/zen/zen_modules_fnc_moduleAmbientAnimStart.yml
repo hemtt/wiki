@@ -1,0 +1,26 @@
+name: zen_modules_fnc_moduleAmbientAnimStart
+desc: Zeus module function to start an ambient animation.
+syntax:
+- call: !Unary
+  - unit
+  - animationType
+  - combatReady
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: animationType
+    desc: Animation Type
+    type: Number
+  - !Item
+    name: combatReady
+    desc: Combat Ready
+    type: Boolean
+examples:
+- '[unit, 0, true] call zen_modules_fnc_moduleAmbientAnimStart'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleAmbientAnimStart.sqf

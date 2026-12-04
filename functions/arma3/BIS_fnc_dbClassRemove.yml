@@ -1,0 +1,32 @@
+name: BIS_fnc_dbClassRemove
+desc: Remove class from Scripted Database. The function does not return the modified database but modifies the passed array directly.
+syntax:
+- call: !Unary
+  - database
+  - path
+  ret:
+    type: Boolean
+    desc: True if class was removed
+  right: !Array
+  - !Item
+    name: database
+    desc: Database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: Path to class to be deleted
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>private _db = ["#MILLER", ["&KILLS", 1000], "#TERRA", ["&WEAPON", "MX 6.5mm"]];
+  [_db, ["terra"]] call BIS_fnc_dbClassRemove; // true
+  _db // ["#MILLER",["&KILLS",1000]]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbClassRemove

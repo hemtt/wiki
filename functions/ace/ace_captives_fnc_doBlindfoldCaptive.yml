@@ -1,0 +1,26 @@
+name: ace_captives_fnc_doBlindfoldCaptive
+desc: Puts a blindfold on a captive unit if the player has a blindfold in their inventory.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: state
+    desc: Put on (true) or take off (false)
+    type: Boolean
+examples:
+- '[player, cursorTarget, true] call ace_captives_fnc_doBlindfoldCaptive'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_doBlindfoldCaptive.sqf

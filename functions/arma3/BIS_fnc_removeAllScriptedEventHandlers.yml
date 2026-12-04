@@ -1,0 +1,50 @@
+name: BIS_fnc_removeAllScriptedEventHandlers
+desc: |-
+  Removes all scripted event handler with given name.
+  Additionally "ScriptedEventHandlerRemoved" scripted EH is called for every removed event handler.
+  {{Feature|informative|For a list of available scripted event handlers, see [[Arma 3: Scripted Event Handlers]].}}
+syntax:
+- call: !Unary
+  - namespace
+  - name
+  ret:
+    type: Boolean
+    desc: '[[false]] if never existed, [[true]] otherwise'
+  right: !Array
+  - !Item
+    name: namespace
+    desc: namespace in which handler is saved
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
+    - type: Display
+      desc: null
+      since: null
+  - !Item
+    name: name
+    desc: handler name
+    type: String
+groups:
+- Event Handlers
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[missionNamespace, "event"] call BIS_fnc_removeAllScriptedEventHandlers;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeAllScriptedEventHandlers

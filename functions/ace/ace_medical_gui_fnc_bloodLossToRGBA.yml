@@ -1,0 +1,18 @@
+name: ace_medical_gui_fnc_bloodLossToRGBA
+desc: Converts a blood loss value into a representative RGBA colour.
+syntax:
+- call: !Unary
+  - bloodLoss
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Representative RGBA colour
+  right: !Array
+  - !Item
+    name: bloodLoss
+    desc: The blood loss value (range [0,1])
+    type: Number
+examples:
+- '[0.4] call ace_medical_gui_fnc_bloodLossToRGBA'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_bloodLossToRGBA.sqf

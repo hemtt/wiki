@@ -1,0 +1,21 @@
+name: zen_tasks_fnc_init
+desc: Initializes the "Custom Objective" Zeus module display.
+syntax:
+- call: !Unary
+  - display
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+examples:
+- '[DISPLAY, LOGIC] call zen_tasks_fnc_init'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tasks/functions/fnc_init.sqf

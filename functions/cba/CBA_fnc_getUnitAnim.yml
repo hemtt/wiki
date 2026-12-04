@@ -1,0 +1,22 @@
+name: CBA_fnc_getUnitAnim
+desc: Get information about a unit's stance and speed.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: An containing two strings, [ stance, speed ] where - stance is one of "prone", "kneel" or "stand" - speed is one of "stop", "slow", "normal" or "fast"
+  right: !Array
+  - !Item
+    name: unit
+    desc: get stance and movement mode for this unit
+    type: Object
+examples:
+- |-
+  _result = player call CBA_fnc_getUnitAnim;
+
+  _stance = _result select 0;
+  _speed = _result select 1;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getUnitAnim.sqf

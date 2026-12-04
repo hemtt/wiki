@@ -1,0 +1,22 @@
+name: ace_rearm_fnc_hasEnoughSupply
+desc: Check whether enough supply is left to take the magazine.
+syntax:
+- call: !Unary
+  - truck
+  - magazineClass
+  ret:
+    type: Boolean
+    desc: Enough supply
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: magazineClass
+    desc: Magazine Classname
+    type: String
+examples:
+- '[ammo_truck, "500Rnd_127x99_mag_Tracer_Red"] call ace_rearm_fnc_hasEnoughSupply'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_hasEnoughSupply.sqf

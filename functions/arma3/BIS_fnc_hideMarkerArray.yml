@@ -1,0 +1,31 @@
+name: BIS_fnc_hideMarkerArray
+desc: Hides a list of markers one by one.
+syntax:
+- call: !Unary
+  - markerArray
+  - duration
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: markerArray
+    desc: array of marker names
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: duration
+    desc: duration in seconds until all markers are hidden. If duration is 0 markers are hidden as fast as possible
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Map and Markers
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[["BIS_marker_1", "BIS_marker_2", "BIS_marker_3"], 5] spawn BIS_fnc_hideMarkerArray;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_hideMarkerArray

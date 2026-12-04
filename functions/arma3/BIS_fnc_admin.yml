@@ -1,0 +1,24 @@
+name: BIS_fnc_admin
+desc: Returns the admin state of a client the function is called on. Complements [[admin]] script command and used for self check on a local client.
+syntax:
+- call: Nular
+  ret:
+    type: !NumberEnum
+    - value: 0
+      desc: client is not an admin
+      since: null
+    - value: 1
+      desc: client is admin that is voted in
+      since: null
+    - value: 2
+      desc: client is admin that is logged in
+      since: null
+    desc: admin state of current client
+groups:
+- Multiplayer
+since:
+  arma3: '1.70'
+examples:
+- <sqf>private _adminState = call BIS_fnc_admin;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_admin

@@ -1,0 +1,25 @@
+name: BIS_fnc_netId
+desc: Extends MP-only [[netId]] functionality to SP
+syntax:
+- call: !Unary objOrGrp
+  ret:
+    type: String
+    desc: net Id in format "owner:id" or "".
+  right: !Item
+    name: objOrGrp
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+groups:
+- Multiplayer
+since:
+  arma3: '1.58'
+examples:
+- <sqf>private _objNetId = player call BIS_fnc_netId; // "0:2"</sqf>
+- <sqf>private _grpNetId = group player call BIS_fnc_netId; // "0:3"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_netId

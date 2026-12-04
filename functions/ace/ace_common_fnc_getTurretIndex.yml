@@ -1,0 +1,18 @@
+name: ace_common_fnc_getTurretIndex
+desc: Get the turret index of a units current turret.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Turret Index
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ace_player] call ace_common_fnc_getTurretIndex'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getTurretIndex.sqf

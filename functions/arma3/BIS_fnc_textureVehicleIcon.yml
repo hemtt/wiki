@@ -1,0 +1,20 @@
+name: BIS_fnc_textureVehicleIcon
+desc: Checks whether icon is defined in CfgVehicleIcons and if so, returns the icon.
+syntax:
+- call: !Unary
+  - wantedIcon
+  ret:
+    type: String
+    desc: icon texture path, or ''wantedIcon'' if not found
+  right: !Array
+  - !Item
+    name: wantedIcon
+    type: String
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _mediTexture = ["iconManMedic"] call BIS_fnc_textureVehicleIcon;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_textureVehicleIcon

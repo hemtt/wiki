@@ -1,0 +1,16 @@
+name: ace_map_fnc_updateMapEffects
+desc: On map draw, updates the effects
+syntax:
+- call: !Unary
+  - mapCtrl
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mapCtrl
+    desc: Map control
+    type: Control
+examples:
+- _mapControl call ACE_map_fnc_updateMapEffects
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map/functions/fnc_updateMapEffects.sqf

@@ -1,0 +1,21 @@
+name: ace_repair_fnc_doFullRepair
+desc: Fully repairs vehicle.
+syntax:
+- call: !Unary
+  - ''
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unit that does the repairing (not used)
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle to repair
+    type: Object
+examples:
+- '[unit, vehicle] call ace_repair_fnc_doFullRepair'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_doFullRepair.sqf

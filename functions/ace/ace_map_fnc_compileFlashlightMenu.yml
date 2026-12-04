@@ -1,0 +1,23 @@
+name: ace_map_fnc_compileFlashlightMenu
+desc: Compile list of flashlight classnames and add to the "Flashlight" parent menu.
+syntax:
+- call: !Unary
+  - ''
+  - player
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Children actions
+  right: !Array
+  - !Item
+    name: ''
+    desc: Target (not used)
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[_player, _player] call ace_map_fnc_compileFlashlightMenu;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map/functions/fnc_compileFlashlightMenu.sqf

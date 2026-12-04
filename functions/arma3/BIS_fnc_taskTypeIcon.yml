@@ -1,0 +1,26 @@
+name: BIS_fnc_taskTypeIcon
+desc: 'Returns path to the icon texture associated with given task type. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - type
+  - default
+  ret:
+    type: String
+    desc: path to the task type texture.
+  right: !Array
+  - !Item
+    name: type
+    desc: task type
+    type: String
+  - !Item
+    name: default
+    desc: config path to get default path from, if type does not exist
+    type: Config
+groups:
+- Tasks
+since:
+  arma3: '1.58'
+examples:
+- <sqf>["attack",configFile >> "CfgTaskTypes" >> "Run" >> "icon"] call BIS_fnc_taskTypeIcon;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskTypeIcon

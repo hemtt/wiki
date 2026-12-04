@@ -1,0 +1,25 @@
+name: BIS_fnc_mapGridSize
+desc: |-
+  Returns the size of map grid square at current zoom level.
+  {{Feature|informative|This function caches config lookup result on the first use and for the duration of the mission, making subsequent access 2-3 times faster.}}
+syntax:
+- call: !Unary
+  - map
+  ret:
+    type: Number
+    desc: map grid size
+  right: !Array
+  - !Item
+    name: map
+    desc: map control
+    type: Control
+    optional: true
+    default: main mission map ([[findDisplay]] 12 [[displayCtrl]] 51)
+groups:
+- Map and Markers
+since:
+  arma3: '1.92'
+examples:
+- <sqf>private _gridSize = [] call BIS_fnc_mapGridSize;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_mapGridSize

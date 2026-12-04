@@ -1,0 +1,22 @@
+name: acre_main_fnc_fastHashKeys
+desc: |-
+  Retrieves a list of keys inside an ACRE 2 hash or variable names defined in an object.
+  This function can be accessed through the macro HASH_KEYS.
+syntax:
+- call: !Unary
+  - acre2Hash
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of keys inside an ACRE 2 Hash or object
+  right: !Array
+  - !Item
+    name: acre2Hash
+    desc: ACRE 2 Hash <HASH>/
+    type: Object
+examples:
+- |-
+  keys = [acreHash] call acre_main_fnc_fastHashKeys
+  keys = [player] call acre_main_fnc_fastHashKeys
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/main/fnc_fastHashKeys.sqf

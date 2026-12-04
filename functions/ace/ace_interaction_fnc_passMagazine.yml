@@ -1,0 +1,33 @@
+name: ace_interaction_fnc_passMagazine
+desc: Pass spare magazine for the specified weapon.
+syntax:
+- call: !Unary
+  - player
+  - target
+  - weapon
+  - animate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit that passes the magazine
+    type: Object
+  - !Item
+    name: target
+    desc: Unit to pass the magazine to
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon classname
+    type: String
+  - !Item
+    name: animate
+    desc: Play passing animation
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[player, cursorObject, "arifle_MX_F"] call ace_interaction_fnc_passMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_passMagazine.sqf

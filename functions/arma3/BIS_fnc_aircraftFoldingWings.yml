@@ -1,0 +1,28 @@
+name: BIS_fnc_aircraftFoldingWings
+desc: "Handles foldable wings of aircrafts. Is supposed to be used from within class Eventhandlers of the vehicle. See [[Arma 3: Aircraft Systems]] for information about needed config changes.\n<syntaxhighlight lang=\"cpp\">\nclass Eventhandlers : Eventhandlers\n{\n\tengine = \"_this call BIS_fnc_aircraftFoldingWings\";\n\tgear = \"_this call BIS_fnc_aircraftFoldingWings\";\n};\n</syntaxhighlight>"
+syntax:
+- call: !Unary
+  - aircraft
+  - animationState
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aircraft
+    type: Object
+  - !Item
+    name: animationState
+    desc: if [[false]], the function will just terminate
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Aircraft Functionality
+argument_loc: Local
+effect_loc: Global
+since:
+  arma3: '1.70'
+examples:
+- <sqf>[_aircraft, 1] call BIS_fnc_aircraftFoldingWings;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_aircraftFoldingWings

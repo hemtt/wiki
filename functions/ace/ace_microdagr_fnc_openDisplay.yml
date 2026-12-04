@@ -1,0 +1,18 @@
+name: ace_microdagr_fnc_openDisplay
+desc: Changes the display mode of the MicroDAGR.
+syntax:
+- call: !Unary
+  - newDisplayShowMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newDisplayShowMode
+    desc: Display Mode to show the microDAGR in
+    type: Number
+    optional: true
+    default: '-1'
+examples:
+- '[1] call ace_microdagr_fnc_openDisplay'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/microdagr/functions/fnc_openDisplay.sqf

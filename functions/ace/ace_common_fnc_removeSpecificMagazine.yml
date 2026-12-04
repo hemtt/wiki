@@ -1,0 +1,27 @@
+name: ace_common_fnc_removeSpecificMagazine
+desc: Removes a magazine from the unit or object that has a specific ammo count
+syntax:
+- call: !Unary
+  - unit
+  - magazineType
+  - ammoCount
+  ret:
+    type: Boolean
+    desc: Magazine Removed
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: magazineType
+    desc: Magazine
+    type: String
+  - !Item
+    name: ammoCount
+    desc: Ammo count
+    type: Number
+examples:
+- '[bob, "magazine", 5] call ace_common_fnc_removeSpecificMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_removeSpecificMagazine.sqf

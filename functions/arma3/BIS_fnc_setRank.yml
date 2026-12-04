@@ -1,0 +1,31 @@
+name: BIS_fnc_setRank
+desc: Set rank of vehicle crew.
+syntax:
+- call: !Unary
+  - target
+  - rank
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: target
+    desc: the vehicle whose crew's rank should be adjusted
+    type: Object
+  - !Item
+    name: rank
+    desc: rank name or rank ID, can be:<br>
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[vehicle player, "Captain"] call BIS_fnc_setRank;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setRank

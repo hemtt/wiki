@@ -1,0 +1,17 @@
+name: ace_atragmx_fnc_lookup_c1_ballistic_coefficient
+desc: Lookup the correct C1 ballistic coefficient in the c1 ballistic coefficient vs. distance interpolation table
+syntax:
+- call: !Unary
+  - targetRange
+  ret:
+    type: Number
+    desc: C1 ballistic coefficient
+  right: !Array
+  - !Item
+    name: targetRange
+    desc: Target range
+    type: Number
+examples:
+- '[1000] call ace_atragmx_fnc_lookup_c1_ballistic_coefficient'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/atragmx/functions/fnc_lookup_c1_ballistic_coefficient.sqf

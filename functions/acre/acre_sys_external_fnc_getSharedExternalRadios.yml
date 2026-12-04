@@ -1,0 +1,18 @@
+name: acre_sys_external_fnc_getSharedExternalRadios
+desc: Returns a list of radios that are being shared by a unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of ACRE2 unique radio IDs that are flagged as shared
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[cursorTarget] call acre_sys_external_fnc_getSharedExternalRadios'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_getSharedExternalRadios.sqf

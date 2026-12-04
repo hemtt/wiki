@@ -1,0 +1,29 @@
+name: CBA_fnc_replace
+desc: Replaces substrings within a string. Case-dependent.
+syntax:
+- call: !Unary
+  - string
+  - pattern
+  - replacement
+  ret:
+    type: String
+    desc: String with replacements made
+  right: !Array
+  - !Item
+    name: string
+    desc: String to make replacement in
+    type: String
+  - !Item
+    name: pattern
+    desc: Substring to replace
+    type: String
+  - !Item
+    name: replacement
+    desc: String to replace the _pattern with
+    type: String
+examples:
+- |-
+  _str = ["Fish frog cheese fromage", "fro", "pi"] call CBA_fnc_replace;
+  // => "Fish pig cheese pimage"
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_replace.sqf

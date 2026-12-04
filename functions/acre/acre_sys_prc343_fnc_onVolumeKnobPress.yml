@@ -1,0 +1,21 @@
+name: acre_sys_prc343_fnc_onVolumeKnobPress
+desc: Handles the event of turning the volume radio knob.
+syntax:
+- call: !Unary
+  - ''
+  - key
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unused
+    type: Anything
+  - !Item
+    name: key
+    desc: Left or right mouse click identifier
+    type: Number
+examples:
+- '[["", 0], 0] call acre_sys_prc343_fnc_onVolumeKnobPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/functions/fnc_onVolumeKnobPress.sqf

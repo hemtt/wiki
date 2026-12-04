@@ -1,0 +1,31 @@
+name: BIS_fnc_lookAtArray
+desc: Executes a code when one of the specified objects is looked at (player's cursor pointed towards it) for enough time
+syntax:
+- call: !Unary
+  - initialize
+  - lookAtData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: initialize
+    desc: '[[true]] to initialize, [[false]] to remove it'
+    type: Boolean
+  - !Item
+    name: lookAtData
+    desc: |-
+      an array with arrays of look-up-data in form of:
+      *0: [[Object]] - Object to be looked at
+      *1: [[Number]] - How long player has to look at it
+      *2: [[Boolean]] - [[true]] to remove it from array when player looked at it
+      *3: [[Code]] - Code spawned when player looked long enough at the object
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Interaction
+since:
+  arma3: '1.78'
+examples:
+- "<sqf>\nprivate _lookAtArray = \n[\n\t[\n\t\tBIS_apc,\t\t\t\t\t\t\t\t\t\t// name of object\n\t\t2,\t\t\t\t\t\t\t\t\t\t\t\t// time we have to look at it\n\t\tfalse,\t\t\t\t\t\t\t\t\t\t\t// do we destroy the entry after we looked at it\n\t\t{ [\"What a wonderful APC\"] call BIS_fnc_log; }\t// code\n\t],\n\t[\n\t\tBIS_otherUnit, \n\t\t2,\n\t\tfalse,\n\t\t{ [\"apc looked at\"] call BIS_fnc_log; }\n\t]\n];\n[true, _lookAtArray] spawn \"BIS_fnc_lookAtArray\";\nsleep 15;\n[false] spawn \"BIS_fnc_lookAtArray\";\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_lookAtArray

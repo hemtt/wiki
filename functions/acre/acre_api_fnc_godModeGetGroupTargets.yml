@@ -1,0 +1,20 @@
+name: acre_api_fnc_godModeGetGroupTargets
+desc: Returns given group's current targets.
+syntax:
+- call: !Unary
+  - group
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Group targets
+  right: !Array
+  - !Item
+    name: group
+    desc: Group (0-based index or -1 for current channel)
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[0] call acre_api_fnc_godModeGetGroupTargets'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_godModeGetGroupTargets.sqf

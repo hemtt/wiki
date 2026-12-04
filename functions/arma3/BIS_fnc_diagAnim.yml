@@ -1,0 +1,29 @@
+name: BIS_fnc_diagAnim
+desc: |-
+  Displays or logs animation states:
+  * '''animChanged''' - when action is performed (only to debug.log)
+  * '''animDone''' - when animation chain that was started by action is finished (only to debug.log)
+  * '''animStateChanged''' - each animation state changes(debug.log + globalchat).
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: the unit whose animation should be logged
+    type: Object
+    optional: true
+    default: player
+groups:
+- Diagnostic
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>call BIS_fnc_diagAnim;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagAnim

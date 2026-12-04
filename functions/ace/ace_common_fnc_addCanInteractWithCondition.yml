@@ -1,0 +1,21 @@
+name: ace_common_fnc_addCanInteractWithCondition
+desc: Add a condition that gets checked by ace_common_fnc_canInteractWith.
+syntax:
+- call: !Unary
+  - conditionName
+  - conditionFunc
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: conditionName
+    desc: The conditions id. Used to remove later or as exception name. An already existing name overwrites.
+    type: String
+  - !Item
+    name: conditionFunc
+    desc: The condition to check. format of "_this" is "[_player, _target]".
+    type: Code
+examples:
+- '["ID", {Condition}] call ace_common_fnc_addCanInteractWithCondition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addCanInteractWithCondition.sqf

@@ -1,0 +1,21 @@
+name: ace_mk6mortar_fnc_turretDisplayLoaded
+desc: Called when the mk6's in game UI is loaded.  Hides rangefinder data if it is disabled.
+syntax:
+- call: !Unary
+  - display
+  - rscType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: rscType
+    desc: Type
+    type: String
+examples:
+- '[rsc,"Mk6Mortar"] call ace_mk6mortar_fnc_turretDisplayLoaded'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/mk6mortar/functions/fnc_turretDisplayLoaded.sqf

@@ -1,0 +1,25 @@
+name: BIS_fnc_moduleTracers
+desc: Function used by the Tracers [[Arma_3:_Editor_Modules|module]].
+syntax:
+- call: !Unary
+  - logic
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: a logic, but can be any object
+    type: Object
+  - !Item
+    name: activated
+    desc: '[[true]] to activate'
+    type: Boolean
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[myLogic, true] call BIS_fnc_moduleTracers;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleTracers

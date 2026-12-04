@@ -1,0 +1,31 @@
+name: BIS_fnc_showWelcomeScreen
+desc: |-
+  Show welcome screen. Used in the main menu (works fine in [[:Category:Eden Editor|Eden Editor]]).<br>
+  <br>
+  [[File:BIS_fnc_showWelcomeScreen.jpg|500px|center]]
+syntax:
+- call: !Unary
+  - display
+  - forceLatest
+  ret:
+    type: Boolean
+    desc: '[[true]] when screen is opened'
+  right: !Array
+  - !Item
+    name: display
+    desc: parent display where welcome screen is to be shown
+    type: Display
+  - !Item
+    name: forceLatest
+    desc: show latest welcome screen automatically
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[findDisplay 313, true] call BIS_fnc_showWelcomeScreen;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showWelcomeScreen

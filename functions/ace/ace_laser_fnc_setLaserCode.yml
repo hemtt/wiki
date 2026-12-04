@@ -1,0 +1,21 @@
+name: ace_laser_fnc_setLaserCode
+desc: Sets the laser code on a laser source.
+syntax:
+- call: !Unary
+  - laserSource
+  - laserCode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: laserSource
+    desc: Laser source
+    type: Object
+  - !Item
+    name: laserCode
+    desc: Laser code
+    type: Number
+examples:
+- '[player, 1111] call ace_laser_fnc_setLaserCode;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_setLaserCode.sqf

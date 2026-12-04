@@ -1,0 +1,21 @@
+name: ace_rearm_fnc_grabAmmo
+desc: Grabs an dummy ammo.
+syntax:
+- call: !Unary
+  - dummy
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: dummy
+    desc: Ammo Dummy
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[dummy, player] call ace_rearm_fnc_grabAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_grabAmmo.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_intercom_fnc_getFirstConnectedIntercom
+desc: Returns the first connected intercom network.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Number
+    desc: Intercom network or -1 if no connected intercom network exist
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[vehicle acre_player] call acre_sys_intercom_fnc_getFirstConnectedIntercom'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_getFirstConnectedIntercom.sqf

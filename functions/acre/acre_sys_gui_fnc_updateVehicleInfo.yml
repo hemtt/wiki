@@ -1,0 +1,25 @@
+name: acre_sys_gui_fnc_updateVehicleInfo
+desc: |-
+  Updates the text on the Vehicle Info UI.
+  Vehicle Info UI must be visible!
+syntax:
+- call: !Unary
+  - str
+  - elements
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: str
+    desc: Structured text to show
+    type: String
+  - !Item
+    name: elements
+    desc: Amount of elements
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '["ACRE", 3] call acre_sys_gui_fnc_updateVehicleInfo'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gui/fnc_updateVehicleInfo.sqf

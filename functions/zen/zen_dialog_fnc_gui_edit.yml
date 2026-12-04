@@ -1,0 +1,41 @@
+name: zen_dialog_fnc_gui_edit
+desc: Initializes the EDIT content control.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - settings
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: String
+  - !Item
+    name: settings
+    desc: Settings
+    type: !ArraySized
+    - name: element0
+      type: Code
+      default: null
+      desc: Sanitizing Function
+      since: null
+    - name: element1
+      type: Boolean
+      default: null
+      desc: Is Multi
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Height
+      since: null
+examples:
+- '[CONTROL, "123", [{_this}, false, 1]] call zen_dialog_fnc_gui_edit'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_gui_edit.sqf

@@ -1,0 +1,23 @@
+name: ace_missileguidance_fnc_gps_modeSelect
+desc: Select either TOO or PB mode. Disable anything that shouldnt be touched in TOO and renable in PB
+syntax:
+- call: !Unary
+  - mode
+  - onLoad
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: Mode to switch to (GPS_UI_TOO or GPS_UI_PB IDC)
+    type: Number
+  - !Item
+    name: onLoad
+    desc: Called from onLoad
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[0] call ace_missileguidance_fnc_gps_modeSelect'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_gps_modeSelect.sqf

@@ -1,0 +1,28 @@
+name: zen_loadout_fnc_getWeaponName
+desc: Returns the name of the given vehicle's turret weapon.
+syntax:
+- call: !Unary
+  - vehicle
+  - weapon
+  - turretPath
+  ret:
+    type: String
+    desc: Weapon Name
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon Classname
+    type: String
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_vehicle, _weapon, _turretPath] call zen_loadout_fnc_getWeaponName'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/loadout/functions/fnc_getWeaponName.sqf

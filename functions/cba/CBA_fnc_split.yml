@@ -1,0 +1,30 @@
+name: CBA_fnc_split
+desc: Splits a string into substrings using a separator. Inverse of <CBA_fnc_join>.
+syntax:
+- call: !Unary
+  - string
+  - separator
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: The split string
+  right: !Array
+  - !Item
+    name: string
+    desc: String to split up
+    type: String
+  - !Item
+    name: separator
+    desc: String to split around. If an empty string, "", then split every character into a separate string
+    type: String
+    optional: true
+    default: s to ""
+examples:
+- |-
+  _result = ["FISH\Cheese\frog.sqf", "\"] call CBA_fnc_split;
+  _result is ["Fish", "Cheese", "frog.sqf"]
+
+  _result = ["Peas", ""] call CBA_fnc_split;
+  _result is ["P", "e", "a", "s"]
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_split.sqf

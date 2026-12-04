@@ -1,0 +1,51 @@
+name: CBA_statemachine_fnc_manualTransition
+desc: Manually triggers a transition.
+syntax:
+- call: !Unary
+  - listItem
+  - stateMachine
+  - thisOrigin
+  - thisTarget
+  - onTransition
+  - thisTransition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: listItem
+    desc: the item which should transition
+    type: Namespace
+  - !Item
+    name: stateMachine
+    desc: a state machine
+    type: Location
+  - !Item
+    name: thisOrigin
+    desc: state the transition origins from
+    type: String
+  - !Item
+    name: thisTarget
+    desc: state the transition goes to
+    type: String
+  - !Item
+    name: onTransition
+    desc: code that gets executed once transition happens
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: thisTransition
+    desc: name for this specific transition
+    type: String
+    optional: true
+    default: '"MANUAL"'
+examples:
+- |-
+  [_stateMachine, "initial", "end", {
+      systemChat format [
+          "%1 transitioned from %2 to %3 manually.",
+          _this, _thisOrigin, _thisTarget
+      ];
+  }, "dummyTransition"] call CBA_statemachine_fnc_manualTransition;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statemachine/fnc_manualTransition.sqf

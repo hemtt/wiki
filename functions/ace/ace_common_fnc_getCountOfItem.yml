@@ -1,0 +1,24 @@
+name: ace_common_fnc_getCountOfItem
+desc: |-
+  Return how many items of type _itemType the player has in his containers (Uniform, Vest, Backpack)
+  Doesn't count assignedItems, weapons, weapon attachments, magazines in weapons
+syntax:
+- call: !Unary
+  - unit
+  - itemType
+  ret:
+    type: Number
+    desc: Item Count
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: itemType
+    desc: Classname of item (Case-Sensitive)
+    type: String
+examples:
+- '[bob, "FirstAidKit"] call ace_common_fnc_getCountOfItem'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getCountOfItem.sqf

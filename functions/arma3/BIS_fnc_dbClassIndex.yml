@@ -1,0 +1,30 @@
+name: BIS_fnc_dbClassIndex
+desc: Returns indices leading to given class.
+syntax:
+- call: !Unary
+  - database
+  - path
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of indices
+  right: !Array
+  - !Item
+    name: database
+    desc: database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: path to class
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[["#MILLER", ["&NAME", "Miller", "&UID", "1234", "&MONEY", 1000]], ["miller"]] call BIS_fnc_dbClassIndex; // [0]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbClassIndex

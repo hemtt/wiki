@@ -1,0 +1,40 @@
+name: ace_fcs_fnc_getRange
+desc: Read laser distance measurement from engine.
+syntax:
+- call: !Unary
+  - accuracy
+  - maxDistance
+  - minDistance
+  - blank
+  ret:
+    type: Number
+    desc: Measured distance
+  right: !Array
+  - !Item
+    name: accuracy
+    desc: Measurement Accuracy
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: maxDistance
+    desc: Maximum measure distance
+    type: Number
+    optional: true
+    default: '5000'
+  - !Item
+    name: minDistance
+    desc: Minimum measure distance
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: blank
+    desc: Blank display on range error
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[5, 6, 7, true] call ace_fcs_fnc_getRange'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_getRange.sqf

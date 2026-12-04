@@ -1,0 +1,17 @@
+name: ace_explosives_fnc_openTimerUI
+desc: Opens the Explosive Timer UI for given explosive.
+syntax:
+- call: !Unary
+  - explosive
+  ret:
+    type: Boolean
+    desc: 'True'
+  right: !Array
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+examples:
+- cursorObject call ace_explosives_fnc_openTimerUI
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_openTimerUI.sqf

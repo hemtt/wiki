@@ -1,0 +1,20 @@
+name: BIS_fnc_unflipVehicle
+desc: Can be used to unflip a vehicle or a turret, without transition.
+syntax:
+- call: !Unary
+  - veh
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: veh
+    desc: the vehicle/turret that should be flipped
+    type: Object
+groups:
+- Vehicles
+since:
+  arma3: '2.02'
+examples:
+- <sqf>[quad1] call BIS_fnc_unflipVehicle;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_unflipVehicle

@@ -1,0 +1,20 @@
+name: BIS_fnc_guiEffectTiles
+desc: Used in dialogs to animate background UAV tiles. See notes for a full working example.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: display
+    desc: display to be animated
+    type: Display
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[findDisplay 49] call BIS_fnc_guiEffectTiles // display 49 - pause menu</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_guiEffectTiles

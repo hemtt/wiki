@@ -1,0 +1,76 @@
+name: BIS_fnc_spawnVehicle
+desc: |-
+  Function to spawn a certain vehicle type with all crew (including turrets). The vehicle can either become part of an existing [[group]] or create a new [[group]].
+
+  {{Feature|important|Before '''{{arma3}}''' ({{arma2}}, {{tkoh}}):
+  * a [[Functions Library|Functions Module]] '''must''' be placed in order to use this function
+  * a side's [[createCenter|center]] has to exist (by already having a unit of said side on the map)/be created via [[createCenter]] or the vehicle will spawn empty.
+  }}
+syntax:
+- call: !Unary
+  - position
+  - direction
+  - type
+  - sideOrGroup
+  ret:
+    type: !ArraySized
+    - name: createdVehicle
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: crew
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: group
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: |-
+      * createdVehicle: [[Object]] - the created vehicle
+      * crew: [[Array]] of [[Object]]s - the vehicle's crew members
+      * group: [[Group]] - created or passed group
+  right: !Array
+  - !Item
+    name: position
+    desc: desired [[position]]
+    type: Position
+  - !Item
+    name: direction
+    desc: desired azimuth/[[direction]]
+    type: Number
+  - !Item
+    name: type
+    desc: '[[typeOf|type]] of the vehicle'
+    type: String
+  - !Item
+    name: sideOrGroup
+    desc: side or existing group
+    type: !OneOf
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+groups:
+- Vehicles
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[getPos player, 180, "BMP3", east] call BIS_fnc_spawnVehicle;</sqf>
+- |-
+  <sqf>
+  private _result = [getPos player, 180, "BMP3", east] call BIS_fnc_spawnVehicle;
+
+  private _vehicle = _result select 0;
+  _result params ["_vehicle", "_crew", "_group"];
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_spawnVehicle

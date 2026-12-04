@@ -1,0 +1,41 @@
+name: BIS_fnc_addCuratorIcon
+desc: Add an icon displayed in curator interface.
+syntax:
+- call: !Unary
+  - object
+  - iconParams
+  - map
+  - 3D
+  ret:
+    type: Number
+    desc: icon ID, used in [[BIS_fnc_removeCuratorIcon]]
+  right: !Array
+  - !Item
+    name: object
+    desc: curator module
+    type: Object
+  - !Item
+    name: iconParams
+    desc: icon params (see [[drawIcon3D]] scripting command for its format)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: map
+    desc: '[[true]] to show icon on map'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: 3D
+    desc: '[[true]] to show icon in 3D scene'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[curatorModule, ["targetIcon.paa", [1,1,1,1], position player, 1, 1, 45, "Target", 1, 0.05, "TahomaB"], false] call BIS_fnc_addCuratorIcon;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addCuratorIcon

@@ -1,0 +1,49 @@
+name: zen_dialog_fnc_create
+desc: Creates a dialog with the given rows of content.
+syntax:
+- call: !Unary
+  - title
+  - content
+  - onConfirm
+  - onCancel
+  - args
+  - saveID
+  ret:
+    type: Boolean
+    desc: Dialog Created
+  right: !Array
+  - !Item
+    name: title
+    desc: Title
+    type: String
+  - !Item
+    name: content
+    desc: Content
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: onConfirm
+    desc: On Confirm
+    type: Code
+  - !Item
+    name: onCancel
+    desc: On Cancel
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: args
+    desc: Arguments
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: saveID
+    desc: Save ID
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '["Example Dialog", [["CHECKBOX", "Yes?", false]], {systemChat format ["Result: %1", _this]}] call zen_dialog_fnc_create'
+public: true
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_create.sqf

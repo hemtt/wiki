@@ -1,0 +1,17 @@
+name: CBA_fnc_getSharedGroup
+desc: Returns existing group on side, or newly created group when not existent.
+syntax:
+- call: !Unary
+  - side
+  ret:
+    type: Group
+    desc: Group
+  right: !Array
+  - !Item
+    name: side
+    desc: Side to get group for
+    type: Side
+examples:
+- _sharedAlliedGroup = west call CBA_fnc_getSharedGroup
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getSharedGroup.sqf

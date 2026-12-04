@@ -1,0 +1,52 @@
+name: zen_modules_fnc_moduleAmbientFlyby
+desc: Zeus module function to create an ambient aircraft flyby.
+syntax:
+- call: !Unary
+  - aircraftType
+  - position
+  - useASL
+  - height
+  - distance
+  - direction
+  - speed
+  - amount
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aircraftType
+    desc: Aircraft
+    type: String
+  - !Item
+    name: position
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: useASL
+    desc: Height Mode
+    type: Boolean
+  - !Item
+    name: height
+    desc: Height
+    type: Number
+  - !Item
+    name: distance
+    desc: Distance
+    type: Number
+  - !Item
+    name: direction
+    desc: Direction
+    type: Number
+  - !Item
+    name: speed
+    desc: Speed
+    type: Number
+  - !Item
+    name: amount
+    desc: Amount
+    type: Number
+examples:
+- '["B_Heli_Transport_03_F", [0, 0, 0], false, 250, 3000, 2, 1, 1] call zen_modules_fnc_moduleAmbientFlyby'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleAmbientFlyby.sqf

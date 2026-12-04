@@ -1,0 +1,28 @@
+name: zen_doors_fnc_setState
+desc: |-
+  Sets the state of the given door for the given building.
+  If a state is not specified, the door's state is cycled.
+syntax:
+- call: !Unary
+  - building
+  - door
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: building
+    desc: Building
+    type: Object
+  - !Item
+    name: door
+    desc: Door Index
+    type: Number
+  - !Item
+    name: state
+    desc: State
+    type: Number
+examples:
+- '[_building, _door, 0] call zen_doors_fnc_setState'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/doors/functions/fnc_setState.sqf

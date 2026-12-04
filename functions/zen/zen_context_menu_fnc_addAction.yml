@@ -1,0 +1,34 @@
+name: zen_context_menu_fnc_addAction
+desc: Adds the given action to the ZEN context menu.
+syntax:
+- call: !Unary
+  - action
+  - parentPath
+  - priority
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Full Action Path
+  right: !Array
+  - !Item
+    name: action
+    desc: Action
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: parentPath
+    desc: Parent Path
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: priority
+    desc: Priority
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[_action, [], 0] call zen_context_menu_fnc_addAction'
+public: true
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_menu/functions/fnc_addAction.sqf

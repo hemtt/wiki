@@ -1,0 +1,22 @@
+name: ace_gunbag_fnc_canInteract
+desc: Check if client is able to interact with gunbag.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Number
+    desc: '-1: can''t interact 0: empty gunbag 1: full gunbag 2: full gunbag & has primary'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- _canInteract = [player, target] call ace_gunbag_fnc_canInteract
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/gunbag/functions/fnc_canInteract.sqf

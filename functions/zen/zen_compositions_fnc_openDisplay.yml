@@ -1,0 +1,22 @@
+name: zen_compositions_fnc_openDisplay
+desc: Opens a dialog for entering the category and name of a composition.
+syntax:
+- call: !Unary
+  - mode
+  - composition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: Mode
+    type: String
+  - !Item
+    name: composition
+    desc: Composition
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["create", ["", "", []]] call zen_compositions_fnc_openDisplay'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/compositions/functions/fnc_openDisplay.sqf

@@ -1,0 +1,105 @@
+name: BIS_fnc_getIntersectionsUnderCursor
+desc: Returns intersections under cursor. For more information see [[lineIntersectsSurfaces]].
+syntax:
+- call: !Unary
+  - screenX
+  - screenY
+  - ignoreObj1
+  - ignoreObj2
+  - sortMode
+  - maxResults
+  - LOD1
+  - LOD2
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: |-
+      of intersections in format [[intersectPosASL, surfaceNormal, intersectObj, parentObject, selectionNames, pathToBisurf], ...] where:
+      * intersectPosASL: [[PositionASL]] - the actual position where line intersects surface
+      * [[surfaceNormal]]: [[Vector]] - a normal to the intersected surface
+      * intersectObject: [[Object]] - the object the surface belongs to (could be proxy object) - [[objNull]] if terrain
+      * parentObject: [[Object]] - the object proxy object belongs to (not always the same as intersect object) - [[objNull]] if terrain
+      * {{GVI|arma3|2.10|size= 0.75}} [[selectionNames]]: [[Array]] of [[String]]s - Names of the intersected selections (bones). Returns {{hl|[]}} if there is no intersection with a selection.
+      * {{GVI|arma3|2.10|size= 0.75}} pathToBisurf: [[String]] - path to intersected surface properties (.bisurf) file. Returns {{hl|""}} if surface has no special properties. Terrain surface properties begin with {{hl|#}}, and the surface properties are defined in {{hl|CfgSurfaces}}. For example, if it returns {{hl|#GdtVRsurface01}}, properties are defined in: <sqf inline>configFile >> "CfgSurfaces" >> "GdtVRsurface01"</sqf>
+  right: !Array
+  - !Item
+    name: screenX
+    desc: cursor's X position - see [[screenToWorld]]
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: screenY
+    desc: cursor's Y position - see [[screenToWorld]]
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: ignoreObj1
+    desc: first object to ignore
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: ignoreObj2
+    desc: second object to ignore
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: sortMode
+    desc: '[[true]]: closest to furthest, [[false]]: furthest to closest'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: maxResults
+    desc: max results to return. -1 to return every result
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: LOD1
+    desc: (Optional, default "VIEW") primary [[LOD]] to look for intersection.
+    type: !StringEnum
+    - value: FIRE
+      desc: null
+      since: null
+    - value: VIEW
+      desc: null
+      since: null
+    - value: GEOM
+      desc: null
+      since: null
+    - value: IFIRE
+      desc: ("I" stands for Indirect, ''almost'' identical to "FIRE")
+      since: null
+    - value: NONE
+      desc: null
+      since: null
+    - value: PHYSX
+      desc: PhysX geometry LOD
+      since:
+        arma3: '2.02'
+    - value: ROADWAY
+      desc: only works from the top
+      since:
+        arma3: '2.08'
+    since:
+      arma3: '1.52'
+  - !Item
+    name: LOD2
+    desc: secondary [[LOD]] to look for intersection. See ''LOD1'' for possible values
+    type: String
+    optional: true
+    default: '"FIRE"'
+    since:
+      arma3: '1.52'
+groups:
+- Geometry
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[0.5, 0.5, player, objNull, true, "VIEW"] call BIS_fnc_getIntersectionsUnderCursor;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getIntersectionsUnderCursor

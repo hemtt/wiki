@@ -1,0 +1,22 @@
+name: ace_missileguidance_fnc_guidancePFH
+desc: Guidance Per Frame Handler
+syntax:
+- call: !Unary
+  - args
+  - pfID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: pfID
+    desc: PFID
+    type: Number
+examples:
+- '[[], 0] call ace_missileguidance_fnc_guidancePFH;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_guidancePFH.sqf

@@ -1,0 +1,28 @@
+name: ace_common_fnc_positionToASL
+desc: Converts Arma "Position" to ASL
+syntax:
+- call: !Unary
+  - positionX
+  - positionY
+  - positionZ
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: PosASL
+  right: !Array
+  - !Item
+    name: positionX
+    desc: Position x
+    type: Number
+  - !Item
+    name: positionY
+    desc: Position y
+    type: Number
+  - !Item
+    name: positionZ
+    desc: Position z
+    type: Number
+examples:
+- '[1, 1, 1] call ace_common_fnc_positionToASL'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_positionToASL.sqf

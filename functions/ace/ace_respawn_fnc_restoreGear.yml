@@ -1,0 +1,28 @@
+name: ace_respawn_fnc_restoreGear
+desc: Restores previously saved gear.
+syntax:
+- call: !Unary
+  - unit
+  - allGear
+  - activeWeaponAndMuzzle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: allGear
+    desc: All Gear based on return value of CBA_fnc_getLoadout
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: activeWeaponAndMuzzle
+    desc: All weapon info needed for restoring previous weapon status
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[ACE_Player, stored_allGear, active_weapon_muzzle_and_mode] call ace_respawn_fnc_restoreGear'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/respawn/functions/fnc_restoreGear.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_server_fnc_getRadioId
+desc: Reserves a unique ID for a radio baseclass and returns it.
+syntax:
+- call: !Unary
+  - class
+  ret:
+    type: Number
+    desc: Unique id for classname (-1 is returned if no more unique Ids are left)
+  right: !Array
+  - !Item
+    name: class
+    desc: Base class
+    type: String
+examples:
+- '["acre_prc343"] call acre_sys_server_fnc_getRadioId'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_getRadioId.sqf

@@ -1,0 +1,21 @@
+name: BIS_fnc_baseWeapon
+desc: Determines base weapon class, with no attachments.
+syntax:
+- call: !Unary
+  - weaponName
+  ret:
+    type: String
+    desc: weapon classname that features no attachments.
+  right: !Array
+  - !Item
+    name: weaponName
+    desc: weapon classname.
+    type: String
+groups:
+- Weapons
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["arifle_Mk20_MRCO_pointer_F"] call BIS_fnc_baseWeapon; // Returns "arifle_Mk20_F"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_baseWeapon

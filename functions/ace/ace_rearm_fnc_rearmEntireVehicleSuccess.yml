@@ -1,0 +1,21 @@
+name: ace_rearm_fnc_rearmEntireVehicleSuccess
+desc: Rearm an entire vehicle.
+syntax:
+- call: !Unary
+  - truck
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[ammo_truck, tank] call ace_rearm_fnc_rearmEntireVehicleSuccess'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_rearmEntireVehicleSuccess.sqf

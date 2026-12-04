@@ -1,0 +1,32 @@
+name: CBA_fnc_addDisplayHandler
+desc: |-
+  Adds an action to the main display.
+
+  They are reapplied after loading a save game. Actions only persist for the
+  mission and are removed after restart.
+syntax:
+- call: !Unary
+  - type
+  - code
+  ret:
+    type: Number
+    desc: The ID of the attached handler. Used to remove with "CBA_fnc_removeDisplayHandler"
+  right: !Array
+  - !Item
+    name: type
+    desc: Display handler type to attach.
+    type: String
+  - !Item
+    name: code
+    desc: Code to execute upon event.
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+examples:
+- _id = ["KeyDown", {_this call myKeyDownEH}] call CBA_fnc_addDisplayHandler;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_addDisplayHandler.sqf

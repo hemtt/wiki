@@ -1,0 +1,18 @@
+name: zen_common_fnc_ejectPassengers
+desc: |-
+  Ejects passengers of the given vehicle one at a time.
+  If the vehicle is flying, the units will be given parachutes.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[_vehicle] call zen_common_fnc_ejectPassengers'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_ejectPassengers.sqf

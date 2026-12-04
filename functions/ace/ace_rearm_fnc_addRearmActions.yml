@@ -1,0 +1,23 @@
+name: ace_rearm_fnc_addRearmActions
+desc: Show the resupplyable ammunition of all surrounding vehicles.
+syntax:
+- call: !Unary
+  - truck
+  - player
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: ChildActions
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[tank, player] call ace_rearm_fnc_addRearmActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_addRearmActions.sqf

@@ -1,0 +1,17 @@
+name: ace_explosives_fnc_getSpeedDialExplosive
+desc: Gets the explosive from the speed dial entry.
+syntax:
+- call: !Unary
+  - code
+  ret:
+    type: Number
+    desc: 'Associated explosive <ARRAY>, empty array if invalid input 0: Explosive <OBJECT> 1: Code <STRING> 2: Fuse time'
+  right: !Array
+  - !Item
+    name: code
+    desc: Speed dial entry
+    type: String
+examples:
+- '"2113" call ace_explosives_fnc_getSpeedDialExplosive'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_getSpeedDialExplosive.sqf

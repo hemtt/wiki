@@ -1,0 +1,17 @@
+name: acre_sys_prc343_fnc_render
+desc: Renders the radio when opened.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Boolean
+    desc: 'True'
+  right: !Array
+  - !Item
+    name: display
+    desc: Display identifier
+    type: Number
+examples:
+- '[DisplayID] call acre_sys_prc343_fnc_render'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/functions/fnc_render.sqf

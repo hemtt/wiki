@@ -1,0 +1,24 @@
+name: ace_common_fnc_toBin
+desc: Converts number to binary number
+syntax:
+- call: !Unary
+  - number
+  - minLength
+  ret:
+    type: String
+    desc: A binary number as string
+  right: !Array
+  - !Item
+    name: number
+    desc: A number
+    type: Number
+  - !Item
+    name: minLength
+    desc: Minimum length of numbers
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[5] call ace_common_fnc_toBin'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_toBin.sqf

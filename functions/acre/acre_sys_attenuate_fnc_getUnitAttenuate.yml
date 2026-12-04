@@ -1,0 +1,17 @@
+name: acre_sys_attenuate_fnc_getUnitAttenuate
+desc: Calculates the attenuation between the local player unit and the inputted unit.
+syntax:
+- call: !Unary
+  - speaker
+  ret:
+    type: Number
+    desc: Attenuation
+  right: !Array
+  - !Item
+    name: speaker
+    desc: The speaking unit
+    type: Object
+examples:
+- '[unit] call acre_sys_attenuate_fnc_getUnitAttenuate'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_attenuate/fnc_getUnitAttenuate.sqf

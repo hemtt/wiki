@@ -1,0 +1,28 @@
+name: BIS_fnc_taskSetType
+desc: 'Sets task type to given task. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - id
+  - type
+  ret:
+    type: String
+    desc: task ID.
+  right: !Array
+  - !Item
+    name: id
+    desc: task ID
+    type: String
+  - !Item
+    name: type
+    desc: '{{Link|Arma 3: Task Framework#Task Icons|vanilla}} or {{Link|Description.ext#CfgTaskTypes|custom}} task type; if not defined, empty (no) type is used'
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.58'
+examples:
+- <sqf>["BIS_Task_01","attack"] call BIS_fnc_taskSetType;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskSetType

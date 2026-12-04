@@ -1,0 +1,17 @@
+name: ace_field_rations_fnc_getRemainingWater
+desc: Returns the remaining water in a source.
+syntax:
+- call: !Unary
+  - source
+  ret:
+    type: Number
+    desc: Remaining water
+  right: !Array
+  - !Item
+    name: source
+    desc: Water source
+    type: Object
+examples:
+- '[_source] call ace_field_rations_fnc_getRemainingWater'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_getRemainingWater.sqf

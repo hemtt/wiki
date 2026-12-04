@@ -1,0 +1,18 @@
+name: acre_sys_gui_fnc_initDisplayInventory
+desc: |-
+  Initializes the inventory display by hiding the radio slot and
+  monitoring item movement to hold off radio item checks.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[DISPLAY] call acre_sys_gui_fnc_initDisplayInventory'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gui/fnc_initDisplayInventory.sqf

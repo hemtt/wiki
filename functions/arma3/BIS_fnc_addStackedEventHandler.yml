@@ -1,0 +1,84 @@
+name: BIS_fnc_addStackedEventHandler
+desc: |-
+  {{Feature|obsolete|[[Arma 3: Mission Event Handlers]] should be used instead.|arma3|1.58}}
+  Stacks an event handler.  All event handlers accept user arguments, which are passed to the EH code in {{hl|_this}} variable. If the EH has own params returned in {{hl|_this}} variable as well, user arguments are appended to the end of {{hl|_this}} array. Note that if you try to add an empty EH, i.e. with empty code, it will simply be ignored.
+
+  {{{!}} class="wikitable"
+  {{!}}+ Supported Event Handlers
+  ! Scripted Event Handler
+  ! Mission EH Equivalent
+  ! Description
+  {{!}}-
+  {{!}} "[[onEachFrame]]"
+  {{!}} [[Arma 3: Mission Event Handlers#EachFrame|EachFrame]]
+  {{!}} {{n/a}}
+  {{!}}-
+  {{!}} "[[onPlayerConnected]]"
+  {{!}} [[Arma 3: Mission Event Handlers#PlayerConnected|PlayerConnected]]
+  {{!}} rowspan="2" {{!}}Special variables {{hl|_id}}, {{hl|_uid}}, {{hl|_name}}, {{hl|_jip}}, {{hl|_owner}} are provided and are available in {{hl|_this}} array as well.
+  <sqf>params ["_id", "_uid", "_name", "_jip", "_owner"];</sqf>
+  {{!}}-
+  {{!}} "[[onPlayerDisconnected]]"
+  {{!}} [[Arma 3: Mission Event Handlers#PlayerDisconnected|PlayerDisconnected]]
+  {{!}}-
+  {{!}} "[[onMapSingleClick]]"
+  {{!}} [[Arma 3: Mission Event Handlers#MapSingleClick|MapSingleClick]]
+  {{!}} Special variables {{hl|_units}}, {{hl|_pos}}, {{hl|_alt}}, {{hl|_shift}} are provided and are available in {{hl|_this}} array as well.
+  <sqf>params ["_units", "_pos", "_alt", "_shift"];</sqf>
+  {{!}}-
+  {{!}} "[[onPreloadStarted]]"
+  {{!}} [[Arma 3: Mission Event Handlers#PreloadStarted|PreloadStarted]]
+  {{!}} {{n/a}}
+  {{!}}-
+  {{!}} "[[onPreloadFinished]]"
+  {{!}} [[Arma 3: Mission Event Handlers#PreloadFinished|PreloadFinished]]
+  {{!}} {{n/a}}
+  {{!}}}
+syntax:
+- call: !Unary
+  - id
+  - event
+  - code
+  - arguments
+  ret:
+    type: String
+    desc: custom id on success or "" on failure
+  right: !Array
+  - !Item
+    name: id
+    desc: custom id, a unique identifier. Adding same type of EH with the same id will overwrite existing
+    type: String
+  - !Item
+    name: event
+    desc: event handler name, see description for supported EHs
+    type: String
+  - !Item
+    name: code
+    desc: . The [[String]] is treated as function name
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: arguments
+    desc: arguments to make available in code in {{hl|_this}} array
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Event Handlers
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["someId", "onEachFrame", { hintSilent str time }] call BIS_fnc_addStackedEventHandler;</sqf>
+- <sqf>["someId", "onEachFrame", {hintSilent str position (_this select 0)}, [player]] call BIS_fnc_addStackedEventHandler;</sqf>
+- |-
+  <sqf>
+  private _eventName = "OnEachFrame";
+  missionNamespace getVariable [format ["BIS_stackedEventHandlers_%1", _eventName], []]; // gets an array with all existing ids
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addStackedEventHandler

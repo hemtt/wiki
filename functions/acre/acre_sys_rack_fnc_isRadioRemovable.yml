@@ -1,0 +1,17 @@
+name: acre_sys_rack_fnc_isRadioRemovable
+desc: Returns if the mounted radio can be removed or added.
+syntax:
+- call: !Unary
+  - rackClassName
+  ret:
+    type: Boolean
+    desc: Removable, true if so
+  right: !Array
+  - !Item
+    name: rackClassName
+    desc: Rack ID
+    type: String
+examples:
+- '["acre_vrc110_id_1"] call acre_sys_rack_fnc_isRadioRemovable'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_isRadioRemovable.sqf

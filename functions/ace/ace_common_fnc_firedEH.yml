@@ -1,0 +1,46 @@
+name: ace_common_fnc_firedEH
+desc: Unfied handling of weapon fire
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - muzzle
+  - mode
+  - ammo
+  - magazine
+  - projectile
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit - Object the event handler is assigned to
+    type: Object
+  - !Item
+    name: weapon
+    desc: weapon - Fired weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: muzzle - Muzzle that was used
+    type: String
+  - !Item
+    name: mode
+    desc: mode - Current mode of the fired weapon
+    type: String
+  - !Item
+    name: ammo
+    desc: ammo - Ammo used
+    type: String
+  - !Item
+    name: magazine
+    desc: magazine - magazine name which was used
+    type: String
+  - !Item
+    name: projectile
+    desc: projectile - Object of the projectile that was shot
+    type: Object
+examples:
+- '[bob, "gun", "muzzle", "single", "ammo", "magazine", "bullet"] call ace_common_fnc_firedEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_firedEH.sqf

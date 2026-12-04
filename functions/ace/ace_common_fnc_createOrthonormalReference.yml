@@ -1,0 +1,19 @@
+name: ace_common_fnc_createOrthonormalReference
+desc: Returns a orthonormal system of reference aligned with the supplied vector
+syntax:
+- call: !Unary
+  - vector
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Vector Normalized <ARRAY> 1: Normalized Cross Product Vector <ARRAY> 2: Vector Cross Product'
+  right: !Array
+  - !Item
+    name: vector
+    desc: Vector to align the coordinate system with
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[0,0,0]] call ace_common_fnc_createOrthonormalReference'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_createOrthonormalReference.sqf

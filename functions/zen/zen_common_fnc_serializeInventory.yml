@@ -1,0 +1,18 @@
+name: zen_common_fnc_serializeInventory
+desc: Returns serialized inventory data for the given object.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Serialized Inventory
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- '[_object] call zen_common_fnc_serializeInventory'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_serializeInventory.sqf

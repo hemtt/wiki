@@ -1,0 +1,28 @@
+name: ace_fastroping_fnc_canCloseRamp
+desc: Checks if the player can close the ramp of the given helo.
+syntax:
+- call: !Unary
+  - vehicle
+  - door
+  - turretPaths
+  ret:
+    type: Boolean
+    desc: Able to close ramp
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The helicopter
+    type: Object
+  - !Item
+    name: door
+    desc: The ramp animation name
+    type: String
+  - !Item
+    name: turretPaths
+    desc: Turret paths that can close the ramp
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_vehicle, _door, _turretPaths] call ace_fastroping_fnc_canCloseRamp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_canCloseRamp.sqf

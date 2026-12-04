@@ -1,0 +1,17 @@
+name: ace_frag_fnc_getMaterialInfo
+desc: This function returns a classification of material type based on the surface hit.
+syntax:
+- call: !Unary
+  - surfType
+  ret:
+    type: String
+    desc: Material categories as expanded on in line 44 below
+  right: !Array
+  - !Item
+    name: surfType
+    desc: Surface type given as either a CfgSurfaces path or .bisurf filepath, same format as "HitPart" projectile parameter
+    type: String
+examples:
+- '"a3\data_f\penetration\concrete.bisurf" call ace_frag_fnc_getMaterialInfo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_getMaterialInfo.sqf

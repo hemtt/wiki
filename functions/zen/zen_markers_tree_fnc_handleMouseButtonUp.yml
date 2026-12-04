@@ -1,0 +1,41 @@
+name: zen_markers_tree_fnc_handleMouseButtonUp
+desc: Handles releasing a mouse button on the map.
+syntax:
+- call: !Unary
+  - ctrlMap
+  - button
+  - posX
+  - posY
+  - ''
+  - ctrl
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMap
+    desc: Map
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+  - !Item
+    name: posX
+    desc: X Position
+    type: Number
+  - !Item
+    name: posY
+    desc: Y Position
+    type: Number
+  - !Item
+    name: ''
+    desc: Shift State (not used)
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: Ctrl State
+    type: Boolean
+examples:
+- '[CONTROL, 0, 0.5, 0.5, false, true] call zen_markers_tree_fnc_handleMouseButtonUp'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/markers_tree/functions/fnc_handleMouseButtonUp.sqf

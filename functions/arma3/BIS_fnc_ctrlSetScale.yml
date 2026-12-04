@@ -1,0 +1,37 @@
+name: BIS_fnc_ctrlSetScale
+desc: Scale a control while maintaining its centering.
+syntax:
+- call: !Unary
+  - control
+  - scale
+  - time
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: final position
+  right: !Array
+  - !Item
+    name: control
+    desc: the control which should be scaled
+    type: Control
+  - !Item
+    name: scale
+    desc: scale
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: time
+    desc: commit time
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _finalPos = [_ctrl, 1.5, 3] spawn BIS_fnc_ctrlSetScale;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ctrlSetScale

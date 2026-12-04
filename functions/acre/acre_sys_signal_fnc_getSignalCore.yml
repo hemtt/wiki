@@ -1,0 +1,33 @@
+name: acre_sys_signal_fnc_getSignalCore
+desc: Core function for calling the signal calculation (extension) with support for multiple signal models.
+syntax:
+- call: !Unary
+  - f
+  - mW
+  - receiverClass
+  - transmitterClass
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Tuple of power and maximum signal strength
+  right: !Array
+  - !Item
+    name: f
+    desc: Frequency
+    type: Number
+  - !Item
+    name: mW
+    desc: Power
+    type: Number
+  - !Item
+    name: receiverClass
+    desc: Receiving Radio ID
+    type: String
+  - !Item
+    name: transmitterClass
+    desc: Transmitting Radio ID
+    type: String
+examples:
+- '[30, 5000, "ACRE_PRC343_ID_1", "ACRE_PRC343_ID_2"] call acre_sys_signal_fnc_getSignalCore'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_signal/fnc_getSignalCore.sqf

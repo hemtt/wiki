@@ -1,0 +1,22 @@
+name: ace_javelin_fnc_getTarget
+desc: Find a target within the optic range
+syntax:
+- call: !Unary
+  - lastTarget
+  - maxRange
+  ret:
+    type: Object
+    desc: Target
+  right: !Array
+  - !Item
+    name: lastTarget
+    desc: Last Target (seeds the scan)
+    type: Object
+  - !Item
+    name: maxRange
+    desc: Max Range (meters)
+    type: Number
+examples:
+- '[bob, 5] call ace_javelin_fnc_getTarget'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/javelin/functions/fnc_getTarget.sqf

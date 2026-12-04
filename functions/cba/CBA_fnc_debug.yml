@@ -1,0 +1,55 @@
+name: CBA_fnc_debug
+desc: |-
+  General Purpose Debug Message Writer
+
+  Handles very long messages without losing text.
+syntax:
+- call: !Unary
+  - message
+  - title
+  - type
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: message
+    desc: Message to write
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: title
+    desc: Message title
+    type: String
+    optional: true
+    default: '"cba_diagnostic"'
+  - !Item
+    name: type
+    desc: Type of message
+    type: !ArraySized
+    - name: element0
+      type: Boolean
+      default: 'true'
+      desc: _useChat - Write to chat
+      since: null
+    - name: element1
+      type: Boolean
+      default: 'true'
+      desc: _useLog  - Log to arma.rpt
+      since: null
+    - name: element2
+      type: Boolean
+      default: 'false'
+      desc: '_global  - true: execute global'
+      since: null
+examples:
+- |-
+  // Write the debug message in chat-log of every client
+  ["New Player Joined the Server!", "cba_network", [true, false, true]] call CBA_fnc_debug;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/diagnostic/fnc_debug.sqf

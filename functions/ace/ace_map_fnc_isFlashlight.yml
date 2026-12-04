@@ -1,0 +1,17 @@
+name: ace_map_fnc_isFlashlight
+desc: Checks if the given item is a flashlight.
+syntax:
+- call: !Unary
+  - class
+  ret:
+    type: Boolean
+    desc: Is flashlight
+  right: !Array
+  - !Item
+    name: class
+    desc: Item Classname
+    type: String
+examples:
+- '["acc_flashlight"] call ace_map_fnc_isFlashlight'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map/functions/fnc_isFlashlight.sqf

@@ -1,0 +1,27 @@
+name: ace_interaction_fnc_switchWeaponAttachment
+desc: Switches weapon attachment.
+syntax:
+- call: !Unary
+  - ''
+  - unit
+  - actionParams
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Target (not used)
+    type: Object
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+  - !Item
+    name: actionParams
+    desc: 'Action params - 0: Weapon <STRING> - 1: New Attachment <STRING> - 2: Old Attachment <STRING>'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, player, [currentWeapon player, "acc_flashlight", ""]] call ace_interaction_fnc_switchWeaponAttachment'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_switchWeaponAttachment.sqf

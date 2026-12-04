@@ -1,0 +1,40 @@
+name: BIS_fnc_interpolateConstant
+desc: Interpolates scalar to target linearly.
+syntax:
+- call: !Unary
+  - currentValue
+  - targetValue
+  - delta
+  - interpSpeed
+  ret:
+    type: Number
+    desc: the interpolated value
+  right: !Array
+  - !Item
+    name: currentValue
+    desc: the current value
+    type: Number
+  - !Item
+    name: targetValue
+    desc: the target value
+    type: Number
+  - !Item
+    name: delta
+    desc: the delta time
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: interpSpeed
+    desc: the interpolation speed
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Interpolation
+since:
+  arma3: '1.78'
+examples:
+- <sqf>private _value = [4,8,0.2,0.1] call BIS_fnc_interpolateConstant;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_interpolateConstant

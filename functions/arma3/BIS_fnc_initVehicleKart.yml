@@ -1,0 +1,42 @@
+name: BIS_fnc_initVehicleKart
+desc: Customise given kart and its driver.
+syntax:
+- call: !Unary
+  - kart
+  - number
+  - livery
+  - raceTeam
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: kart
+    type: Object
+  - !Item
+    name: number
+    desc: kart number from 00 to 99
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[-1,-1]'
+  - !Item
+    name: livery
+    desc: kart livery. A integer from 0 to 9
+    type: Number
+    optional: true
+    default: '''''Random'''''
+  - !Item
+    name: raceTeam
+    desc: driver uniform
+    type: Number
+    optional: true
+    default: '''''Matches the livery'''''
+groups:
+- Vehicles
+since:
+  arma3: '1.20'
+examples:
+- <sqf>[BIS_kart, [9,7], -1, -1] call BIS_fnc_initVehicleKart;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initVehicleKart

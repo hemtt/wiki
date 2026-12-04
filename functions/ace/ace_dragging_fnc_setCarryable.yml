@@ -1,0 +1,52 @@
+name: ace_dragging_fnc_setCarryable
+desc: Enables the object to be carried.
+syntax:
+- call: !Unary
+  - object
+  - enableCarry
+  - position
+  - direction
+  - ignoreWeightCarry
+  - global
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: enableCarry
+    desc: True to enable carrying, false to disable
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: position
+    desc: Position offset for attachTo command
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0, 1, 1]'
+  - !Item
+    name: direction
+    desc: Direction in degrees to rotate the object after attachTo
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: ignoreWeightCarry
+    desc: Override weight limit
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: global
+    desc: Apply globally
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorTarget, true, [0, 1, 1], 0, false] call ace_dragging_fnc_setCarryable'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_setCarryable.sqf

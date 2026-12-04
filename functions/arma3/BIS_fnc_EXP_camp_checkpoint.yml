@@ -1,0 +1,78 @@
+name: BIS_fnc_EXP_camp_checkpoint
+desc: |-
+  Sets a mission checkpoint for the Apex campaign.
+  In single-player the game is saved with [[saveGame]] (''position'' and ''name'' are not used). In multiplayer a respawn position is added with [[BIS_fnc_addRespawnPosition]], which receives all three arguments.
+
+  The Apex campaign mission EXP_m05 calls it from triggers whose condition requires [[isServer]] and from its mission flow FSM.
+syntax:
+- call: !Unary
+  - target
+  - position
+  - name
+  ret:
+    type: !ArraySized
+    - name: target
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: id
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: |-
+      * in multiplayer, the value returned by [[BIS_fnc_addRespawnPosition]] (id is a [[Number]], usable with [[BIS_fnc_removeRespawnPosition]])
+      * in single-player, [target, ""]
+  right: !Array
+  - !Item
+    name: target
+    desc: who gets the respawn position, see [[BIS_fnc_addRespawnPosition]]
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: missionNamespace
+  - !Item
+    name: position
+    desc: 'the respawn position: marker name, group (leader), object or position'
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+  - !Item
+    name: name
+    desc: the respawn position's name, text or localization key
+    type: String
+    optional: true
+    default: '""'
+groups:
+- Campaign
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[west, getMarkerPos "BIS_respawn_1", localize "STR_A3_Exp_m05_Respawn_2"] call BIS_fnc_EXP_camp_checkpoint;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_checkpoint

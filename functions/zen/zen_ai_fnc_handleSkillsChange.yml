@@ -1,0 +1,22 @@
+name: zen_ai_fnc_handleSkillsChange
+desc: Handles changing the global AI skill values.
+syntax:
+- call: !Unary
+  - ''
+  - skills
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Variable Name (not used)
+    type: String
+  - !Item
+    name: skills
+    desc: Skill Values
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_variable, _values] call zen_ai_fnc_handleSkillsChange'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/ai/functions/fnc_handleSkillsChange.sqf

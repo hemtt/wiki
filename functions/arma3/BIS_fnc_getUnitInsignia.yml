@@ -1,0 +1,21 @@
+name: BIS_fnc_getUnitInsignia
+desc: Get a unit's uniform insignia class set with [[BIS_fnc_setUnitInsignia]].
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: String
+    desc: insignia classname
+  right: !Array
+  - !Item
+    name: target
+    desc: object from which to return its insignia's class
+    type: Object
+groups:
+- Object Manipulation
+since:
+  arma3: '1.24'
+examples:
+- <sqf>private _insigniaClass = [player] call BIS_fnc_getUnitInsignia</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getUnitInsignia

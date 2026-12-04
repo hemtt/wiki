@@ -1,0 +1,29 @@
+name: ace_medical_feedback_fnc_effectBleeding
+desc: Handles the bleeding effect.
+syntax:
+- call: !Unary
+  - enable
+  - bloodloss
+  - instant
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: enable
+    desc: Enable effect
+    type: Boolean
+  - !Item
+    name: bloodloss
+    desc: Current bloodloss (in l/s), can be omitted if enable is false
+    type: Number
+    optional: true
+  - !Item
+    name: instant
+    desc: Instant change
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[false, 0.5] call ace_medical_feedback_fnc_effectBleeding'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_feedback/functions/fnc_effectBleeding.sqf

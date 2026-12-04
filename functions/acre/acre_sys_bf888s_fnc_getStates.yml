@@ -1,0 +1,38 @@
+name: acre_sys_bf888s_fnc_getStates
+desc: Does nothing
+syntax:
+- call: !Unary
+  - radioId
+  - event
+  - eventData
+  - radioData
+  - remote
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: event
+    desc: 'Event: "getStates" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: remote
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_BF888S_ID_1", "getStates", [], [], false] call acre_sys_bf888s_fnc_getState] call acre_sys_bf888s_fnc_getStates'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_bf888s/radio/fnc_getStates.sqf

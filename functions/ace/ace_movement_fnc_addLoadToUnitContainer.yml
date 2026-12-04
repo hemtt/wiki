@@ -1,0 +1,27 @@
+name: ace_movement_fnc_addLoadToUnitContainer
+desc: Add (negative numbers to subtract) a virtual mass to a units container.
+syntax:
+- call: !Unary
+  - unit
+  - container
+  - virtualLoadToAdd
+  ret:
+    type: Boolean
+    desc: Success?
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: container
+    desc: The Container
+    type: Object
+  - !Item
+    name: virtualLoadToAdd
+    desc: The Virtual Load
+    type: Number
+examples:
+- '[bob, box, 5] call ace_movement_fnc_addLoadToUnitContainer'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/movement/functions/fnc_addLoadToUnitContainer.sqf

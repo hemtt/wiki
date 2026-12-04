@@ -1,0 +1,31 @@
+name: ace_interact_menu_fnc_findActionNode
+desc: Return action point from path
+syntax:
+- call: !Unary
+  - actionTreeList
+  - parentPath
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: Action node if not found
+  right: !Array
+  - !Item
+    name: actionTreeList
+    desc: List of Action Tree
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: parentPath
+    desc: Path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[actionTree, ["ACE_TapShoulderRight","VulcanPinchAction"]] call ace_interact_menu_fnc_findActionNode;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_findActionNode.sqf

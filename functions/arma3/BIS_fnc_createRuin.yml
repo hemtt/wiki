@@ -1,0 +1,25 @@
+name: BIS_fnc_createRuin
+desc: Create a building ruin and hide the original object.
+syntax:
+- call: !Unary building
+  ret:
+    type: Object
+    desc: the created ruin
+  right: !Item
+    name: building
+    desc: building to "destroy"
+    type: Object
+groups:
+- Environment
+since:
+  arma3: '1.76'
+examples:
+- <sqf>aBuilding call BIS_fnc_createRuin;</sqf>
+- |-
+  <sqf>
+  // will destroy every building in a 50m radius around the player
+  private _nearBuildings = player nearObjects ["House", 50];
+  { _x call BIS_fnc_createRuin } forEach _nearBuildings;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_createRuin

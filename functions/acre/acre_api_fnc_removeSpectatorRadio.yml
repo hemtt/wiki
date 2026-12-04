@@ -1,0 +1,26 @@
+name: acre_api_fnc_removeSpectatorRadio
+desc: Removes a radio from the unit's spectator radio list. Unit must be local.
+syntax:
+- call: !Unary
+  - unit
+  - radioId
+  ret:
+    type: Boolean
+    desc: Radio successfully removed
+  right: !Array
+  - !Item
+    name: unit
+    desc: Player unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: radioId
+    desc: Unique Radio or Rack ID
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[player, "acre_prc343_id_1"] call acre_api_fnc_removeSpectatorRadio'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_removeSpectatorRadio.sqf

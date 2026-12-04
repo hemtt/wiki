@@ -1,0 +1,17 @@
+name: acre_api_fnc_getMountedRackRadio
+desc: Gets the mounted rack radio.
+syntax:
+- call: !Unary
+  - rackId
+  ret:
+    type: String
+    desc: Mounted radio unique ID, "" if no radio is mounted
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Rack unique ID
+    type: String
+examples:
+- '["ACRE_VRC103_ID_1"] call acre_api_fnc_getMountedRackRadio'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getMountedRackRadio.sqf

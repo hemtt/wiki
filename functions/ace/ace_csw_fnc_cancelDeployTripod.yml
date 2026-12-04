@@ -1,0 +1,16 @@
+name: ace_csw_fnc_cancelDeployTripod
+desc: Cancels CSW tripod placement.
+syntax:
+- call: !Unary
+  - key
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: key
+    desc: Key
+    type: Number
+examples:
+- 1 call ace_csw_fnc_cancelDeployTripod
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_cancelDeployTripod.sqf

@@ -1,0 +1,21 @@
+name: BIS_fnc_tridentHandleDamage
+desc: |-
+  Register a unit as Trident unit.
+  When competing sides are still friendly and the unit is killed by the competing side,
+  the killer won't be punsihed by negative score. Instead, Trident relationship will decrease.
+syntax:
+- call: !Unary object
+  ret:
+    type: Boolean
+    desc: '[[true]] if event handler managing the functionality was added, [[false]] when it existed already'
+  right: !Item
+    name: object
+    type: Object
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>BIS_tridentObject call BIS_fnc_tridentHandleDamage;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_tridentHandleDamage

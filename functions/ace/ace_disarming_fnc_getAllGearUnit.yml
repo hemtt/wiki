@@ -1,0 +1,18 @@
+name: ace_disarming_fnc_getAllGearUnit
+desc: Helper function to get all gear of a unit.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of 2 arrays, classnames and count
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- cursorTarget call ace_disarming_fnc_getAllGearUnit
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/disarming/functions/fnc_getAllGearUnit.sqf

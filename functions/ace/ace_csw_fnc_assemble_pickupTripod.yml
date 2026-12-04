@@ -1,0 +1,21 @@
+name: ace_csw_fnc_assemble_pickupTripod
+desc: Picks up the tripod and adds it to the player launcher slot.
+syntax:
+- call: !Unary
+  - tripod
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: tripod
+    desc: Tripod
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[cursorObject, player] call ace_csw_fnc_assemble_pickupTripod'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_assemble_pickupTripod.sqf

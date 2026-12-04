@@ -1,0 +1,17 @@
+name: ace_cargo_fnc_handleScrollWheel
+desc: Handles rotation of object to unload.
+syntax:
+- call: !Unary
+  - scrollAmount
+  ret:
+    type: Boolean
+    desc: If the scroll was handled
+  right: !Array
+  - !Item
+    name: scrollAmount
+    desc: Scroll amount
+    type: Number
+examples:
+- 1.2 call ace_cargo_fnc_handleScrollWheel
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_handleScrollWheel.sqf

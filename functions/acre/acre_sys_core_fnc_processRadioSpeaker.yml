@@ -1,0 +1,24 @@
+name: acre_sys_core_fnc_processRadioSpeaker
+desc: Calculates the information required by TeamSpeak for a radio speaker.
+syntax:
+- call: !Unary
+  - unit
+  - playerRadios
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Parameters to send to TeamSpeak
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to process
+    type: Object
+  - !Item
+    name: playerRadios
+    desc: List of radio classnames
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[unit,["ACRE_PRC343_ID_1"]] call acre_sys_core_fnc_processRadioSpeaker'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_processRadioSpeaker.sqf

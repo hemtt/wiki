@@ -1,0 +1,16 @@
+name: CBA_fnc_getFov
+desc: |-
+  Get current camera's vertical field of view in radians and zoom.
+
+  Zoom is relative to specified config FOV, defaults to 0.75 (vehicle driver initFov).
+syntax:
+- call: Nular
+  ret:
+    type: Anything
+    desc: Array [fov,zoom]
+examples:
+- |-
+  private _fieldOfView = [] call CBA_fnc_getFov select 0;
+  private _zoom = 0.75 call CBA_fnc_getFov select 1;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_getFov.sqf

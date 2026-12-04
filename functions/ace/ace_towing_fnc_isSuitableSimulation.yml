@@ -1,0 +1,17 @@
+name: ace_towing_fnc_isSuitableSimulation
+desc: Condition for whether or not this object is a simulation type which can be a tow parent (TankX or CarX)
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Boolean
+    desc: Whether or not this vehicle can tow
+  right: !Array
+  - !Item
+    name: target
+    desc: Vehicle to tow from
+    type: Object
+examples:
+- '[cursorObject] call ace_towing_fnc_isSuitableSimulation'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/towing/functions/fnc_isSuitableSimulation.sqf

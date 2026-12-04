@@ -1,0 +1,23 @@
+name: BIS_fnc_carrier01EdenInit
+desc: |-
+  Assembles a dynamic aircraft carrier in [[:Category:Eden Editor|Eden Editor]].
+  The function reads the carrier base's {{hl|multiStructureParts}} config array (pairs of part class name and memory point name), creates each part with [[createVehicle]], aligns it with the base, places it at the base's memory point, disables its damage and stores the list of parts as {{hl|[[part, memoryPoint], ...]}} in the base's public variable {{hl|"bis_carrierParts"}}.
+  Parts are only created where [[isServer]] is [[true]]. Parts created by an earlier call are not deleted.
+
+  This is the assembly part of [[BIS_fnc_carrier01Init]] without the catapult action setup. It is meant for internal use: it is called from the carrier base's {{hl|RegisteredToWorld3DEN}} and {{hl|AttributesChanged3DEN}} [[Arma 3: Eden Editor Event Handlers|Eden event handlers]].
+syntax:
+- call: !Unary carrier
+  ret:
+    type: Nothing
+  right: !Item
+    name: carrier
+    desc: the carrier base object (the object whose config holds {{hl|multiStructureParts}})
+    type: Object
+groups:
+- Aircraft Carrier
+since:
+  arma3: '1.00'
+examples:
+- "Carrier base config (event handlers as given in the function's header):\n<syntaxhighlight lang=\"cpp\">\nclass EventHandlers\n{\n\tinit = \"_this call BIS_fnc_carrier01Init\";\n\tAttributesChanged3DEN = \"_this call BIS_fnc_carrier01EdenInit\";\n\tDragged3DEN = \"_this call BIS_fnc_carrier01PosUpdate\";\n\tRegisteredToWorld3DEN = \"_this call BIS_fnc_carrier01EdenInit\";\n\tUnregisteredFromWorld3DEN = \"_this call BIS_fnc_carrier01EdenDelete\";\n};\n</syntaxhighlight>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_carrier01EdenInit

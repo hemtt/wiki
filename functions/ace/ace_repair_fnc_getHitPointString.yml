@@ -1,0 +1,36 @@
+name: ace_repair_fnc_getHitPointString
+desc: Finds the localized string of the given hitpoint name or uses default text if none found.
+syntax:
+- call: !Unary
+  - hitPoint
+  - textLocalized
+  - textDefault
+  - trackArray
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Text <STRING> 1: Added Hitpoint Info'
+  right: !Array
+  - !Item
+    name: hitPoint
+    desc: Hitpoint
+    type: String
+  - !Item
+    name: textLocalized
+    desc: Localized Text
+    type: String
+  - !Item
+    name: textDefault
+    desc: Default Text
+    type: String
+  - !Item
+    name: trackArray
+    desc: Track Added Hitpoints
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["HitFuel", "Repairing %1 ...", "Repairing HitFuel"] call ace_repair_fnc_getHitPointString'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_getHitPointString.sqf

@@ -1,0 +1,20 @@
+name: BIS_fnc_reenableRevive
+desc: Enable revive on given unit. Revive system needs to be initialized and running.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: affected player
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[BIS_unit] call BIS_fnc_reenableRevive;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reenableRevive

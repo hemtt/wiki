@@ -1,0 +1,46 @@
+name: BIS_fnc_selectRandomWeighted
+desc: |-
+  Selects a random item from an array, taking into account item weight.
+  {{Feature|informative|
+  * The weights do not have to total to 1
+  * The length of weights and items arrays may not match, in which case the shortest array is used for length
+  }}
+
+  {{Feature|arma3|See [[selectRandomWeighted]] for an engine solution.}}
+syntax:
+- call: !Unary itemsAndWeights
+  ret:
+    type: Anything
+  right: !Item
+    name: itemsAndWeights
+    desc: array of items and weights [item, weight, item, weight...]
+    type: !ArrayUnsized
+      value: Anything
+- call: !Unary
+  - items
+  - weights
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: items
+    desc: items array of [[Anything]]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: weights
+    desc: weights array of [[Number]]s
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Arrays
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["apples",.3,"pears",.2,"bananas",.4,"diamonds",.1,"unicorns",.00001] call BIS_fnc_selectRandomWeighted;</sqf>
+- <sqf>[["apples","pears","bananas","diamonds"], [0.3,0.2,0.4,0.1]] call BIS_fnc_selectRandomWeighted;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_selectRandomWeighted

@@ -1,0 +1,32 @@
+name: acre_sys_rack_fnc_vrc110UnmountRadio
+desc: Unmounts the given radio from an AN/VRC110 vehicle rack.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unique rack ID <STRING>
+    type: Anything
+  - !Item
+    name: ''
+    desc: Event type (Unused)
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data with unique radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[cursorTarget] call acre_sys_rack_fnc_vrc110UnmountRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/vrc110/fnc_vrc110UnmountRadio.sqf

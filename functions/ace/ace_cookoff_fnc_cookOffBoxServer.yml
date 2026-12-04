@@ -1,0 +1,30 @@
+name: ace_cookoff_fnc_cookOffBoxServer
+desc: Start an ammo cook-off in the given ammo box.
+syntax:
+- call: !Unary
+  - box
+  - source
+  - instigator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: box
+    desc: Ammo box
+    type: Object
+  - !Item
+    name: source
+    desc: Source
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: instigator
+    desc: Instigator
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- cursorObject call ace_cookoff_fnc_cookOffBoxServer
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_cookOffBoxServer.sqf

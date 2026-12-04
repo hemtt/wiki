@@ -1,0 +1,26 @@
+name: CBA_fnc_directCall
+desc: Executes a piece of code in unscheduled environment.
+syntax:
+- call: !Unary
+  - code
+  - arguments
+  ret:
+    type: Anything
+    desc: Return value of the function
+  right: !Array
+  - !Item
+    name: code
+    desc: Code to execute
+    type: Code
+  - !Item
+    name: arguments
+    desc: Parameters to call the code with.
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- |-
+  0 spawn { {systemChat str canSuspend} call CBA_fnc_directCall; };
+  -> false
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_directCall.sqf

@@ -1,0 +1,32 @@
+name: BIS_fnc_getRespawnPositions
+desc: Return scripted respawn positions available for the given unit.
+syntax:
+- call: !Unary input
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array of respawn positions ([[Position]], [[Object]] or [[String]]) - see [[BIS_fnc_addRespawnPosition]])
+  right: !Item
+    name: input
+    desc: where the respawn positions are saved
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Namespace
+      desc: null
+      since: null
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _respawnPositions = missionNamespace call BIS_fnc_getRespawnPositions; // can be e.g [bis_o1, [1337, 4200, 0.01], "myMarker", myVehicle]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getRespawnPositions

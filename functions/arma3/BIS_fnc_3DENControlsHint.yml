@@ -1,0 +1,29 @@
+name: BIS_fnc_3DENControlsHint
+desc: Used by Eden to display control hints for the current Eden operation as seen in the bottom right corner of the Editor display.
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: case-sensitive
+    type: !StringEnum
+    - value: show
+      desc: Shows controls hints
+      since: null
+    - value: hide
+      desc: Hides controls hints
+      since: null
+    - value: toggle
+      desc: Toggles controls hints
+      since: null
+groups:
+- Eden Editor
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["toggle"] call BIS_fnc_3DENControlsHint; // toggle Eden controls hints</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENControlsHint

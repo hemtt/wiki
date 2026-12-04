@@ -1,0 +1,103 @@
+name: BIS_fnc_displayColorGet
+desc: |-
+  Loads custom [[User Interface Colors|color settings]] from CfgUIDefault.
+
+  If variables are not stored in [[profileNamespace]] yet, the function will declare them.
+
+  {{{!}}
+  {{!}} style="vertical-align: top; width: 50%" {{!}}
+
+  {{{!}} class="wikitable"
+  {{!}}+ {{arma3}} v1.99
+  ! Tag !! Variable !! Description
+  {{!}}-
+  ! rowspan="5" {{!}} "IGUI"
+  {{!}}"BCG_RGB" {{!}}{{!}} Backgrounds
+  {{!}}-
+  {{!}} "TEXT_RGB" {{!}}{{!}} Active Elements
+  {{!}}-
+  {{!}} "WARNING_RGB" {{!}}{{!}} Warnings
+  {{!}}-
+  {{!}} "ERROR_RGB" {{!}}{{!}} Errors
+  {{!}}-
+  {{!}} "TACTPING_RGB" {{!}}{{!}} Tactical Ping
+  {{!}}-
+  ! rowspan="2" {{!}} "GUI"
+  {{!}} "BCG_RGB" {{!}}{{!}} Backgrounds
+  {{!}}-
+  {{!}} "TITLETEXT_RGB" {{!}}{{!}} Title Text
+  {{!}}-
+  ! rowspan="5" {{!}} "Map"
+  {{!}} "BLUFOR" {{!}}{{!}} BLUFOR
+  {{!}}-
+  {{!}} "OPFOR" {{!}}{{!}} OPFOR
+  {{!}}-
+  {{!}} "Independent" {{!}}{{!}} Independent
+  {{!}}-
+  {{!}} "Civilian" {{!}}{{!}} Civilian
+  {{!}}-
+  {{!}} "Unknown" {{!}}{{!}} Unknown
+  {{!}}-
+  ! rowspan="2" {{!}} "Subtitles"
+  {{!}} "Background" {{!}}{{!}} Subtitle background
+  {{!}}-
+  {{!}} "Text" {{!}}{{!}} Subtitle text
+  {{!}}}
+
+  {{!}} style="vertical-align: top; width: 50%" {{!}}
+
+  {{{!}} class="wikitable"
+  {{!}}+ {{tkoh}} v1.00
+  ! Tag !! Variable !! Description
+  {{!}}-
+  ! rowspan="2" {{!}} "IGUI"
+  {{!}}"IGUI_TEXT_RGB" {{!}}{{!}} HUD color '''RGB'''
+  {{!}}-
+  {{!}} "IGUI_TEXT_COLOR" {{!}}{{!}} HUD color '''RGBA'''
+  {{!}}-
+  ! rowspan="5" {{!}} "GUI"
+  {{!}} "BCG_RGB" {{!}}{{!}} menu background '''RGB'''
+  {{!}}-
+  {{!}} "GUI_BCG_COLOR" {{!}}{{!}} menu background '''RGBA'''
+  {{!}}-
+  {{!}} "GUI_BCG_MEDIUM_RGB" {{!}}{{!}} button background '''RGB''' (darker version of GUI_BCG_RGB)
+  {{!}}-
+  {{!}} "GUI_BCG_MEDIUM_COLOR" {{!}}{{!}} button background '''RGBA'''
+  {{!}}-
+  {{!}} "GUI_BCG_ACTIVE_RGB" {{!}}{{!}} active button background color (e.g. focused buttons) '''RGB'''
+  {{!}}}
+
+  {{!}}}
+syntax:
+- call: !Unary
+  - tag
+  - variable
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: in format [[Color|Color (RGBA)]]
+  right: !Array
+  - !Item
+    name: tag
+    desc: tag defined in [[User Interface Colors|CfgUIDefault]]
+    type: String
+  - !Item
+    name: variable
+    desc: variable defined in "CfgUIColors" >> Variables
+    type: String
+- call: !Unary init
+  ret:
+    type: Nothing
+  right: !Item
+    name: init
+    desc: when used, function will initialize all color presets
+    type: Boolean
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["GUI", "BCG_RGB"] call BIS_fnc_displayColorGet;//Returns menu color</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_displayColorGet

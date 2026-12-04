@@ -1,0 +1,31 @@
+name: ace_spectator_fnc_ui_handleMapClick
+desc: Function used to handle map mouse click events
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - x
+  - y
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Map control
+    type: Control
+  - !Item
+    name: ''
+    desc: Mouse button pressed
+    type: Number
+  - !Item
+    name: x
+    desc: x screen coordinate clicked
+    type: Number
+  - !Item
+    name: y
+    desc: y screen coordinate clicked
+    type: Number
+examples:
+- _this call ace_spectator_fnc_ui_handleMapClick
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_ui_handleMapClick.sqf

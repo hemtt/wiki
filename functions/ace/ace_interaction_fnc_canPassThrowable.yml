@@ -1,0 +1,29 @@
+name: ace_interaction_fnc_canPassThrowable
+desc: |-
+  Checks if target unit can accept given throwable.
+  Does not check if the throwable exists in the inventory of the player.
+syntax:
+- call: !Unary
+  - player
+  - target
+  - throwable
+  ret:
+    type: Boolean
+    desc: Unit can pass throwable
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit that passes the throwable
+    type: Object
+  - !Item
+    name: target
+    desc: Unit to pass the throwable to
+    type: Object
+  - !Item
+    name: throwable
+    desc: Throwable classname
+    type: String
+examples:
+- '[_player, _target, "HandGrenade"] call ace_interaction_fnc_canPassThrowable'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_canPassThrowable.sqf

@@ -1,0 +1,35 @@
+name: BIS_fnc_3DENEntityMenu
+desc: Excutes actions available in the entity menu (context menu).
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: |-
+      case insensitive. Can be:
+      * "onEntityMenu"
+      * "reset"
+      * "moveCamera"
+      * "playFromHere"
+      * "playAsEntity"
+      * "grid"
+      * "arsenal"
+      * "arsenalReset"
+      * "garage"
+      * "garageReset"
+      * "findCreate"
+      * "findConfig"
+      * "logClasses"
+      * "logPosition"
+    type: String
+groups:
+- Eden Editor
+since:
+  arma3: '1.58'
+examples:
+- <sqf>["reset"] call BIS_fnc_3DENEntityMenu;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENEntityMenu

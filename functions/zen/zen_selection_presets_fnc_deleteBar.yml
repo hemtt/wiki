@@ -1,0 +1,23 @@
+name: zen_selection_presets_fnc_deleteBar
+desc: Deletes the selection presets bar.
+syntax:
+- call: !Unary
+  - display
+  - deleteControl
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: deleteControl
+    desc: Delete Control
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[DISPLAY] call zen_selection_presets_fnc_deleteBar'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_deleteBar.sqf

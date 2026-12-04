@@ -1,0 +1,27 @@
+name: acre_api_fnc_initVehicleRacks
+desc: |-
+  Initialises all racks in the vehicle. Must be executed in the server. If no condition is specified,
+  the radio will be configured to match the vehicle preset defined using acre_api_fnc_setVehicleRacksPreset
+  or the preset of the first player that matches the given condition if the vehicle preset is not defined.
+syntax:
+- call: !Unary
+  - vehicle
+  - condition
+  ret:
+    type: Boolean
+    desc: Setup successful
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: condition
+    desc: Condition called with argument "_unit". If a longer function is given, it should be precompiled.
+    type: Code
+    optional: true
+    default: '{}'
+examples:
+- '[cursorTarget, {}] call acre_api_fnc_initVehicleRacks'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_initVehicleRacks.sqf

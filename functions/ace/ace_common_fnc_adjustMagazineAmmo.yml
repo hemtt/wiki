@@ -1,0 +1,29 @@
+name: ace_common_fnc_adjustMagazineAmmo
+desc: Handle adjusting a magazine's ammo
+syntax:
+- call: !Unary
+  - unit
+  - magazine
+  - count
+  ret:
+    type: Number
+    desc: How much the ammo was adjusted by
+  right: !Array
+  - !Item
+    name: unit
+    desc: Vehicle or Unit
+    type: Object
+  - !Item
+    name: magazine
+    desc: Item
+    type: String
+  - !Item
+    name: count
+    desc: Ammo to adjust by
+    type: Number
+    optional: true
+    default: '-1'
+examples:
+- '[player, "30Rnd_556x45_Stanag", 1] call ace_common_fnc_adjustMagazineAmmo;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_adjustMagazineAmmo.sqf

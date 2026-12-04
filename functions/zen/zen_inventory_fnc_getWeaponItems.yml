@@ -1,0 +1,18 @@
+name: zen_inventory_fnc_getWeaponItems
+desc: Returns items compatible with the selected weapon in the inventory display.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Compatible Items
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[DISPLAY] call zen_inventory_fnc_getWeaponItems'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/inventory/functions/fnc_getWeaponItems.sqf

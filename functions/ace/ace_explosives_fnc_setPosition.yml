@@ -1,0 +1,26 @@
+name: ace_explosives_fnc_setPosition
+desc: Sets the direction and pitch of passed object.
+syntax:
+- call: !Unary
+  - explosive
+  - direction
+  - pitch
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+  - !Item
+    name: direction
+    desc: Direction
+    type: Number
+  - !Item
+    name: pitch
+    desc: Pitch
+    type: Number
+examples:
+- '[cursorObject, 150, 90] call ace_explosives_fnc_setPosition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_setPosition.sqf

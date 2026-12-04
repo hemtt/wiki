@@ -1,0 +1,22 @@
+name: CBA_diagnostic_fnc_projectileTracking_trackProjectile
+desc: Tracks a projectile's position and velocity and writes it to a hash
+syntax:
+- call: !Unary
+  - args
+  - handle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: PerFrameHandler arguments _projectile             - the projectile that needs to be tracked <OBJECT> _index                  - the current index/key of the hash <NUMBER> _initialProjectileData  - the initial position and speed of the projectile (due to delayed execution) <ARRAY>
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: handle
+    desc: PerFrameHandler handle
+    type: Number
+examples:
+- '[CBA_diagnostic_fnc_projectileTracking_trackProjectile, 0.1, [_projectile, _index]] call CBA_fnc_addPerFrameHandler;'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/diagnostic/fnc_projectileTracking_trackProjectile.sqf

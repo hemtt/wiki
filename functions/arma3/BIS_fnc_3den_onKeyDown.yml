@@ -1,0 +1,41 @@
+name: BIS_fnc_3den_onKeyDown
+desc: 'Used internally by the [[Arma 3: Key Frame Animation]] system. Called when a button is pressed.'
+syntax:
+- call: !Unary
+  - display
+  - button
+  - shift
+  - ctrl
+  - alt
+  ret:
+    type: Boolean
+    desc: whether or not to consume the input
+  right: !Array
+  - !Item
+    name: display
+    desc: the display
+    type: Display
+  - !Item
+    name: button
+    desc: key code of the pressed button
+    type: Number
+  - !Item
+    name: shift
+    desc: '{{Controls|Shift}} key'
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: '{{Controls|Ctrl}} key'
+    type: Boolean
+  - !Item
+    name: alt
+    desc: '{{Controls|Alt}} key'
+    type: Boolean
+groups:
+- KeyframeAnimation
+since:
+  arma3: '1.56'
+examples:
+- <sqf>findDisplay 313 displayAddEventHandler ["keyDown", { _this call BIS_fnc_3den_onKeyDown }];</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3den_onKeyDown

@@ -1,0 +1,95 @@
+name: BIS_fnc_animatePicture
+desc: Translates (relative or absolute), scales (relative or absolute), and sets the alpha over time on the provided control.
+syntax:
+- call: !Unary
+  - control
+  - durationOrSpeed
+  - - translationPosition
+    - isRelativeTranslation
+    - useDuration
+  - - scalePosition
+    - isRelativeScale
+    - scalePivot
+  - alpha
+  ret:
+    type: Number
+    desc: animation's duration
+  right: !Array
+  - !Item
+    name: control
+    desc: the control to be moved
+    type: Control
+  - !Item
+    name: durationOrSpeed
+    desc: transition duration ''or'' movement speed, depending on ''useDuration''
+    type: Number
+    optional: true
+    default: '2'
+  - !Array
+    - !Item
+      name: translationPosition
+      type: Position2d
+      optional: true
+      default: '[0,0]'
+    - !Item
+      name: isRelativeTranslation
+      desc: is ''translationPosition'' relative to the original ''controls position
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: useDuration
+      desc: if set to [[false]], ''durationOrSpeed'' will be used as ''control'' speed (and effect duration will be recalculated from it)
+      type: Boolean
+      optional: true
+      default: 'true'
+  - !Array
+    - !Item
+      name: scalePosition
+      desc: define X and Y scale value
+      type: !OneOf
+      - type: Number
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Number
+        desc: null
+        since: null
+      optional: true
+      default: '1'
+    - !Item
+      name: isRelativeScale
+      desc: is ''scalePosition'' relative to the original ''controls scale
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: scalePivot
+      desc: |-
+        case-insensitive. Possible values:
+        * "topLeft"
+        * "topCenter"
+        * "topRight"
+        * "centerLeft"
+        * "center" - fallback value
+        * "centerRight"
+        * "bottomLeft"
+        * "bottomCenter"
+        * "bottomRight"
+      type: String
+      optional: true
+      default: '"center"'
+  - !Item
+    name: alpha
+    desc: '''''controls final opacity'
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Systems
+since:
+  arma3: '1.78'
+examples:
+- "<sqf>\nprivate _t =\n[\n\t_controlFront,\n\t1,\n\t[[0.5, 0.5], true, false],\n\t[],\n\t0.5\n] \ncall BIS_fnc_animatePicture;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_animatePicture

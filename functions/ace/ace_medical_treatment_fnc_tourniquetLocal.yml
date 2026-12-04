@@ -1,0 +1,21 @@
+name: ace_medical_treatment_fnc_tourniquetLocal
+desc: Local callback for applying a tourniquet to a patient.
+syntax:
+- call: !Unary
+  - patient
+  - bodyPart
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+examples:
+- '[player, "LeftLeg"] call ace_medical_treatment_fnc_tourniquetLocal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_tourniquetLocal.sqf

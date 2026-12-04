@@ -1,0 +1,104 @@
+name: BIS_fnc_scaleAndTranslate
+desc: Translates, scales (with pivot) and fades a picture control over time.
+syntax:
+- call: !Unary
+  - picture
+  - scaleFactor
+  - pivot
+  - translation
+  - durationOrSpeed
+  - isDuration
+  - fade
+  ret:
+    type: Number
+    desc: duration of the animation; useful for determining how much sleep time is needed between animations
+  right: !Array
+  - !Item
+    name: picture
+    desc: picture that has to be modified
+    type: Control
+  - !Item
+    name: scaleFactor
+    desc: how much the picture has to be scaled (> 1 makes it bigger, 1 keeps it the same, < 1 makes it smaller)
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: pivot
+    desc: (Optional, default "center") select the pivot's position (i.e. center of the scaling process);
+    type: !StringEnum
+    - value: topLeft
+      desc: null
+      since: null
+    - value: topCenter
+      desc: null
+      since: null
+    - value: topRight
+      desc: null
+      since: null
+    - value: centerLeft
+      desc: null
+      since: null
+    - value: center
+      desc: null
+      since: null
+    - value: centerRight
+      desc: null
+      since: null
+    - value: bottomLeft
+      desc: null
+      since: null
+    - value: bottomCenter
+      desc: null
+      since: null
+    - value: bottomRight
+      desc: null
+      since: null
+  - !Item
+    name: translation
+    desc: how much the picture has to be moved
+    type: !ArraySized
+    - name: x
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    optional: true
+    default: '[0, 0]'
+  - !Item
+    name: durationOrSpeed
+    desc: either the duration of the animation(default) or the speed of the translation, depending on what the next parameter is set to
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: isDuration
+    desc: if [[true]], ''durationOrSpeed'' is considered duration; if [[false]] it is considered speed
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: fade
+    desc: 'transparency of the image at the end of the animation (in range 0..1: 0 = visible, 1 = invisible)'
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Systems
+since:
+  arma3: '1.78'
+examples:
+- |-
+  <sqf>
+  [_controlFront, 0.8, "topLeft"] call BIS_fnc_scaleAndTranslate;
+  private _t = [_controlFront, 1, "bottomRight", [0.1, 0.1], 0.5, false] call BIS_fnc_scaleAndTranslate;
+  sleep (_t * 2);
+  [_controlFront, 0.8, "topRight", [0.5, 0.3]] call BIS_fnc_scaleAndTranslate;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_scaleAndTranslate

@@ -1,0 +1,36 @@
+name: ace_rangecard_fnc_updateRangeCard
+desc: Updates the range card data.
+syntax:
+- call: !Unary
+  - zeroRange
+  - boreHeight
+  - ammoClass
+  - magazineClass
+  - weaponClass
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: zeroRange
+    desc: Zero range
+    type: Number
+  - !Item
+    name: boreHeight
+    desc: Bore height
+    type: Number
+  - !Item
+    name: ammoClass
+    desc: Ammo class
+    type: String
+  - !Item
+    name: magazineClass
+    desc: Magazine class
+    type: String
+  - !Item
+    name: weaponClass
+    desc: Weapon class
+    type: String
+examples:
+- '[100, 3.81, "B_65x39_Caseless", "30Rnd_65x39_caseless_mag", "arifle_MXM_F"] call ace_rangecard_fnc_updateRangeCard'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rangecard/functions/fnc_updateRangeCard.sqf

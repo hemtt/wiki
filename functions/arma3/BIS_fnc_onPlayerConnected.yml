@@ -1,0 +1,35 @@
+name: BIS_fnc_onPlayerConnected
+desc: Executes code on server every time a player joins the scenario (after unit selection).
+syntax:
+- call: !Unary
+  - code
+  - params
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: code
+    desc: |-
+      [[Code|code]] or name of the function to be executed. The following parameters are passed: [player, params], where
+      * player: [[Object]] - the connected [[player]] unit
+      * params: [[Anything]] - ''params'' (below)
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: params
+    desc: parameters passed to the code or function (usually an [[Array]] or [[HashMap]])
+    type: Anything
+groups:
+- Multiplayer
+- Event Handlers
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n[\n\t{\n\t\tparams [\"_player\", \"_params\"];\n\t\tsystemChat name _player;\n\t\tsystemChat _params;\n\t},\n\t\"Parameter\"\n] call BIS_fnc_onPlayerConnected;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_onPlayerConnected

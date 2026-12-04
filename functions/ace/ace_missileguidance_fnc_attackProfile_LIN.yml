@@ -1,0 +1,25 @@
+name: ace_missileguidance_fnc_attackProfile_LIN
+desc: 'Attack profile: Linear (used by DAGR)'
+syntax:
+- call: !Unary
+  - seekerTargetPos
+  - args
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL
+  right: !Array
+  - !Item
+    name: seekerTargetPos
+    desc: Seeker Target PosASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[1,2,3], [], []] call ace_missileguidance_fnc_attackProfile_LIN;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_attackProfile_LIN.sqf

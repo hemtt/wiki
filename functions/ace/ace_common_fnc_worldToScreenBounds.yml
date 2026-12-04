@@ -1,0 +1,57 @@
+name: ace_common_fnc_worldToScreenBounds
+desc: Function helper for framing objects on screen.
+syntax:
+- call: !Unary
+  - object
+  - margins
+  - offsets
+  ret:
+    type: Number
+    desc: '0: Minimal X <NUMBER> 1: Minimal Y <NUMBER> 2: Maximal X <NUMBER> 3: Maximal Y'
+  right: !Array
+  - !Item
+    name: object
+    desc: object
+    type: Object
+  - !Item
+    name: margins
+    desc: margins 3D
+    type: !ArraySized
+    - name: element0
+      type: Number
+      default: null
+      desc: X
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Y
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Z
+      since: null
+  - !Item
+    name: offsets
+    desc: offset 3D
+    type: !ArraySized
+    - name: element0
+      type: Number
+      default: null
+      desc: X
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Y
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Z
+      since: null
+examples:
+- '[bob, [5, 5, 5], [6, 6, 6]] call ace_common_fnc_worldToScreenBounds'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_worldToScreenBounds.sqf

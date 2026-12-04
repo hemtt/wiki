@@ -1,0 +1,46 @@
+name: ace_arsenal_fnc_addRightPanelButton
+desc: Adds a right panel button for uniforms, vests and backpacks with defined misc. items.
+syntax:
+- call: !Unary
+  - items
+  - tooltip
+  - picture
+  - override
+  - moveOnOverwrite
+  ret:
+    type: Number
+    desc: 'Successful: Number of the slot (0-9) <NUMBER> Error: -1'
+  right: !Array
+  - !Item
+    name: items
+    desc: Items, must be misc items
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: tooltip
+    desc: Tooltip
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: picture
+    desc: Picture path
+    type: String
+    optional: true
+    default: QPATHTOF(data\iconCustom.paa)
+  - !Item
+    name: override
+    desc: Override a specific button (0-9)
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: moveOnOverwrite
+    desc: Move button if its position is overridden
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[["ACE_bloodIV_500", "ACE_Banana"], "MedicalStuff", "\z\ace\addons\arsenal\data\iconCustom.paa", 5, false] call ace_arsenal_fnc_addRightPanelButton'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addRightPanelButton.sqf

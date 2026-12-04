@@ -1,0 +1,22 @@
+name: BIS_fnc_GUIbackground
+desc: Creates GUI background.
+syntax:
+- call: !Unary
+  - position
+  ret:
+    type: Display
+  right: !Array
+  - !Item
+    name: position
+    desc: in format:<br>
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[1,1,1,1] call BIS_fnc_GUIbackground;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_GUIbackground

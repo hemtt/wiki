@@ -1,0 +1,23 @@
+name: ace_fastroping_fnc_deployAIWaypoint
+desc: Waypoint function for the fast rope waypoint.
+syntax:
+- call: !Unary
+  - group
+  - position
+  ret:
+    type: Boolean
+    desc: 'true'
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: position
+    desc: Waypoint position
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_group, [6560, 12390, 0]] call ace_fastroping_fnc_deployAIWaypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_deployAIWaypoint.sqf

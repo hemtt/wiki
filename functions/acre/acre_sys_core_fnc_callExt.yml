@@ -1,0 +1,43 @@
+name: acre_sys_core_fnc_callExt
+desc: This function is used to make calls in acre.dll.
+syntax:
+- call: !Unary
+  - command
+  - params
+  - threaded
+  - callBack
+  - callBackArgs
+  ret:
+    type: Anything
+    desc: Return from call extension (nil when using fast thread)
+  right: !Array
+  - !Item
+    name: command
+    desc: Command
+    type: String
+  - !Item
+    name: params
+    desc: Parameters
+    type: Anything
+  - !Item
+    name: threaded
+    desc: Threaded call if so uses the following arguments to handle the return (or value of 2 to do fast thread) <BOOL>
+    type: Number
+    optional: true
+    default: 'false'
+  - !Item
+    name: callBack
+    desc: Callback code
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: callBackArgs
+    desc: Return arguments
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["init",[]] call acre_sys_core_fnc_callExt'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_callExt.sqf

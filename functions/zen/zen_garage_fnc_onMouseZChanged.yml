@@ -1,0 +1,21 @@
+name: zen_garage_fnc_onMouseZChanged
+desc: Handles the MouseZChanged event for the garage display.
+syntax:
+- call: !Unary
+  - ''
+  - scroll
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Mouse control (not used)
+    type: Control
+  - !Item
+    name: scroll
+    desc: Scroll amount
+    type: Number
+examples:
+- '[CONTROL, 1] call zen_garage_fnc_onMouseZChanged'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_onMouseZChanged.sqf

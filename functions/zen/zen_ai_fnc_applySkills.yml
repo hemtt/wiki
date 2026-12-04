@@ -1,0 +1,16 @@
+name: zen_ai_fnc_applySkills
+desc: Applies the global AI skill values to the given unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[_unit] call zen_ai_fnc_applySkills'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/ai/functions/fnc_applySkills.sqf

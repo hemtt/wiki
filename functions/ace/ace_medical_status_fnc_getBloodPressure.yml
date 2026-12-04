@@ -1,0 +1,17 @@
+name: ace_medical_status_fnc_getBloodPressure
+desc: Calculate the blood pressure of a unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: '0: BloodPressure Low <NUMBER> 1: BloodPressure High'
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+examples:
+- '[player] call ace_medical_status_fnc_getBloodPressure'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_getBloodPressure.sqf

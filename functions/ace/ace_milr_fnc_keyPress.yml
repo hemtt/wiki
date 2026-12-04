@@ -1,0 +1,22 @@
+name: ace_milr_fnc_keyPress
+desc: Key Handler
+syntax:
+- call: !Unary
+  - func
+  - keyDown
+  ret:
+    type: Boolean
+    desc: Key Handled
+  right: !Array
+  - !Item
+    name: func
+    desc: Key Function
+    type: String
+  - !Item
+    name: keyDown
+    desc: Key Down
+    type: Boolean
+examples:
+- '["range", true] call ace_milr_fnc_keyPress'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/milr/functions/fnc_keyPress.sqf

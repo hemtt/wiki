@@ -1,0 +1,48 @@
+name: BIS_fnc_EXP_camp_setSkill
+desc: Sets skill for an entire AI side. The skill will be calculated using a lerp function. Function will take player as multiplier.
+syntax:
+- call: !Unary
+  - side
+  - skillMin
+  - skillAimMin
+  - skillMax
+  - skillAimMax
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: side
+    desc: side of which AI skill should be changed
+    type: Side
+  - !Item
+    name: skillMin
+    desc: minimal general skill
+    type: Number
+    optional: true
+    default: '0.5'
+  - !Item
+    name: skillAimMin
+    desc: minimal aiming skill
+    type: Number
+    optional: true
+    default: '0.3'
+  - !Item
+    name: skillMax
+    desc: maximal general skill
+    type: Number
+    optional: true
+    default: '0.8'
+  - !Item
+    name: skillAimMax
+    desc: maximal aiming skill
+    type: Number
+    optional: true
+    default: '0.5'
+groups:
+- Campaign
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[WEST,0.1,0.2,0.7,0.6] call BIS_fnc_EXP_camp_setSkill;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_setSkill

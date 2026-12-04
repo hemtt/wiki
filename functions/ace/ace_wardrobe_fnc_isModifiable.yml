@@ -1,0 +1,17 @@
+name: ace_wardrobe_fnc_isModifiable
+desc: Function to check if the provided wearable item (Config) can be modified through ace_wardrobe.
+syntax:
+- call: !Unary
+  - cfg
+  ret:
+    type: Boolean
+    desc: Result
+  right: !Array
+  - !Item
+    name: cfg
+    desc: Wearable item
+    type: Config
+examples:
+- (configFile >> "CfgWeapons" >> "U_B_CTRG_1") call ace_wardrobe_fnc_isModifiable
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_isModifiable.sqf

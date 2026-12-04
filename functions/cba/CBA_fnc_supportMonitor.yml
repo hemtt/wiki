@@ -1,0 +1,41 @@
+name: CBA_fnc_supportMonitor
+desc: Iterate through all vehicle classes and find those who don't support extended event handlers.
+syntax:
+- call: !Unary
+  - addAddonToOutput
+  - includeDuplicates
+  - includeDisabled
+  - classFilter
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of addons not supporting XEH
+  right: !Array
+  - !Item
+    name: addAddonToOutput
+    desc: '_addAddonToOutput  - false: simple list of classnames - true: include addon in output'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: includeDuplicates
+    desc: _includeDuplicates - Include classes that inherit class EventHandlers?
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: includeDisabled
+    desc: _includeDisabled   - Include classes that have XEH explicitly disabled?
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: classFilter
+    desc: _classFilter       - Only include children of this class. "" to disable filter
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[true] call CBA_fnc_supportMonitor;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/xeh/fnc_supportMonitor.sqf

@@ -1,0 +1,23 @@
+name: zen_common_fnc_getSideIcon
+desc: Returns the side icon for given group or unit.
+syntax:
+- call: !Unary
+  - group
+  ret:
+    type: String
+    desc: Icon File Path
+  right: !Array
+  - !Item
+    name: group
+    desc: Unit or Group
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+examples:
+- '[player] call zen_common_fnc_getSideIcon'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getSideIcon.sqf

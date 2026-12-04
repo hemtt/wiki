@@ -1,0 +1,27 @@
+name: ace_medical_treatment_fnc_cprProgress
+desc: Handles the progress of the CPR treatment.
+syntax:
+- call: !Unary
+  - args
+  ret:
+    type: Boolean
+    desc: Continue CPR
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Medic
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Patient
+      since: null
+examples:
+- '[[player, cursorObject]] call ace_medical_treatment_fnc_cprProgress'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_cprProgress.sqf

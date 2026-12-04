@@ -1,0 +1,41 @@
+name: BIS_fnc_finishCuratorChallenge
+desc: "Handle repeated curator challenges.\n\tWhen rewards defined in the argument are exceeded, refilling points bar fill be offered instead. Number of challenges can be retrieved by"
+syntax:
+- call: !Unary
+  - curator
+  - input
+  - taskState
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: curator
+    desc: curator
+    type: Object
+  - !Item
+    name: input
+    desc: |-
+      array in format:
+      *0: [[String]] - Challenge class name
+      *1: [[Object]] - Curator
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: taskState
+    desc: |-
+      task state, can be:
+      *"SUCCEEDED"
+      *"FAILED"
+      *"CANCELED"
+      *"ASSIGNED"
+    type: String
+groups:
+- CuratorChallenges
+since:
+  arma3: '1.16'
+examples:
+- |-
+  <sqf>[BIS_curator,["DestroyVehicle",BIS_curator],"SUCCEEDED"] call BIS_fnc_finishCuratorChallenge;
+  _number = BIS_curator getVariable "DestroyVehicle";</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_finishCuratorChallenge

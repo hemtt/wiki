@@ -1,0 +1,32 @@
+name: CBA_fnc_test
+desc: Runs unit tests for an addon or component.
+syntax:
+- call: !Unary
+  - addon
+  - component
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: addon
+    desc: Prefix of addon to test
+    type: String
+    optional: true
+    default: '"cba"'
+  - !Item
+    name: component
+    desc: Name of component to test. If "main", will test the whole addon .
+    type: String
+    optional: true
+    default: '"main"'
+examples:
+- |-
+  [] call CBA_fnc_test; // Test whole of CBA addon.
+
+  [nil, "arrays"] call CBA_fnc_test; // Test Arrays component of CBA addon.
+
+  ["SPON_Map"] call CBA_fnc_test; // Test whole of SPON_Map addon.
+
+  ["SPON_Map", "drawing"] call CBA_fnc_test; // Test Drawing component of SPON_Map addon.
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/diagnostic/fnc_test.sqf

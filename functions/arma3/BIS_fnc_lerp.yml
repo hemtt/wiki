@@ -1,0 +1,31 @@
+name: BIS_fnc_lerp
+desc: Linear floating point interpolation (see {{Link|https://en.wikipedia.org/wiki/Linear_interpolation|Linear Interpolation}}).
+syntax:
+- call: !Unary
+  - currentValue
+  - targetValue
+  - alpha
+  ret:
+    type: Number
+    desc: interpolated value
+  right: !Array
+  - !Item
+    name: currentValue
+    desc: first point (start)
+    type: Number
+  - !Item
+    name: targetValue
+    desc: second point (end)
+    type: Number
+  - !Item
+    name: alpha
+    desc: interpolation speed
+    type: Number
+groups:
+- Interpolation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[1, 10, 0.5] call BIS_fnc_lerp; // returns 5.5</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_lerp

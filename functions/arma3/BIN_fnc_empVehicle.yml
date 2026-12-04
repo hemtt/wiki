@@ -1,0 +1,38 @@
+name: BIN_fnc_empVehicle
+desc: |-
+  Sets EMP parameters to a vehicle. Destroys lights and optionally prevents vehicle from starting
+
+  {{Feature|informative|The player has to be defined as <sqf inline>BIN_player</sqf> for the voice lines to be spoken.}}
+  {{Feature|arma3contact}}
+syntax:
+- call: !Unary
+  - obj
+  - destroyEngine
+  - aiExit
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: obj
+    desc: the vehicle
+    type: Object
+  - !Item
+    name: destroyEngine
+    desc: '[[true]] to destroys the engine, [[false]] to have it working'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: aiExit
+    desc: AI behaviour in vehicle; [[true]] to make them exit the vehicle, [[false]] to remain in it
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Contact
+since:
+  arma3: '1.94'
+examples:
+- <sqf>[_enemyVehicle, true, true] call BIN_fnc_empVehicle;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_empVehicle

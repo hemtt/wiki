@@ -1,0 +1,19 @@
+name: CBA_fnc_isHash
+desc: |-
+  Check if a value is a Hash data structure.
+
+  See <CBA_fnc_hashCreate>.
+syntax:
+- call: !Unary
+  - value
+  ret:
+    type: Boolean
+    desc: True if it is a Hash, otherwise false
+  right: !Array
+  - !Item
+    name: value
+    desc: Data structure to check <ANY> (target is (CBA Hash))
+    type: !ArrayUnsized
+      value: Anything
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_isHash.sqf

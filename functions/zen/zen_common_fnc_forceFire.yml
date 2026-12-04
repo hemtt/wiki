@@ -1,0 +1,22 @@
+name: zen_common_fnc_forceFire
+desc: Makes the given units or vehicles fire their current weapons.
+syntax:
+- call: !Unary
+  - units
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: units
+    desc: Units
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: id
+    desc: ID
+    type: Number
+examples:
+- '[_units, 0] call zen_common_fnc_forceFire'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_forceFire.sqf

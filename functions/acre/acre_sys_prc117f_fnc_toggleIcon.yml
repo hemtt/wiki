@@ -1,0 +1,22 @@
+name: acre_sys_prc117f_fnc_toggleIcon
+desc: SHORT DESCRIPTION
+syntax:
+- call: !Unary
+  - iconId
+  - toggle
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: iconId
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: toggle
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_prc117f_fnc_toggleIcon;'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc117f/menus/fnc_toggleIcon.sqf

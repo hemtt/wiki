@@ -1,0 +1,17 @@
+name: ace_markers_fnc_canMove
+desc: Checks whether the player can move markers.
+syntax:
+- call: !Unary
+  - marker
+  ret:
+    type: Boolean
+    desc: Whether the player can move markers
+  right: !Array
+  - !Item
+    name: marker
+    desc: Marker Name
+    type: String
+examples:
+- '["X"] call ace_markers_fnc_canMove'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_canMove.sqf

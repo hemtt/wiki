@@ -1,0 +1,44 @@
+name: BIS_fnc_music
+desc: |-
+  Randomly play provided tracks defined in [[Description.ext#CfgMusic|CfgMusic]] and does a 3 seconds [[fadeMusic|fade out]]. This function takes [[accTime]] into account. See also [[BIS_fnc_jukebox]].
+  {{Feature|informative|The function stores the script handle in the {{hl|BIS_fnc_music_spawn}} variable that can be used to stop the function; see {{Link|#Example 3}} for its usage example.}}
+syntax:
+- call: !Unary
+  - tracklist
+  - delay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: tracklist
+    desc: a list of [[Description.ext#CfgMusic|CfgMusic]] classes
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: all game musics
+  - !Item
+    name: delay
+    desc: delay in seconds between tracks
+    type: Number
+    optional: true
+    default: '3'
+groups:
+- Sound
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[["myMusic1", "myMusic2"], 1] call BIS_fnc_music; // play the two musics in a random order</sqf>
+- <sqf>[] call BIS_fnc_music; // play all game tracks randomly</sqf>
+- |-
+  <sqf>
+  [] call BIS_fnc_music;
+  private _startingPos = getPosWorld player;
+  private _timeLimit = time + 30;
+  waitUntil { sleep 1; getPosWorld player distance _startingPos > 50 || time > _timeLimit };
+  if (!isNil "BIS_fnc_music_spawn") then { terminate BIS_fnc_music_spawn };
+  playMusic "";
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_music

@@ -1,0 +1,54 @@
+name: ace_attach_fnc_placeApprove
+desc: |-
+  Approves placement of the lightObject, scans for an appropriate location and attaches
+  A player can release the attachObject with it floating in mid-air.
+  This will use lineIntersectsSurfaces to scan towards the center of the vehicle to find a collision
+  Arma's collision detection is of couse terrible and often misses collisions (difference between what we see and collision LOD)
+  So it does multiple scans at slighly different angles
+  This is VERY computationaly intensive, but doesn't happen that often.
+syntax:
+- call: !Unary
+  - unit
+  - attachToVehicle
+  - itemClassname
+  - itemVehClass
+  - onAttachText
+  - startingPosition
+  - itemModelOrientation
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit (player)
+    type: Object
+  - !Item
+    name: attachToVehicle
+    desc: attachToVehicle
+    type: Object
+  - !Item
+    name: itemClassname
+    desc: Item Classname (CfgWeapon/CfgMagazine)
+    type: String
+  - !Item
+    name: itemVehClass
+    desc: Light Vehicle Classname
+    type: String
+  - !Item
+    name: onAttachText
+    desc: On Attach Text
+    type: String
+  - !Item
+    name: startingPosition
+    desc: Starting Pos of dummy item
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: itemModelOrientation
+    desc: Orientation of model
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- None
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/attach/functions/fnc_placeApprove.sqf

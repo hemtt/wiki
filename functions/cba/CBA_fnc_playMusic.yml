@@ -1,0 +1,31 @@
+name: CBA_fnc_playMusic
+desc: A function used to play music.
+syntax:
+- call: !Unary
+  - className
+  - time
+  - overWrite
+  ret:
+    type: Anything
+    desc: BOOL- true if music started playing
+  right: !Array
+  - !Item
+    name: className
+    desc: CLASS or CONFIG- music to play
+    type: Anything
+  - !Item
+    name: time
+    desc: INT- Starting position of track in seconds
+    type: Anything
+    optional: true
+    default: '0'
+  - !Item
+    name: overWrite
+    desc: BOOL- allowed to interrupt already playing music
+    type: Anything
+    optional: true
+    default: 'true'
+examples:
+- _bool = ["LeadTrack01_F_Bootcamp", 30, true] call CBA_fnc_playMusic;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/music/fnc_playMusic.sqf

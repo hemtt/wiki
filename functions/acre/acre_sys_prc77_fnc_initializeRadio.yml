@@ -1,0 +1,40 @@
+name: acre_sys_prc77_fnc_initializeRadio
+desc: |-
+  Initialises a radio by givint it a radio ID. This only happens once and the default
+  preset (configuration) is copied.
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - eventData
+  - radioData
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "initializeRadio" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data [baseclass, preset]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC77_ID_1", "initializeRadio", ["ACRE_PRC77_base", default1], [], false] call acre_sys_prc77_fnc_initializeRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/radio/fnc_initializeRadio.sqf

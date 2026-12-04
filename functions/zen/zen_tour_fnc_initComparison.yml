@@ -1,0 +1,24 @@
+name: zen_tour_fnc_initComparison
+desc: |-
+  Initializes a comparison from the given config, with its before and after pictures.
+  Starts with the "before" picture covering the group, until it is scrolled into view.
+syntax:
+- call: !Unary
+  - ctrlComparison
+  - config
+  ret:
+    type: Boolean
+    desc: Animated
+  right: !Array
+  - !Item
+    name: ctrlComparison
+    desc: Comparison
+    type: Control
+  - !Item
+    name: config
+    desc: Config
+    type: Config
+examples:
+- '[CONTROL, _config] call zen_tour_fnc_initComparison'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_initComparison.sqf

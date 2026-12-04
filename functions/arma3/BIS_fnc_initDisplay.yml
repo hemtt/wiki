@@ -1,0 +1,26 @@
+name: BIS_fnc_initDisplay
+desc: This function is a central part of how BI handles UIs. For a full explanation see [[GUI_Tutorial#BIS_fnc_initDisplay|this page]].
+syntax:
+- call: !Unary parameters
+  ret:
+    type: Nothing
+  right: !Item
+    name: parameters
+    desc: |-
+      * [] - Init displays during preStart
+      * [mode, params, displayClass, scriptPath, register]
+      ** mode: [[String]] -  Mode, can be "onLoad" or "onUnload"
+      ** params: [[Array]] - Parameters passed from [[User_Interface_Event_Handlers#onLoad|onLoad]] or [[User_Interface_Event_Handlers#onUnload|onUnload]] UI event handler
+      ** displayClass: [[String]] - [[Display]] class, usually to format "RscDisplayXXX"
+      ** scriptPath: [[String]] - Script path from CfgScriptPaths
+      ** register: [[Number]] or [[Boolean]] - Save variables associated with the display to the uiNamespace. Usually this is {{hl|false}} when the function is called from a control.
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["onLoad", _this, "RscDisplayAAR", "GUI", true] call (uiNamespace getVariable "BIS_fnc_initDisplay");</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initDisplay

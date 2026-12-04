@@ -1,0 +1,23 @@
+name: ace_zeus_fnc_moduleCargoParadropWaypoint
+desc: Handles the paradrop cargo scripted waypoint (Scheduled Environment)
+syntax:
+- call: !Unary
+  - vehicleGroup
+  - wpPos
+  ret:
+    type: Boolean
+    desc: Waypoint Finished
+  right: !Array
+  - !Item
+    name: vehicleGroup
+    desc: Group
+    type: Group
+  - !Item
+    name: wpPos
+    desc: Waypoint Position
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[group, [0,0,0]] call ace_zeus_fnc_moduleCargoParadropWaypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleCargoParadropWaypoint.sqf

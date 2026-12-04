@@ -1,0 +1,21 @@
+name: acre_sys_rack_fnc_unmountRadio
+desc: Unmounts the radio in the rack and places it on the unit.
+syntax:
+- call: !Unary
+  - rackId
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Rack ID
+    type: String
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '["ACRE_VRC110_ID_1",acre_player] call acre_sys_rack_fnc_unmountRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_unmountRadio.sqf

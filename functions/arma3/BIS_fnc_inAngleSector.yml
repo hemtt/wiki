@@ -1,0 +1,40 @@
+name: BIS_fnc_inAngleSector
+desc: |-
+  [[File:BIS_fnc_inAngleSector.jpg|500px|right]]
+  Checks if a position lies within an angle sector.
+syntax:
+- call: !Unary
+  - center
+  - centerAngle
+  - sectorWidth
+  - position
+  ret:
+    type: Boolean
+    desc: '[[true]] if the position lies within the defined sector'
+  right: !Array
+  - !Item
+    name: center
+    desc: center position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: centerAngle
+    desc: defines the center angle of the sector
+    type: Number
+  - !Item
+    name: sectorWidth
+    desc: defines the width of the sector in degrees
+    type: Number
+  - !Item
+    name: position
+    desc: the position which should be checked
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Geometry
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[getPosWorld player, getDir player, 30, getPosWorld enemy_tank] call BIS_fnc_inAngleSector;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_inAngleSector

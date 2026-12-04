@@ -1,0 +1,25 @@
+name: ace_common_fnc_getMapPosFromGrid
+desc: Gets position from grid cords
+syntax:
+- call: !Unary
+  - inputString
+  - getCenterOfGrid
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Position
+  right: !Array
+  - !Item
+    name: inputString
+    desc: Grid Cords
+    type: String
+  - !Item
+    name: getCenterOfGrid
+    desc: Grid center (true), Grid Bottom Right (false)
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '["6900080085"] call ace_common_fnc_getMapPosFromGrid'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getMapPosFromGrid.sqf

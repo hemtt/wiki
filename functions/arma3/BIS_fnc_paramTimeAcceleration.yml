@@ -1,0 +1,20 @@
+name: BIS_fnc_paramTimeAcceleration
+desc: Manages [[setTimeMultiplier]] Multiplayer setting (set with [[Mission Parameters|paramTimeAcceleration.hpp]])
+syntax:
+- call: !Unary timeMultiplier
+  ret:
+    type: Number
+    desc: the set ratio
+  right: !Item
+    name: timeMultiplier
+    type: Number
+    optional: true
+    default: timeMultiplier
+groups:
+- Mission Parameters
+since:
+  arma3: '1.00'
+examples:
+- <sqf>5 call BIS_fnc_paramTimeAcceleration;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_paramTimeAcceleration

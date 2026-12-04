@@ -1,0 +1,32 @@
+name: zen_attributes_fnc_gui_combo
+desc: Initializes the "combo" attribute control type.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - valueInfo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: Anything
+  - !Item
+    name: valueInfo
+    desc: Value Info
+    type: !ArraySized
+    - name: element0
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: 'Entries N: [Value <ANY>, Text and Tooltip <STRING|ARRAY>, Picture and Color <STRING|ARRAY>] <ARRAY>'
+      since: null
+examples:
+- '[_controlsGroup, _defaultValue, _valueInfo] call zen_attributes_fnc_gui_combo'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_gui_combo.sqf

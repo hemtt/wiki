@@ -1,0 +1,11 @@
+name: acre_api_fnc_getPTTDelay
+desc: Gets the current delay value for releasing radio PTT events. The default value for this is 200ms, or 0.2
+syntax:
+- call: Nular
+  ret:
+    type: Number
+    desc: The delay time in seconds to release PTT radio events.
+examples:
+- _delay = [] call acre_api_fnc_getPTTDelay
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getPTTDelay.sqf

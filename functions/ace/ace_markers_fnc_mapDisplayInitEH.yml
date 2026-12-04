@@ -1,0 +1,16 @@
+name: ace_markers_fnc_mapDisplayInitEH
+desc: Handles XEH DisplayLoad for the various map displays (RscDiary)
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Map Display (idd 12,37,52,53)
+    type: Display
+examples:
+- '[display] call ace_markers_fnc_mapDisplayInitEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_mapDisplayInitEH.sqf

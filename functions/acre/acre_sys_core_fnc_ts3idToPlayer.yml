@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_ts3idToPlayer
+desc: Retrieves the game object of a player from a TeamSpeak ID.
+syntax:
+- call: !Unary
+  - id
+  ret:
+    type: Object
+    desc: Player
+  right: !Array
+  - !Item
+    name: id
+    desc: TeamSpeak ID
+    type: String
+examples:
+- '["1"] call acre_sys_core_fnc_ts3idToPlayer'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_ts3idToPlayer.sqf

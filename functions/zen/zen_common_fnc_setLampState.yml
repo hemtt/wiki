@@ -1,0 +1,28 @@
+name: zen_common_fnc_setLampState
+desc: Sets the state (on/off) of the given lamp object.
+syntax:
+- call: !Unary
+  - lamp
+  - state
+  - damage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: lamp
+    desc: Lamp
+    type: Object
+  - !Item
+    name: state
+    desc: State
+    type: Boolean
+  - !Item
+    name: damage
+    desc: Damage
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[_lamp, false] call zen_common_fnc_setLampState'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_setLampState.sqf

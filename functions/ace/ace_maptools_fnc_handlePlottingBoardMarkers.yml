@@ -1,0 +1,25 @@
+name: ace_maptools_fnc_handlePlottingBoardMarkers
+desc: |-
+  Handle map marker creation.
+  If a marker is (partially) on the plotting board, the parts on the plotting board are attached to the plotting board
+  and move with the board accordingly.
+syntax:
+- call: !Unary
+  - args
+  - deleted
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: 'Arguments - 0: Marker name <STRING> - 1: Chat channel number <NUMBER> - 2: Marker owner <OBJECT> - 3: Local origin <BOOL>'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: deleted
+    desc: Deleted
+    type: Boolean
+examples:
+- '[CONTROL, [0, 5]] call ace_maptools_fnc_handlePlottingBoardMarkers'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/maptools/functions/fnc_handlePlottingBoardMarkers.sqf

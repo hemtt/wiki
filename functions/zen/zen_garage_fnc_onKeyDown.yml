@@ -1,0 +1,22 @@
+name: zen_garage_fnc_onKeyDown
+desc: Handles the KeyDown event for the garage display.
+syntax:
+- call: !Unary
+  - ''
+  - keyCode
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: ''
+    desc: Display (not used)
+    type: Display
+  - !Item
+    name: keyCode
+    desc: Key code
+    type: Number
+examples:
+- '[DISPLAY, 0] call zen_garage_fnc_onKeyDown'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_onKeyDown.sqf

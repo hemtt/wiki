@@ -1,0 +1,46 @@
+name: ace_medical_damage_fnc_woundsHandlerArmorPenetration
+desc: Custom wounds handler for armor penetration. Calculates damage based on round material penetration and unit armor
+syntax:
+- call: !Unary
+  - unit
+  - allDamages
+  - typeOfDamage
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that was hit
+    type: Object
+  - !Item
+    name: allDamages
+    desc: Damage done to each body part
+    type: !ArraySized
+    - name: element0
+      type: Number
+      default: null
+      desc: Engine damage
+      since: null
+    - name: element1
+      type: String
+      default: null
+      desc: Body part
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Real damage
+      since: null
+  - !Item
+    name: typeOfDamage
+    desc: Type of the damage done
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+examples:
+- '[player, [[0.5, "Body", 1]], "bullet"] call ace_medical_damage_fnc_woundsHandlerArmorPenetration'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_damage/functions/fnc_woundsHandlerArmorPenetration.sqf

@@ -1,0 +1,38 @@
+name: ace_missile_hud_fnc_info_salh
+desc: Generates HUD info for SALH seeker.
+syntax:
+- call: !Unary
+  - idleText
+  - lockedText
+  - unit
+  - vehicle
+  - ammoConfig
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Element array
+  right: !Array
+  - !Item
+    name: idleText
+    desc: Idle display Text
+    type: String
+  - !Item
+    name: lockedText
+    desc: Locked display text
+    type: String
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: ammoConfig
+    desc: Ammo Config
+    type: Config
+examples:
+- '[["TEXT", "My Test", [1, 0.4, 5]]] call ace_missile_hud_fnc_info_salh'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_hud/functions/fnc_info_salh.sqf

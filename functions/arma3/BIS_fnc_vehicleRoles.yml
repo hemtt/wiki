@@ -1,0 +1,27 @@
+name: BIS_fnc_vehicleRoles
+desc: Returns vehicle roles.
+syntax:
+- call: !Unary vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'to format [[role, path], [role, path], …] like this:'
+  right: !Item
+    name: vehicle
+    desc: vehicle itself or a classname
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- <sqf>cursorObject call BIS_fnc_vehicleRoles;</sqf>
+- <sqf>"B_MBT_01_cannon_F" call BIS_fnc_vehicleRoles;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_vehicleRoles

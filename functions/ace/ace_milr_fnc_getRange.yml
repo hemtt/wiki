@@ -1,0 +1,17 @@
+name: ace_milr_fnc_getRange
+desc: Gets the range to the target the player's weapon is aiming at
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Number
+    desc: Distance (or error code)
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[player] call ace_milr_fnc_getRange'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/milr/functions/fnc_getRange.sqf

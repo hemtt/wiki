@@ -1,0 +1,94 @@
+name: BIS_fnc_EGSpectator
+desc: Spectator instance.
+syntax:
+- call: !Unary
+  - mode
+  - - spectator
+    - whitelistedSides
+    - allowAi
+    - allowFreeCamera
+    - allow3PPCamera
+    - showFocusInfo
+    - showCameraButtons
+    - showControlsHelper
+    - showHeader
+    - showLists
+  ret:
+    type: Boolean
+    desc: the return value depends on the mode. For "Initialize" and "Terminate" a [[Boolean]] indicating successful execution is returned.
+  right: !Array
+  - !Item
+    name: mode
+    desc: |-
+      function mode, can be:
+      * "Initialize"
+      * "Terminate"
+    type: String
+  - !Array
+    - !Item
+      name: spectator
+      desc: player
+      type: Object
+    - !Item
+      name: whitelistedSides
+      desc: sides that can be spectated
+      type: !ArrayUnsized
+        value: Anything
+      optional: true
+      default: '[]'
+    - !Item
+      name: allowAi
+      desc: whether AI can be viewed by the spectator
+      type: Boolean
+      optional: true
+      default: 'false'
+    - !Item
+      name: allowFreeCamera
+      desc: whether free camera mode is available
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: allow3PPCamera
+      desc: whether 3rd Person camera mode is available
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: showFocusInfo
+      desc: whether to show Focus Info stats widget
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: showCameraButtons
+      desc: whether or not to show camera buttons widget
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: showControlsHelper
+      desc: whether to show controls helper widget
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: showHeader
+      desc: whether to show header widget
+      type: Boolean
+      optional: true
+      default: 'true'
+    - !Item
+      name: showLists
+      desc: whether to show entities / locations lists
+      type: Boolean
+      optional: true
+      default: 'true'
+groups:
+- Spectator
+since:
+  arma3: '1.54'
+examples:
+- <sqf>["Initialize", [player]] call BIS_fnc_EGSpectator;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EGSpectator

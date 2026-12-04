@@ -1,0 +1,15 @@
+name: BIS_fnc_reviveOnForcingRespawn
+desc: "<pre>/*\n\tAuthor: Jiri Wainar\n\n\tDescription:\n\tUsed to execute specific code localy on every client whenever 'forcing respawn' flag changes.\n\n\tParameters:\n\t\t_this select 0: STRING - Variable that carries the 'being revived' flag over the network, defined by macro VAR_TRANSFER_FORCING_RESPAWN.\n\t\t_this select 1: BOOL - Flag state - true or false.\n\t\t_this select 2: OBJECT - Unit to set the flag for.\n\n\tReturns:\n\tTrue if successful, false if not.\n*/</pre>{{Wiki|placeholder}}"
+syntax:
+- call: !Unary []
+  ret:
+    type: Anything
+  right: !Array []
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveOnForcingRespawn

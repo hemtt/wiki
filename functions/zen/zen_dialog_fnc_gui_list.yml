@@ -1,0 +1,37 @@
+name: zen_dialog_fnc_gui_list
+desc: Initializes the LIST content control.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - settings
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: Anything
+  - !Item
+    name: settings
+    desc: Settings
+    type: !ArraySized
+    - name: element0
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: 'Entries N: [Value <ANY>, Text <STRING>, Tooltip <STRING>, Picture <STRING>, Text Color <ARRAY>] <ARRAY>'
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Height
+      since: null
+examples:
+- '[CONTROL, 0, [_entries, _height]] call zen_dialog_fnc_gui_list'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_gui_list.sqf

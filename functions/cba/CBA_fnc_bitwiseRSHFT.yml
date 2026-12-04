@@ -1,0 +1,36 @@
+name: CBA_fnc_bitwiseRSHFT
+desc: |-
+  Performs a bitwise logical RIGHT-SHIFT operation on a given number.
+
+  * This function converts all inputs into positive integers.
+  * Values above 2^24 suffer inaccuracy at the hands of the Virtual Reality Engine. Inputs exceeding this value will cause unexpected behavior.
+syntax:
+- call: !Unary
+  - num
+  - numShift
+  ret:
+    type: Number
+    desc: Shifted number
+  right: !Array
+  - !Item
+    name: num
+    desc: the number to shift
+    type: Number
+  - !Item
+    name: numShift
+    desc: the number of shifts to perform
+    type: Number
+examples:
+- |-
+  25 call CBA_fnc_bitwiseRSHFT; // returns 12
+  // 25's set bits                    = 11001|    (16,8,1)
+  // shift bits right by 1            =  1100|
+  // discard bits after 1's place     =  1100|    (8,4)
+  // sum of shifted bits = 12
+  [25,3] call CBA_fnc_bitwiseRSHFT; // returns 3
+  // 25's set bits                    = 11001|    (16,8,1)
+  // shift bits right by 3            =    11|001
+  // discard bits after 1's place     =    11|     (2,1)
+  // sum of shifted bits = 3
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_bitwiseRSHFT.sqf

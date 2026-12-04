@@ -1,0 +1,88 @@
+name: BIS_fnc_playVideo
+desc: |-
+  Plays in-game video with a range of options. The function can be [[call]]ed or [[spawn]]ed. If [[spawn]]ed, [[scriptDone]] command can be used to see if video is stopped or finished. If [[call]]ed in scheduled environment, the next line of code will not process until the video is stopped or finished.<br>
+  The function also calls {{hl|"BIS_fnc_playVideo_started"}} and {{hl|"BIS_fnc_playVideo_stopped"}} Scripted Event Handlers in [[missionNamespace]] - see [[BIS_fnc_addScriptedEventHandler]] and [[Arma 3: Scripted Event Handlers]].
+
+  {{Feature|informative|
+  * to play the video on an object, e.g an in-game screen, see {{Link|#Example 3}}
+  * the video can be stopped in a variety of ways - see {{Link|#Example 4}}
+  * see [[OGV File Format]] for format and conversion information.
+  }}
+syntax:
+- call: !Unary
+  - content
+  - size
+  - color
+  - skipVarName
+  - bgColor
+  - keepAspect
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: content
+    desc: full path to {{hl|.ogv}} file
+    type: String
+  - !Item
+    name: size
+    desc: screen size in format [x, y, w, h]
+    type: !ArrayUnsized
+      value: Number
+    optional: true
+    default: '[[[safeZoneX]], [[safeZoneY]], [[safeZoneW]], [[safeZoneH]'
+  - !Item
+    name: color
+    desc: foreground color in format [r, g, b, a]
+    type: !ArrayUnsized
+      value: Number
+    optional: true
+    default: '[1,1,1,1]'
+  - !Item
+    name: skipVarName
+    desc: '[[missionNamespace]] variable to skip the video when variable is [[true]]'
+    type: String
+    optional: true
+    default: '"BIS_fnc_playVideo_skipVideo"'
+  - !Item
+    name: bgColor
+    desc: background color in format [r, g, b, a]
+    type: ArrayColorRgba
+    optional: true
+    default: '[0,0,0,1]'
+  - !Item
+    name: keepAspect
+    desc: '[[true]] to keep original video aspect ratio (background color will fill the void), [[false]] to stretch'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _video = ["A3\Missions_F_EPA\video\A_in_intro.ogv"] spawn BIS_fnc_playVideo;</sqf>
+- <sqf>private _video = ["\a3\missions_f_exp\video\exp_m04_v01.ogv"] call BIS_fnc_playVideo;</sqf>
+- |-
+  <sqf>
+  _video = "a3\missions_f_exp\video\exp_m07_vout.ogv";
+  _screen = "Land_TripodScreen_01_large_F" createVehicle (player modelToWorld [0,10,0]);
+  _screen setObjectTexture [0, _video];
+  [_video, [10, 10]] call BIS_fnc_playVideo;
+  </sqf>
+- |-
+  How to stop the video:
+  * call or spawn the function with an empty string: <sqf>[""] call BIS_fnc_playVideo;</sqf>
+  * call or spawn the function with another video: <sqf>["\a3\missions_f_exp\video\exp_m04_v02.ogv"] call BIS_fnc_playVideo;</sqf>
+  * set the variable "BIS_fnc_playVideo_skipVideo" to [[true]]: <sqf>missionNamespace setVariable ["BIS_fnc_playVideo_skipVideo", true];</sqf>
+  * set the custom skip variable (''skipVarName'') to [[true]]: <sqf>
+  missionNamespace setVariable ["MyCustomSkipVar", true];
+  sleep 1;
+  missionNamespace setVariable ["MyCustomSkipVar", nil]; // so it can be reused later
+  </sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_playVideo

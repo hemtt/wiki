@@ -1,0 +1,22 @@
+name: zen_area_markers_fnc_onKeyDown
+desc: Handles keyboard input for the Zeus display.
+syntax:
+- call: !Unary
+  - display
+  - keyCode
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: keyCode
+    desc: Key Code
+    type: Number
+examples:
+- '[DISPLAY, 0] call zen_area_markers_fnc_onKeyDown'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/area_markers/functions/fnc_onKeyDown.sqf

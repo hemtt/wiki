@@ -1,0 +1,38 @@
+name: BIS_fnc_clamp
+desc: |-
+  Clamps provided value within min..max range.
+  {{Feature|informative|This function is for readability; for performance, directly use [[min]] and [[max]].}}
+syntax:
+- call: !Unary
+  - value
+  - min
+  - max
+  ret:
+    type: Number
+    desc: the clamped value
+  right: !Array
+  - !Item
+    name: value
+    desc: value to be clamped
+    type: Number
+  - !Item
+    name: min
+    desc: lower limit
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: max
+    desc: upper limit
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Math
+since:
+  arma3: '1.00'
+examples:
+- "<sqf notrim>\n [5, 0, 10] call BIS_fnc_clamp;\t// returns 5\n [0, 0, 10] call BIS_fnc_clamp;\t// returns 0\n[10, 0, 10] call BIS_fnc_clamp;\t// returns 10\n[-5, 0, 10] call BIS_fnc_clamp;\t// returns 0\n[15, 0, 10] call BIS_fnc_clamp;\t// returns 10\n [5, 10, 3] call BIS_fnc_clamp;\t// returns 10\n</sqf>"
+- "<sqf>\n[5, 0, 10] call BIS_fnc_clamp;\t// 0.0098 ms\n0 max 5 min 10;\t\t\t\t\t// 0.0011 ms - about 10x faster\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_clamp

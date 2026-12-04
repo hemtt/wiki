@@ -1,0 +1,31 @@
+name: zen_common_fnc_initSidesControl
+desc: |-
+  Initializes the given side icons control.
+  If the default value is an array, multiple sides can be selected.
+  In this case, the array is modified by reference.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: !OneOf
+    - type: Side
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[CONTROL, west] call zen_common_fnc_initSidesControl'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_initSidesControl.sqf

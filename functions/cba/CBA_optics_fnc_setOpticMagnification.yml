@@ -1,0 +1,21 @@
+name: CBA_optics_fnc_setOpticMagnification
+desc: Set magnification of the current optic of the unit.
+syntax:
+- call: !Unary
+  - unit
+  - magnification
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit with a weapon
+    type: Object
+  - !Item
+    name: magnification
+    desc: Magnification to apply
+    type: Number
+examples:
+- '[player, 3] call cba_optics_fnc_setOpticMagnification;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/optics/fnc_setOpticMagnification.sqf

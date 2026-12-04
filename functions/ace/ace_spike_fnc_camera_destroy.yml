@@ -1,0 +1,16 @@
+name: ace_spike_fnc_camera_destroy
+desc: Destroys camera attaches to projectile
+syntax:
+- call: !Unary
+  - cameraNamespace
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: cameraNamespace
+    desc: Camera
+    type: Object
+examples:
+- '[cam] call ace_spike_fnc_camera_destroy'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_camera_destroy.sqf

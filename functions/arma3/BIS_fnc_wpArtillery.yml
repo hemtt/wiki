@@ -1,0 +1,45 @@
+name: BIS_fnc_wpArtillery
+desc: Let group members fire artillery barrage on waypoint position. Units must have magazine type.
+syntax:
+- call: !Unary
+  - group
+  - position
+  - target
+  - firedRounds
+  - type
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: group
+    type: Group
+  - !Item
+    name: position
+    type: Position
+  - !Item
+    name: target
+    desc: '''''unused parameter'''''
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: firedRounds
+    desc: number of fired rounds
+    type: Number
+    optional: true
+    default: '100'
+  - !Item
+    name: type
+    desc: magazine type to be used. If empty, first found magazine will be used
+    type: String
+    optional: true
+    default: '""'
+groups:
+- Waypoints
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[group player, getMarkerPos "artilleryStrike", objNull, 30, "8Rnd_82mm_Mo_shells"] call BIS_fnc_wpArtillery;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_wpArtillery

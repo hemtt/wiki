@@ -1,0 +1,45 @@
+name: BIS_fnc_curatorObjectRegisteredTable
+desc: |-
+  Register curator object costs from a table.<br>
+  A table can be exported into a spreadsheet using [[BIS_fnc_exportCuratorCostTable]] and used as argument for this function.
+syntax:
+- call: !Unary
+  - curatorLogic
+  - - className
+    - cost
+    - className
+    - cost...
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: curatorLogic
+    desc: the curator logic to set the object costs for.
+    type: Object
+  - !Array
+    - !Item
+      name: className
+      desc: the class name of the object you wish to assign a cost to. Any objects not listed in the array won't appear in the curator's unit list.
+      type: String
+    - !Item
+      name: cost
+      desc: the cost you wish to assign to the preceding object. The cost should be between 0 and 1, with 1 representing the entire resource bar of the curator.
+      type: Number
+    - !Item
+      name: className
+      desc: the class name of the object you wish to assign a cost to. Any objects not listed in the array won't appear in the curator's unit list.
+      type: String
+    - !Item
+      name: cost
+      desc: the cost you wish to assign to the preceding object. The cost should be between 0 and 1, with 1 representing the entire resource bar of the curator.
+      type: Number
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- |-
+  <sqf>// Nothing but the listed flare modules will show up in the curator's unit list
+  [getAssignedCuratorLogic player, ["ModuleFlareWhite_F",0.02,"ModuleFlareYellow_F",0.02,"ModuleFlareGreen_F",0.02]] call BIS_fnc_curatorObjectRegisteredTable;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_curatorObjectRegisteredTable

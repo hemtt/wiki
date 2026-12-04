@@ -1,0 +1,16 @@
+name: zen_comments_fnc_deleteIcon
+desc: Deletes the icon control of the given comment.
+syntax:
+- call: !Unary
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Comment ID
+    type: String
+examples:
+- '["zeus:0"] call zen_comments_fnc_deleteIcon'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_deleteIcon.sqf

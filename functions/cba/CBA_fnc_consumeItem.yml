@@ -1,0 +1,32 @@
+name: CBA_fnc_consumeItem
+desc: Removes item from inventory.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - slot
+  - container
+  ret:
+    type: Boolean
+    desc: true if successful, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that consumeds item
+    type: Object
+  - !Item
+    name: item
+    desc: Item classname
+    type: String
+  - !Item
+    name: slot
+    desc: Inventory slot of the item
+    type: String
+  - !Item
+    name: container
+    desc: Container that has the item
+    type: Object
+examples:
+- '[player, headgear player, "HEADGEAR"] call CBA_fnc_consumeItem;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_consumeItem.sqf

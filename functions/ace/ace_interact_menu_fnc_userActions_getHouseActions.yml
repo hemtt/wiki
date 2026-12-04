@@ -1,0 +1,18 @@
+name: ace_interact_menu_fnc_userActions_getHouseActions
+desc: Scans the buidling type for UserActions and Ladder mount points.
+syntax:
+- call: !Unary
+  - typeOfBuilding
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '[[Array of MemPoints], [Array Of Actions]]'
+  right: !Array
+  - !Item
+    name: typeOfBuilding
+    desc: Building Classname
+    type: String
+examples:
+- '["Land_i_House_Big_01_V1_F"] call ace_interact_menu_fnc_userActions_getHouseActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_userActions_getHouseActions.sqf

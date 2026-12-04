@@ -1,0 +1,20 @@
+name: CBA_fnc_getVolume
+desc: |-
+  Return the volume of the bounding box of an object's model.
+  The bounding box is retrieved using boundingBoxReal instead of boundingBox
+  with visual clipping type for more precise measurements.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Number
+    desc: Volume of the bounding box
+  right: !Array
+  - !Item
+    name: object
+    desc: Object to calculate the volume of
+    type: Object
+examples:
+- private _volume = _vehicle call CBA_fnc_getVolume
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getVolume.sqf

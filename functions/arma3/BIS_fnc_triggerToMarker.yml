@@ -1,0 +1,26 @@
+name: BIS_fnc_triggerToMarker
+desc: Makes an existing or new trigger cover a marker area.
+syntax:
+- call: !Unary
+  - trigger
+  - markerName
+  ret:
+    type: Object
+    desc: the (created) trigger. [[objNull]] if marker is not rectangular or elliptical.
+  right: !Array
+  - !Item
+    name: trigger
+    desc: trigger that will be used to cover the marker. [[objNull]] to create a new trigger
+    type: Object
+  - !Item
+    name: markerName
+    type: String
+groups:
+- Map and Markers
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _createdTrigger = [objNull, myAreaTrigger] call BIS_fnc_triggerToMarker;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_triggerToMarker

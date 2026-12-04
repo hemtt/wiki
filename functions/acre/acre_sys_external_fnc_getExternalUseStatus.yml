@@ -1,0 +1,17 @@
+name: acre_sys_external_fnc_getExternalUseStatus
+desc: Retrieves the external use status of a radio.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Object
+    desc: 'Array with external use information <ARRAY> 0: Shared <BOOL> 1: In external use <BOOL> 2: Owner <OBJECT> 3: User'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio identity
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_external_fnc_getExternalUseStatus'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_getExternalUseStatus.sqf

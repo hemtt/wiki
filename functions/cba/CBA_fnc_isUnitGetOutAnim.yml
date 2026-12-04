@@ -1,0 +1,24 @@
+name: CBA_fnc_isUnitGetOutAnim
+desc: |-
+  Checks whether a unit is turned out in a vehicle or not.
+
+  DEPRECATED. Use isTurnedOut instead.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: '"true" for turned out or "false" for not turned out'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check
+    type: Object
+examples:
+- |-
+  if ( [player] call CBA_fnc_isUnitGetOutAnim ) then
+  {
+      player sideChat "I am turned out!";
+  };
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_isUnitGetOutAnim.sqf

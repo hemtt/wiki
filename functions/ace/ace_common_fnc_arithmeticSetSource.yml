@@ -1,0 +1,42 @@
+name: ace_common_fnc_arithmeticSetSource
+desc: Adds or removes a source to an arithmetic set.
+syntax:
+- call: !Unary
+  - namespace
+  - setID
+  - source
+  - variable
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: namespace
+    desc: Namespace
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Namespace
+      desc: null
+      since: null
+  - !Item
+    name: setID
+    desc: Number Set ID
+    type: String
+  - !Item
+    name: source
+    desc: Source
+    type: String
+  - !Item
+    name: variable
+    desc: Code that returns a number (can access var _namespace) [use {} to remove]
+    type: Code
+examples:
+- |-
+  [missionNamespace, "ace_hearing", "myMission", {0.5}] call ace_common_fnc_arithmeticSetSource
+  [ace_player, "ace_aimCoefficents", "ace_medical", {linearConversion [0,1,(_namespace getVariable "ace_medical_pain",1,0.2,true]}] call ace_common_fnc_arithmeticSetSource
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_arithmeticSetSource.sqf

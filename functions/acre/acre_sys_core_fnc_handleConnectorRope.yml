@@ -1,0 +1,46 @@
+name: acre_sys_core_fnc_handleConnectorRope
+desc: Handles PhysX Ropes to represent "connector wires" for infantry phone, GSA, radio sharing, etc.
+syntax:
+- call: !Unary
+  - state
+  - type
+  - fromObject
+  - toObject
+  - fromPoint
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: state
+    desc: 'State: true to create rope, false to remove'
+    type: Boolean
+  - !Item
+    name: type
+    desc: 'Type of object to connect to: 0 = Infantry Phone, 1 = GSA, 2 = Shared radio'
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: fromObject
+    desc: Vehicle or object the rope starts from
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: toObject
+    desc: Unit the rope should be attached to
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: fromPoint
+    desc: Relative position offset for where the rope starts from
+    type: Position
+    optional: true
+    default: '[0,0,0]'
+examples:
+- |-
+  [true, _vehicle, _player, _infantryPhonePosition] call acre_sys_intercom_fnc_handleConnectorRope
+  [false] call acre_sys_intercom_fnc_handleConnectorRope
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_handleConnectorRope.sqf

@@ -1,0 +1,31 @@
+name: ace_overheating_fnc_cookoffWeapon
+desc: Cookoff loaded round.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - canUnjam
+  - jamType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: canUnjam
+    desc: Is Weapon Jammed
+    type: Boolean
+  - !Item
+    name: jamType
+    desc: Type of Jam
+    type: String
+examples:
+- '[player, currentWeapon player, true, "Fire"] call ace_overheating_fnc_cookoffWeapon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_cookoffWeapon.sqf

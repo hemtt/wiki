@@ -1,0 +1,22 @@
+name: ace_intelitems_fnc_canPickup
+desc: Checks if the player can pickup an intel object.
+syntax:
+- call: !Unary
+  - object
+  - player
+  ret:
+    type: Boolean
+    desc: Can pickup
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[cursorObject, player] call ace_intelitems_fnc_canPickup'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_canPickup.sqf

@@ -1,0 +1,29 @@
+name: BIS_fnc_setCuratorVisionModes
+desc: Set which vision modes curator can access.
+syntax:
+- call: !Unary
+  - curator
+  - mode
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: curator
+    type: Object
+  - !Item
+    name: mode
+    desc: |-
+      vision modes, can be:
+      * -2 - Night vision mode
+      * -1 - Normal mode
+      * 0, 1, ... - Thermal vision mode - see [[setCamUseTi]] for detailed information
+    type: !ArrayUnsized
+      value: Number
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[BIS_curator, [-1, -2]] call BIS_fnc_setCuratorVisionModes;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setCuratorVisionModes

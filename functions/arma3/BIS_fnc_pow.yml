@@ -1,0 +1,24 @@
+name: BIS_fnc_pow
+desc: Return value1 raised to the power of value2. Identical to [[a ^ b]]. {{Feature|important|Use [[a ^ b]] as it is 5 times faster.}}
+syntax:
+- call: !Unary
+  - value1
+  - value2
+  ret:
+    type: Number
+    desc: '''''value1'''' raised to the power of ''''value2'''''
+  right: !Array
+  - !Item
+    name: value1
+    type: Number
+  - !Item
+    name: value2
+    type: Number
+groups:
+- Math
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[2, 10] call BIS_fnc_pow; // returns 2^10 = 1024</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_pow

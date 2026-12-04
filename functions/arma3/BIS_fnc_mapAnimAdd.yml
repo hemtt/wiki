@@ -1,0 +1,70 @@
+name: BIS_fnc_mapAnimAdd
+desc: Similar to [[mapAnimAdd]], yet it provides additional parameters to allow for a non-linear zoom and various position interpolation modes.
+syntax:
+- call: !Unary
+  - duration
+  - toZoom
+  - toPosition
+  - interpModeZoom
+  - interpModePosition
+  - fromZoom
+  - fromPosition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: duration
+    desc: the animation duration in seconds
+    type: Number
+    optional: true
+    default: '1.0'
+  - !Item
+    name: toZoom
+    desc: the zoom at the end of the animation, ranging from 0.01 (max. zoom) to 1 (zoomed out)
+    type: Number
+    optional: true
+    default: '0.05'
+  - !Item
+    name: toPosition
+    desc: the position vector
+    type: Position
+    optional: true
+    default: '[0, 0, 0]'
+  - !Item
+    name: interpModeZoom
+    desc: the interpolation mode for the zoom
+    type: Number
+    optional: true
+    default: '12'
+  - !Item
+    name: interpModePosition
+    desc: the interpolation mode for the position
+    type: Number
+    optional: true
+    default: '12'
+  - !Item
+    name: fromZoom
+    desc: the zoom at the begnning of the animation, ranging from 0.01 (max. zoom) to 1 (zoomed out)
+    type: Number
+    optional: true
+    default: current map zoom
+  - !Item
+    name: fromPosition
+    desc: the position vector from which to start the animation
+    type: Position
+    optional: true
+    default: current map position
+groups:
+- Map and Markers
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  openMap true; // the function will not work if the map is not open
+  [2.0, 0.05, getPosASL player] call BIS_fnc_mapAnimAdd;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_mapAnimAdd

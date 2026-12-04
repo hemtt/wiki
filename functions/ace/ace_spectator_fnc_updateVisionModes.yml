@@ -1,0 +1,39 @@
+name: ace_spectator_fnc_updateVisionModes
+desc: |-
+  Adds or removes spectator vision modes from the selection available to the local player.
+
+  Possible vision modes are:
+  - -2: Normal
+  - -1: Night vision
+  -  0: White hot
+  -  1: Black hot
+  -  2: Light Green Hot / Darker Green cold
+  -  3: Black Hot / Darker Green cold
+  -  4: Light Red Hot / Darker Red Cold
+  -  5: Black Hot / Darker Red Cold
+  -  6: White Hot / Darker Red Cold
+  -  7: Thermal (Shade of Red and Green, Bodies are white)
+
+  Default selection is [-2,-1,0,1]
+syntax:
+- call: !Unary
+  - addModes
+  - removeModes
+  ret:
+    type: Nothing
+    desc: Available vision modes <ARRAY> or if called before settings are initialized
+  right: !Array
+  - !Item
+    name: addModes
+    desc: Vision modes to add
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: removeModes
+    desc: Vision modes to remove
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[0], [1,2]] call ace_spectator_fnc_updateVisionModes'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_updateVisionModes.sqf

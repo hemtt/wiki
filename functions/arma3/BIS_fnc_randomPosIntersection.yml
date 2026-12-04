@@ -1,0 +1,67 @@
+name: BIS_fnc_randomPosIntersection
+desc: Returns random 2D position inside the intersection of two circles. [-1,-1] is returned if the circles do not intersect.
+syntax:
+- call: !Unary
+  - firstCircle
+  - secondCircle
+  - positioning1
+  - positioning2
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 2D Position
+  right: !Array
+  - !Item
+    name: firstCircle
+    desc: |-
+      first circle. Can be a trigger, a marker or an array in form
+      *0: [[Array]] - circleCenter
+      **0: [[Number]] - coordinate X
+      **1: [[Number]] - coordinate Y
+      *1: [[Number]] - radius
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: secondCircle
+    desc: second circle. Same as above.
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: positioning1
+    desc: if a value between 0 and 1 is passed (0 and 1 included), then a gaussian distribution is used. This will influence the random position along the axis which connects the two circles' centers. A lower value means the position will be close to the first circle
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: positioning2
+    desc: if a value between 0 and 1 is passed (0 and 1 included), then a gaussian distribution is used. This will influence the random position along the axis perpendicular to the axis which connects the two circles' centers
+    type: Number
+    optional: true
+    default: '-1'
+groups:
+- Positions
+- Geometry
+since:
+  arma3: '1.82'
+examples:
+- <sqf>[trigger1, trigger2, 0.75, 0.75] call BIS_fnc_randomPosIntersection;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_randomPosIntersection

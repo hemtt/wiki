@@ -1,0 +1,22 @@
+name: ace_refuel_fnc_canReturnNozzle
+desc: Checks if a unit can return a fuel nozzle.
+syntax:
+- call: !Unary
+  - unit
+  - source
+  ret:
+    type: Boolean
+    desc: Can Return Nozzle
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: source
+    desc: Fuel Source
+    type: Object
+examples:
+- '[player, cursorObject] call ace_refuel_fnc_canReturnNozzle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_canReturnNozzle.sqf

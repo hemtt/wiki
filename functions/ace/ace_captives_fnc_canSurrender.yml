@@ -1,0 +1,22 @@
+name: ace_captives_fnc_canSurrender
+desc: Checks the conditions for being able switch surrender states
+syntax:
+- call: !Unary
+  - unit
+  - newSurrenderState
+  ret:
+    type: Boolean
+    desc: The return value
+  right: !Array
+  - !Item
+    name: unit
+    desc: caller (player)
+    type: Object
+  - !Item
+    name: newSurrenderState
+    desc: New Surrender State to test
+    type: Boolean
+examples:
+- '[Jean, true] call ACE_captives_fnc_canSurrender;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_canSurrender.sqf

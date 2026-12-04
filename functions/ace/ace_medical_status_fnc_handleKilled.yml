@@ -1,0 +1,31 @@
+name: ace_medical_status_fnc_handleKilled
+desc: Vanilla Killed EH, attempts to set correct source/killer for other killed event handlers (vanilla and XEH)
+syntax:
+- call: !Unary
+  - unit
+  - killer
+  - instigator
+  - useEffects
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: killer
+    desc: Killer
+    type: Object
+  - !Item
+    name: instigator
+    desc: Instigator
+    type: Object
+  - !Item
+    name: useEffects
+    desc: Use Effects
+    type: Boolean
+examples:
+- '[cursorObject, player, player, true] call ace_medical_status_fnc_handleKilled'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_handleKilled.sqf

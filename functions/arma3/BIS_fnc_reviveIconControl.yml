@@ -1,0 +1,26 @@
+name: BIS_fnc_reviveIconControl
+desc: Manage the adding, removing, and effects applied to 3D icons used for visualizing incapacitated units.
+syntax:
+- call: !Unary
+  - mode
+  - unitVar
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Array
+  - !Item
+    name: mode
+    desc: mode
+    type: String
+  - !Item
+    name: unitVar
+    desc: unit variable
+    type: String
+    optional: true
+    default: '""'
+groups:
+- Revive
+since:
+  arma3: '1.42'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveIconControl

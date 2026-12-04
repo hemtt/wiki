@@ -1,0 +1,23 @@
+name: ace_common_fnc_codeToString
+desc: Removes the brackets around a code and returns the code as a string. It does nothing if the code is already a string.
+syntax:
+- call: !Unary
+  - code
+  ret:
+    type: String
+    desc: Code
+  right: !Array
+  - !Item
+    name: code
+    desc: Code
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '["bob"] call ace_common_fnc_codeToString'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_codeToString.sqf

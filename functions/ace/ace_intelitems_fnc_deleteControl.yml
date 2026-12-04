@@ -1,0 +1,16 @@
+name: ace_intelitems_fnc_deleteControl
+desc: Deletes an intel controls group.
+syntax:
+- call: !Unary
+  - controlsGroup
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls group
+    type: Control
+examples:
+- '[CONTROL] call ace_intelitems_fnc_deleteControl'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_deleteControl.sqf

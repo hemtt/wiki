@@ -1,0 +1,16 @@
+name: ace_spectator_fnc_cam_setVisionMode
+desc: Function used to select the camera vision mode
+syntax:
+- call: !Unary
+  - newVision
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newVision
+    desc: New vision mode
+    type: Number
+examples:
+- '[-1] call ace_spectator_fnc_cam_setVisionMode'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_cam_setVisionMode.sqf

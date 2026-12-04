@@ -1,0 +1,25 @@
+name: BIS_fnc_3DENVisionMode
+desc: Toggle or set [[:Category:Eden Editor|Eden Editor]] vision mode. Has to be executed while Eden interface is opened.
+syntax:
+- call: !Unary mode
+  ret:
+    type: Number
+    desc: selected mode
+  right: !Item
+    name: mode
+    desc: |-
+      can be:
+      * -2: restore the current mode
+      * -1: toggle mode
+      * &nbsp;0: Normal
+      * &nbsp;1: Night vision
+      * &nbsp;2: Thermal
+    type: Number
+groups:
+- Eden Editor
+since:
+  arma3: '1.56'
+examples:
+- <sqf>private _mode = 0 call BIS_fnc_3DENVisionMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENVisionMode

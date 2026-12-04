@@ -1,0 +1,21 @@
+name: CBA_fnc_removeEventHandler
+desc: Removes an event handler previously registered with CBA_fnc_addEventHandler.
+syntax:
+- call: !Unary
+  - eventName
+  - eventId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: eventName
+    desc: Type of event to remove.
+    type: String
+  - !Item
+    name: eventId
+    desc: Unique ID of the event handler to remove.
+    type: Number
+examples:
+- '["test", _id] call CBA_fnc_removeEventHandler;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_removeEventHandler.sqf

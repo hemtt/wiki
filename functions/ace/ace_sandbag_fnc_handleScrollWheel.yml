@@ -1,0 +1,17 @@
+name: ace_sandbag_fnc_handleScrollWheel
+desc: Handles sandbag rotation.
+syntax:
+- call: !Unary
+  - scroll
+  ret:
+    type: Boolean
+    desc: If the scroll was handled
+  right: !Array
+  - !Item
+    name: scroll
+    desc: Scroll amount
+    type: Number
+examples:
+- 1.2 call ace_sandbag_fnc_handleScrollWheel
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/sandbag/functions/fnc_handleScrollWheel.sqf

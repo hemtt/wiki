@@ -1,0 +1,55 @@
+name: ace_medical_feedback_fnc_playInjuredSound
+desc: |-
+  Play random injured sound for a unit. The sound is broadcasted across MP.
+  Will not play if the unit has already played a sound within to close a time frame.
+syntax:
+- call: !Unary
+  - unit
+  - type
+  - severity
+  - hitDistances
+  - moanDistances
+  - allowUnconscious
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: type
+    desc: Type ["hit", "moan"]
+    type: String
+    optional: true
+    default: '"hit"'
+  - !Item
+    name: severity
+    desc: Severity [0, 1, 2]
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: hitDistances
+    desc: Hit sound distances
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[50, 60, 70]'
+  - !Item
+    name: moanDistances
+    desc: Moan sound distances
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[10, 15, 20]'
+  - !Item
+    name: allowUnconscious
+    desc: Allow unconscious units
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[player, "hit", 1] call ace_medical_feedback_fnc_playInjuredSound'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_feedback/functions/fnc_playInjuredSound.sqf

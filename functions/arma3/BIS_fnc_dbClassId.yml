@@ -1,0 +1,20 @@
+name: BIS_fnc_dbClassId
+desc: Converts string to class definition.
+syntax:
+- call: !Unary text
+  ret:
+    type: String
+    desc: class definition
+  right: !Item
+    name: text
+    desc: string to convert to class definition
+    type: String
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>"miller" call BIS_fnc_dbClassId; // "#MILLER"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbClassId

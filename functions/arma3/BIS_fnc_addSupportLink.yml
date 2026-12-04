@@ -1,0 +1,30 @@
+name: BIS_fnc_addSupportLink
+desc: Adds support types during a mission.
+syntax:
+- call: !Unary
+  - requesterUnit
+  - requesterMod
+  - providerMod
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: requesterUnit
+    desc: requester unit
+    type: Object
+  - !Item
+    name: requesterMod
+    desc: requester module
+    type: Object
+  - !Item
+    name: providerMod
+    desc: provider module
+    type: Object
+groups:
+- Supports
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, BIS_requesterMod, BIS_providerMod] call BIS_fnc_addSupportLink;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addSupportLink

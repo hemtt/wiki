@@ -1,0 +1,17 @@
+name: acre_sys_attenuate_fnc_getAttenuationEffectType
+desc: Gets the attenuation effect type for the vehicle of the given unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: Attenuation effect type (see CfgSoundEffects >> AttenuationsEffects) or empty string if not available.
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[unit] call acre_sys_attenuate_fnc_getAttenuationEffectType'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_attenuate/fnc_getAttenuationEffectType.sqf

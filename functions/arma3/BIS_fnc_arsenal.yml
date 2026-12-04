@@ -1,0 +1,65 @@
+name: BIS_fnc_arsenal
+desc: |-
+  Function used for the [[Arma 3: Arsenal|Virtual Arsenal]]. The function features four different modes, each mode comes with its own parameters.
+  {{Feature|informative|If Arsenal is launched within the first second from the mission start, the unit loadout will be randomised.}}
+syntax:
+- call: !Unary
+  - mode
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: mode
+    type: !StringEnum
+    - value: Open
+      desc: opens the [[Arsenal]]
+      since: null
+    - value: Preload
+      desc: preloads item configs, without preloading the configs are parsed the first time it is opened
+      since: null
+    - value: AmmoboxInit
+      desc: adds a virtual ammobox. Action to access the [[Arsenal]] will be added automatically to all clients
+      since: null
+    - value: AmmoboxExit
+      desc: remove virtual ammobox
+      since: null
+  - !Item
+    name: params
+    desc: |-
+      mode parameters:
+      * "Open": [full, cargo, center]
+      ** full: [[Boolean]] - (Optional, default [[false]]) [[true]] to open full [[Arsenal]] with all items available
+      ** cargo: Object to use as the cargo carrier (cargo is added with the [[BIS_fnc_addVirtualItemCargo]] functions)
+      ** center: Object whose arsenal will be modified
+      * "Preload": no parameters
+      * "AmmoboxInit": [ammobox, allItems, condition]
+      ** ammobox: [[Object]] - Object which should get a virtual ammobox
+      ** allItems: [[Boolean]] - (Optional, default [[false]]) [[true]] to make all items available
+      ** condition: [[Code]] - (Optional, default <sqf inline>{ true }</sqf>) condition for the [[Arsenal]] to be accessible. Available arguments are the same as in [[addAction]]'s ''condition'' parameter:
+      *** _target: [[Object]] - object to which the action is attached or, if the object is a unit inside of vehicle, the vehicle
+      *** _this: [[Object]] - caller person to whom the action is shown (or not depending on ''condition'')
+      *** _originalTarget: [[Object]] - original object to which the action is attached, regardless if the object/unit is in a vehicle or not
+      * "AmmoboxExit": [ammobox]
+      ** ammobox: [[Object]] - the object to which the [[Arma 3: Arsenal|Arsenal]] was added
+    type: Anything
+groups:
+- Inventory
+since:
+  arma3: '1.24'
+examples:
+- |-
+  Opens [[Arma 3: Arsenal|Arsenal]] with all items:
+  <sqf>["Open", [true]] call BIS_fnc_arsenal;</sqf>
+- |-
+  Preloads [[Arma 3: Arsenal|Arsenal]]'s config:
+  <sqf>["Preload"] call BIS_fnc_arsenal;</sqf>
+- |-
+  Adds full [[Arsenal]] to the [[player]] object and makes the [[addAction|action]] available when the player is closer than 10 meters from ammoBox:
+  <sqf>["AmmoboxInit", [ammoBox, true, { _this distance _target  < 10 }]] call BIS_fnc_arsenal;</sqf>
+- |-
+  Removes Arsenal from player object:
+  <sqf>["AmmoboxExit", player] call BIS_fnc_arsenal;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_arsenal

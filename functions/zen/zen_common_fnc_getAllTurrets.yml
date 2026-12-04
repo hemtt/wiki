@@ -1,0 +1,24 @@
+name: zen_common_fnc_getAllTurrets
+desc: Returns all turret paths for a vehicle including the driver turret.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Turret Paths
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[vehicle player] call zen_common_fnc_getAllTurrets'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getAllTurrets.sqf

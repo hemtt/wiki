@@ -1,0 +1,34 @@
+name: BIS_fnc_respawnMenuPosition
+desc: Shows respawn menu. Closes it if the player is alive.
+syntax:
+- call: !Unary
+  - player
+  - respawnDelay
+  - revive
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: player unit
+    type: Object
+  - !Item
+    name: respawnDelay
+    desc: respawn delay
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: revive
+    desc: if unit was revived
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player,5] call BIS_fnc_respawnMenuPosition;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnMenuPosition

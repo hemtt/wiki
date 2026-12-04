@@ -1,0 +1,28 @@
+name: zen_inventory_fnc_getCargo
+desc: |-
+  Returns the relevant cargo array based on given item.
+  If no item is provided, will return based on current category.
+  Used by other functions to work with the correct cargo array.
+syntax:
+- call: !Unary
+  - display
+  - item
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Cargo
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: item
+    desc: Item
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[DISPLAY] call zen_inventory_fnc_getCargo'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/inventory/functions/fnc_getCargo.sqf

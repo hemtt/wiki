@@ -1,0 +1,17 @@
+name: ace_repair_fnc_isInRepairFacility
+desc: Checks if a unit is in a repair facility.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is inside a repair facility
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- player call ace_repair_fnc_isInRepairFacility
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_isInRepairFacility.sqf

@@ -1,0 +1,21 @@
+name: CBA_fnc_weekDay
+desc: Calculates date's day of the week using a modified Rata Die method with fractional years.
+syntax:
+- call: !Unary
+  - date
+  ret:
+    type: Number
+    desc: 'Day of the week (0: Sunday, 6: Saturday, -1: invalid)'
+  right: !Array
+  - !Item
+    name: date
+    desc: Date of [year, month, day].
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- |-
+  [systemTimeUTC] call CBA_fnc_weekDay;
+  [date] call CBA_fnc_weekDay;
+  [[2022, 2, 16]] call CBA_fnc_weekDay;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_weekDay.sqf

@@ -1,0 +1,17 @@
+name: CBA_fnc_isRecompileEnabled
+desc: Check if recompiling is enabled.
+syntax:
+- call: !Unary
+  - compileType
+  ret:
+    type: Boolean
+    desc: true - recompiling is enabled, false - recompiling is disabled
+  right: !Array
+  - !Item
+    name: compileType
+    desc: _compileType - The compile type (`compile` or `functions`)
+    type: String
+examples:
+- _enabled = ["compile"] call CBA_fnc_isRecompileEnabled;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/xeh/fnc_isRecompileEnabled.sqf

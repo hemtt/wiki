@@ -1,0 +1,32 @@
+name: BIS_fnc_selectCrew
+desc: |-
+  Return an appropriate crew type for a certain vehicle.<br>
+  {{Feature|important|
+  This function should work properly in {{arma3}}, but be aware that if "crew" config entry is not defined in vehicle config then specific {{arma2}} class names will be used as default values (''"USMC_Soldier_Crew"'', ''"US_Soldier_Crew_EP1"'', ''"RU_Soldier_Crew"'', ''"TK_Soldier_Crew_EP1"'')}}
+syntax:
+- call: !Unary
+  - side
+  - configEntry
+  ret:
+    type: String
+    desc: crew type, empty if crew type not found
+  right: !Array
+  - !Item
+    name: side
+    desc: only supports [[west]] ([[blufor]]) and [[east]] ([[opfor]]) for default value (if "crew" entry is not found)
+    type: Side
+  - !Item
+    name: configEntry
+    desc: the vehicle config path
+    type: Config
+groups:
+- Object Manipulation
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _crewType = [blufor, configFile >> "CfgVehicles" >> "B_MRAP_01_F"] call BIS_fnc_selectCrew;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_selectCrew

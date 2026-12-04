@@ -1,0 +1,38 @@
+name: BIS_fnc_tridentExecute
+desc: Execute a code based on Trident relationship.
+syntax:
+- call: !Unary
+  - side_1
+  - side_2
+  - codeFriendly
+  - codeEnemy
+  ret:
+    type: Boolean
+    desc: '[[true]] when the sides are allied'
+  right: !Array
+  - !Item
+    name: side_1
+    type: Side
+  - !Item
+    name: side_2
+    type: Side
+  - !Item
+    name: codeFriendly
+    desc: |-
+      code executed when sides are friendly. Arguments passed to the code are:
+      * 0: [[Side]] - Side with higher score (when the score is even, side from param 0 is used)
+      * 1: [[Side]] - Side with lower score (when the score is even, side from param 1 is used)
+      * 2: [[Boolean]] - [[true]] when the sides are allied
+    type: Code
+  - !Item
+    name: codeEnemy
+    desc: code executed when sides are enemy
+    type: Code
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[west, east, { params ["_higherScore", "_lowerScore", "_areAllied"] }] call BIS_fnc_tridentExecute;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_tridentExecute

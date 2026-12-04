@@ -1,0 +1,17 @@
+name: ace_common_fnc_owned
+desc: Counterpart of ace_common_fnc_claim. Check if the given object is claimed by another unit.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Boolean
+    desc: Is this object claimed by someone?
+  right: !Array
+  - !Item
+    name: target
+    desc: Any object.
+    type: Object
+examples:
+- '[bob] call ace_common_fnc_owned'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_owned.sqf

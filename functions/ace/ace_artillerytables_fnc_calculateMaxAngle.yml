@@ -1,0 +1,22 @@
+name: ace_artillerytables_fnc_calculateMaxAngle
+desc: Calculates the best possible angle to shoot farthest based on muzzle velocity and air friction.
+syntax:
+- call: !Unary
+  - muzzleVelocity
+  - airFriction
+  ret:
+    type: Number
+    desc: '<ARRAY> 0: Best Angle; Milliradians <NUMBER> 1: Furthest Distance; Meters'
+  right: !Array
+  - !Item
+    name: muzzleVelocity
+    desc: Initial Muzzle Velocity; meters/second
+    type: Number
+  - !Item
+    name: airFriction
+    desc: Air Friction; meters^-1 (m/s^2)/(m^2/s^2)
+    type: Number
+examples:
+- '[200, -0.00006] call ace_artilleryTables_fnc_calculateMaxAngle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_calculateMaxAngle.sqf

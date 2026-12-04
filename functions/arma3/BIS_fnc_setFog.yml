@@ -1,0 +1,32 @@
+name: BIS_fnc_setFog
+desc: Instantly set weather conditions and share it across network.
+syntax:
+- call: !Unary
+  - strength
+  - density
+  - altitude
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array with set values
+  right: !Array
+  - !Item
+    name: strength
+    desc: fog strength from 0 to 1
+    type: Number
+  - !Item
+    name: density
+    desc: fog density from 0 to 1
+    type: Number
+  - !Item
+    name: altitude
+    desc: fog base altitude in metres.
+    type: Number
+groups:
+- Environment
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[1,1,100] call BIS_fnc_setFog; // returns [1,1,100]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setFog

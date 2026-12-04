@@ -1,0 +1,22 @@
+name: ace_gforces_fnc_pfhUpdateGForces
+desc: Calculates average g-forces and triggers g-effects
+syntax:
+- call: !Unary
+  - arguments
+  - pfhId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: arguments
+    desc: Arguments
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: pfhId
+    desc: pfh_id
+    type: Number
+examples:
+- '[[args], 5] call ace_gforces_fnc_pfhUpdateGForces'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/gforces/functions/fnc_pfhUpdateGForces.sqf

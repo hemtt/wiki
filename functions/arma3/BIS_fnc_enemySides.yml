@@ -1,0 +1,26 @@
+name: BIS_fnc_enemySides
+desc: Returns sides hostile to the given [[Side|side]] / [[Object|object]].
+syntax:
+- call: !Unary input
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: containing all hostile sides of given side or object
+  right: !Item
+    name: input
+    desc: side or object whose hostile sides should be returned
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>player call BIS_fnc_enemySides;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_enemySides

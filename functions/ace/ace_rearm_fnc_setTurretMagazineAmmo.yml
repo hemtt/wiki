@@ -1,0 +1,38 @@
+name: ace_rearm_fnc_setTurretMagazineAmmo
+desc: |-
+  Sets the ammo counts of all magazines of given class in turret.
+
+  BIS command "setMagazineTurretAmmo" is broken at the time of writing (2017-06-24)
+  (https://feedback.bistudio.com/T79689). This function is intended as a workaround for it. All
+  magazines are removed and then added again with updated ammo counts.
+syntax:
+- call: !Unary
+  - vehicle
+  - turretPath
+  - magazineClass
+  - ammoCounts
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: magazineClass
+    desc: Magazine Classname
+    type: String
+  - !Item
+    name: ammoCounts
+    desc: Ammo Counts in Magazines
+    type: !ArrayUnsized
+      value: Number
+examples:
+- '[vehicle, [0], "200Rnd_127x99_mag_Tracer_Red", [200, 152]] call ace_rearm_fnc_setTurretMagazineAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_setTurretMagazineAmmo.sqf

@@ -1,0 +1,38 @@
+name: ace_quickmount_fnc_canShowFreeSeats
+desc: |-
+  Checks if Free Seats menu can be shown.
+  Result is cached for 1 second for reuse in several visible ATM actions.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  - menu
+  - useCache
+  ret:
+    type: Boolean
+    desc: Can show menu
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: menu
+    desc: Menu (true for menu, false for 3d interactions)
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: useCache
+    desc: Use cache
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[cursorObject, player, true] call ace_quickmount_fnc_canShowFreeSeats'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/quickmount/functions/fnc_canShowFreeSeats.sqf

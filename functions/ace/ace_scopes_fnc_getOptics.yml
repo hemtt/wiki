@@ -1,0 +1,17 @@
+name: ace_scopes_fnc_getOptics
+desc: Gets the optic classnames of all currently equipped weapons.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: '0: Optic of primary <STRING> 1: Optic of secondary <STRING> 2: Optic of handgun'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_scopes_fnc_getOptics'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/scopes/functions/fnc_getOptics.sqf

@@ -1,0 +1,16 @@
+name: ace_missileguidance_fnc_gps_pbModeCycle
+desc: Cycle pre-briefed mission mode
+syntax:
+- call: !Unary
+  - direction
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: direction
+    desc: 'Direction (-1: previous, 1: next)'
+    type: Number
+examples:
+- '[1] call ace_missileguidance_fnc_gps_pbModeCycle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_gps_pbModeCycle.sqf

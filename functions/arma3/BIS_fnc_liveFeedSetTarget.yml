@@ -1,0 +1,24 @@
+name: BIS_fnc_liveFeedSetTarget
+desc: Set the target of the current live feed.
+syntax:
+- call: !Unary target
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not.'
+  right: !Item
+    name: target
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+groups:
+- Live Feed
+since:
+  arma3: '1.00'
+examples:
+- <sqf>player call BIS_fnc_liveFeedSetTarget;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_liveFeedSetTarget

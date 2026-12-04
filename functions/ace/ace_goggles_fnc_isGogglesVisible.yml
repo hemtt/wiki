@@ -1,0 +1,17 @@
+name: ace_goggles_fnc_isGogglesVisible
+desc: Determines if goggles are visible on passed unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Whether goggles are visible
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- _visible = [ace_player] call ace_goggles_fnc_isGogglesVisible;
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/goggles/functions/fnc_isGogglesVisible.sqf

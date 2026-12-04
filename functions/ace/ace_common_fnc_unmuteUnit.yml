@@ -1,0 +1,21 @@
+name: ace_common_fnc_unmuteUnit
+desc: Unmutes the unit. Only unmutes if the last reason was removed.
+syntax:
+- call: !Unary
+  - unit
+  - reason
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: reason
+    desc: Reason to unmute the unit.
+    type: String
+examples:
+- '[bob, "because"] call ace_common_fnc_unmuteUnit'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_unmuteUnit.sqf

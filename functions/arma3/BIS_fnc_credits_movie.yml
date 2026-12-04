@@ -1,0 +1,30 @@
+name: BIS_fnc_credits_movie
+desc: Movie credits function.
+syntax:
+- call: !Unary
+  - display
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: display to use to show the credits
+    type: Display
+    optional: true
+  - !Item
+    name: mode
+    desc: 0 to start the credits, 1 to end them
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[] spawn BIS_fnc_credits_movie;</sqf>
+- "Display the credits full screen:\n<sqf>\n[] spawn {\n\tdisableSerialization;\n\t// create credits\n\t(findDisplay 46) createDisplay \"RscCredits\";\n\t[] call BIS_fnc_credits_movie;\n};\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_credits_movie

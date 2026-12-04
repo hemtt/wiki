@@ -1,0 +1,36 @@
+name: acre_sys_intercom_fnc_modifyRadioVolume
+desc: Gets the local radio volume affected by intercom.
+syntax:
+- call: !Unary
+  - radioId
+  - volume
+  - vehicle
+  - rackId
+  ret:
+    type: Number
+    desc: Radio volume affected by intercom
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: volume
+    desc: Volume
+    type: Number
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: rackId
+    desc: Rack ID
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '["acre_prc152_id_1", 0.8] call acre_sys_intercom_fnc_modifyRadioVolume'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_modifyRadioVolume.sqf

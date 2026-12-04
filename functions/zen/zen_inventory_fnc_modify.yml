@@ -1,0 +1,21 @@
+name: zen_inventory_fnc_modify
+desc: Modifies the object's cargo by adding or removing items from it.
+syntax:
+- call: !Unary
+  - display
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: mode
+    desc: 'Mode (true: add, false: remove)'
+    type: Boolean
+examples:
+- '[DISPLAY, true] call zen_inventory_fnc_modify'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/inventory/functions/fnc_modify.sqf

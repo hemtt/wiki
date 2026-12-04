@@ -1,0 +1,28 @@
+name: ace_rearm_fnc_addMagazineToSupply
+desc: Adds magazines to the supply. [Global Effects]
+syntax:
+- call: !Unary
+  - truck
+  - magazineClass
+  - partial
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: magazineClass
+    desc: Magazine Classname
+    type: String
+  - !Item
+    name: partial
+    desc: Only partial
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[ammo_truck, "32Rnd_155mm_Mo_shells"] call ace_rearm_fnc_addMagazineToSupply'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_addMagazineToSupply.sqf

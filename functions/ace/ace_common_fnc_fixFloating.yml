@@ -1,0 +1,18 @@
+name: ace_common_fnc_fixFloating
+desc: |-
+  Attempt to fix floating physx with disabled damage after setPosXXX commands.
+  Handles the "fixFloating" event
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: PhysX object
+    type: Object
+examples:
+- '[object] call ace_common_fnc_fixFloating'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_fixFloating.sqf

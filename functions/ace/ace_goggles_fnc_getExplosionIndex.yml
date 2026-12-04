@@ -1,0 +1,17 @@
+name: ace_goggles_fnc_getExplosionIndex
+desc: Turns 0-1 damage of explosion Event into a rating system of 0-3
+syntax:
+- call: !Unary
+  - damage
+  ret:
+    type: Number
+    desc: The rating [0-3]
+  right: !Array
+  - !Item
+    name: damage
+    desc: The amount of damage
+    type: Number
+examples:
+- 0.05 call ace_goggles_fnc_getExplosionIndex;
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/goggles/functions/fnc_getExplosionIndex.sqf

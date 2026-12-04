@@ -1,0 +1,19 @@
+name: acre_sys_core_fnc_getCompartment
+desc: |-
+  Retrieves the compartment where the specified unit finds itself (driver, turret,...).
+  Relevant for signal attenuating purposes.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: 'Compartment where the unit finds itself . (default: "" if the unit is not inside a vehicle, "Compartment1" otherwise)'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call acre_sys_core_fnc_getCompartment'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_getCompartment.sqf

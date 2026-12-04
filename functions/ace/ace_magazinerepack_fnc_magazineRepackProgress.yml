@@ -1,0 +1,30 @@
+name: ace_magazinerepack_fnc_magazineRepackProgress
+desc: |-
+  Handles each frame durring the repack progressBar.
+  On each event (repacked bullet or move to new mag) it plays a sound and syncs up the new magazines to the player.
+syntax:
+- call: !Unary
+  - args
+  - elapsedTime
+  - totalTime
+  ret:
+    type: Boolean
+    desc: Keep going (on missing mags return false)
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments [classname,lastAmmoStatus,events]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: elapsedTime
+    desc: Elapsed Time
+    type: Number
+  - !Item
+    name: totalTime
+    desc: Total Time Repacking Will Take
+    type: Number
+examples:
+- (args from progressBar) call ace_magazinerepack_fnc_magazineRepackProgress
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/magazinerepack/functions/fnc_magazineRepackProgress.sqf

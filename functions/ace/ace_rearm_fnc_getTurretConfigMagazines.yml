@@ -1,0 +1,30 @@
+name: ace_rearm_fnc_getTurretConfigMagazines
+desc: Returns all magazines a turret of a vehicle object can hold according to config.
+syntax:
+- call: !Unary
+  - vehicleObjectOr
+  - turretPath
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Magazine classes in TurretPath
+  right: !Array
+  - !Item
+    name: vehicleObjectOr
+    desc: Vehicle object or typeOf
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[vehicle, [0]] call ace_rearm_fnc_getTurretConfigMagazines'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_getTurretConfigMagazines.sqf

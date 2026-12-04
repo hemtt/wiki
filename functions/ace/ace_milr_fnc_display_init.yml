@@ -1,0 +1,16 @@
+name: ace_milr_fnc_display_init
+desc: Display Initialization (only for the local player)
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[display, "abc"] call ace_milr_fnc_display_init'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/milr/functions/fnc_display_init.sqf

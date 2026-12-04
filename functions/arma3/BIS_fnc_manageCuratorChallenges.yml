@@ -1,0 +1,59 @@
+name: BIS_fnc_manageCuratorChallenges
+desc: "Handle repeated curator challenges.\n\tWhen rewards defined in the argument are exceeded, refilling points bar fill be offered instead."
+syntax:
+- call: !Unary
+  - curator
+  - challenges
+  - numChallenges
+  - rewards
+  - defaultRewards
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: curator
+    desc: curator
+    type: Object
+  - !Item
+    name: challenges
+    desc: list of supported challenges from CfgCuratorChallenges
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: all challenges
+  - !Item
+    name: numChallenges
+    desc: number of added challenges
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: rewards
+    desc: |-
+      rewards and their descriptions in format:
+      *0: [[Code]] - Code executed
+      *1: [[String]] - Description
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: defaultRewards
+    desc: |-
+      default reward, used when previous rewards are exausted  in format:
+      *0: [[Code]] - Code executed
+      *1: [[String]] - Description
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- CuratorChallenges
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[BIS_curator, nil, 1, [[{ hint "Message" }, "Description"]]] call BIS_fnc_manageCuratorChallenges;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_manageCuratorChallenges

@@ -1,0 +1,16 @@
+name: ace_attach_fnc_handleKilled
+desc: Handles when vehicle or man is killed.
+syntax:
+- call: !Unary
+  - deadUnit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: deadUnit
+    desc: DeadVehicle
+    type: Object
+examples:
+- '[bob1] call ACE_attach_fnc_handleKilled'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/attach/functions/fnc_handleKilled.sqf

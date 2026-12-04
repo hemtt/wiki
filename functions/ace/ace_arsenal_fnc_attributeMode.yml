@@ -1,0 +1,21 @@
+name: ace_arsenal_fnc_attributeMode
+desc: Handles changing the mode in 3DEN's ace arsenal attribute.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Attribute controls group
+    type: Control
+  - !Item
+    name: mode
+    desc: Mode
+    type: Number
+examples:
+- '[CONTROL, 0] call ace_arsenal_fnc_attributeMode'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_attributeMode.sqf

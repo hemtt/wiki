@@ -1,0 +1,27 @@
+name: ace_repair_fnc_canPatchWheel
+desc: Check if the unit can patch given wheel of the vehicle.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - hitPoint
+  ret:
+    type: Boolean
+    desc: Can patch wheel?
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that does the patching
+    type: Object
+  - !Item
+    name: target
+    desc: Vehicle to patch
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Selected wheel hitpoint
+    type: String
+examples:
+- '[unit, vehicle, "hitpoint"] call ace_repair_fnc_canPatchWheel'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_canPatchWheel.sqf

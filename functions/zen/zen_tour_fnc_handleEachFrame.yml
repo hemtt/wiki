@@ -1,0 +1,21 @@
+name: zen_tour_fnc_handleEachFrame
+desc: Handles each frame while the display is open, updating the animations of the page's media.
+syntax:
+- call: !Unary
+  - display
+  - pfhID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: pfhID
+    desc: PFH Handle
+    type: Number
+examples:
+- '[DISPLAY, 1] call zen_tour_fnc_handleEachFrame'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_handleEachFrame.sqf

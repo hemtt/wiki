@@ -1,0 +1,33 @@
+name: CBA_fnc_dropWeapon
+desc: |-
+  Drops a weapon (including binocular).
+
+  Function which verifies existence of _item and _unit, returns false in case
+  of trouble, or when able to remove _item from _unit true in case of success
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - skipAnim
+  ret:
+    type: Boolean
+    desc: true if successful, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit that should drop a weapon
+    type: Object
+  - !Item
+    name: item
+    desc: class name of the weapon to drop
+    type: String
+  - !Item
+    name: skipAnim
+    desc: does not play the animation when true
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _result = [player, primaryWeapon player] call CBA_fnc_dropWeapon
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_dropWeapon.sqf

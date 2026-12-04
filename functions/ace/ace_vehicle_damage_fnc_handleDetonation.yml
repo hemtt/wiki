@@ -1,0 +1,42 @@
+name: ace_vehicle_damage_fnc_handleDetonation
+desc: Checks hitpoint damage and determines if a vehicle should detonate its ammo.
+syntax:
+- call: !Unary
+  - vehicle
+  - chanceToDetonate
+  - knockOut
+  - injureCrew
+  - source
+  - instigator
+  ret:
+    type: Boolean
+    desc: Should Detonate Ammo
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: chanceToDetonate
+    desc: Chance of detonation
+    type: Number
+  - !Item
+    name: knockOut
+    desc: If the vehicle should be knocked out
+    type: Boolean
+  - !Item
+    name: injureCrew
+    desc: If the crew should be injured
+    type: Boolean
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+examples:
+- '[cursorObject, 0.5, true, player, player] call ace_vehicle_damage_fnc_handleDetonation'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_handleDetonation.sqf

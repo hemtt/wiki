@@ -1,0 +1,16 @@
+name: acre_sys_server_fnc_collect
+desc: Garbage collects a radio. Use only on server this will in turn send an event to garbage collect on all clients.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+examples:
+- '["acre_prc343_id_1"] call acre_sys_server_fnc_collect'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_collect.sqf

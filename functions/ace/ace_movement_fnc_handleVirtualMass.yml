@@ -1,0 +1,16 @@
+name: ace_movement_fnc_handleVirtualMass
+desc: Recalculate the units loadCoef to emulate a mass added to uniform, vest or backpack.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit (usually the player)
+    type: Object
+examples:
+- '[bob] call ace_movement_fnc_handleVirtualMass'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/movement/functions/fnc_handleVirtualMass.sqf

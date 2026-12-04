@@ -1,0 +1,22 @@
+name: acre_sys_intercom_fnc_configIntercom
+desc: Configures the intercom system of a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - intercoms
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: intercoms
+    desc: Intercom Configs
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[cursorTarget] call acre_sys_intercom_fnc_configIntercom'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_configIntercom.sqf

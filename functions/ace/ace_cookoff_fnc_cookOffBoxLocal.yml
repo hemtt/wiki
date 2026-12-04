@@ -1,0 +1,31 @@
+name: ace_cookoff_fnc_cookOffBoxLocal
+desc: Spawns local cook-off effects for ammo boxes.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - ''
+  - startTime
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Box
+    type: Object
+  - !Item
+    name: ''
+    desc: Source
+    type: Object
+  - !Item
+    name: ''
+    desc: Instigator
+    type: Object
+  - !Item
+    name: startTime
+    desc: Start time of the cook-off
+    type: Number
+examples:
+- '[cursorObject, player, player, CBA_missionTime + 10] call ace_cookoff_fnc_cookOffBoxLocal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_cookOffBoxLocal.sqf

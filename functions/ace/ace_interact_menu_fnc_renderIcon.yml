@@ -1,0 +1,39 @@
+name: ace_interact_menu_fnc_renderIcon
+desc: Render a single interaction icon.
+syntax:
+- call: !Unary
+  - text
+  - icon
+  - sPos
+  - textSettings
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: text
+    desc: Text
+    type: String
+  - !Item
+    name: icon
+    desc: Icon file path or Array of icon file path and hex color
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: sPos
+    desc: 2d position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: textSettings
+    desc: Text Settings
+    type: String
+examples:
+- '["text", "icon", [5, 6], "text"] call ace_interact_menu_fnc_renderIcon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_renderIcon.sqf

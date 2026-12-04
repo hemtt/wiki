@@ -1,0 +1,20 @@
+name: BIS_fnc_taskType
+desc: 'Returns type of given task. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskID
+  ret:
+    type: String
+    desc: task type or type 'Default' if not defined.
+  right: !Item
+    name: taskID
+    desc: task ID
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+since:
+  arma3: '1.58'
+examples:
+- <sqf>["BIS_Task_01"] call BIS_fnc_taskType;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskType

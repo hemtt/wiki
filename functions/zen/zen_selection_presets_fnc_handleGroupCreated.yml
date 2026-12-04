@@ -1,0 +1,16 @@
+name: zen_selection_presets_fnc_handleGroupCreated
+desc: Handles a group being created.
+syntax:
+- call: !Unary
+  - group
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+examples:
+- '[_group] call zen_selection_presets_fnc_handleGroupCreated'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_handleGroupCreated.sqf

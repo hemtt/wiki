@@ -1,0 +1,59 @@
+name: ace_arsenal_fnc_addStat
+desc: Adds a stat to ACE Arsenal.
+syntax:
+- call: !Unary
+  - tabs
+  - class
+  - stats
+  - title
+  - bools
+  - statements
+  - priority
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: Array of IDs
+  right: !Array
+  - !Item
+    name: tabs
+    desc: 'Tabs to add the stat to - 0: Left tab indexes <ARRAY of NUMBERs> - 1: Right tab indexes <ARRAY of NUMBERs>'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+  - !Item
+    name: class
+    desc: Stat class (unique string for each stat)
+    type: String
+  - !Item
+    name: stats
+    desc: Config entries to pass
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: title
+    desc: Title
+    type: String
+  - !Item
+    name: bools
+    desc: 'Show bar / show text bools - 0: Show bar <BOOL> (default: false) - 1: Show text <BOOL> (default: false)'
+    type: !ArrayUnsized
+      value: Boolean
+  - !Item
+    name: statements
+    desc: 'Array of statements - 0: Bar code <CODE> (default: {}) - 1: Text code <CODE> (default: {}) - 2: Condition code <CODE> (default: {true})'
+    type: !ArrayUnsized
+      value: Code
+  - !Item
+    name: priority
+    desc: Priority
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- |-
+  [[[0, 1, 2], [7]], "scopeStat", ["scope"], "Scope", [false, true], [{}, {
+      params ["_statsArray", "_itemCfg"];
+      getNumber (_itemCfg >> _statsArray select 0)
+  }, {true}]] call ace_arsenal_fnc_addStat
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addStat.sqf

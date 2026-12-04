@@ -1,0 +1,21 @@
+name: ace_dragging_fnc_startDrag
+desc: Starts the dragging process safely.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that should do the carrying
+    type: Object
+  - !Item
+    name: target
+    desc: Object to drag
+    type: Object
+examples:
+- '[player, cursorTarget] call ace_dragging_fnc_startDrag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_startDrag.sqf

@@ -1,0 +1,34 @@
+name: BIS_fnc_registerCuratorObject
+desc: |-
+  Get individual cost of an object.
+  {{Feature|important|This function is obsolete.}}
+syntax:
+- call: !Unary
+  - class
+  - status
+  - cost
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'in format:'
+  right: !Array
+  - !Item
+    name: class
+    desc: object class
+    type: String
+  - !Item
+    name: status
+    desc: '[[true]] to show status'
+    type: Boolean
+  - !Item
+    name: cost
+    desc: default cost
+    type: Number
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>["someClass", true, 5] call BIS_fnc_registerCuratorObject;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_registerCuratorObject

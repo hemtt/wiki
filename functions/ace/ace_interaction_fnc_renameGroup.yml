@@ -1,0 +1,22 @@
+name: ace_interaction_fnc_renameGroup
+desc: Renames a group to a given string (groupID), whilst checking that it is not an invalid name.
+syntax:
+- call: !Unary
+  - group
+  - newName
+  ret:
+    type: Boolean
+    desc: Whether the group was successfully renamed
+  right: !Array
+  - !Item
+    name: group
+    desc: The group to be renamed
+    type: Group
+  - !Item
+    name: newName
+    desc: The new name of the group
+    type: String
+examples:
+- '[group player, "leet squad"] call ace_interaction_fnc_renameGroup'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_renameGroup.sqf

@@ -1,0 +1,24 @@
+name: zen_position_logics_fnc_get
+desc: Returns a list of all position logics of the given type.
+syntax:
+- call: !Unary
+  - type
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Position Logics
+  right: !Array
+  - !Item
+    name: type
+    desc: Type
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+examples:
+- '[_logicType] call zen_position_logics_fnc_get'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/position_logics/functions/fnc_get.sqf

@@ -1,0 +1,36 @@
+name: BIS_fnc_allSynchronizedObjects
+desc: Return all synchronised objects, including those synced to synced and so on.
+syntax:
+- call: !Unary
+  - object
+  - filter
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: synchronized objects
+  right: !Array
+  - !Item
+    name: object
+    desc: parent object
+    type: Object
+  - !Item
+    name: filter
+    desc: class name filter. 1 or more class name of objects we are interested in
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_Poliakko, "LocationArea_F"] call BIS_fnc_allSynchronizedObjects;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_allSynchronizedObjects

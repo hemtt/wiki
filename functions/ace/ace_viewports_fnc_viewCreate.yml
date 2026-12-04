@@ -1,0 +1,27 @@
+name: ace_viewports_fnc_viewCreate
+desc: Creates a viewport display and camera
+syntax:
+- call: !Unary
+  - vehicle
+  - viewport
+  - visionMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: viewport
+    desc: Viewport
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: visionMode
+    desc: Player's vision mode
+    type: Number
+examples:
+- '[...] call ace_viewports_fnc_viewCreate'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewports/functions/fnc_viewCreate.sqf

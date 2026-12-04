@@ -1,0 +1,28 @@
+name: BIS_fnc_animalRandomization
+desc: |-
+  Randomise animals skin.<br>
+  Works on:
+  * "Alsatian_Random_F"
+  * "ButterFly_random"
+  * "Cock_random_F"
+  * "Fin_random_F"
+  * "Goat_random_F"
+  * "Sheep_random_F"
+  * "Snake_random_F"
+syntax:
+- call: !Unary animal
+  ret:
+    type: Nothing
+  right: !Item
+    name: animal
+    type: Anything
+groups:
+- Ambient
+argument_loc: Local
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>myDog call BIS_fnc_animalRandomization;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_animalRandomization

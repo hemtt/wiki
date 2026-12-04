@@ -1,0 +1,29 @@
+name: BIS_fnc_dbValueCheck
+desc: Check if value exists in Scripted Database.
+syntax:
+- call: !Unary
+  - database
+  - path
+  ret:
+    type: Boolean
+    desc: True when value exists
+  right: !Array
+  - !Item
+    name: database
+    desc: Database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: Path to value
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[["#MILLER", ["&KILLS", 1000, "&RANK", "CAPTAIN"]]] call BIS_fnc_dbValueCheck; // true</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbValueCheck

@@ -1,0 +1,22 @@
+name: acre_sys_intercom_fnc_vic3ffcsSetWork
+desc: Sets the Work knob in the FFCS.
+syntax:
+- call: !Unary
+  - intercomNetwork
+  - newWorkPos
+  ret:
+    type: Boolean
+    desc: Success
+  right: !Array
+  - !Item
+    name: intercomNetwork
+    desc: Intercom network
+    type: Number
+  - !Item
+    name: newWorkPos
+    desc: Work knob position
+    type: Number
+examples:
+- '[0, 1] call acre_sys_intercom_fnc_vic3ffcsSetWork'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/vic3/fnc_vic3ffcsSetWork.sqf

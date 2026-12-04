@@ -1,0 +1,77 @@
+name: CBA_fnc_createPerFrameHandlerObject
+desc: Creates a PFH object, that will execute code every frame, or every x number of seconds.
+syntax:
+- call: !Unary
+  - function
+  - delay
+  - args
+  - start
+  - end
+  - runCondition
+  - exitCondition
+  - private
+  ret:
+    type: Location
+    desc: The PFH logic.
+  right: !Array
+  - !Item
+    name: function
+    desc: The function you wish to execute.
+    type: Code
+  - !Item
+    name: delay
+    desc: The amount of time in seconds between executions, 0 for every frame.
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: args
+    desc: Parameters passed to the function executing.
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: start
+    desc: Function that is executed when the PFH is added.
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: end
+    desc: Function that is executed when the PFH is removed.
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: runCondition
+    desc: Condition that has to return true for the PFH to be executed.
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: exitCondition
+    desc: Condition that has to return true to delete the PFH object.
+    type: Code
+    optional: true
+    default: '{false}'
+  - !Item
+    name: private
+    desc: List of local variables that are serialized between executions. <STRING>
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- |-
+  [
+      { systemChat format ["frame! params: %1", _this getVariable "params"]; },
+      0,
+      ["some_params", [1,2,3]],
+      { systemChat format ["start! params: %1", _this getVariable "params"]; _test = 127; },
+      { systemChat format ["end! params: %1",   _this getVariable "params"]; systemChat str [_test] },
+      { random 1 > 0.5 },
+      { random 1 > 0.8 },
+      "_test"
+  ] call CBA_fnc_createPerFrameHandlerObject;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_createPerFrameHandlerObject.sqf

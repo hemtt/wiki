@@ -1,0 +1,22 @@
+name: zen_editor_fnc_handleSearchKeyDown
+desc: Handles key down event for custom search bar.
+syntax:
+- call: !Unary
+  - ctrlSearchCustom
+  - keyCode
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: ctrlSearchCustom
+    desc: Search box
+    type: Control
+  - !Item
+    name: keyCode
+    desc: Key code
+    type: Number
+examples:
+- '[CONTROL, 0] call zen_editor_fnc_handleSearchKeyDown'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_handleSearchKeyDown.sqf

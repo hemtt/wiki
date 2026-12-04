@@ -1,0 +1,41 @@
+name: ace_explosives_fnc_scriptedExplosive
+desc: Detonate explosives via script, for use in triggers or mission scripts to detonate editor-placed explosives.
+syntax:
+- call: !Unary
+  - explosiveArr
+  - fuseTime
+  - triggerClassname
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: explosiveArr
+    desc: Explosives objects to detonate
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
+    optional: true
+    default: '[]'
+  - !Item
+    name: fuseTime
+    desc: Fuse delay (for all explosives; use negative number for random time up to value)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: triggerClassname
+    desc: Trigger Item Classname
+    type: String
+    optional: true
+    default: '"#scripted"'
+examples:
+- |-
+  [[charge1, charge2, charge3], -1] call ace_explosives_fnc_scriptedExplosive
+  [[claymore1, claymore2]] call ace_explosives_fnc_scriptedExplosive
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_scriptedExplosive.sqf

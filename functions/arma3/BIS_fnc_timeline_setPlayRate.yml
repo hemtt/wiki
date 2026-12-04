@@ -1,0 +1,27 @@
+name: BIS_fnc_timeline_setPlayRate
+desc: Sets playrate of timeline.
+syntax:
+- call: !Unary
+  - timeline
+  - rate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+  - !Item
+    name: rate
+    desc: play rate
+    type: Boolean
+    optional: true
+    default: '1'
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline,2] call BIS_fnc_timeline_setPlayRate;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_setPlayRate

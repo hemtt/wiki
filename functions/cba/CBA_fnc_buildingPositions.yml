@@ -1,0 +1,24 @@
+name: CBA_fnc_buildingPositions
+desc: Reports positions of the building including nearby custom building positions.
+syntax:
+- call: !Unary
+  - building
+  - max
+  ret:
+    type: Anything
+    desc: Available building positions including custom positions <ARRAY >
+  right: !Array
+  - !Item
+    name: building
+    desc: _building - The building.
+    type: Object
+  - !Item
+    name: max
+    desc: _max      - Maximum number of positions.
+    type: Number
+    optional: true
+    default: all
+examples:
+- '[_building, _maxNumberOfPositions] call CBA_fnc_buildingPositions'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ai/fnc_buildingPositions.sqf

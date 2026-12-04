@@ -1,0 +1,24 @@
+name: ace_captives_fnc_canStopEscorting
+desc: Tests if player can stop escorting.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Boolean
+    desc: Can unit stop escorting another unit
+  right: !Array
+  - !Item
+    name: unit
+    desc: Caller (player)
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[player, bob] call ACE_captives_fnc_canStopEscorting'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_canStopEscorting.sqf

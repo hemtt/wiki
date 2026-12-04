@@ -1,0 +1,20 @@
+name: BIS_fnc_tasksUnit
+desc: 'Grab all tasks currently created for a given unit. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary target
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array with task names
+  right: !Item
+    name: target
+    type: Object
+groups:
+- Tasks
+argument_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>player call BIS_fnc_tasksUnit;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_tasksUnit

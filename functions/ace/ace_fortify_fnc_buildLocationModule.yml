@@ -1,0 +1,16 @@
+name: ace_fortify_fnc_buildLocationModule
+desc: Handles build location module
+syntax:
+- call: !Unary
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: The module logic
+    type: Object
+examples:
+- '[logic] call ace_fortify_fnc_buildLocationModule'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_buildLocationModule.sqf

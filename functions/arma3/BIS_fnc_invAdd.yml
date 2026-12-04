@@ -1,0 +1,42 @@
+name: BIS_fnc_invAdd
+desc: Adds item to inventory - checks if there is room for it. Checks if add was done by engine.
+syntax:
+- call: !Unary
+  - object
+  - class
+  - force
+  ret:
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    desc: '[[true]] when successfull, [[Array]] if force is set to [[true]] and items were removed (retuns items)'
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: class
+    desc: item class to be added
+    type: String
+  - !Item
+    name: force
+    desc: '[[true]] to force add item, other items might be removed'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Inventory
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player,"someClass"] call BIS_fnc_invAdd;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_invAdd

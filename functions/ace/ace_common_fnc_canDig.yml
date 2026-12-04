@@ -1,0 +1,26 @@
+name: ace_common_fnc_canDig
+desc: Checks if the player can dig on the surface below (enough dust).
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: Boolean
+    desc: Can Dig
+  right: !Array
+  - !Item
+    name: input
+    desc: Unit or Position (2d/3d)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- |-
+  [ACE_player] call ace_common_fnc_canDig
+  [[1000,2000]] call ace_common_fnc_canDig
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_canDig.sqf

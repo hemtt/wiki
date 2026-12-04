@@ -1,0 +1,22 @@
+name: acre_sys_godmode_fnc_sendText
+desc: Sends a text message to a specific group preset (only alive units).
+syntax:
+- call: !Unary
+  - text
+  - group
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: text
+    desc: Text message
+    type: String
+  - !Item
+    name: group
+    desc: Group index (0-based index)
+    type: Number
+examples:
+- '["text message", 0] call acre_sys_godmode_fnc_sendTextMessage'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_godmode/fnc_sendText.sqf

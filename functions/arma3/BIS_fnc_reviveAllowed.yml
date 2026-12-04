@@ -1,0 +1,27 @@
+name: BIS_fnc_reviveAllowed
+desc: Returns true if unit is in general able to revive someone.
+syntax:
+- call: !Unary
+  - medic
+  - unit
+  ret:
+    type: Boolean
+    desc: returns [[true]] if possible, [[false]] is not
+  right: !Array
+  - !Item
+    name: medic
+    desc: unit performing revive
+    type: Object
+  - !Item
+    name: unit
+    desc: unit that will be revived
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>private _canRevive = [medic,target] call BIS_fnc_reviveAllowed;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveAllowed

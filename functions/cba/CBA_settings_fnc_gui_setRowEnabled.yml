@@ -1,0 +1,23 @@
+name: CBA_settings_fnc_gui_setRowEnabled
+desc: |-
+  Works out whether the setting a row is showing can be edited from here, and
+  enables or disables the whole row to match.
+
+  The answer is kept on the row because the controls that are switched on and
+  off for other reasons - the "reset to default" button, the overwrite
+  checkboxes - have to check it before they enable themselves again.
+syntax:
+- call: !Unary
+  - controlsGroup
+  ret:
+    type: Boolean
+    desc: Whether the setting can be edited
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Setting controls group
+    type: Control
+examples:
+- private _enabled = _ctrlSettingGroup call CBA_settings_fnc_gui_setRowEnabled;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_setRowEnabled.sqf

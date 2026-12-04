@@ -1,0 +1,34 @@
+name: CBA_settings_fnc_gui_setTablePosY
+desc: |-
+  Positions a control in the settings table at the given vertical offset, taking
+  x/y/w/h from the control's config class.
+
+  Used both when the table is built and when it is re-flowed after filtering, so
+  that both stay in sync.
+syntax:
+- call: !Unary
+  - control
+  - tablePosY
+  - height
+  ret:
+    type: Number
+    desc: Vertical offset of the next control in the table
+  right: !Array
+  - !Item
+    name: control
+    desc: Control to position
+    type: Control
+  - !Item
+    name: tablePosY
+    desc: Vertical offset in the table
+    type: Number
+  - !Item
+    name: height
+    desc: Height override, config height if omitted
+    type: Number
+    optional: true
+    default: nil
+examples:
+- _tablePosY = [_ctrlSettingGroup, _tablePosY] call CBA_settings_fnc_gui_setTablePosY;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_setTablePosY.sqf

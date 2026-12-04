@@ -1,0 +1,33 @@
+name: ace_medical_treatment_fnc_createLitterServer
+desc: Creates a litter object and handles its cleanup. Only execute on server.
+syntax:
+- call: !Unary
+  - litterClass
+  - position
+  - direction
+  - surfaceNormal
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: litterClass
+    desc: Litter Class
+    type: String
+  - !Item
+    name: position
+    desc: Position ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: direction
+    desc: Direction
+    type: Number
+  - !Item
+    name: surfaceNormal
+    desc: Surface normal
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["Litter_1", [100, 100, 0], 90, [0, 0, 1]] call ace_medical_treatment_fnc_createLitterServer'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_createLitterServer.sqf

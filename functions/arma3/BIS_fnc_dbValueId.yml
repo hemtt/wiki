@@ -1,0 +1,26 @@
+name: BIS_fnc_dbValueId
+desc: Converts string to value definition or vice versa.
+syntax:
+- call: !Unary valueString
+  ret:
+    type: Anything
+  right: !Item
+    name: valueString
+    type: !OneOf
+    - type: String
+      desc: converts string to value definition
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: converts value definition to string
+      since: null
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>"MYVALUE" call BIS_fnc_dbValueId; // "&MYVALUE"</sqf>
+- <sqf>["&MYVALUE"] call BIS_fnc_dbValueId; // "MYVALUE"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbValueId

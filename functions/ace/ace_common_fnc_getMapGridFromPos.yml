@@ -1,0 +1,25 @@
+name: ace_common_fnc_getMapGridFromPos
+desc: Gets a 10-digit map grid for the given world position
+syntax:
+- call: !Unary
+  - pos
+  - returnSingleString
+  ret:
+    type: String
+    desc: '0: Easting <STRING> 1: Northing'
+  right: !Array
+  - !Item
+    name: pos
+    desc: Position (2D Position)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: returnSingleString
+    desc: Return type; false for array of easting and northing, true for single string
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[getPos player] call ace_common_fnc_getMapGridFromPos'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getMapGridFromPos.sqf

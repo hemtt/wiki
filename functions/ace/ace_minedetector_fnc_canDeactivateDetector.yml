@@ -1,0 +1,24 @@
+name: ace_minedetector_fnc_canDeactivateDetector
+desc: Checks if the mine detector can be deactivated.
+syntax:
+- call: !Unary
+  - unit
+  - detectorType
+  ret:
+    type: Boolean
+    desc: Can be deactivated
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: detectorType
+    desc: Detector type
+    type: String
+    optional: true
+    default: currentWeapon Unit
+examples:
+- '[player] call ace_minedetector_fnc_canDeactivateDetector'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/minedetector/functions/fnc_canDeactivateDetector.sqf

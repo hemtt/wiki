@@ -1,0 +1,16 @@
+name: zen_custom_modules_fnc_init
+desc: Handles placement of a custom module by calling its associated function.
+syntax:
+- call: !Unary
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+examples:
+- '[LOGIC] call zen_custom_modules_fnc_init'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/custom_modules/functions/fnc_init.sqf

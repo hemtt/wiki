@@ -1,0 +1,24 @@
+name: ace_fortify_fnc_getBudget
+desc: Gets the budget for the given side.
+syntax:
+- call: !Unary
+  - side
+  - type
+  ret:
+    type: Number
+    desc: Budget
+  right: !Array
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+  - !Item
+    name: type
+    desc: Type ("", "player" or "side")
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[west] call ace_fortify_fnc_getBudget'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_getBudget.sqf

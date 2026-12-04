@@ -1,0 +1,16 @@
+name: acre_sys_intercom_fnc_configInfantryPhone
+desc: Configures infantry phone intercom network availability.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[cursorTarget] call acre_sys_intercom_fnc_configInfantryPhone'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_configInfantryPhone.sqf

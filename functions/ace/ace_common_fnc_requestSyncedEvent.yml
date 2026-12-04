@@ -1,0 +1,17 @@
+name: ace_common_fnc_requestSyncedEvent
+desc: Send a request to synchronize an event name from the client->server. Execute on client only.
+syntax:
+- call: !Unary
+  - eventName
+  ret:
+    type: Boolean
+    desc: Boolean of success
+  right: !Array
+  - !Item
+    name: eventName
+    desc: eventName
+    type: String
+examples:
+- '["event"] call ace_common_fnc_requestSyncedEvent'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_requestSyncedEvent.sqf

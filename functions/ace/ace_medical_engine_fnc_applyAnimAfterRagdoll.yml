@@ -1,0 +1,21 @@
+name: ace_medical_engine_fnc_applyAnimAfterRagdoll
+desc: Apply a fitting unconscious animation to a knocked out unit
+syntax:
+- call: !Unary
+  - unit
+  - anim
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: anim
+    desc: Animation
+    type: String
+examples:
+- '[_unit, _anim] call ace_medical_engine_fnc_applyAnimAfterRagdoll;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_engine/functions/fnc_applyAnimAfterRagdoll.sqf

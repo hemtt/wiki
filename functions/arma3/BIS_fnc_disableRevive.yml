@@ -1,0 +1,20 @@
+name: BIS_fnc_disableRevive
+desc: Disable revive on given unit.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: affected player
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[BIS_unit] call BIS_fnc_disableRevive;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_disableRevive

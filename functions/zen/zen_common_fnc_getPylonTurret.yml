@@ -1,0 +1,23 @@
+name: zen_common_fnc_getPylonTurret
+desc: Returns the turret path that owns the given pylon.
+syntax:
+- call: !Unary
+  - vehicle
+  - pylonIndex
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Turret Path
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: pylonIndex
+    desc: Pylon Index
+    type: Number
+examples:
+- '[_vehicle, 0] call zen_common_fnc_getPylonTurret'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getPylonTurret.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_handleMultiPttKeyPress
+desc: Used to handle a keypress of multiPttKeyPress.
+syntax:
+- call: !Unary
+  - radioPttIndex
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: radioPttIndex
+    desc: Radio PTT index
+    type: Number
+examples:
+- '[1] call acre_sys_core_fnc_handleMultiPttKeyPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_handleMultiPttKeyPress.sqf

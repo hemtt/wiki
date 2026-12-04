@@ -1,0 +1,17 @@
+name: ace_common_fnc_isInBuilding
+desc: Check if the unit is in a building. Will return true if the unit is sitting in a bush.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is the unit in a building?
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[bob] call ace_common_fnc_isInBuilding'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_isInBuilding.sqf

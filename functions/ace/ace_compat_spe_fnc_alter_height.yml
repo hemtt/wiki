@@ -1,0 +1,28 @@
+name: ace_compat_spe_fnc_alter_height
+desc: Alters the static weapon's height.
+syntax:
+- call: !Unary
+  - weaponPlatform
+  - newStaticWeapon
+  - playProgressBar
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: weaponPlatform
+    desc: Static Weapon
+    type: Object
+  - !Item
+    name: newStaticWeapon
+    desc: New static weapon (i.e. the weapon to replace the current weapon)
+    type: String
+  - !Item
+    name: playProgressBar
+    desc: Use ACE's progress bar
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorObject, getText (configOf cursorObject >> "SPE_AltHeight_Tripod_Name")] call SPE_Weapons_Static_fnc_alter_height'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_spe/compat_spe_csw/functions/fnc_alter_height.sqf

@@ -1,0 +1,16 @@
+name: ace_rearm_fnc_initSupplyVehicle
+desc: Adds rearm supply actions to a vehicle or ammo container.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Object
+    type: Object
+examples:
+- '[ammoTruck] call ace_rearm_fnc_initSupplyVehicle;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_initSupplyVehicle.sqf

@@ -1,0 +1,34 @@
+name: BIS_fnc_ordinalNumber
+desc: Return number as ordinal number (e.g. 1 become "1st")
+syntax:
+- call: !Unary
+  - number
+  - language
+  - isFeminine
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: number
+    type: Number
+  - !Item
+    name: language
+    type: String
+    optional: true
+    default: current game [[language
+  - !Item
+    name: isFeminine
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Strings
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _second = [42] call BIS_fnc_ordinalNumber; // will return "42nd" for English-speaking players</sqf>
+- "<sqf>\nprivate _num1enm = [1, \"English\", false] call BIS_fnc_ordinalNumber;\t// returns \"1st\"\n_num1frm = [1, \"French\",  false] call BIS_fnc_ordinalNumber;\t\t\t// returns \"1er\"\n_num1frw = [1, \"French\",   true] call BIS_fnc_ordinalNumber;\t\t\t// returns \"1re\"\n_num1esm = [1, \"Spanish\", false] call BIS_fnc_ordinalNumber;\t\t\t// returns \"1\"\n_num1esw = [1, \"Spanish\",  true] call BIS_fnc_ordinalNumber;\t\t\t// returns \"1*\" for Portuguese, Italian and Spanish\n</sqf>"
+- "<sqf>\nprivate _num1en = [1, \"English\"] call BIS_fnc_ordinalNumber;\t\t\t// returns \"1st\"\n_num2en = [2, \"English\"] call BIS_fnc_ordinalNumber;\t\t\t\t\t// returns \"2nd\"\n_num3en = [3, \"English\"] call BIS_fnc_ordinalNumber;\t\t\t\t\t// returns \"3rd\"\n_num4en = [4, \"English\"] call BIS_fnc_ordinalNumber;\t\t\t\t\t// returns \"4th\"\n_num9en = [9, \"English\"] call BIS_fnc_ordinalNumber;\t\t\t\t\t// returns \"9th\"\n</sqf>"
+- <sqf>private _second = [1, "unknownLanguage"] call BIS_fnc_ordinalNumber; // will return "1." if language is not recognised/supported</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ordinalNumber

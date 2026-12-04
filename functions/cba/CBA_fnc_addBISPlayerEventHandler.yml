@@ -1,0 +1,34 @@
+name: CBA_fnc_addBISPlayerEventHandler
+desc: Adds an engine event handler just to the controlled entity.
+syntax:
+- call: !Unary
+  - key
+  - eventType
+  - eventCode
+  - ignoreVirtual
+  ret:
+    type: Boolean
+    desc: Event was added
+  right: !Array
+  - !Item
+    name: key
+    desc: Unique identifier for the event.
+    type: String
+  - !Item
+    name: eventType
+    desc: Type of event to add. Can be any event supported by addEventHandler.
+    type: String
+  - !Item
+    name: eventCode
+    desc: Code to run when event is raised.
+    type: Code
+  - !Item
+    name: ignoreVirtual
+    desc: Ignore virtual units (spectators, virtual zeus, UAV RC)
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '["TAG_MyFiredNearEvent", "FiredNear", {systemChat str _this}] call CBA_fnc_addBISPlayerEventHandler'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_addBISPlayerEventHandler.sqf

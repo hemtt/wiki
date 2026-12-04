@@ -1,0 +1,36 @@
+name: ace_advanced_throwing_fnc_onKeyDown
+desc: Key down event.
+syntax:
+- call: !Unary
+  - ''
+  - key
+  - shift
+  - ctrl
+  - alt
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Control
+    type: Control
+  - !Item
+    name: key
+    desc: Key
+    type: Number
+  - !Item
+    name: shift
+    desc: Shift
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: Ctrl
+    type: Boolean
+  - !Item
+    name: alt
+    desc: Alt
+    type: Boolean
+examples:
+- '[control, 5, false, true, false] call ace_advanced_throwing_fnc_onKeyDown'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_throwing/functions/fnc_onKeyDown.sqf

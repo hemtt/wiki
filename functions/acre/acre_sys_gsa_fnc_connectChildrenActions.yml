@@ -1,0 +1,29 @@
+name: acre_sys_gsa_fnc_connectChildrenActions
+desc: Generates a list of actions for connecting a ground spike antenna.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - arrayWithAdditional
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of actions
+  right: !Array
+  - !Item
+    name: unit
+    desc: Ground Spike Antenna
+    type: Object
+  - !Item
+    name: target
+    desc: None
+    type: Anything
+  - !Item
+    name: arrayWithAdditional
+    desc: 'Array with additional parameters: unique rack ID'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[vehicle acre_player] call acre_sys_gsa_fnc_connectChildrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gsa/fnc_connectChildrenActions.sqf

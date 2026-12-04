@@ -1,0 +1,15 @@
+name: CBA_fnc_players
+desc: |-
+  Reports all (human) player objects. Does not include headless client entities.
+
+  Unlike "BIS_fnc_listPlayers", this function will not report the game logics of headless clients.
+syntax:
+- call: Nular
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of all player objects
+examples:
+- '[] call CBA_fnc_players'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_players.sqf

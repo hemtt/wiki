@@ -1,0 +1,24 @@
+name: zen_tour_fnc_initPicture
+desc: |-
+  Initializes a picture group from the given config, showing the picture in full.
+  Prepares its animations when the config has a focus area or zoom.
+syntax:
+- call: !Unary
+  - ctrlPicture
+  - config
+  ret:
+    type: Boolean
+    desc: Animated
+  right: !Array
+  - !Item
+    name: ctrlPicture
+    desc: Picture
+    type: Control
+  - !Item
+    name: config
+    desc: Config
+    type: Config
+examples:
+- '[CONTROL, _config] call zen_tour_fnc_initPicture'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_initPicture.sqf

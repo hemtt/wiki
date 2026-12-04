@@ -1,0 +1,22 @@
+name: acre_sys_data_fnc_registerRadioPreset
+desc: SHORT DESCRIPTION
+syntax:
+- call: !Unary
+  - radioType
+  - presetName
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: radioType
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: presetName
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_data_fnc_registerRadioPreset'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_data/fnc_registerRadioPreset.sqf

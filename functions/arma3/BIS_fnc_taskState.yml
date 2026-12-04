@@ -1,0 +1,28 @@
+name: BIS_fnc_taskState
+desc: 'Returns task''s state. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskID
+  ret:
+    type: String
+    desc: |-
+      state of the task. Can be:
+      * "AUTOASSIGNED"
+      * "ASSIGNED"
+      * "CREATED"
+      * "SUCCEEDED"
+      * "FAILED"
+      * "CANCELED"
+  right: !Item
+    name: taskID
+    desc: ID of the task
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+since:
+  arma3: '0.76'
+examples:
+- <sqf>"task_1" call BIS_fnc_taskState;</sqf>
+- <sqf>["task_1"] call BIS_fnc_taskState;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskState

@@ -1,0 +1,124 @@
+name: BIS_fnc_miscAnim
+desc: Setting up the animations with correct positions for object - choose correct performance. For ex. fixingTowingTractor (read the description). {{Feature|warning|This function most likely doesn't work outside of {{arma2}} and {{arma2oa}}.}}
+syntax:
+- call: !Unary
+  - anim
+  - person1
+  - vehicle''
+  - person2
+  - isOnBoard
+  - altitude
+  - doMove''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: anim
+    desc: case-sensitive
+    type: !StringEnum
+    - value: BagFenceSittingOn1
+      desc: sitting on the bagfance - front
+      since: null
+    - value: fixingHumwee1
+      desc: fixing Hummwee - engine
+      since: null
+    - value: fixingTowingTractor
+      desc: fixing the right front wheel of towing tractor
+      since: null
+    - value: heliChecking1
+      desc: checking, assembling helicopter - thermal rocket silo - VENOM
+      since: null
+    - value: heliChecking2
+      desc: checking, assembling helicopter - ROTATEGUN
+      since: null
+    - value: heliCleaning1
+      desc: cleaning,checking, helicopter MH60 - cockpit outside
+      since: null
+    - value: heliNavi1
+      desc: navigating helicopter
+      since: null
+    - value: lyingAlongVehicle1
+      desc: lying near the vehicle - LEFT
+      since: null
+    - value: lyingAlongVehicle1b
+      desc: lying near the vehicle - RIGHT
+      since: null
+    - value: sittingOnTheChair1
+      desc: sitting on the foldChair (with geton from the RIGHT side)
+      since: null
+    - value: sittingOnTheChair1L
+      desc: sitting on the foldChair (with geton from the LEFT side)
+      since: null
+    - value: sittingOnTheChair2
+      desc: sitting-banded on the foldChair (with geton from the RIGHT side)
+      since: null
+    - value: sittingOnTheChair3a
+      desc: Sykes-like sitting
+      since: null
+    - value: sittingOnTheChair3b
+      desc: Rodriguez-like sitting
+      since: null
+    - value: tableSittingOn1
+      desc: sitting on the table - front
+      since: null
+    - value: tableSupportTalking1
+      desc: talking leaning on table - from front
+      since: null
+    - value: tableSupportTalking2
+      desc: talking leaning on table - from side
+      since: null
+    - value: twoTalking1
+      desc: pair talking in front of the vehicle 0 degrees
+      since: null
+    - value: twoTalking1a
+      desc: pair talking in front of the vehicle 0 degrees but pair is ROTATED
+      since: null
+    - value: twoTalking2
+      desc: pair talking in side of the vehicle 90 degrees
+      since: null
+    - value: twoTalking3
+      desc: pair talking in side of the vehicle 270 degrees
+      since: null
+  - !Item
+    name: person1
+    desc: first actor
+    type: Object
+  - !Item
+    name: vehicle
+    desc: reference object (chair, table, vehicle etc.). Only used for certain anims
+    type: String
+  - !Item
+    name: person2
+    desc: second actor, if any
+    type: Object
+    optional: true
+    default: '''''person1'''''
+  - !Item
+    name: isOnBoard
+    desc: is the unit on {{arma2}} LHD (15m height)
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: altitude
+    desc: custom altitude to use instead of 0 or 15m
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: doMove
+    desc: nil to [[setPos]] unit, any value to make it move via
+    type: Anything
+    optional: true
+    default: 'false'
+groups:
+- Scenes
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["twoTalking1", unit1, myCar, unit2] call BIS_fnc_miscAnim;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_miscAnim

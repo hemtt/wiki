@@ -1,0 +1,26 @@
+name: ace_explosives_fnc_allowDefuse
+desc: Sets if a dynamic defuse action is allowed to be added to a mine.
+syntax:
+- call: !Unary
+  - mine
+  - allow
+  ret:
+    type: Boolean
+    desc: Success
+  right: !Array
+  - !Item
+    name: mine
+    desc: Mine
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: allow
+    desc: Allow defusal
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[cursorObject, false] call ace_explosives_fnc_allowDefuse'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_allowDefuse.sqf

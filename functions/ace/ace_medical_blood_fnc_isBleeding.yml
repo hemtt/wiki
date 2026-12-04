@@ -1,0 +1,17 @@
+name: ace_medical_blood_fnc_isBleeding
+desc: Checks if the given unit is bleeding. Handles both ACE Medical and Vanilla.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is Bleeding
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_medical_blood_fnc_isBleeding'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_blood/functions/fnc_isBleeding.sqf

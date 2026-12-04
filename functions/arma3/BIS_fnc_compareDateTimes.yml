@@ -1,0 +1,30 @@
+name: BIS_fnc_compareDateTimes
+desc: Returns the newer date or returns true if they are identical.
+syntax:
+- call: !Unary
+  - date1
+  - date2
+  ret:
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: date1
+    type: ArrayDate
+  - !Item
+    name: date2
+    type: ArrayDate
+groups:
+- Environment
+since:
+  arma3: '1.86'
+examples:
+- <sqf>[[2035,5,28,13,37], [2032,5,28,13,37]] call BIS_fnc_compareDateTimes;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_compareDateTimes

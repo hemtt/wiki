@@ -1,0 +1,26 @@
+name: zen_common_fnc_getCargoPositionsCount
+desc: Returns the number of cargo positions in the given vehicle.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: Number
+    desc: Cargo Positions Count
+  right: !Array
+  - !Item
+    name: config
+    desc: Vehicle
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+examples:
+- '["B_MRAP_01_F"] call zen_common_fnc_getCargoPositionsCount'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getCargoPositionsCount.sqf

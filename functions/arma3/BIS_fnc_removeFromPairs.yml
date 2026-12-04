@@ -1,0 +1,35 @@
+name: BIS_fnc_removeFromPairs
+desc: Removes an item from pair array, modifying or not the original array.
+syntax:
+- call: !Unary
+  - array
+  - key
+  - copyArray
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: resulting modified array or a copy
+  right: !Array
+  - !Item
+    name: array
+    desc: array to search through
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: key
+    desc: key to search for
+    type: String
+  - !Item
+    name: copyArray
+    desc: '[[true]] to copy the array and return it, [[false]] to modify the original array'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Arrays
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>private _pairs = [[[\"apple\", 3], [\"pear\", 2]], \"pear\"];\n[_pairs, \"pear\", true]\tcall BIS_fnc_removeFromPairs; // returns [[\"apple\", 3]] - _pairs is not modified\n[_pairs, \"pear\"]\t\tcall BIS_fnc_removeFromPairs; // returns [[\"apple\", 3]] - _pairs is now [[\"apple\", 3]]\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeFromPairs

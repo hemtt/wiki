@@ -1,0 +1,34 @@
+name: BIS_fnc_setObjectTexture
+desc: Set object textures.
+syntax:
+- call: !Unary
+  - object
+  - textures
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: textures
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+groups:
+- Object Manipulation
+argument_loc: Global
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, "#(rgb,8,8,3)color(0,0,1,1)"] call BIS_fnc_setObjectTexture;</sqf>
+- "<sqf>\n[\n\tvehicle player,\n\t[\n\t\t\"#(rgb,8,8,3)color(1,0,0,1)\",\n\t\t\"#(rgb,8,8,3)color(0,1,0,1)\",\n\t\t\"#(rgb,8,8,3)color(0,0,1,1)\"\n\t]\n] call BIS_fnc_setObjectTexture;\n</sqf>\nidentical to:\n<sqf>\nvehicle player setObjectTexture [0, \"#(rgb,8,8,3)color(1,0,0,1)\"];\nvehicle player setObjectTexture [1, \"#(rgb,8,8,3)color(0,1,0,1)\"];\nvehicle player setObjectTexture [2, \"#(rgb,8,8,3)color(0,0,1,1)\"];\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setObjectTexture

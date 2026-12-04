@@ -1,0 +1,18 @@
+name: ace_towing_fnc_detachChild
+desc: |-
+  Detaches child.
+  Run globally.
+syntax:
+- call: !Unary
+  - child
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: child
+    desc: Child
+    type: Object
+examples:
+- cursorObject call ace_towing_fnc_detachChild
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/towing/functions/fnc_detachChild.sqf

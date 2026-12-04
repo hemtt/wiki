@@ -1,0 +1,27 @@
+name: ace_medical_vitals_fnc_addSpO2DutyFactor
+desc: Adds a SpO2 duty factor. 1 is no effect, 0 is completely blocked breathing.
+syntax:
+- call: !Unary
+  - id
+  - factor
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Factor ID
+    type: String
+  - !Item
+    name: factor
+    desc: Factor
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+examples:
+- '["ID", 0.8] call ace_medical_vitals_fnc_addSpO2DutyFactor'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_vitals/functions/fnc_addSpO2DutyFactor.sqf

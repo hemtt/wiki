@@ -1,0 +1,39 @@
+name: ace_common_fnc_normalRandom
+desc: |-
+  Returns a random variable according to a normal distribution with mean/stddev.
+  Uses Box-Muller transform to approximate distribution
+syntax:
+- call: !Unary
+  - mean
+  - stddev
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Pair of random numbers according to normal distribution
+  right: !Array
+  - !Item
+    name: mean
+    desc: Mean
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: stddev
+    desc: Standard Deviation
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[0.5, [0.1, 5]] call ace_common_fnc_normalRandom // e.g. returns [4, 0.1]'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_normalRandom.sqf

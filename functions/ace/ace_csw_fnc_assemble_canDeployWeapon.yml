@@ -1,0 +1,22 @@
+name: ace_csw_fnc_assemble_canDeployWeapon
+desc: Checks if you can deploy a weapon on the tripod.
+syntax:
+- call: !Unary
+  - target
+  - player
+  ret:
+    type: Boolean
+    desc: Whether or not you can deploy the weapon
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[cursorObject, player] call ace_csw_fnc_assemble_canDeployWeapon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_assemble_canDeployWeapon.sqf

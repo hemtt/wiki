@@ -1,0 +1,28 @@
+name: BIS_fnc_liveFeedSetSource
+desc: Set the source of the current live feed.
+syntax:
+- call: !Unary source
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Item
+    name: source
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: in the format [object, [x, y, z]]
+      since: null
+groups:
+- Live Feed
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, [0, 0.25, 1.6]] call BIS_fnc_liveFeedSetSource;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_liveFeedSetSource

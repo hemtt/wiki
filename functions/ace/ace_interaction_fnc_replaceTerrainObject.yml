@@ -1,0 +1,23 @@
+name: ace_interaction_fnc_replaceTerrainObject
+desc: |-
+  Replaces terrain object with created one.
+  Run on server only.
+syntax:
+- call: !Unary
+  - terrainObject
+  - class
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: terrainObject
+    desc: Terrain object
+    type: Object
+  - !Item
+    name: class
+    desc: New object class
+    type: String
+examples:
+- '[cursorObject, "Land_Bucket_F"] call ace_interaction_fnc_replaceTerrainObject'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_replaceTerrainObject.sqf

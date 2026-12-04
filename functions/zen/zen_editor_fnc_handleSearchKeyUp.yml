@@ -1,0 +1,17 @@
+name: zen_editor_fnc_handleSearchKeyUp
+desc: Handles key up event for custom search bar.
+syntax:
+- call: !Unary
+  - ctrlSearchCustom
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: ctrlSearchCustom
+    desc: Search box
+    type: Control
+examples:
+- '[CONTROL] call zen_editor_fnc_handleSearchKeyUp'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_handleSearchKeyUp.sqf

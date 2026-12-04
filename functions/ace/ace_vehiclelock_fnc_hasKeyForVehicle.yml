@@ -1,0 +1,22 @@
+name: ace_vehiclelock_fnc_hasKeyForVehicle
+desc: Returns if user has a valid key for the vehicle
+syntax:
+- call: !Unary
+  - unit
+  - veh
+  ret:
+    type: Boolean
+    desc: unit has key for vehicle
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: veh
+    desc: Vehicle
+    type: Object
+examples:
+- '[bob, car] call ACE_VehicleLock_fnc_hasKeyForVehicle;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehiclelock/functions/fnc_hasKeyForVehicle.sqf

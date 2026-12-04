@@ -1,0 +1,57 @@
+name: BIS_fnc_dataTerminalColor
+desc: |-
+  Set Data Terminal colors for its different steps. Steps are:
+  # closed terminal
+  # opening terminal
+  # emitting terminal.
+
+  Default step colors are "blue", "orange", "green".
+  See [[BIS_fnc_dataTerminalAnimate]] to animate a terminal.
+syntax:
+- call: !Unary
+  - dataTerminal
+  - step1color
+  - step2color
+  - step3color
+  ret:
+    type: Boolean
+    desc: '[[false]] if data terminal is null, [[true]] if the script ends properly'
+  right: !Array
+  - !Item
+    name: dataTerminal
+    type: Object
+  - !Item
+    name: step1color
+    desc: step 1 color.
+    type: !StringEnum
+    - value: blue
+      desc: null
+      since: null
+    - value: orange
+      desc: null
+      since: null
+    - value: green
+      desc: null
+      since: null
+    - value: red
+      desc: null
+      since: null
+    - value: purple
+      desc: null
+      since: null
+  - !Item
+    name: step2color
+    desc: step 2 color
+    type: String
+  - !Item
+    name: step3color
+    desc: step 3 color
+    type: String
+groups:
+- Scripts
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[myTerminal, "purple", "red", "orange"] call BIS_fnc_dataTerminalColor;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dataTerminalColor

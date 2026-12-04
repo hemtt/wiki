@@ -1,0 +1,28 @@
+name: BIS_fnc_camera_setFocus
+desc: Sets camera focus.
+syntax:
+- call: !Unary
+  - camera
+  - focusValues
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+  - !Item
+    name: focusValues
+    desc: focus values in format [distance, blur]
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[-1, -1]'
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera, [0.5,0.5]] call BIS_fnc_camera_setFocus;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_setFocus

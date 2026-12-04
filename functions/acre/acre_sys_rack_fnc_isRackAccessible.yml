@@ -1,0 +1,29 @@
+name: acre_sys_rack_fnc_isRackAccessible
+desc: Returns if an individual rack is accessible to a specific unit.
+syntax:
+- call: !Unary
+  - rackId
+  - unit
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Accessible
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Unque rack ID
+    type: String
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle <OBJECT>
+    type: Anything
+    optional: true
+    default: objNull
+examples:
+- '["acre_vrc110_id_1",acre_player] call acre_sys_rack_fnc_isRackAccessible;'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_isRackAccessible.sqf

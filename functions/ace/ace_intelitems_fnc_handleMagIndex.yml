@@ -1,0 +1,17 @@
+name: ace_intelitems_fnc_handleMagIndex
+desc: Handles assigning a unique intel index to a magazine id.
+syntax:
+- call: !Unary
+  - magazineId
+  ret:
+    type: Number
+    desc: Intel Index
+  right: !Array
+  - !Item
+    name: magazineId
+    desc: Magazine id
+    type: String
+examples:
+- '["001"] call ace_intelitems_fnc_handleMagIndex'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_handleMagIndex.sqf

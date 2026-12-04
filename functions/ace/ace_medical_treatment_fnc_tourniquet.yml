@@ -1,0 +1,41 @@
+name: ace_medical_treatment_fnc_tourniquet
+desc: Applies a tourniquet to the patient on the given body part.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - bodyPart
+  - ''
+  - ''
+  - usedItem
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+  - !Item
+    name: ''
+    desc: Treatment (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: Item User (not used)
+    type: Object
+  - !Item
+    name: usedItem
+    desc: Used Item
+    type: String
+examples:
+- '[player, cursorObject, "LeftLeg", "", objNull, "ACE_tourniquet"] call ace_medical_treatment_fnc_tourniquet'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_tourniquet.sqf

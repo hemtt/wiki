@@ -1,0 +1,23 @@
+name: zen_selection_presets_fnc_getTooltip
+desc: Returns tooltip text describing the given objects.
+syntax:
+- call: !Unary
+  - objects
+  - key
+  ret:
+    type: String
+    desc: Tooltip Text
+  right: !Array
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: key
+    desc: Preset Key
+    type: Number
+examples:
+- '[_objects, 1] call zen_selection_presets_fnc_getTooltip'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_getTooltip.sqf

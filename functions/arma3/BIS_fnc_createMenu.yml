@@ -1,0 +1,81 @@
+name: BIS_fnc_createMenu
+desc: Create custom commanding menu (with multiple pages if necessary).
+syntax:
+- call: !Unary
+  - namePath
+  - variable
+  - itemDetails
+  - subMenu
+  - codeStr
+  - parameters
+  - showKey
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: namePath
+    desc: |-
+      can be one of
+      * [[String]] - menu name
+      * [[Array]] - format [menuName, context]
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: variable
+    desc: variable in which will be menu params stored (as {{hl|''variable''_0}}, {{hl|''variable''_1}} etc)
+    type: String
+  - !Item
+    name: itemDetails
+    desc: |-
+      menu items, format can be one of:
+      * [items]
+      * [[items], [itemNames], [itemEnable]] if custom parameters are to be set (names, enable values)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: subMenu
+    desc: name of the submenu which will open when item is activated. Name of the selected item is passed to string as {{hl|%1}}
+    type: String
+  - !Item
+    name: codeStr
+    desc: expression which is executed when ''item'' is activated; item's name is passed to string as {{hl|%1}}, ID as {{hl|%2}}, ''parameters'' (below) as {{hl|%3}}
+    type: String
+  - !Item
+    name: parameters
+    desc: passed to ''codeStr'' as {{hl|%3}}
+    type: Anything
+    optional: true
+  - !Item
+    name: showKey
+    desc: '[[false]] to hide number shortcuts'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Communication Menu
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  ["Menu", "b", ["first", "second"], "","hint 'ahoj'"] call BIS_fnc_createMenu;
+  showCommandingMenu "#USER:b_0";
+  </sqf>
+- |-
+  <sqf>
+  private _itemDetails = [["firstData", "secondData"], ["First", "Second"]];
+  ["Menu", "b", _itemDetails, "", "hint (str '%1' + str '%2' + str '%3')"] call BIS_fnc_createMenu;
+  showCommandingMenu "#USER:b_0";
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_createMenu

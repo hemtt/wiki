@@ -1,0 +1,33 @@
+name: acre_sys_components_fnc_handleComponentMessage
+desc: Handler for recieving a component message.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - data
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Component ID
+    type: String
+  - !Item
+    name: ''
+    desc: Event name
+    type: String
+  - !Item
+    name: data
+    desc: Data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Component data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["ACRE_PRC343_ID_1","sendMessage","hello",acre_sys_data_radioData getVariable "ACRE_PRC343_ID_1"] call acre_sys_components_fnc_handleComponentMessage'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_handleComponentMessage.sqf

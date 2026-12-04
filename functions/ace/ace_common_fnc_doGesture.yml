@@ -1,0 +1,28 @@
+name: ace_common_fnc_doGesture
+desc: Play a gesture.
+syntax:
+- call: !Unary
+  - unit
+  - animation
+  - priority
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: animation
+    desc: Animation
+    type: String
+  - !Item
+    name: priority
+    desc: Priority, >0 plays even while reloading
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[player, "gestureGo"] call ace_common_fnc_doGesture'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_doGesture.sqf

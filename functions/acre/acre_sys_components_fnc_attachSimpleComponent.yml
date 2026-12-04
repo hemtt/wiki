@@ -1,0 +1,40 @@
+name: acre_sys_components_fnc_attachSimpleComponent
+desc: Attaches a simple component to a complex component.
+syntax:
+- call: !Unary
+  - parentComponentId
+  - parentConnector
+  - childComponentType
+  - attributes
+  - force
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: parentComponentId
+    desc: Parent component Id
+    type: String
+  - !Item
+    name: parentConnector
+    desc: Parent connector Index
+    type: Number
+  - !Item
+    name: childComponentType
+    desc: Child component Id - Simple component
+    type: String
+  - !Item
+    name: attributes
+    desc: Attributes of connection
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: force
+    desc: Force - Permits replacing a pre-existing connection
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["ACRE_PRC152_ID_1",0,"ACRE_120CM_VHF_TNC",HASH_CREATE,false] call acre_sys_components_fnc_attachSimpleComponent'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_attachSimpleComponent.sqf

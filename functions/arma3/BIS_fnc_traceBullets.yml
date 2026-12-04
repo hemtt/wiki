@@ -1,0 +1,30 @@
+name: BIS_fnc_traceBullets
+desc: |-
+  Visualise unit's bullet trajectories. Can only be used on one shooter in a single instance.<br>
+  If you want to change the unit, first set <sqf inline>BIS_tracedShooter = nil</sqf> ''then'' execute the script again.
+syntax:
+- call: !Unary
+  - unit
+  - number
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    type: Object
+  - !Item
+    name: number
+    desc: maximum displayed trajectories
+    type: Number
+    optional: true
+    default: '20'
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player] spawn BIS_fnc_traceBullets;</sqf>
+- <sqf>[player, 50] spawn BIS_fnc_traceBullets;</sqf>
+- <sqf>[player, 0] spawn BIS_fnc_traceBullets; // remove bullet tracing</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_traceBullets

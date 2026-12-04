@@ -1,0 +1,79 @@
+name: BIS_fnc_locations
+desc: |-
+  Creates or registers location logics (used in various modules, like [[Ambient Civilians]], [[Ambient Civilian Vehicles]] or Warfare 2).
+
+  Upon registering, function will set following variables into location logic's variable space:
+  * "class" - unique class of location (either {{hl|BIS_loc_<configname>}} or {{hl|BIS_loc_custom_<ID>}})
+  * "name" - name of location from config or [[setName]] command. If none is defined, class is used
+  * "type" - config type
+  * "neighbors" - config defined neighbor locations
+
+  If you are registering currently existing object and some of variables above is already stored in it, it will '''not''' be replaced.
+syntax:
+- call: !Unary
+  - types
+  - area
+  - debug
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of registered locations
+  right: !Array
+  - !Item
+    name: types
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+  - !Item
+    name: area
+    type: !ArraySized
+    - name: center
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: distance
+      type: Anything
+      default: null
+      desc: null
+      since: null
+  - !Item
+    name: debug
+    type: Boolean
+    optional: true
+- call: !Unary
+  - objects
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of registered locations
+  right: !Array
+  - !Item
+    name: objects
+    desc: list of specific locations to be registered
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Location
+        desc: null
+        since: null
+groups:
+- Systems
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["CityCenter", [getPosATL player, 1000]] call BIS_fnc_locations;</sqf>
+- <sqf>[["acityc_dolina"]] call BIS_fnc_locations;</sqf>
+- <sqf>[[myLocation1, myLocation2], [], true] call BIS_fnc_locations;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_locations

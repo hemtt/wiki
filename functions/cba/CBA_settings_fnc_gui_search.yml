@@ -1,0 +1,23 @@
+name: CBA_settings_fnc_gui_search
+desc: |-
+  Applies the search bar of the Addon Options menu. Filters the addon list down
+  to the categories that have a matching setting and hides the settings of the
+  shown category that don't match.
+
+  Matches display names, setting names, tooltips, categories, sub-categories and
+  list labels. Spaces separate the search into parts that have to appear in that
+  order, so "sum trauma" finds "Sum of Trauma".
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Addon Options dialog
+    type: Display
+examples:
+- '[_display] call CBA_settings_fnc_gui_search;'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_search.sqf

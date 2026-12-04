@@ -1,0 +1,36 @@
+name: CBA_fnc_modelHeadDir
+desc: |-
+  Get the direction of any unit's head.
+
+  This can be used on any character model provided it has the "neck" and
+  "pilot" mem points defined in the model.
+
+  This works for proxy models as well!
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: <ARRAY> [<NUMBER>, <NUMBER>, ] * Direction of unit head * Difference angle (negative or positive), e.g how many degrees turning to center object horizontally * Pitch of head (off of flat plane)
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check
+    type: Object
+examples:
+- |-
+  _data = [object] call CBA_fnc_headDir;
+          // => returns direction of objects head
+
+  TODO:
+      Check for mem points.
+      Make sure that it doesn't throw an RPT error if executed pre-init/during init
+
+  ImplementationNote:
+      Model must contain the needed mempoints for the calculations to work. This
+      should not be an issue for any ArmA2 models, but I can not guarantee it will
+      work on all models all the time. Until there is a way to test for that it
+      should be used with some caution and if you are getting invalid results
+      then revert to the older method of CBA_fnc_headDir.
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_modelHeadDir.sqf

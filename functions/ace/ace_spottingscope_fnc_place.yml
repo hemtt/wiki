@@ -1,0 +1,21 @@
+name: ace_spottingscope_fnc_place
+desc: Place down spotting scope
+syntax:
+- call: !Unary
+  - unit
+  - scopeClass
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: scopeClass
+    desc: scope class
+    type: String
+examples:
+- '[player, "ACE_SpottingScope"] call ace_spottingscope_fnc_place'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spottingscope/functions/fnc_place.sqf

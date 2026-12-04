@@ -1,0 +1,28 @@
+name: BIS_fnc_kbTopicConfig
+desc: |-
+  Reads the [[Config|configs]] to return a matching {{hl|config [[config greater greater name|&gt;&gt;]] [[Description.ext#CfgSentences|CfgSentences]] [[config greater greater name|&gt;&gt;]] missionName [[config greater greater name|&gt;&gt;]] topic}} entry.
+  {{Feature|informative|[[Config]]s are checked in that order: [[configFile]], [[campaignConfigFile]], [[missionConfigFile]].}}
+  {{Feature | important | This function is intended to be used by [[BIS_fnc_kbTell]] only.}}
+syntax:
+- call: !Unary
+  - missionName
+  - topic
+  ret:
+    type: Config
+    desc: the topic's config entry. [[nil]] on error or not found
+  right: !Array
+  - !Item
+    name: missionName
+    type: String
+  - !Item
+    name: topic
+    type: String
+groups:
+- Conversations
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _configTopic = ["missionName", "topic"] call BIS_fnc_kbTopicConfig;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_kbTopicConfig

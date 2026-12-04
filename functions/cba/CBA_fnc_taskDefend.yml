@@ -1,0 +1,87 @@
+name: CBA_fnc_taskDefend
+desc: |-
+  A function for a group to defend a parsed location. Should be ran locally.
+
+  Units will mount nearby static machine guns and garrison in nearby buildings.
+  10% chance to patrol the radius unless specified differently (100% when no available building positions).
+  0% chance to hold defensive positions in combat unless specified differently.
+syntax:
+- call: !Unary
+  - group
+  - position
+  - radius
+  - threshold
+  - patrol
+  - hold
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: the group
+    type: !OneOf
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: position
+    desc: centre of area to defend
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    optional: true
+    default: _group
+  - !Item
+    name: radius
+    desc: radius of area to defend
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: threshold
+    desc: minimum building positions required to be considered for garrison
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: patrol
+    desc: chance for each unit to patrol instead of garrison, true for default, false for 0%
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    optional: true
+    default: '0.1'
+  - !Item
+    name: hold
+    desc: chance for each unit to hold their garrison in combat, true for 100%, false for 0%
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+examples:
+- '[this] call CBA_fnc_taskDefend'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ai/fnc_taskDefend.sqf

@@ -1,0 +1,33 @@
+name: acre_sys_rack_fnc_sem90MountableRadio
+desc: Check if the radio is mountable in SEM90 rack.
+syntax:
+- call: !Unary
+  - rackId
+  - ''
+  - eventData
+  - ''
+  ret:
+    type: Boolean
+    desc: Is radio mountable
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Unique rack ID
+    type: String
+  - !Item
+    name: ''
+    desc: Event type (Unused)
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data with unique radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call acre_sys_rack_fnc_sem90MountableRadio;'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/sem90/fnc_sem90MountableRadio.sqf

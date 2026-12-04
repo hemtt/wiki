@@ -1,0 +1,32 @@
+name: BIS_fnc_shakeMap
+desc: '"Camera shake" function for the map. Shakes the map for a given amount of time with a given amount of force around the given camera center. Exits if map is not open.'
+syntax:
+- call: !Unary
+  - duration
+  - magnitude
+  - center
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: duration
+    desc: duration of the effect
+    type: Number
+  - !Item
+    name: magnitude
+    desc: magnitude of the shaking force
+    type: Number
+  - !Item
+    name: center
+    desc: center [[Position|position]] of the effect
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Map and Markers
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[2,20,getMarkerPos "BIS_markerExtraction0"] call BIS_fnc_shakeMap;</sqf>
+- <sqf>[2,20,getPos player] call BIS_fnc_shakeMap;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_shakeMap

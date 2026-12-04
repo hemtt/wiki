@@ -1,0 +1,101 @@
+name: BIS_fnc_HUDLimits
+desc: |-
+  Set helicopter advanced flight model HUD limits and prevents overwriting existing values. See also [[setHUDMovementLevels]].
+  {{Feature|informative|
+  * default value is 0, which means no limits were assigned
+  * using 0 in min or max value will hide the corresponding limit
+  * same or higher priority will replace currently set priority
+  * using a negative priority will reset the values if absolute value is same or higher than current level
+  }}
+syntax:
+- call: !Unary
+  - speedLimit
+  - altLimit
+  - dirLimit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: current value of [[HUDMovementLevels]]
+  right: !Array
+  - !Item
+    name: speedLimit
+    desc: |-
+      * priority: [[Number]]
+      * min: [[Number]]
+      * max: [[Number]]
+    type: !ArraySized
+    - name: priority
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: min
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: max
+      type: Anything
+      default: null
+      desc: null
+      since: null
+  - !Item
+    name: altLimit
+    desc: |-
+      * priority: [[Number]]
+      * min: [[Number]]
+      * max: [[Number]]
+    type: !ArraySized
+    - name: priority
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: min
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: max
+      type: Anything
+      default: null
+      desc: null
+      since: null
+  - !Item
+    name: dirLimit
+    desc: |-
+      * priority: [[Number]]
+      * min: [[Number]] - you can set a "negative" value by adding 360 (e.g using 270 instead of -90)
+      * max: [[Number]]
+      * target: [[Position]] or [[Object]] - (Optional, default [0,0,0]) the direction relative target
+    type: !ArraySized
+    - name: priority
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: min
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: max
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: target
+      type: Anything
+      default: null
+      desc: null
+      since: null
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[[0,0,0], [1, 0, 50], [0,0,0]] call BIS_fnc_HUDLimits; // limits altitude on HUD to 50m max</sqf>
+- <sqf>[[0,0,0], [0, 0, 0], [1,330,30, myTarget]] call BIS_fnc_HUDLimits; // limits orientation towards myTarget by ±30°</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_HUDLimits

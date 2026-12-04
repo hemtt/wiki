@@ -1,0 +1,20 @@
+name: CBA_settings_fnc_gui_toggleSubCategory
+desc: |-
+  Folds the settings of a sub-category away, or brings them back.
+
+  A folded sub-category stays folded while a search is running, unless one of
+  its settings matches, in which case it is opened so the match can be seen.
+syntax:
+- call: !Unary
+  - ctrlHeaderGroup
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlHeaderGroup
+    desc: Sub-category header controls group
+    type: Control
+examples:
+- '[_ctrlHeaderGroup] call CBA_settings_fnc_gui_toggleSubCategory;'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_toggleSubCategory.sqf

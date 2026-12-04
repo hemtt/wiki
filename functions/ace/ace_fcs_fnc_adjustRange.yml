@@ -1,0 +1,27 @@
+name: ace_fcs_fnc_adjustRange
+desc: Adjusts the currently zeroed distance.
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  - delta
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The vehicle in question
+    type: Object
+  - !Item
+    name: turret
+    desc: The Turrets that the Vehicle has
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: delta
+    desc: The amount to add to the distance (can be negative)
+    type: Number
+examples:
+- '[bob, [], 5] call ace_fcs_fnc_adjustRange'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_adjustRange.sqf

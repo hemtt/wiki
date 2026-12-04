@@ -1,0 +1,36 @@
+name: acre_api_fnc_getAllRadiosByType
+desc: |-
+  Returns a list of unique radio IDs of local player or unit possesses of a given type.
+  In the case of a unit for the second parameter it will find the radio IDs for that unit instead of the local player.
+syntax:
+- call: !Unary
+  - radioType
+  - array
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of Radio IDs
+  right: !Array
+  - !Item
+    name: radioType
+    desc: Radio type
+    type: String
+  - !Item
+    name: array
+    desc: Optional unit or List of String
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: '[]'
+examples:
+- |-
+  _radioIds = ["ACRE_PRC152"] call acre_api_fnc_getAllRadiosByType
+  _radioIds = ["ACRE_PRC152", _unit] call acre_api_fnc_getAllRadiosByType
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getAllRadiosByType.sqf

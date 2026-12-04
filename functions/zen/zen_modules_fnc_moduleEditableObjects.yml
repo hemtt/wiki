@@ -1,0 +1,43 @@
+name: zen_modules_fnc_moduleEditableObjects
+desc: Zeus module function to update editable objects.
+syntax:
+- call: !Unary
+  - position
+  - editingMode
+  - curator
+  - range
+  - filter
+  - alive
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: position
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: editingMode
+    desc: Editing Mode
+    type: Boolean
+  - !Item
+    name: curator
+    desc: Curator
+    type: Object
+  - !Item
+    name: range
+    desc: Range
+    type: Number
+  - !Item
+    name: filter
+    desc: Filter
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: alive
+    desc: 'Alive Mode - 0: Dead only. - 1: Alive only. - 2: Either dead or alive.'
+    type: Number
+examples:
+- '[[0, 0, 0], true, objNull, -1, [true, true, true, true], 2] call zen_modules_fnc_moduleEditableObjects'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleEditableObjects.sqf

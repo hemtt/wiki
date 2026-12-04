@@ -1,0 +1,29 @@
+name: CBA_fnc_removeWhitespace
+desc: Removes whitespace (space, tab, newline) from string.
+syntax:
+- call: !Unary
+  - string
+  - seperate
+  ret:
+    type: String
+    desc: String without whitespace
+  right: !Array
+  - !Item
+    name: string
+    desc: Any String
+    type: String
+  - !Item
+    name: seperate
+    desc: Separate leftovers with spaces?
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  " foo  bar   " call CBA_fnc_removeWhitespace;
+  // "foobar"
+
+  [" foo  bar   ", true] call CBA_fnc_removeWhitespace;
+  // "foo bar"
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_removeWhitespace.sqf

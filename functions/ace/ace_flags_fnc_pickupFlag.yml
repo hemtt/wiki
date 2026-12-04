@@ -1,0 +1,26 @@
+name: ace_flags_fnc_pickupFlag
+desc: Picks up flag and adds item to unit.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - flag
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: item
+    desc: Flag item
+    type: String
+  - !Item
+    name: flag
+    desc: Flag pole (gets deleted later)
+    type: Object
+examples:
+- '[player, "ace_flags_white", my_flag] call ace_flags_fnc_pickupFlag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/flags/functions/fnc_pickupFlag.sqf

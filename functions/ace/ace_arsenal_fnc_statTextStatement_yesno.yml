@@ -1,0 +1,22 @@
+name: ace_arsenal_fnc_statTextStatement_yesno
+desc: Generic Yes/No/None Text statement for boolean stats.
+syntax:
+- call: !Unary
+  - stat
+  - config
+  ret:
+    type: String
+    desc: Stat Text
+  right: !Array
+  - !Item
+    name: stat
+    desc: Stat
+    type: String
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+examples:
+- '["ACE_hasEHP", _config] call ace_arsenal_fnc_statTextStatement_yesno'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_statTextStatement_yesno.sqf

@@ -1,0 +1,25 @@
+name: ace_explosives_fnc_defuseExplosive
+desc: Causes the unit to defuse the passed explosive.
+syntax:
+- call: !Unary
+  - unit
+  - explosive
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[player, cursorObject] call ace_explosives_fnc_defuseExplosive'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_defuseExplosive.sqf

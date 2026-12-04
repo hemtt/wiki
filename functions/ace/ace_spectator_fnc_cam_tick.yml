@@ -1,0 +1,16 @@
+name: ace_spectator_fnc_cam_tick
+desc: |-
+  Function used to perform camera ticks
+
+  Updates camera position in follow mode
+  Updates camera focus if current focus becomes null (in unit modes)
+  Updates camera when focus enters/exits a vehicle
+  Updates camera lights position
+syntax:
+- call: Nular
+  ret:
+    type: Nothing
+examples:
+- addMissionEventHandler ["EachFrame", {call ace_spectator_fnc_cam_tick}]
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_cam_tick.sqf

@@ -1,0 +1,32 @@
+name: BIS_fnc_vectorDirAndUpRelative
+desc: Returns [[setVectorDirAndUp|vectorDirAndUp]] of object 1 relative to object 2
+syntax:
+- call: !Unary
+  - object1
+  - object2
+  - visual
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: in format [[[vectorDir]], [[vectorUp]]]
+  right: !Array
+  - !Item
+    name: object1
+    type: Object
+  - !Item
+    name: object2
+    type: Object
+  - !Item
+    name: visual
+    desc: '[[true]] for a render scope result, [[false]] for simulation scope'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Vectors
+since:
+  arma3: '1.64'
+examples:
+- <sqf>private _vectorDirAndUp = [tank, car] call BIS_fnc_vectorDirAndUpRelative;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_vectorDirAndUpRelative

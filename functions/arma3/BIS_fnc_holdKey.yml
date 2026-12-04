@@ -1,0 +1,53 @@
+name: BIS_fnc_holdKey
+desc: |-
+  Function that executes code when a key has been held down for a long enough time - "Hold X to Advance" text is displayed when any key is pressed.<br>
+  All other keys (but {{Controls|Esc}}) are deactivated until the conditions are met - only mouse controls work (character rotation and fire).
+syntax:
+- call: !Unary
+  - display
+  - key
+  - time
+  - code
+  - control
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: display the event is attached to. By default it is the map display
+    type: Display
+    optional: true
+    default: <sqf inline>findDisplay 12</sqf> for map display
+  - !Item
+    name: key
+    desc: what key to press - see [[DIK KeyCodes]]
+    type: Number
+    optional: true
+    default: 57 for {{Controls|Space}}
+  - !Item
+    name: time
+    desc: how long the key has to be held down in seconds
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: code
+    desc: '[[Scheduler#Scheduled Environment|scheduled]] code to be executed when key is held down for long enough'
+    type: Code
+    optional: true
+    default: <sqf inline>{}</sqf>
+  - !Item
+    name: control
+    desc: text control to be used in place of the default "Press X to skip" control.
+    type: Control
+    optional: true
+    default: controlNull
+groups:
+- Interaction
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[findDisplay 46, 36, 5, { hint "Key 'J' pressed for 5 seconds" }] spawn BIS_fnc_holdKey; // action is added to the mission display</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_holdKey

@@ -1,0 +1,26 @@
+name: acre_sys_intercom_fnc_noApiFunction
+desc: Dummy function for creating actions on vehicles (open of hatches, lights, etc) once the infantry phone is picked up.
+syntax:
+- call: !Unary
+  - vehicleWithInfantry
+  - infantryPhoneUnit
+  - infantryPhoneAction
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicleWithInfantry
+    desc: Vehicle with infantry phone
+    type: Object
+  - !Item
+    name: infantryPhoneUnit
+    desc: Infantry phone unit
+    type: Object
+  - !Item
+    name: infantryPhoneAction
+    desc: 'Infantry phone action (1: return, 2: pick-up, 3: give, 4: switch network)'
+    type: Number
+examples:
+- '[cursorTarget, player, 1] call acre_sys_intercom_fnc_noApiFunction'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_noApiFunction.sqf

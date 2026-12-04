@@ -1,0 +1,22 @@
+name: ace_attach_fnc_canDetach
+desc: Check if a unit has an item attached and if it can remove that item.
+syntax:
+- call: !Unary
+  - attachToVehicle
+  - unit
+  ret:
+    type: Boolean
+    desc: Can Detach
+  right: !Array
+  - !Item
+    name: attachToVehicle
+    desc: vehicle that it will be detached from (player or vehicle)
+    type: Object
+  - !Item
+    name: unit
+    desc: unit doing the detaching (player)
+    type: Object
+examples:
+- '[bob, bob] call ace_attach_fnc_canDetach;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/attach/functions/fnc_canDetach.sqf

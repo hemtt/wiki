@@ -1,0 +1,22 @@
+name: ace_arsenal_fnc_attributeInit
+desc: Initializes the objects 3DEN's ace arsenal attribute at scenario start.
+syntax:
+- call: !Unary
+  - object
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Attribute target
+    type: Object
+  - !Item
+    name: value
+    desc: Attribute value
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[box, [[], 1]] call ace_arsenal_fnc_attributeInit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_attributeInit.sqf

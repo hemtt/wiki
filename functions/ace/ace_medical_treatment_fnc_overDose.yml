@@ -1,0 +1,36 @@
+name: ace_medical_treatment_fnc_overDose
+desc: Handles the overdose effects of a medication.
+syntax:
+- call: !Unary
+  - unit
+  - classname
+  - dose
+  - limit
+  - incompatibleMed
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Patient
+    type: Object
+  - !Item
+    name: classname
+    desc: Medication classname
+    type: String
+  - !Item
+    name: dose
+    desc: Medication dosage
+    type: Number
+  - !Item
+    name: limit
+    desc: Overdose threshold
+    type: Number
+  - !Item
+    name: incompatibleMed
+    desc: Incompatible medication that caused overdose (can be the medication itself)
+    type: String
+examples:
+- '[player, "morphine", 5, 3, "morphine"] call ace_medical_treatment_fnc_overDose'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_overDose.sqf

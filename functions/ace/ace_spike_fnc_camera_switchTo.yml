@@ -1,0 +1,16 @@
+name: ace_spike_fnc_camera_switchTo
+desc: Switches to the currently controlled camera
+syntax:
+- call: !Unary
+  - cameraNamespace
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: cameraNamespace
+    desc: Camera
+    type: Object
+examples:
+- '[cam] call ace_spike_fnc_camera_switchTo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_camera_switchTo.sqf

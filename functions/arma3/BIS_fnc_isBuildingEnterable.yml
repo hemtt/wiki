@@ -1,0 +1,18 @@
+name: BIS_fnc_isBuildingEnterable
+desc: Check whether a building or structure has available positions defined within model.
+syntax:
+- call: !Unary param
+  ret:
+    type: Boolean
+  right: !Item
+    name: param
+    type: Number
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_building] call BIS_fnc_isBuildingEnterable;</sqf>
+- <sqf>[_building, _minNumberOfPositions] call BIS_fnc_isBuildingEnterable;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isBuildingEnterable

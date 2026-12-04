@@ -1,0 +1,18 @@
+name: acre_sys_components_fnc_getAntennaDirMan
+desc: Calculates the antenna direction
+syntax:
+- call: !Unary
+  - obj
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Vector data for forward direction and upright direction
+  right: !Array
+  - !Item
+    name: obj
+    desc: Object to calculate the antenna direction for
+    type: Object
+examples:
+- '[player] call acre_sys_components_fnc_getAntennaDirMan'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_getAntennaDirMan.sqf

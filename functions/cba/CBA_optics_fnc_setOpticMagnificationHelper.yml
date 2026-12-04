@@ -1,0 +1,16 @@
+name: CBA_optics_fnc_setOpticMagnificationHelper
+desc: Helper function used in config to set the magnification of a zooming optic.
+syntax:
+- call: !Unary
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: value
+    desc: Min, max or init optic zoom
+    type: Number
+examples:
+- 2 call (uiNamespace getVariable 'cba_optics_fnc_setOpticMagnificationHelper')
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/optics/fnc_setOpticMagnificationHelper.sqf

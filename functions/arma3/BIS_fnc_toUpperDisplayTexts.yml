@@ -1,0 +1,34 @@
+name: BIS_fnc_toUpperDisplayTexts
+desc: Converts text of selected classes in one display to upper-case except classes with name '''PlayersName'''. Also searches inside [[CT_CONTROLS_GROUP]]s.
+syntax:
+- call: !Unary
+  - displayClass
+  - controlClasses
+  - blacklist
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: displayClass
+    desc: class name of the display to manipulate
+    type: String
+  - !Item
+    name: controlClasses
+    desc: class names of parents of controls you want to turn upper case (e. g. ["RscText", "RscTitle"])
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: blacklist
+    desc: Class names of controls you don't want to turn upper case (e. g. ["CA_VehicleAuthor"])
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: '[]'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["RscDisplayOptionsAudio", ["RscText"]] call BIS_fnc_toUpperDisplayTexts;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_toUpperDisplayTexts

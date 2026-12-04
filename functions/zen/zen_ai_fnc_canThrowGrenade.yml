@@ -1,0 +1,26 @@
+name: zen_ai_fnc_canThrowGrenade
+desc: |-
+  Checks if the given unit can throw a grenade.
+  When specified, also checks if the unit has the given grenade magazine.
+syntax:
+- call: !Unary
+  - unit
+  - magazine
+  ret:
+    type: Boolean
+    desc: Can Throw Grenade
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: magazine
+    desc: Grenade Magazine
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[_unit, "HandGrenade"] call zen_ai_fnc_canThrowGrenade'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/ai/functions/fnc_canThrowGrenade.sqf

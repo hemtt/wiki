@@ -1,0 +1,27 @@
+name: BIS_fnc_VRSpawnSelector
+desc: Spawns the course selector (used primarily for VR missions).
+syntax:
+- call: !Unary
+  - center
+  - type
+  ret:
+    type: Object
+    desc: created object for easy deletion
+  right: !Array
+  - !Item
+    name: center
+    type: Position
+  - !Item
+    name: type
+    desc: can be:<br>
+    type: String
+    optional: true
+    default: '"default"'
+groups:
+- VR
+since:
+  arma3: '1.24'
+examples:
+- <sqf>[[0,0,0], "exit"] call BIS_fnc_VRSpawnSelector;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_VRSpawnSelector

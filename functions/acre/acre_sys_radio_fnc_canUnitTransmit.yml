@@ -1,0 +1,17 @@
+name: acre_sys_radio_fnc_canUnitTransmit
+desc: Returns whether the radio can be used to transmit or is only used passively (receive only).
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Boolean
+    desc: Can transmit throught the radio
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio ID
+    type: String
+examples:
+- '["acre_prc152_id_1"] call acre_sys_radio_fnc_canUnitTransmit'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_canUnitTransmit.sqf

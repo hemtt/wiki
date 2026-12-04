@@ -1,0 +1,36 @@
+name: BIS_fnc_dbValueReturn
+desc: Returns content of given value.
+syntax:
+- call: !Unary
+  - database
+  - path
+  - (defaultValue)
+  ret:
+    type: Anything
+    desc: Value's content
+  right: !Array
+  - !Item
+    name: database
+    desc: Databse array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: Path to value
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: defaultValue
+    desc: in case the value does not exist return this value
+    type: Anything
+    optional: true
+    default: nil
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[["#MILLER", ["&KILLS", 1000, "&RANK", "CAPTAIN"]], ["miller","kills"]] call BIS_fnc_dbValueReturn; // 1000</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbValueReturn

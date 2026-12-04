@@ -1,0 +1,43 @@
+name: ace_fcs_fnc_keyUp
+desc: Calculates the offsets for all weapons needed to hit the current target.
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  - distance
+  - showHint
+  - playSound
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turret
+    desc: Turret
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: distance
+    desc: Distance to target
+    type: Number
+    optional: true
+    default: measured with laser rangefinder
+  - !Item
+    name: showHint
+    desc: Show hint
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: playSound
+    desc: Play sound
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[car, [turret]] call ace_fcs_fnc_keyUp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_keyUp.sqf

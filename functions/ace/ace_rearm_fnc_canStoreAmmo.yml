@@ -1,0 +1,22 @@
+name: ace_rearm_fnc_canStoreAmmo
+desc: Check if a unit can store ammo in an ammo truck.
+syntax:
+- call: !Unary
+  - truck
+  - unit
+  ret:
+    type: Boolean
+    desc: Can Store Ammo
+  right: !Array
+  - !Item
+    name: truck
+    desc: Target
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ammo_truck, player] call ace_rearm_fnc_canStoreAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_canStoreAmmo.sqf

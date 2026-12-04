@@ -1,0 +1,28 @@
+name: ace_rearm_fnc_getAllRearmTurrets
+desc: |-
+  Returns all turrets in a vehicle.
+
+  BIS command "allTurrets" does not return the driver turret at the time of writing (2017-07-16).
+  This function just adds driver turret to the array returned by "allTurrets".
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Turret paths
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[vehicle] call ace_rearm_fnc_getAllRearmTurrets'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_getAllRearmTurrets.sqf

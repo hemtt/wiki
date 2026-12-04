@@ -1,0 +1,17 @@
+name: acre_sys_godmode_fnc_handlePttKeyPressUp
+desc: Used to handle a keypress for God Mode PTT transmission.
+syntax:
+- call: !Unary
+  - group
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: group
+    desc: Group index (0-based index)
+    type: Number
+examples:
+- '[1] call acre_sys_godmode_fnc_handlePttKeyPressUp'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_godmode/fnc_handlePttKeyPressUp.sqf

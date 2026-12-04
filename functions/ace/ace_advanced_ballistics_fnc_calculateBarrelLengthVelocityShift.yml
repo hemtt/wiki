@@ -1,0 +1,34 @@
+name: ace_advanced_ballistics_fnc_calculateBarrelLengthVelocityShift
+desc: Calculates the muzzle velocity shift caused by different barrel lengths.
+syntax:
+- call: !Unary
+  - barrelLength
+  - muzzleVelocityTable
+  - barrelLengthTable
+  - muzzleVelocity
+  ret:
+    type: Number
+    desc: Muzzle velocity shift - m/s
+  right: !Array
+  - !Item
+    name: barrelLength
+    desc: Barrel length - mm
+    type: Number
+  - !Item
+    name: muzzleVelocityTable
+    desc: Muzzle velocity lookup table - m/s
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: barrelLengthTable
+    desc: Barrel length lookup table - mm
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: muzzleVelocity
+    desc: Reference muzzle velocity - m/s
+    type: Number
+examples:
+- '[508, [624, 816, 832, 838], [190.5, 368.3, 457.2, 508.0], 0] call ace_advanced_ballistics_fnc_calculateBarrelLengthVelocityShift'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_ballistics/functions/fnc_calculateBarrelLengthVelocityShift.sqf

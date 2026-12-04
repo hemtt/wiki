@@ -1,0 +1,19 @@
+name: BIS_fnc_taskVar
+desc: 'Returns task''s variable name. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskID
+  ret:
+    type: String
+    desc: returns "@test" for a task with the variable name "test".
+  right: !Item
+    name: taskID
+    desc: ID of the task
+    type: String
+groups:
+- Tasks
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"task_1" call BIS_fnc_taskVar;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskVar

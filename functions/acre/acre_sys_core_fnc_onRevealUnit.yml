@@ -1,0 +1,27 @@
+name: acre_sys_core_fnc_onRevealUnit
+desc: Helper function for revealing units to AI for non-local AI.
+syntax:
+- call: !Unary
+  - player
+  - unit
+  - revealAmount
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: player
+    desc: Player to reveal
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit to reveal to
+    type: Object
+  - !Item
+    name: revealAmount
+    desc: Reveal amount
+    type: Number
+examples:
+- '[player, unit, 4.0] call acre_sys_core_fnc_onRevealUnit'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_onRevealUnit.sqf

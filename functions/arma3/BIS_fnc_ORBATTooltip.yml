@@ -1,0 +1,38 @@
+name: BIS_fnc_ORBATTooltip
+desc: Animates an ORBAT viewer.
+syntax:
+- call: !Unary
+  - target
+  - control
+  - position
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: target
+    desc: path to group in CfgORBAT or group params returned by [[BIS_fnc_ORBATGetGroupParams]]
+    type: !OneOf
+    - type: Config
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: control
+    desc: tooltip control
+    type: Control
+  - !Item
+    name: position
+    desc: mouse position in format [x,y]
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATTooltip

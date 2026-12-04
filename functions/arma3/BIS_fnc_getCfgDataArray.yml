@@ -1,0 +1,43 @@
+name: BIS_fnc_getCfgDataArray
+desc: |-
+  Gets an array defined in Config. If the value is not an array, it is retyped into one.<br><br>- Default syntax works for any config.<br>
+  - Alternative syntax is for comfortable working with mission [[Description.ext|description.ext]].
+syntax:
+- call: !Unary config
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+  right: !Item
+    name: config
+    desc: '[[Config]] path'
+    type: Config
+- call: !Unary array
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+  right: !Item
+    name: array
+    desc: '[[missionConfigFile]] classes and an attribute'
+    type: !ArrayUnsized
+      value: String
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _array = (missionConfigFile >> "Characters" >> "Default" >> "equipAdjust") call BIS_fnc_getCfgDataArray;</sqf>
+- <sqf>private _array = ["Characters","Default","equipAdjust"] call BIS_fnc_getCfgDataArray;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getCfgDataArray

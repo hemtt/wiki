@@ -1,0 +1,39 @@
+name: ace_explosives_fnc_checkDetonateHandlers
+desc: Checks if there is a handler blocking detonation.
+syntax:
+- call: !Unary
+  - unit
+  - range
+  - explosive
+  - fuseTime
+  - triggerClassname
+  ret:
+    type: Boolean
+    desc: Detonation Allowed
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: range
+    desc: Max range (-1 to ignore)
+    type: Number
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+  - !Item
+    name: fuseTime
+    desc: Fuse time
+    type: Number
+  - !Item
+    name: triggerClassname
+    desc: Trigger Item Classname
+    type: String
+    optional: true
+    default: '"#unknown"'
+examples:
+- '[player, -1, cursorObject, 1, "ACE_Cellphone"] call ace_explosives_fnc_checkDetonateHandlers'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_checkDetonateHandlers.sqf

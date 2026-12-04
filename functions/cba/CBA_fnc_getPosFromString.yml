@@ -1,0 +1,18 @@
+name: CBA_fnc_getPosFromString
+desc: |-
+  A function used to get the position of an item when passed as a string.
+
+  Designed with modules in mind since information can, presently, only be passed as a string
+  or scalar. The type name needs to be passed along with the item so the function knows
+  how to extract the desired position.
+syntax:
+- call: Nular
+  ret:
+    type: Anything
+    desc: Position in XYZ format or Nil
+examples:
+- |-
+  ["OBJECT", "player"] call CBA_fnc_getPosFromString;
+  ["MARKER", "myMarker"] call CBA_fnc_getPosFromString;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/modules/fnc_getPosFromString.sqf

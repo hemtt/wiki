@@ -1,0 +1,21 @@
+name: BIS_fnc_controlPoint_isArrive
+desc: Whether given control point is arrive, not leave.
+syntax:
+- call: !Unary
+  - controlPoint
+  ret:
+    type: Boolean
+    desc: returns [[true]] if control point is arrive, [[false]] if leave
+  right: !Array
+  - !Item
+    name: controlPoint
+    desc: the control point
+    type: Object
+groups:
+- ControlPoint
+since:
+  arma3: '1.78'
+examples:
+- <sqf>private _isArrive = [controlPoint] call BIS_fnc_controlPoint_isArrive;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_controlPoint_isArrive

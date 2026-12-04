@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_getPlayRate
+desc: Returns the play rate of this timeline.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Number
+    desc: returns play rate
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _playRate = [timeline] call BIS_fnc_timeline_getPlayRate;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getPlayRate

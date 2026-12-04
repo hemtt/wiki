@@ -1,0 +1,17 @@
+name: zen_common_fnc_getDLC
+desc: Returns the DLC that the given config belongs to.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: String
+    desc: DLC Classname
+  right: !Array
+  - !Item
+    name: config
+    desc: Config
+    type: Config
+examples:
+- '[configFile >> "CfgVehicles" >> "CAManBase"] call zen_common_fnc_getDLC'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getDLC.sqf

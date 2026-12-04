@@ -1,0 +1,32 @@
+name: zen_modules_fnc_moduleNukeLocal
+desc: Zeus module function to detonate a nuclear bomb.
+syntax:
+- call: !Unary
+  - position
+  - destructionRadius
+  - destructionRate
+  - colorCorrections
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: position
+    desc: Position ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: destructionRadius
+    desc: Destruction Radius
+    type: Number
+  - !Item
+    name: destructionRate
+    desc: Destruction Rate
+    type: Number
+  - !Item
+    name: colorCorrections
+    desc: Color Corrections
+    type: Boolean
+examples:
+- '[_position, 500, 300, true] call zen_modules_fnc_moduleNukeLocal'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleNukeLocal.sqf

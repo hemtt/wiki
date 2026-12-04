@@ -1,0 +1,48 @@
+name: BIS_fnc_diagPreview
+desc: Previews selected classes from given container.
+syntax:
+- call: !Unary
+  - container
+  - parentClass
+  - distance
+  - startPos
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of created classes
+  right: !Array
+  - !Item
+    name: container
+    desc: |-
+      class container. Can be:
+      * "CfgVehicles"
+      * "CfgWeapons"
+    type: String
+    optional: true
+    default: '"CfgVehicles"'
+  - !Item
+    name: parentClass
+    desc: parent class of the objects (e.g. "Car" or "Rifle")
+    type: String
+    optional: true
+    default: typeOf]] [[player
+  - !Item
+    name: distance
+    desc: distance between objects
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: startPos
+    desc: start position
+    type: Position
+    optional: true
+    default: <sqf inline>getPos player</sqf> or <sqf inline>screenToWorld]] [0.5,0.5]</sqf> in [[:Category:Eden Editor|Eden Editor
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["CfgVehicles", "Car", 15, [0,0,0]] call BIS_fnc_diagPreview;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagPreview

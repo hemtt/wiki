@@ -1,0 +1,25 @@
+name: ace_interact_menu_fnc_addActionToZeus
+desc: Insert an ACE action to zeus.
+syntax:
+- call: !Unary
+  - parentPath
+  - action
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: The entry full path, which can be used to add children entries .
+  right: !Array
+  - !Item
+    name: parentPath
+    desc: Parent path of the new action (e.g. ["ACE_ZeusActions"])
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: action
+    desc: Action
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[["ACE_ZeusActions"], zeusAction] call ace_interact_menu_fnc_addActionToZeus;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_addActionToZeus.sqf

@@ -1,0 +1,33 @@
+name: BIS_fnc_getCfg
+desc: |-
+  Smart-return config (extension for BIS_fnc_getCfgXXXX functions).
+  Can by called 2 ways:
+  * 1st way - passing config directly
+  * 2nd way - passing array of strings or config and strings
+syntax:
+- call: !Unary input
+  ret:
+    type: Config
+  right: !Item
+    name: input
+    desc: can be [[Config]] path or array of strings with config names
+    type: !OneOf
+    - type: Config
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>( configFile >> "BulletBubbles" >> "BulletBubbles1" ) call BIS_fnc_getCfg;</sqf>
+- <sqf>[configFile >> "BulletBubbles" >> "BulletBubbles1"] call BIS_fnc_getCfg;</sqf>
+- <sqf>[configFile, "BulletBubbles", "BulletBubbles1"] call BIS_fnc_getCfg;</sqf>
+- <sqf>["Hubs", "A1", "QuickStart", "trigger"] call BIS_fnc_getCfg;</sqf>
+- <sqf>["Hubs"] call BIS_fnc_getCfg;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getCfg

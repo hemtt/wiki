@@ -1,0 +1,23 @@
+name: ace_interaction_fnc_addSquadChildren
+desc: Gets the squad child actions
+syntax:
+- call: !Unary
+  - ''
+  - player
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Children actions
+  right: !Array
+  - !Item
+    name: ''
+    desc: Target (not used)
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[player, player] call ace_interaction_fnc_addSquadChildren'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_addSquadChildren.sqf

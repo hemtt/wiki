@@ -1,0 +1,35 @@
+name: acre_api_fnc_getRadioByType
+desc: |-
+  Returns the unique radio ID of the first radio the local player or unit possesses of a given type. This function does not compensate for units with multiple radios of the same type. There is no guarantee of which radio it will return.
+  In the case of a unit for the second parameter it will find the radio ID for that unit instead of the local player.
+syntax:
+- call: !Unary
+  - radioType
+  - array
+  ret:
+    type: String
+    desc: Radio ID
+  right: !Array
+  - !Item
+    name: radioType
+    desc: Radio type
+    type: String
+  - !Item
+    name: array
+    desc: Optional unit or List of String
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: '[]'
+examples:
+- |-
+  _radioId = ["ACRE_PRC152"] call acre_api_fnc_getRadioByType
+  _radioId = ["ACRE_PRC152", _unit] call acre_api_fnc_getRadioByType
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getRadioByType.sqf

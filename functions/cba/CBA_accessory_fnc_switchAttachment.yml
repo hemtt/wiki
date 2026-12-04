@@ -1,0 +1,24 @@
+name: CBA_accessory_fnc_switchAttachment
+desc: Switches weapon accessories for the player.
+syntax:
+- call: !Unary
+  - itemType
+  - switchTo
+  ret:
+    type: Boolean
+    desc: If switching was possible and keybind should be handled
+  right: !Array
+  - !Item
+    name: itemType
+    desc: '_itemType         - Attachment type (0: muzzle, 1: rail, 2: optic, 3: bipod).'
+    type: Number
+  - !Item
+    name: switchTo
+    desc: _switchTo         - Switch to "next" or "prev" attachement
+    type: String
+examples:
+- |-
+  [1, "next"] call CBA_accessory_fnc_switchAttachment;
+  [2, "prev"] call CBA_accessory_fnc_switchAttachment;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/accessory/fnc_switchAttachment.sqf

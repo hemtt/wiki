@@ -1,0 +1,57 @@
+name: acre_sys_bf888s_fnc_handleMultipleTransmissions
+desc: |-
+  Handles multiple transmissions in the "singleChannel" mode. In this mode, the following parameters
+  are used:
+
+  - frequencyTX
+  - frequencyRX
+  - power
+  - mode
+  - CTCSSTx
+  - CTCSSRx
+  - modulation
+  - encryption
+  - TEK
+  - trafficRate
+  - syncLength
+
+  Depending on this parameters, the function determines if a transmission is usable by the radio or if it
+  is ignored.
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - radios
+  - radioData
+  - remote
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of usable transmissions
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "handleMultipleTransmission" (Unused)'
+    type: String
+  - !Item
+    name: radios
+    desc: 'Event data: transmitting radio IDs'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: remote
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_BF888S_ID_1", "handleMultipleTransmissions", ["ACRE_BF888S_ID_2", "ACRE_BF888S_ID_3"], [], false] call acre_sys_bf888s_fnc_handleMultipleTransmissions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_bf888s/radio/fnc_handleMultipleTransmissions.sqf

@@ -1,0 +1,17 @@
+name: acre_api_fnc_isBaseRadio
+desc: Checks if a class name is a base radio or not. Base radios are ACRE radios without IDs. e.g. “ACRE_PRC148” would return true, “ACRE_PRC148_ID_1” would return false
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: Boolean
+    desc: Is base radio
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Item name
+    type: String
+examples:
+- _result = ["ACRE_PRC343"] call acre_api_fnc_isBaseRadio;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_isBaseRadio.sqf

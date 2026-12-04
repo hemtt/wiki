@@ -1,0 +1,38 @@
+name: CBA_fnc_globalEventJIP
+desc: |-
+  Raises a CBA event on all machines.
+
+  Event is put on a stack that is executed on every future JIP machine.
+  Stack can be overwritten by using the same JIP-Stack-ID.
+  When object provided as jipID, the jip will get removed when object gets deleted.
+syntax:
+- call: !Unary
+  - eventName
+  - params
+  - jipID
+  ret:
+    type: String
+    desc: _jipID
+  right: !Array
+  - !Item
+    name: eventName
+    desc: Type of event to publish.
+    type: String
+  - !Item
+    name: params
+    desc: Parameters to pass to the event handlers.
+    type: Anything
+  - !Item
+    name: jipID
+    desc: 'Unique event ID or object. STRING: Unique, custom ID - can be used to remove or overwrite the event later. OBJECT: Will remove JIP EH when object is deleted.'
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: create unique id
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_globalEventJIP.sqf

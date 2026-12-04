@@ -1,0 +1,23 @@
+name: acre_sys_prc77_fnc_onPresetKnobPress
+desc: Loads or saves a preset when pressing the Preset buttons on a PRC77.
+syntax:
+- call: !Unary
+  - handlerarray
+  - preset
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: handlerarray
+    desc: Array with the second entry identifying if it was a left or right click
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: preset
+    desc: Preset array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[["", 0], 0] call acre_sys_prc77_fnc_onPresetKnobPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/functions/fnc_onPresetKnobPress.sqf

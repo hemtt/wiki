@@ -1,0 +1,38 @@
+name: ace_common_fnc_claimSafeServer
+desc: |-
+  Unit claims the ownership over an object. This is used to prevent multiple players from dragging the same ammo box or using up the same wheel when repairing etc.
+  This function only runs on the server and handles the "ace_common_claimSafe" event. It provides a network safe way claiming objects as all claims are run on server.
+  Return event is passed [_unit, _target, _success] for new claims, no event on claim release
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - lockTarget
+  - returnEvent
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that claims another object. ObjNull to remove claim.
+    type: Object
+  - !Item
+    name: target
+    desc: The object that gets claimed.
+    type: Object
+  - !Item
+    name: lockTarget
+    desc: Lock the claimed object as well?
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: returnEvent
+    desc: Target event to trigger for calling machine (called where _unit is local)
+    type: String
+    optional: true
+    default: No event
+examples:
+- '[bob, flag, true, "claimReturn"] call ace_common_fnc_claimSafeServer'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_claimSafeServer.sqf

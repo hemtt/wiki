@@ -1,0 +1,24 @@
+name: BIS_fnc_greatestNum
+desc: Returns the greatest number out of the passed set.
+syntax:
+- call: !Unary numbers
+  ret:
+    type: Number
+    desc: greatest number in the set
+  right: !Item
+    name: numbers
+    desc: a set of numbers
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Arrays
+- Math
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _result = [7,2,1,5,10] call BIS_fnc_greatestNum; //_result = 10</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_greatestNum

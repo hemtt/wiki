@@ -1,0 +1,22 @@
+name: ace_hitreactions_fnc_checkWeaponDrop
+desc: Checks if an entity should drop their weapon based on projectile hit info.
+syntax:
+- call: !Unary
+  - entity
+  - selections
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: entity
+    desc: Entity that was hit
+    type: Object
+  - !Item
+    name: selections
+    desc: Selection names that were hit
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, []] call ace_hitreactions_fnc_checkWeaponDrop'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hitreactions/functions/fnc_checkWeaponDrop.sqf

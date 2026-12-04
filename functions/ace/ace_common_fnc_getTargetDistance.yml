@@ -1,0 +1,33 @@
+name: ace_common_fnc_getTargetDistance
+desc: Get the distance to the next object the player is looking at. Used for laser distance measurements.
+syntax:
+- call: !Unary
+  - accuracy
+  - maxDistance
+  - minDistance
+  ret:
+    type: Number
+    desc: Distance in meters
+  right: !Array
+  - !Item
+    name: accuracy
+    desc: Measurement Accuracy
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: maxDistance
+    desc: Maximum measure distance
+    type: Number
+    optional: true
+    default: '5000'
+  - !Item
+    name: minDistance
+    desc: Minimum measure distance
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[5,20000,56] call ace_common_fnc_getTargetDistance'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getTargetDistance.sqf

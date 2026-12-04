@@ -1,0 +1,17 @@
+name: ace_tacticalladder_fnc_isLadderEmpty
+desc: Checks if Tactical Ladder is empty (no one climbing it).
+syntax:
+- call: !Unary
+  - ladder
+  ret:
+    type: Boolean
+    desc: Can Be Picked Up
+  right: !Array
+  - !Item
+    name: ladder
+    desc: Ladder
+    type: Object
+examples:
+- '[ladder] call ace_tacticalladder_fnc_isLadderEmpty;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tacticalladder/functions/fnc_isLadderEmpty.sqf

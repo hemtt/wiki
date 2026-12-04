@@ -1,0 +1,26 @@
+name: ace_medical_gui_fnc_handleTriageSelect
+desc: Handles clicking the triage select buttons.
+syntax:
+- call: !Unary
+  - display
+  - target
+  - triageLevel
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: triageLevel
+    desc: Triage status
+    type: Number
+examples:
+- '[DISPLAY, _target, 0] call ace_medical_gui_fnc_handleTriageSelect'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_handleTriageSelect.sqf

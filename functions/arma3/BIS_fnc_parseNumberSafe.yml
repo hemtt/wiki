@@ -1,0 +1,46 @@
+name: BIS_fnc_parseNumberSafe
+desc: Converts expression into a number. Can also convert array of expressions into an array of numbers. If expression does not return a number, 0 is returned.
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Number
+      desc: null
+      since: null
+    desc: if ''input'' is an [[Array]]
+  right: !Array
+  - !Item
+    name: input
+    desc: if type is array, array may contain any of the mentioned data types
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+groups:
+- Arrays
+since:
+  arma3: '1.96'
+examples:
+- "<sqf>[safeZoneX, safeZoneWAbs, configFile] call BIS_fnc_parseNumberSafe;\t// returns [-0.452381,1.90476,0]</sqf>"
+- "<sqf>[\"1337\", \"2013\", date] call BIS_fnc_parseNumberSafe;\t\t\t\t\t// returns [1337,2013,[2036,1,1,6,58]]</sqf>"
+- "<sqf>[blufor, opfor, independent, civilian] call BIS_fnc_parseNumberSafe;\t// returns [1,0,2,3]</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_parseNumberSafe

@@ -1,0 +1,23 @@
+name: zen_common_fnc_fireWeapon
+desc: Makes the given unit fire their current or their vehicle turret's weapon.
+syntax:
+- call: !Unary
+  - unit
+  - infiniteAmmo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: infiniteAmmo
+    desc: Infinite Ammo
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[_unit] call zen_common_fnc_fireWeapon'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_fireWeapon.sqf

@@ -1,0 +1,17 @@
+name: ace_common_fnc_getSettingData
+desc: Returns the metadata of a setting if it exists
+syntax:
+- call: !Unary
+  - name
+  ret:
+    type: String
+    desc: 'Setting Data <ARRAY> 0: Name <STRING> 1: Type Name <STRING> 2: Is Client Settable <BOOL> 3: Localized Name <STRING> 4: Localized Description <STRING> 5: Possible Values <ARRAY> 6: Is Forced <BOOL> 7: Default Value <ANY> 8: Localized Category'
+  right: !Array
+  - !Item
+    name: name
+    desc: Setting Name
+    type: String
+examples:
+- '["setting"] call ace_common_fnc_getSettingData'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getSettingData.sqf

@@ -1,0 +1,27 @@
+name: ace_pylons_fnc_onButtonTurret
+desc: Handles init and click events of turret switch buttons.
+syntax:
+- call: !Unary
+  - ctrl
+  - switch
+  - turret
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Button
+    type: Control
+  - !Item
+    name: switch
+    desc: Should switch icons
+    type: Boolean
+  - !Item
+    name: turret
+    desc: Turret path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_button, true, []] call ace_pylons_fnc_onButtonTurret'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/pylons/functions/fnc_onButtonTurret.sqf

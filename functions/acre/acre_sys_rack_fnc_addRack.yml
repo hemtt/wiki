@@ -1,0 +1,77 @@
+name: acre_sys_rack_fnc_addRack
+desc: This will add a rack to a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - rackClassname
+  - rackName
+  - rackShortName
+  - isRadioRemovable
+  - allowed
+  - disabled
+  - mountedRadio
+  - defaultComponents
+  - intercoms
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: rackClassname
+    desc: Base classname of the rack (Without ID)
+    type: String
+  - !Item
+    name: rackName
+    desc: Rackname - this is diplayed to the user. Ideally short
+    type: String
+  - !Item
+    name: rackShortName
+    desc: Rack short name - displayed in GUI information. Max 4 characters
+    type: String
+  - !Item
+    name: isRadioRemovable
+    desc: Is mounted radio removable
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: allowed
+    desc: Access - Determines who can use the rack
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '["inside"]'
+  - !Item
+    name: disabled
+    desc: Disabled positions - Blacklist rack use positions
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: mountedRadio
+    desc: Stashed radio - Does the rack start with a radio in it
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: defaultComponents
+    desc: Components
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: intercoms
+    desc: Connected intercoms
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[cursorTarget, "ACRE_VRC110", "Dash", true, [["driver"], ["commander"], ["gunner"]], [], "ACRE_PRC152", [], ["crew"]] call acre_sys_rack_fnc_addRack'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_addRack.sqf

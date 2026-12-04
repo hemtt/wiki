@@ -1,0 +1,26 @@
+name: ace_common_fnc_getVehicleCrew
+desc: Returns array of crew member objects.
+syntax:
+- call: !Unary
+  - vehicle
+  - types
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Crew
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: types
+    desc: Slot types filter
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '["driver", "commander", "gunner", "turret", "cargo", "ffv"]'
+examples:
+- '[car, ["driver"]] call ace_common_fnc_getVehicleCrew'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getVehicleCrew.sqf

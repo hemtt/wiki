@@ -1,0 +1,36 @@
+name: zen_custom_modules_fnc_register
+desc: |-
+  Registers a custom module to be available in the Zeus modules tree.
+  Function is executed in an unscheduled environment on the machine where the module is placed.
+syntax:
+- call: !Unary
+  - category
+  - name
+  - function
+  - icon
+  ret:
+    type: Boolean
+    desc: Registered
+  right: !Array
+  - !Item
+    name: category
+    desc: Category
+    type: String
+  - !Item
+    name: name
+    desc: Name
+    type: String
+  - !Item
+    name: function
+    desc: Function
+    type: Code
+  - !Item
+    name: icon
+    desc: Icon
+    type: String
+    optional: true
+    default: '"\a3\modules_f\data\portraitmodule_ca.paa"'
+examples:
+- '["Custom Modules", "Cool Hint", {hint str _this}] call zen_custom_modules_fnc_register'
+public: true
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/custom_modules/functions/fnc_register.sqf

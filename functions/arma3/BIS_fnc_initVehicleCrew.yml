@@ -1,0 +1,55 @@
+name: BIS_fnc_initVehicleCrew
+desc: Moves units into vehicle seats. When units don't exist, it will create them in a group of vehicle's side.
+syntax:
+- call: !Unary
+  - object
+  - params
+  - deleteCrew
+  - anySeat
+  - agents
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: created units
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: params
+    desc: |-
+      in format:
+      *0: crewType: [[Object]] or [[String]] - unit or unit type (will be created)
+      *1: role: [[String]] - Can be:
+      **"driver"
+      **"turret"
+      **"cargo"
+      *2: index: [[Number]] or [[Array]] - Cargo index or turret path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: deleteCrew
+    desc: '[[true]] to delete existing crew'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: anySeat
+    desc: when desired seats are occuppied, move crew in the vehicle to any other available seat
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: agents
+    desc: create crew as [[agents]]
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[someVehicle, [player, "driver", 0], true, true] call BIS_fnc_initVehicleCrew;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initVehicleCrew

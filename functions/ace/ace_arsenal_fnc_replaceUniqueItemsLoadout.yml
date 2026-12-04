@@ -1,0 +1,19 @@
+name: ace_arsenal_fnc_replaceUniqueItemsLoadout
+desc: Replaces unique items in a loadout with their base items. Weapons are replaced with their base weapon.
+syntax:
+- call: !Unary
+  - loadout
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Sanitized loadout (getUnitLoadout array)
+  right: !Array
+  - !Item
+    name: loadout
+    desc: CBA extended loadout or getUnitLoadout array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[getUnitLoadout player] call ace_arsenal_fnc_replaceUniqueItemsLoadout'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_replaceUniqueItemsLoadout.sqf

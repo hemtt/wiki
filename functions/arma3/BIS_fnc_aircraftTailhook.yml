@@ -1,0 +1,21 @@
+name: BIS_fnc_aircraftTailhook
+desc: Aircraft carrier arrest/recovery function for USS Freedom aircraft carrier. If the aircraft exceeds the speed defined in config a wire snap will be simulated.
+syntax:
+- call: !Unary
+  - aircraft
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aircraft
+    desc: the aircraft to arrest/recover
+    type: Object
+groups:
+- Aircraft Carrier
+argument_loc: Local
+since:
+  arma3: '1.68'
+examples:
+- <sqf>[_aircraft] call BIS_fnc_aircraftTailhook;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_aircraftTailhook

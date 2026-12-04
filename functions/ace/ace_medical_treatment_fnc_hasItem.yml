@@ -1,0 +1,32 @@
+name: ace_medical_treatment_fnc_hasItem
+desc: |-
+  Checks if one of the given items are present between the medic and patient.
+  Does not respect the priority defined by the allowSharedEquipment setting.
+  Will check medic first and then patient if shared equipment is allowed.
+  If medic or patient are in a vehicle then vehicle's inventory will also be checked.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - items
+  ret:
+    type: Boolean
+    desc: Has Item
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: items
+    desc: Items
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, cursorObject, ["ACE_fieldDressing"]] call ace_medical_treatment_fnc_hasItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_hasItem.sqf

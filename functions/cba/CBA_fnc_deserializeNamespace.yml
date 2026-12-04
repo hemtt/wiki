@@ -1,0 +1,33 @@
+name: CBA_fnc_deserializeNamespace
+desc: Creates namespace containing all variables stored in a CBA hash.
+syntax:
+- call: !Unary
+  - hash
+  - isGlobal
+  ret:
+    type: !OneOf
+    - type: Location
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    desc: a namespace
+  right: !Array
+  - !Item
+    name: hash
+    desc: a hash
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: isGlobal
+    desc: create a global namespace
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  private _hash = profileNamespace getVariable "My_serializedNamespace";
+  My_namespace = [_hash] call CBA_fnc_deserializeNamespace;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_deserializeNamespace.sqf

@@ -1,0 +1,19 @@
+name: BIS_fnc_getVirtualMagazineCargo
+desc: Get virtual magazines from an object (e.g., ammo box). Virtual items can be selected in the [[Arsenal]].
+syntax:
+- call: !Unary object
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: all virtual magazines
+  right: !Item
+    name: object
+    type: Object
+groups:
+- Inventory
+since:
+  arma3: '1.24'
+examples:
+- <sqf>BIS_ammoBox call BIS_fnc_getVirtualMagazineCargo;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getVirtualMagazineCargo

@@ -1,0 +1,17 @@
+name: ace_fieldmanual_fnc_getItemName
+desc: Gets item's localized name or indicates if not available
+syntax:
+- call: !Unary
+  - classname
+  ret:
+    type: String
+    desc: Display name
+  right: !Array
+  - !Item
+    name: classname
+    desc: Classname
+    type: String
+examples:
+- '"ACE_Banana" call ace_fieldmanual_fnc_getItemName'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fieldmanual/functions/fnc_getItemName.sqf

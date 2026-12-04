@@ -1,0 +1,29 @@
+name: BIS_fnc_EXP_camp_initCharacter
+desc: Assigns correct appearance and loadout of story characters based upon their vehicle classnames.
+syntax:
+- call: !Unary
+  - unit
+  - mode
+  ret:
+    type: Boolean
+    desc: returns [[true]] if successful, [[false]] if not
+  right: !Array
+  - !Item
+    name: unit
+    desc: the character to be initialized
+    type: Object
+  - !Item
+    name: mode
+    desc: can be either "DAY" (unsilenced, no NVGs, default) or "NIGHT" (silenced, NVGs)
+    type: String
+    optional: true
+    default: '"DAY"'
+groups:
+- Campaign
+effect_loc: Local
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[BIS_unit,"NIGHT"] call BIS_fnc_EXP_camp_initCharacter;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_initCharacter

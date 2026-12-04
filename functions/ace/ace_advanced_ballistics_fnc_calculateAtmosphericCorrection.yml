@@ -1,0 +1,37 @@
+name: ace_advanced_ballistics_fnc_calculateAtmosphericCorrection
+desc: Calculates the atmospherically corrected ballistic coefficient.
+syntax:
+- call: !Unary
+  - ballisticCoefficient
+  - temperature
+  - pressure
+  - relativeHumidity
+  - atmosphereModel
+  ret:
+    type: Number
+    desc: Corrected ballistic coefficient
+  right: !Array
+  - !Item
+    name: ballisticCoefficient
+    desc: Ballistic coefficient - G1-G7
+    type: Number
+  - !Item
+    name: temperature
+    desc: Temperature - °C
+    type: Number
+  - !Item
+    name: pressure
+    desc: Pressure - hPa
+    type: Number
+  - !Item
+    name: relativeHumidity
+    desc: Relative humidity - value between 0 and 1
+    type: Number
+  - !Item
+    name: atmosphereModel
+    desc: Atmospheric model - "ICAO" or "ASM"
+    type: String
+examples:
+- '[0.151, 5, 1013.25, 0.5, "ICAO"] call ace_advanced_ballistics_fnc_calculateAtmosphericCorrection'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_ballistics/functions/fnc_calculateAtmosphericCorrection.sqf

@@ -1,0 +1,32 @@
+name: ace_medical_damage_fnc_woundReceived
+desc: Handle woundReceived event and pass to individual wound handlers
+syntax:
+- call: !Unary
+  - unit
+  - allDamages
+  - shooter
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit That Was Hit
+    type: Object
+  - !Item
+    name: allDamages
+    desc: Damage done to each body part
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: shooter
+    desc: Shooter
+    type: Object
+  - !Item
+    name: ammo
+    desc: Ammo classname or damage type
+    type: String
+examples:
+- '[_target, [[0.5, "LeftLeg", 1]], _shooter, "B_65x39_Caseless"] call ace_medical_damage_fnc_woundReceived'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_damage/functions/fnc_woundReceived.sqf

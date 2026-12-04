@@ -1,0 +1,23 @@
+name: ace_common_fnc_addMapMarkerCreatedEventHandler
+desc: Add a map marker creation event handler.
+syntax:
+- call: !Unary
+  - statement
+  ret:
+    type: Number
+    desc: ID of the event script (used to remove it later).
+  right: !Array
+  - !Item
+    name: statement
+    desc: Code to execute
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '["bob"] call ace_common_fnc_addMapMarkerCreatedEventHandler'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addMapMarkerCreatedEventHandler.sqf

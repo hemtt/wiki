@@ -1,0 +1,28 @@
+name: ace_dragging_fnc_dropObject_carry
+desc: Drops a carried object.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - tryLoad
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that carries the other object
+    type: Object
+  - !Item
+    name: target
+    desc: Carried object to drop
+    type: Object
+  - !Item
+    name: tryLoad
+    desc: Try loading object into vehicle
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[player, cursorTarget] call ace_dragging_fnc_dropObject_carry;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_dropObject_carry.sqf

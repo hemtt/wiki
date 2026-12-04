@@ -1,0 +1,27 @@
+name: ace_medical_gui_fnc_modifyAction
+desc: Modifies the medical action icons to show blood loss and tourniquets.
+syntax:
+- call: !Unary
+  - target
+  - bodyPart
+  - actionData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Unit
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body part
+    type: String
+  - !Item
+    name: actionData
+    desc: Action data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_target, "head", _actionData] call ace_medical_gui_fnc_modifyAction'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_modifyAction.sqf

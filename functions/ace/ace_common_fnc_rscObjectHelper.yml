@@ -1,0 +1,31 @@
+name: ace_common_fnc_rscObjectHelper
+desc: Convert between screen and 3d object coordinates
+syntax:
+- call: !Unary
+  - func
+  - array
+  - scale
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Value
+  right: !Array
+  - !Item
+    name: func
+    desc: Function
+    type: String
+  - !Item
+    name: array
+    desc: Input array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: scale
+    desc: Scale
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '["2d", [0,0,0], 1] call ace_common_fnc_rscObjectHelper'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_rscObjectHelper.sqf

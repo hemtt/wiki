@@ -1,0 +1,17 @@
+name: ace_gunbag_fnc_hasGunbag
+desc: Check if unit has a gunbag.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Has Gunbag
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_gunbag_fnc_hasGunbag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/gunbag/functions/fnc_hasGunbag.sqf

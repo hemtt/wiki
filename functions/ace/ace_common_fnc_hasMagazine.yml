@@ -1,0 +1,22 @@
+name: ace_common_fnc_hasMagazine
+desc: 'Check if given unit has a magazine of given classname. Note: Case sensitive.'
+syntax:
+- call: !Unary
+  - unit
+  - magazine
+  ret:
+    type: Boolean
+    desc: Unit has magazine
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: magazine
+    desc: Magazine classname
+    type: String
+examples:
+- '[player, "30Rnd_65x39_caseless_mag"] call ace_common_fnc_hasMagazine'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_hasMagazine.sqf

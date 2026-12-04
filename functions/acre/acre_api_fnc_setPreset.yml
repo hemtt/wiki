@@ -1,0 +1,22 @@
+name: acre_api_fnc_setPreset
+desc: Sets the preset name to utilize on the provided radio class during initialization.
+syntax:
+- call: !Unary
+  - baseClass
+  - presetName
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: baseClass
+    desc: Radio base type
+    type: String
+  - !Item
+    name: presetName
+    desc: Preset name
+    type: String
+examples:
+- _success = ["ACRE_PRC152", "default2"] call acre_api_fnc_setPreset;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setPreset.sqf

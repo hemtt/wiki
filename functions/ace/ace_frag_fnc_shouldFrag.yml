@@ -1,0 +1,17 @@
+name: ace_frag_fnc_shouldFrag
+desc: This function checks whether an ammunition type should create fragments.
+syntax:
+- call: !Unary
+  - ammo
+  ret:
+    type: Boolean
+    desc: Could the ammo class generate fragments
+  right: !Array
+  - !Item
+    name: ammo
+    desc: Ammo classname
+    type: String
+examples:
+- '"B_556x45_Ball" call ace_frag_fnc_shouldFrag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_shouldFrag.sqf

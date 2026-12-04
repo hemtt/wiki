@@ -1,0 +1,24 @@
+name: ace_repair_fnc_getPostRepairDamage
+desc: Returns the damage threshold based on settings and unit type.
+syntax:
+- call: !Unary
+  - unit
+  - override
+  ret:
+    type: Number
+    desc: '0: Repair Damage Threshold'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that does the repairing
+    type: Object
+  - !Item
+    name: override
+    desc: Override for full repair
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[unit] call ace_repair_fnc_getPostRepairDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_getPostRepairDamage.sqf

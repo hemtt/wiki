@@ -1,0 +1,22 @@
+name: ace_common_fnc_hasItem
+desc: 'Check if given unit has an item of given classname. Note: Case sensitive.'
+syntax:
+- call: !Unary
+  - unit
+  - item
+  ret:
+    type: Boolean
+    desc: Unit has item
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: item
+    desc: Item classname
+    type: String
+examples:
+- '[player, "ACE_Banana"] call ace_common_fnc_hasItem'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_hasItem.sqf

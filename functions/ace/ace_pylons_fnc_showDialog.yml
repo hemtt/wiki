@@ -1,0 +1,23 @@
+name: ace_pylons_fnc_showDialog
+desc: Shows the aircraft loadout dialog for given aircraft.
+syntax:
+- call: !Unary
+  - aircraft
+  - isCurator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aircraft
+    desc: Aircraft
+    type: Object
+  - !Item
+    name: isCurator
+    desc: Is curator. Disables time and resource requirements.
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[vehicle ace_player] call ace_pylons_fnc_showDialog'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/pylons/functions/fnc_showDialog.sqf

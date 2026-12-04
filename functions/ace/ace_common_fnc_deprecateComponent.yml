@@ -1,0 +1,29 @@
+name: ace_common_fnc_deprecateComponent
+desc: Mark a component as deprecated and switches it to a new component if that is available
+syntax:
+- call: !Unary
+  - oldComponent
+  - newComponent
+  - version
+  ret:
+    type: Boolean
+    desc: Replaced by new component
+  right: !Array
+  - !Item
+    name: oldComponent
+    desc: Component
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: newComponent
+    desc: New component
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: version
+    desc: Version when the component will be removed
+    type: String
+examples:
+- '[["ace_sitting", "ace_sitting_enabled"], ["acex_sitting", "acex_sitting_enabled"], "3.7.0"] call ace_common_fnc_deprecateComponent;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_deprecateComponent.sqf

@@ -1,0 +1,18 @@
+name: ace_wardrobe_fnc_getItemVariants
+desc: Lists the available variants of an item.
+syntax:
+- call: !Unary
+  - cfgCurrent
+  ret:
+    type: !ArrayUnsized
+      value: Config
+    desc: Array of all possible variants
+  right: !Array
+  - !Item
+    name: cfgCurrent
+    desc: Item config
+    type: Config
+examples:
+- (configFile >> "CfgWeapons" >> "U_B_CTRG_1") call ace_wardrobe_fnc_getItemVariants
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_getItemVariants.sqf

@@ -1,0 +1,30 @@
+name: BIS_fnc_ORBATSetGroupFade
+desc: Set fade value of CfgORBAT group and all groups below it.
+syntax:
+- call: !Unary
+  - path
+  - alpha
+  - time
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: path
+    desc: path to group in CfgORBAT. If only this parameter is passed, visibility settings for the group are removed.
+    type: Config
+  - !Item
+    name: alpha
+    desc: alpha (0 = transparent, 1 = full color)
+    type: Number
+  - !Item
+    name: time
+    desc: commit time in seconds
+    type: Number
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgORBAT" >> "BIS" >> "O_Brigade", 0.5, 5] call BIS_fnc_ORBATSetGroupFade;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATSetGroupFade

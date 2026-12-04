@@ -1,0 +1,21 @@
+name: ace_markers_fnc_onSliderPosChangedScale
+desc: Applies scale from on slider position change.
+syntax:
+- call: !Unary
+  - ctrl
+  - data
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Slider (idc 1420)
+    type: Control
+  - !Item
+    name: data
+    desc: 'Slider Data (scale: 0.5...2.0)'
+    type: Number
+examples:
+- '[slider, 1.5] call ace_markers_fnc_onSliderPosChangedScale'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_onSliderPosChangedScale.sqf

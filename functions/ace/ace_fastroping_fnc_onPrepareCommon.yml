@@ -1,0 +1,17 @@
+name: ace_fastroping_fnc_onPrepareCommon
+desc: Function for opening doors and extending the hook for most vanilla and older Arma helos.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Number
+    desc: Amount of time to wait before deploying ropes
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Helicopter
+    type: Object
+examples:
+- '[_vehicle] call ace_fastroping_fnc_onPrepareCommon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_onPrepareCommon.sqf

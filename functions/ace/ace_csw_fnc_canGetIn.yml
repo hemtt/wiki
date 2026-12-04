@@ -1,0 +1,16 @@
+name: ace_csw_fnc_canGetIn
+desc: Checks if it's possible to get in the CSW.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+examples:
+- cursorObject call ace_csw_fnc_canGetIn
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_canGetIn.sqf

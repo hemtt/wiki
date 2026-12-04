@@ -1,0 +1,27 @@
+name: ace_finger_fnc_incomingFinger
+desc: Receive an finger event, adds to the array (or updates if already present) and starts PFEH if not already running
+syntax:
+- call: !Unary
+  - sourceUnit
+  - fingerPosPrecise
+  - distance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: sourceUnit
+    desc: Source Unit (can be self)
+    type: Object
+  - !Item
+    name: fingerPosPrecise
+    desc: Position being pointed at (ASL)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: distance
+    desc: Distance from source to pointed position
+    type: Number
+examples:
+- '[bob, [1,2,3], 10] call ace_finger_fnc_incomingFinger;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/finger/functions/fnc_incomingFinger.sqf

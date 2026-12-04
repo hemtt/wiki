@@ -1,0 +1,46 @@
+name: BIS_fnc_saveVehicle
+desc: Save vehicle's params (textures, animations, crew).
+syntax:
+- call: !Unary
+  - object
+  - target
+  - params
+  - delete
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: saved value
+  right: !Array
+  - !Item
+    name: object
+    desc: vehicle
+    type: Object
+  - !Item
+    name: target
+    desc: |-
+      in format:
+      *0: [[Namespace]], [[Group]] or [[Object]] - Where the save will be saved
+      *1: [[String]] - Name of the save
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: params
+    desc: additional parameters to be saved
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: delete
+    desc: '[[true]] to delete the save'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_tank, [missionNamespace, "BIS_someTankSave"], ["SomeRandomParam"], false] call BIS_fnc_saveVehicle;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_saveVehicle

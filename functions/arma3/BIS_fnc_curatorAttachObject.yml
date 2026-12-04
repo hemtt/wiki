@@ -1,0 +1,20 @@
+name: BIS_fnc_curatorAttachObject
+desc: Attach an object on another one under cursor.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: object
+    desc: some object
+    type: Object
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[BIS_vehicle] call BIS_fnc_curatorAttachObject;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_curatorAttachObject

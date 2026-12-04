@@ -1,0 +1,49 @@
+name: ace_common_fnc_unloadUnitWeapon
+desc: Unload the magazine from the unit's weapon and attempt to put it in a sensible place.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - muzzle
+  - magazine
+  - ammoCount
+  - skipAnim
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: Muzzle
+    type: String
+    optional: true
+    default: Weapon
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+    optional: true
+    default: Magazine in Weapon
+  - !Item
+    name: ammoCount
+    desc: Ammo count
+    type: Number
+    optional: true
+    default: Unit ammo Muzzle
+  - !Item
+    name: skipAnim
+    desc: Skip animation?
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[ACE_player, currentWeapon ACE_player, currentMuzzle ACE_player, currentMagazine ACE_player, 23, false] call ace_common_fnc_unloadUnitWeapon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_unloadUnitWeapon.sqf

@@ -1,0 +1,16 @@
+name: ace_fastroping_fnc_unequipFRIES
+desc: Removes FRIES from helicopter.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The helicopter
+    type: Object
+examples:
+- '[_vehicle] call ace_fastroping_fnc_unequipFRIES'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_unequipFRIES.sqf

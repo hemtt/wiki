@@ -1,0 +1,23 @@
+name: zen_position_logics_fnc_exists
+desc: Checks if a position logic of the given type exists.
+syntax:
+- call: !Unary
+  - type
+  ret:
+    type: Boolean
+    desc: Exists
+  right: !Array
+  - !Item
+    name: type
+    desc: Type
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+examples:
+- '[_logicType] call zen_position_logics_fnc_exists'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/position_logics/functions/fnc_exists.sqf

@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_isPaused
+desc: Returns whether given timeline is paused.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Boolean
+    desc: returns [[true]] if paused, otherwise [[false]]
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _isPaused = [timeline] call BIS_fnc_timeline_isPaused;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_isPaused

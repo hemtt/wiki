@@ -1,0 +1,17 @@
+name: ace_reload_fnc_canCheckAmmoSelf
+desc: Check if the player can check his own ammo.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Boolean
+    desc: Can check ammo for self
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[player] call ace_reload_fnc_canCheckAmmoSelf'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reload/functions/fnc_canCheckAmmoSelf.sqf

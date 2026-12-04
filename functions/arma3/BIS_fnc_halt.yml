@@ -1,0 +1,28 @@
+name: BIS_fnc_halt
+desc: Halts current function and all its parents and logs an error message.
+syntax:
+- call: !Unary
+  - message
+  - paramN
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: message
+    desc: logged message ([[format|formatted]])
+    type: String
+  - !Infinite
+    - !Item
+      name: paramN
+      desc: '[[format]] arguments, up to 9'
+      type: Anything
+      optional: true
+groups:
+- Program Flow
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["You are now supposed to be %1", rank player] call BIS_fnc_halt;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_halt

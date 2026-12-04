@@ -1,0 +1,21 @@
+name: ace_respawn_fnc_handleKilled
+desc: Handles the XEH killed event.
+syntax:
+- call: !Unary
+  - unit
+  - killer
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: killer
+    desc: Killer
+    type: Object
+examples:
+- '[ACE_player, bad_dude] call ace_respawn_fnc_handleKilled'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/respawn/functions/fnc_handleKilled.sqf

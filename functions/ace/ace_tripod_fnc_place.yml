@@ -1,0 +1,21 @@
+name: ace_tripod_fnc_place
+desc: Place down tripod
+syntax:
+- call: !Unary
+  - unit
+  - tripodClass
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: tripodClass
+    desc: tripod class
+    type: String
+examples:
+- '[player, "ACE_Tripod"] call ace_tripod_fnc_place'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tripod/functions/fnc_place.sqf

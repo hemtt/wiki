@@ -1,0 +1,16 @@
+name: ace_artillerytables_fnc_interactMenuOpened
+desc: Interaction menu opened, search for nearby artillery vehicles.
+syntax:
+- call: !Unary
+  - menuType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: menuType
+    desc: Menu Type (1 is self interaction)
+    type: Number
+examples:
+- '[1] call ace_artillerytables_fnc_interactMenuOpened'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_interactMenuOpened.sqf

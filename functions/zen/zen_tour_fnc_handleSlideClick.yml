@@ -1,0 +1,21 @@
+name: zen_tour_fnc_handleSlideClick
+desc: Handles clicking a slideshow, showing the clicked slide or the next one.
+syntax:
+- call: !Unary
+  - ctrlMouse
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMouse
+    desc: Mouse Area
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+examples:
+- '[CONTROL, 0] call zen_tour_fnc_handleSlideClick'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_handleSlideClick.sqf

@@ -1,0 +1,38 @@
+name: BIS_fnc_showMarkerArray
+desc: Unhide the markers sequentially.
+syntax:
+- call: !Unary
+  - marker
+  - duration
+  - hideAfter
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: '[[Array]] of [[String]]s markers'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: duration
+    desc: duration
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: hideAfter
+    desc: '[[true]] to keep markers displayed, [[false]] to hide them again afterward'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Map and Markers
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[["marker_1","marker_2","marker_n"], 3, false] spawn BIS_fnc_showMarkers;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showMarkerArray

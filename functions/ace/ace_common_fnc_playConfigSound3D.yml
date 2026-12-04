@@ -1,0 +1,36 @@
+name: ace_common_fnc_playConfigSound3D
+desc: Plays a sound defined in CfgSounds using playSound3D, with global effect.
+syntax:
+- call: !Unary
+  - soundClass
+  - posASL
+  - volume
+  - distance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: soundClass
+    desc: Sound class
+    type: String
+  - !Item
+    name: posASL
+    desc: Position ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: volume
+    desc: Volume
+    type: Number
+    optional: true
+    default: from sound config
+  - !Item
+    name: distance
+    desc: Distance
+    type: Number
+    optional: true
+    default: from sound config
+examples:
+- '["hint", getPosASL player, 5, 5] call ace_common_fnc_playConfigSound3D'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_playConfigSound3D.sqf

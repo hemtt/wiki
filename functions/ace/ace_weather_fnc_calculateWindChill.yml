@@ -1,0 +1,22 @@
+name: ace_weather_fnc_calculateWindChill
+desc: Calculates wind chill based on temperature and wind speed using the North American and UK wind chill index
+syntax:
+- call: !Unary
+  - temperatureCelsius
+  - windSpeedMS
+  ret:
+    type: Number
+    desc: Wind chill temperature in degrees Celsius
+  right: !Array
+  - !Item
+    name: temperatureCelsius
+    desc: Temperature in degrees Celsius
+    type: Number
+  - !Item
+    name: windSpeedMS
+    desc: Wind speed in m/s
+    type: Number
+examples:
+- '[0, 10] call ace_weather_fnc_calculateWindChill'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_calculateWindChill.sqf

@@ -1,0 +1,21 @@
+name: ace_fire_fnc_initUnit
+desc: Initializes unit variables.
+syntax:
+- call: !Unary
+  - unit
+  - isRespawn
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: isRespawn
+    desc: Is Respawned
+    type: Boolean
+examples:
+- '[bob, false] call ace_fire_fnc_initUnit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fire/functions/fnc_initUnit.sqf

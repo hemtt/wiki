@@ -1,0 +1,37 @@
+name: BIS_fnc_vectorDivide
+desc: |-
+  Divides vector by scalar, by dividing all vector elements.
+  {{Feature|informative|
+  [[vectorMultiply]] can be used instead as <sqf inline>vector vectorMultiply 1/scale</sqf>, but:
+  * ''scale'' cannot be 0
+  * in some rare cases, the result is not ''exactly'' the same as [[BIS_fnc_vectorDivide]] - this is due to [[Floating Point Number]] precision and rounding.
+  }}
+syntax:
+- call: !Unary
+  - vector
+  - divider
+  ret:
+    type: !ArrayUnsized
+      value: Number
+  right: !Array
+  - !Item
+    name: vector
+    desc: can be any array of numbers
+    type: !ArrayUnsized
+      value: Number
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: divider
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Vectors
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[[123, 456, 789], 5] call BIS_fnc_vectorDivide;</sqf>
+- <sqf>[[1, 2, 3, 4, 5, 6, 7, 8, 9], 5] call BIS_fnc_vectorDivide;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_vectorDivide

@@ -1,0 +1,33 @@
+name: acre_sys_server_fnc_onGetRadioId
+desc: This function is used to start initializing a radio for the intended player. The callback is used to complete the process.
+syntax:
+- call: !Unary
+  - entityGameObject
+  - radioBaseClassname
+  - cbaEventName
+  - replacementId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: entityGameObject
+    desc: Entity game object
+    type: Object
+  - !Item
+    name: radioBaseClassname
+    desc: Radio base classname
+    type: String
+  - !Item
+    name: cbaEventName
+    desc: CBA event name that is triggered when complete
+    type: String
+  - !Item
+    name: replacementId
+    desc: Replacement ID - Use this when copying data from another radio
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[acre_player,"acre_prc152","acre_sys_radio_returnRadioId"] call acre_sys_server_fnc_onGetRadioId'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_onGetRadioId.sqf

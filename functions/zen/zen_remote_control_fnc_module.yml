@@ -1,0 +1,16 @@
+name: zen_remote_control_fnc_module
+desc: Zeus module function to remote control a unit.
+syntax:
+- call: !Unary
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+examples:
+- '[LOGIC] call zen_remote_control_fnc_module'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/remote_control/functions/fnc_module.sqf

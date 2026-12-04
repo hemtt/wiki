@@ -1,0 +1,26 @@
+name: ace_captives_fnc_doLoadCaptive
+desc: Unit loads the target object into a vehicle. (logic same as canLoadCaptive)
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that wants to load a captive
+    type: Object
+  - !Item
+    name: target
+    desc: A captive. objNull for the first escorted captive
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle to load the captive into. objNull for the nearest vehicle
+    type: Object
+examples:
+- '[bob, tom, car] call ace_captives_fnc_doLoadCaptive'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_doLoadCaptive.sqf

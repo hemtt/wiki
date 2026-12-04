@@ -1,0 +1,16 @@
+name: ace_inventory_fnc_displayNameWeight
+desc: Executed every time an inventory display is opened.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Inventory display
+    type: Display
+examples:
+- '[DISPLAY] call ace_inventory_fnc_displayNameWeight'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/inventory/functions/fnc_displayNameWeight.sqf

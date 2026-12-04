@@ -1,0 +1,29 @@
+name: acre_sys_spectator_fnc_initDisplay
+desc: |-
+  Initializes ACRE spectator radios handling for the given display.
+  Target function must return the currently focused entity.
+  Visible function must return whether the interface is currently visible.
+syntax:
+- call: !Unary
+  - display
+  - targetFunction
+  - visibleFunction
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: targetFunction
+    desc: Target Function
+    type: Code
+  - !Item
+    name: visibleFunction
+    desc: Visible Function
+    type: Code
+examples:
+- '[DISPLAY, {objNull}, {true}] call acre_sys_spectator_fnc_initDisplay'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_spectator/fnc_initDisplay.sqf

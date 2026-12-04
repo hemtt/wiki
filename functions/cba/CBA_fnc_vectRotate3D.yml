@@ -1,0 +1,35 @@
+name: CBA_fnc_vectRotate3D
+desc: Rotates the first vector around the second, clockwise by theta degrees.
+syntax:
+- call: !Unary
+  - vector
+  - rotationAxis
+  - theta
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 3D vector returned after rotation
+  right: !Array
+  - !Item
+    name: vector
+    desc: 3D vector that is to be rotated
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: rotationAxis
+    desc: 3D vector that the first argument is rotated around
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: theta
+    desc: Angle, in degrees clockwise, about which the first vector is rotated
+    type: Number
+examples:
+- |-
+  //Rotate 25 degrees right of player weapon direction;
+  [weaponDirection player, [0,0,1], 25] call CBA_fnc_vectRotate3D;
+
+  //Pitch a projectile's velocity down 10 degrees;
+  [velocity _projectile, (velocity _projectile) vectorCrossProduct [0,0,1], 10] call CBA_fnc_vectRotate3D;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/vectors/fnc_vectRotate3D.sqf

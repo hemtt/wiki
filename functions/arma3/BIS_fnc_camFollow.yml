@@ -1,0 +1,39 @@
+name: BIS_fnc_camFollow
+desc: Refresh a camera Field of View according to its distance with the target.
+syntax:
+- call: !Unary
+  - camera
+  - target
+  - refreshTime
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: camera
+    type: Object
+  - !Item
+    name: target
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+  - !Item
+    name: refreshTime
+    desc: transition time in seconds.
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Camera
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>private _camera = "camera" camCreate ((getPos player) vectorAdd [0,0,3]);
+  [_camera, player, -2] call BIS_fnc_camFollow;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camFollow

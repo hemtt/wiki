@@ -1,0 +1,25 @@
+name: CBA_fnc_hashRem
+desc: |-
+  Removes given key from given Hash.
+
+  See <CBA_fnc_hashCreate>.
+syntax:
+- call: !Unary
+  - hash
+  - key
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: The hash (CBA HASH)
+  right: !Array
+  - !Item
+    name: hash
+    desc: Hash to use (CBA HASH)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: key
+    desc: Key to remove from Hash
+    type: Anything
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_hashRem.sqf

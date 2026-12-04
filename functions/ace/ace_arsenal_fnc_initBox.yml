@@ -1,0 +1,37 @@
+name: ace_arsenal_fnc_initBox
+desc: Initialize a box / object for arsenal.
+syntax:
+- call: !Unary
+  - object
+  - items
+  - global
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Target
+    type: Object
+  - !Item
+    name: items
+    desc: Items
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+  - !Item
+    name: global
+    desc: Initialize globally
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  [_box, ["MyItem1", "MyItem2", "MyItemN"]] call ace_arsenal_fnc_initBox
+  [_box, true] call ace_arsenal_fnc_initBox
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_initBox.sqf

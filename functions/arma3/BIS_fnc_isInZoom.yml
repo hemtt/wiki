@@ -1,0 +1,26 @@
+name: BIS_fnc_isInZoom
+desc: Checks if map zoom level is in between given interval.
+syntax:
+- call: !Unary
+  - - min
+    - max
+  ret:
+    type: Boolean
+  right: !Array
+  - !Array
+    - !Item
+      name: min
+      desc: start of interval
+      type: Number
+    - !Item
+      name: max
+      desc: end of interval
+      type: Number
+groups:
+- Map and Markers
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\nif ([[0.001, 0.02]] call BIS_fnc_isInZoom) then \n{\n  hint \"Zoom level is in between 0.001 and 0.02\";\n};\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isInZoom

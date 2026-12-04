@@ -1,0 +1,30 @@
+name: ace_medical_blood_fnc_createBlood
+desc: |-
+  Creates a blood object and handles its cleanup.
+  Available blood drop classes are blooddrop_1 through blooddrop_4.
+syntax:
+- call: !Unary
+  - type
+  - position
+  - source
+  ret:
+    type: Object
+    desc: Blood Drop
+  right: !Array
+  - !Item
+    name: type
+    desc: Blood Drop Type
+    type: String
+  - !Item
+    name: position
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: source
+    desc: Source
+    type: Object
+examples:
+- '["blooddrop_2", getPos player, player] call ace_medical_blood_fnc_createBlood'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_blood/functions/fnc_createBlood.sqf

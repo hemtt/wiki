@@ -1,0 +1,16 @@
+name: ace_headless_fnc_handleConnectHC
+desc: Registers connected Headless Client for use.
+syntax:
+- call: !Unary
+  - headlessClient
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: headlessClient
+    desc: Headless Client
+    type: Object
+examples:
+- '[headlessClient] call ace_headless_fnc_handleConnectHC'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/headless/functions/fnc_handleConnectHC.sqf

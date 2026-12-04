@@ -1,0 +1,22 @@
+name: ace_interaction_fnc_getInteractionDistance
+desc: Gets effective interaction distance (handles very large vehicles)
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Number
+    desc: Distance to interaction point
+  right: !Array
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+  - !Item
+    name: target
+    desc: Target Vehicle
+    type: Object
+examples:
+- '[player, cursorObject] call ace_interaction_fnc_getInteractionDistance'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_getInteractionDistance.sqf

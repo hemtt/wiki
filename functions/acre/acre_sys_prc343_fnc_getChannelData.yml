@@ -1,0 +1,39 @@
+name: acre_sys_prc343_fnc_getChannelData
+desc: Returns all information regarding the parsed radio channel.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - radioData
+  - ''
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Mode, transmitting frequency, receiving frequency and power of the parsed channel
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "getChannelData" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data with the channel number
+    type: Number
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", "getChannelData", 2, _radioData, false] call acre_sys_prc343_fnc_getChannelData'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_getChannelData.sqf

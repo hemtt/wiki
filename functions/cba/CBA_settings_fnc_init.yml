@@ -1,0 +1,99 @@
+name: CBA_settings_fnc_init
+desc: Creates a new setting for that session.
+syntax:
+- call: !Unary
+  - setting
+  - settingType
+  - title
+  - category
+  - valueInfo
+  - isGlobal
+  - script
+  - needRestart
+  ret:
+    type: Number
+    desc: 'Error code 0: Success, no error 1: Failure, error'
+  right: !Array
+  - !Item
+    name: setting
+    desc: Unique setting name. Matches resulting variable name
+    type: String
+  - !Item
+    name: settingType
+    desc: Type of setting. Can be "CHECKBOX", "EDITBOX", "LIST", "SLIDER", "COLOR" or "TIME"
+    type: String
+  - !Item
+    name: title
+    desc: Display name or display name + tooltip
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+    default: same as setting name
+  - !Item
+    name: category
+    desc: Category for the settings menu + optional sub-category
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: valueInfo
+    desc: Extra properties of the setting depending of _settingType. See examples below
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: isGlobal
+    desc: '1: all clients share the same setting, 2: setting can''t be overwritten'
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+  - !Item
+    name: script
+    desc: Script to execute when setting is changed.
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: needRestart
+    desc: Setting will be marked as needing mission restart after being changed.
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  // CHECKBOX --- extra argument: default value
+  ["Test_Setting_1", "CHECKBOX", ["-test checkbox-", "-tooltip-"], "My Category", true] call cba_settings_fnc_init;
+
+  // LIST --- extra arguments: [_values, _valueTitles, _defaultIndex]
+  ["Test_Setting_2", "LIST",     ["-test list-",     "-tooltip-"], "My Category", [[1, 0], ["enabled","disabled"], 1]] call cba_settings_fnc_init;
+
+  // SLIDER --- extra arguments: [_min, _max, _default, _trailingDecimals, _isPercentage]
+  ["Test_Setting_3", "SLIDER",   ["-test slider-",   "-tooltip-"], "My Category", [0, 10, 5, 0]] call cba_settings_fnc_init;
+
+  // COLOR PICKER --- extra argument: _color
+  ["Test_Setting_4", "COLOR",    ["-test color-",    "-tooltip-"], "My Category", [1, 1, 0]] call cba_settings_fnc_init;
+
+  // EDITBOX --- extra argument: default value
+  ["Test_Setting_5", "EDITBOX",  ["-test editbox-", "-tooltip-"], "My Category", "defaultValue"] call cba_settings_fnc_init;
+
+  // TIME PICKER (time in seconds) --- extra arguments: [_min, _max, _default]
+  ["Test_Setting_6", "TIME",     ["-test time-",    "-tooltip-"], "My Category", [0, 3600, 60]] call cba_settings_fnc_init;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_init.sqf

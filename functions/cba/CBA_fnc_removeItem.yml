@@ -1,0 +1,26 @@
+name: CBA_fnc_removeItem
+desc: |-
+  Remove an item.
+
+  Function which verifies existence of _item and _unit, returns false in case
+  of trouble, or when able to remove _item from _unit true in case of success.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit
+    type: Object
+  - !Item
+    name: item
+    desc: name of the item to remove
+    type: String
+examples:
+- _result = [player, "FirstAidKit"] call CBA_fnc_removeItem
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removeItem.sqf

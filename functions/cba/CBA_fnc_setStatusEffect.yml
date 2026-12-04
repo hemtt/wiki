@@ -1,0 +1,30 @@
+name: CBA_fnc_setStatusEffect
+desc: Adds or removes an id to a status effect and will send an event to apply.
+syntax:
+- call: !Unary
+  - object
+  - effectName
+  - id
+  - set
+  ret:
+    type: Anything
+    desc: None  Examples (begin example) [player, "setCaptive", "reason1", true] call CBA_fnc_setStatusEffect (end)
+  right: !Array
+  - !Item
+    name: object
+    desc: Vehicle that it will be attached to (player or vehicle)
+    type: Object
+  - !Item
+    name: effectName
+    desc: Effect Name
+    type: String
+  - !Item
+    name: id
+    desc: Unique Reason ID
+    type: String
+  - !Item
+    name: set
+    desc: Is Set (true adds/false removes)
+    type: Boolean
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statuseffects/fnc_setStatusEffect.sqf

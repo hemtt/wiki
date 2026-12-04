@@ -1,0 +1,48 @@
+name: zen_attributes_fnc_addButton
+desc: Adds a button to the given attribute display type.
+syntax:
+- call: !Unary
+  - displayType
+  - name
+  - statement
+  - condition
+  - closeDisplay
+  ret:
+    type: Boolean
+    desc: Successfully Added
+  right: !Array
+  - !Item
+    name: displayType
+    desc: Display Type
+    type: String
+  - !Item
+    name: name
+    desc: Display Name and Tooltip
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: statement
+    desc: Statement
+    type: Code
+  - !Item
+    name: condition
+    desc: Condition
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: closeDisplay
+    desc: Close Display
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["Object", "Hint", {hint str _this}] call zen_attributes_fnc_addButton'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_addButton.sqf

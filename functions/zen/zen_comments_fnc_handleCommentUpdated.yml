@@ -1,0 +1,22 @@
+name: zen_comments_fnc_handleCommentUpdated
+desc: Handles a comment being updated.
+syntax:
+- call: !Unary
+  - id
+  - data
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Comment ID
+    type: String
+  - !Item
+    name: data
+    desc: Comment Data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["zeus:0", _data] call zen_comments_fnc_handleCommentUpdated'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_handleCommentUpdated.sqf

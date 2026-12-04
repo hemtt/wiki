@@ -1,0 +1,22 @@
+name: zen_comments_fnc_updateDraggedComment
+desc: |-
+  Updates the position of the comment being dragged based on the current mouse position.
+
+  Dragging starts once the icon and the mouse separate, either from the mouse or the camera moving.
+  The comment is placed under the mouse keeping its height above the surface (terrain or sea),
+  objects are ignored. Moving the camera up or down raises or lowers it along with the camera, down to the
+  surface.
+
+  Where no position at its height is under the mouse (e.g., aimed at the sky), it stays under the mouse
+  at the distance from the camera it had when that began, so it moves along with the camera until it can
+  keep its height again.
+
+  Holding the Zeus raise modifier (ALT by default) moves it vertically instead.
+syntax:
+- call: Nular
+  ret:
+    type: Nothing
+examples:
+- '[] call zen_comments_fnc_updateDraggedComment'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_updateDraggedComment.sqf

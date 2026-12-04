@@ -1,0 +1,27 @@
+name: BIS_fnc_removeCuratorIcon
+desc: Remove icon displayed in curator interface.
+syntax:
+- call: !Unary
+  - object
+  - id
+  ret:
+    type: Boolean
+    desc: '[[true]] when removed'
+  right: !Array
+  - !Item
+    name: object
+    desc: curator module
+    type: Object
+  - !Item
+    name: id
+    desc: icon ID returned by [[BIS_fnc_addCuratorIcon]] function
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[curatorModule, 5] call BIS_fnc_removeCuratorIcon;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeCuratorIcon

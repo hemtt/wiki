@@ -1,0 +1,44 @@
+name: ace_nlaw_fnc_seeker
+desc: |-
+  Handles the top down attack seeker for missile guidance.
+  Has a very short range (IR/Magnetic?) seeker that will trigger the shaped charge midair above the target.
+syntax:
+- call: !Unary
+  - ''
+  - args
+  - seekerStateParams
+  - ''
+  - ''
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Seeker Pos
+  right: !Array
+  - !Item
+    name: ''
+    desc: Seeker Target PosASL, always [0, 0, 0] (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: seekerStateParams
+    desc: Seeker State
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Last Known Pos State (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Timestep (not used)
+    type: Number
+examples:
+- '[] call ace_nlaw_fnc_seeker'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nlaw/functions/fnc_seeker.sqf

@@ -1,0 +1,66 @@
+name: BIS_fnc_fadeEffect
+desc: Easily carry out complex fading. Default values will be used if parameters are not defined or set to nil.
+syntax:
+- call: !Unary
+  - fadeInOrOut
+  - blackOrWhite
+  - duration
+  - blur
+  - music
+  - ending
+  - success
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: fadeInOrOut
+    desc: 0 to fade out, 1 to fade in
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: blackOrWhite
+    desc: case-sensitive can be "BLACK" or "WHITE"
+    type: String
+    optional: true
+    default: '"BLACK"'
+  - !Item
+    name: duration
+    desc: fade duration in seconds
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: blur
+    desc: 0 to not blur, 1 to blur (blur-in for fade-in, blur-out for fade-out)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: music
+    desc: only for fade-out music class name defined in [[Description.ext#CfgMusic|CfgMusic]]
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: ending
+    desc: '"" to not end the mission, else a value compatible with [[endMission]] or [[failMission]]. Will end mission only for the local player'
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: success
+    desc: if ''ending'' != "" 1 to end mission with success, 0 to fail mission
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[1, "WHITE", 5, 1] spawn BIS_fnc_fadeEffect;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_fadeEffect

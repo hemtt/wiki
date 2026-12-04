@@ -1,0 +1,21 @@
+name: ace_advanced_throwing_fnc_onMouseScroll
+desc: Mouse scroll wheel changed event.
+syntax:
+- call: !Unary
+  - ''
+  - amount
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Display (not used)
+    type: Display
+  - !Item
+    name: amount
+    desc: Scroll amount
+    type: Number
+examples:
+- '[findDisplay 46, 1] call ace_advanced_throwing_fnc_onMouseScroll'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_throwing/functions/fnc_onMouseScroll.sqf

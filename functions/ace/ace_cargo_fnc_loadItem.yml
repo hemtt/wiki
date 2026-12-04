@@ -1,0 +1,41 @@
+name: ace_cargo_fnc_loadItem
+desc: |-
+  Loads an object into a vehicle.
+  Objects loaded via classname remain virtual until unloaded.
+syntax:
+- call: !Unary
+  - item
+  - vehicle
+  - ignoreInteraction
+  ret:
+    type: Boolean
+    desc: Object loaded
+  right: !Array
+  - !Item
+    name: item
+    desc: Item to be loaded
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+  - !Item
+    name: vehicle
+    desc: Holder object (vehicle)
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: ignoreInteraction
+    desc: Ignore interaction distance and stability checks
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["ACE_Wheel", cursorObject] call ace_cargo_fnc_loadItem'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_loadItem.sqf

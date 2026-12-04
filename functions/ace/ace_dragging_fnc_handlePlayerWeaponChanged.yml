@@ -1,0 +1,21 @@
+name: ace_dragging_fnc_handlePlayerWeaponChanged
+desc: Handles the weapon changed event.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+examples:
+- '[player, primaryWeapon player] call ace_dragging_fnc_handlePlayerWeaponChanged;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_handlePlayerWeaponChanged.sqf

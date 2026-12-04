@@ -1,0 +1,28 @@
+name: acre_api_fnc_setPresetData
+desc: Sets the full data set to be utilized for the specified preset name. Improper data will most likely break ACRE on all clients. This function must be called on all clients and the server to work properly.
+syntax:
+- call: !Unary
+  - radioClass
+  - preset
+  - presetData
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: radioClass
+    desc: Radio base type
+    type: String
+  - !Item
+    name: preset
+    desc: Preset name
+    type: String
+  - !Item
+    name: presetData
+    desc: Preset data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- _success = ["ACRE_PRC152", "new_preset", _presetData] call acre_api_fnc_setPresetData;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setPresetData.sqf

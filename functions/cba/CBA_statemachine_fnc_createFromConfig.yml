@@ -1,0 +1,17 @@
+name: CBA_statemachine_fnc_createFromConfig
+desc: Creates a state machine from a config class.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: Nothing
+    desc: a state machine <LOCATION> (or if config was invalid)
+  right: !Array
+  - !Item
+    name: config
+    desc: config path that contains a valid state machine config (check the example.hpp file for the required structure)
+    type: Config
+examples:
+- _stateMachine = [configFile >> "MyAddon_Statemachine"] call CBA_statemachine_fnc_createFromConfig;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statemachine/fnc_createFromConfig.sqf

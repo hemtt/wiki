@@ -1,0 +1,22 @@
+name: ace_weather_fnc_displayAirTemp
+desc: Displays an abstracted depiction of air temperature to a unit.
+syntax:
+- call: !Unary
+  - apparent_temperature
+  - bias
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: apparent_temperature
+    desc: Temperature
+    type: Number
+  - !Item
+    name: bias
+    desc: Unit Bias range
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[15.8] call ace_weather_fnc_displayAirTemp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_displayAirTemp.sqf

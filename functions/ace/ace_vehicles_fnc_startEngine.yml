@@ -1,0 +1,21 @@
+name: ace_vehicles_fnc_startEngine
+desc: Delays engine start of vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - isEngineOn
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: isEngineOn
+    desc: Is Engine on
+    type: Boolean
+examples:
+- '[vehicle player, false] call ace_vehicles_fnc_startEngine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicles/functions/fnc_startEngine.sqf

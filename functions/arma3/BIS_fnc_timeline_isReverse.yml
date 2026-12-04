@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_isReverse
+desc: Whether given timeline is in reverse mode
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Boolean
+    desc: returns [[true]] if timeline is reversed, otherwise [[false]]
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _isReverse = [timeline] call BIS_fnc_timeline_isReverse;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_isReverse

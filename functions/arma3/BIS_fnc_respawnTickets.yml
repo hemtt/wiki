@@ -1,0 +1,66 @@
+name: BIS_fnc_respawnTickets
+desc: |-
+  Manage respawn tickets used by [[Arma 3: Respawn#Respawn Templates|Tickets]] respawn template.<br>
+
+  When player dies, number of tickets is decreased by 1. The most local tickets are always used. Example: When you first add tickets to player's side, they will be affected. If you later define tickets also to player's group, they will completely replace the side tickets.
+
+  When player runs out of the tickets, his respawn is disabled. If you use also ''EndMission'' respawn template, the mission will automatically end once tickets in all name spaces are exhausted.
+syntax:
+- call: !Unary
+  - target
+  - tickets
+  - dynamicTarget
+  ret:
+    type: Number
+    desc: remaining tickets after adjustment
+  right: !Array
+  - !Item
+    name: target
+    desc: |-
+      use [[missionNamespace]] to set/get global tickets available for everyone
+      [[Side]]
+      [[Group]]
+      [[Object]]
+    type: !OneOf
+    - type: Namespace
+      desc: use [[missionNamespace]] to set/get global tickets available for everyone
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: tickets
+    desc: added respawn tickets. When missing or set to 0, number of tickets won't be affected, which means you can use the function to simply get amount of tickets.
+    type: Number
+  - !Item
+    name: dynamicTarget
+    desc: when [[true]], set/get tickets based on the target. target must be an [[Object]].
+    type: Boolean
+- call: !Unary []
+  ret:
+    type: Number
+    desc: remaining tickets in all name spaces
+  right: !Array []
+groups:
+- Respawn
+effect_loc: Global
+since:
+  arma3: '0.74'
+examples:
+- |-
+  Add 5 tickets for BLUFOR:
+  <sqf>[west, 5] call BIS_fnc_respawnTickets;</sqf>
+- |-
+  Return number of global tickets:
+  <sqf>_globalTickets = [missionNamespace] call BIS_fnc_respawnTickets;</sqf>
+- |-
+  Return number of player's tickets:
+  <sqf>_playerTickets = [player, nil, true] call BIS_fnc_respawnTickets;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnTickets

@@ -1,0 +1,20 @@
+name: ace_explosives_fnc_getDetonators
+desc: Returns all detonators the given unit has.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Config names of detonators
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- player call ace_explosives_fnc_getDetonators
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_getDetonators.sqf

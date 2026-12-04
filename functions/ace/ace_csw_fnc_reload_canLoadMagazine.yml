@@ -1,0 +1,43 @@
+name: ace_csw_fnc_reload_canLoadMagazine
+desc: Tests if unit can load a magazine into a CSW.
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  - carryMag
+  - magSource
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '[Can Load <BOOL>, Loaded Mag <STRING>, Ammo Needed <NUMBER>, Is Belt Linking <BOOL>]'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+  - !Item
+    name: turret
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: carryMag
+    desc: Carryable Magazine
+    type: String
+  - !Item
+    name: magSource
+    desc: Supplier
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: unit
+    desc: Unit loading, only needed with a supplier
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[cursorObject, [0], "ACE_csw_100Rnd_127x99_mag_red", player] call ace_csw_fnc_reload_canLoadMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_reload_canLoadMagazine.sqf

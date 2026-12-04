@@ -1,0 +1,26 @@
+name: ace_common_fnc_isPlayer
+desc: |-
+  Checks if a unit is a player / curator controlled unit.
+  This now includes both local and non-local remote controlled zeus units. (Remotes from another zeus machine)
+syntax:
+- call: !Unary
+  - unit
+  - excludeRemoteControlled
+  ret:
+    type: Boolean
+    desc: Is unit a player?
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to be checked
+    type: Object
+  - !Item
+    name: excludeRemoteControlled
+    desc: exclude remote controlled units
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorTarget, false] call ace_common_fnc_isPlayer;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_isPlayer.sqf

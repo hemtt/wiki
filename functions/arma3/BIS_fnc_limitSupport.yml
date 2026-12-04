@@ -1,0 +1,46 @@
+name: BIS_fnc_limitSupport
+desc: Limits support runs during a mission.
+syntax:
+- call: !Unary
+  - module
+  - supportType
+  - quantity
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: module
+    desc: the requester module
+    type: Object
+  - !Item
+    name: supportType
+    desc: ''
+    type: !StringEnum
+    - value: Artillery
+      desc: null
+      since: null
+    - value: Transport
+      desc: null
+      since: null
+    - value: CAS_Heli
+      desc: null
+      since: null
+    - value: CAS_Bombing
+      desc: null
+      since: null
+    - value: Drop
+      desc: null
+      since: null
+  - !Item
+    name: quantity
+    desc: support run limit. -1 for unlimited support
+    type: Number
+groups:
+- Supports
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[reqModule, "Transport", -1] call BIS_fnc_limitSupport;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_limitSupport

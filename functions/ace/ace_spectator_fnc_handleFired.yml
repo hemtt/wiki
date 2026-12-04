@@ -1,0 +1,46 @@
+name: ace_spectator_fnc_handleFired
+desc: Function used to add projectiles to be drawn when a unit fires
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - ''
+  - ''
+  - ammo
+  - ''
+  - projectile
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit or vehicle
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: ''
+    desc: Muzzle (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: Mode (not used)
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+  - !Item
+    name: ''
+    desc: Magazine (not used)
+    type: String
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+examples:
+- _unit addEventHandler ["Fired",{_this call ace_spectator_fnc_handleFired}]
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_handleFired.sqf

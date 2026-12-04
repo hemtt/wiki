@@ -1,0 +1,37 @@
+name: zen_common_fnc_exportText
+desc: |-
+  Creates an export dialog with the given title and export text.
+  Allows users to copy text by clicking a button if possible.
+syntax:
+- call: !Unary
+  - title
+  - text
+  - font
+  - fontSize
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: title
+    desc: Title
+    type: String
+  - !Item
+    name: text
+    desc: Text
+    type: String
+  - !Item
+    name: font
+    desc: Font
+    type: String
+    optional: true
+    default: '"RobotoCondensed"'
+  - !Item
+    name: fontSize
+    desc: Font Size
+    type: Number
+    optional: true
+    default: '0.8'
+examples:
+- '["Export", "Info!"] call zen_common_fnc_exportText'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_exportText.sqf

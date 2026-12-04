@@ -1,0 +1,27 @@
+name: BIS_fnc_respawnCounter
+desc: Set or execute respawn counter params.
+syntax:
+- call: !Unary
+  - text
+  - colour
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: text
+    desc: text displayed below the respawn counter
+    type: String
+  - !Item
+    name: colour
+    desc: can be:<br>
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["Some text", 2] call BIS_fnc_respawnCounter;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnCounter

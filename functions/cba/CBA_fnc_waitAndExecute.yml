@@ -1,0 +1,32 @@
+name: CBA_fnc_waitAndExecute
+desc: |-
+  Executes a code once in unscheduled environment with a given game time delay.
+  Note that unlike PFEH, the delay is in CBA_missionTime not diag_tickTime (will be adjusted for time accl).
+syntax:
+- call: !Unary
+  - function
+  - args
+  - delay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: function
+    desc: The function you wish to execute.
+    type: Code
+  - !Item
+    name: args
+    desc: Parameters passed to the function executing.
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: delay
+    desc: The amount of time in seconds before the code is executed.
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[{player sideChat format ["5s later! _this: %1", _this];}, ["some","params",1,2,3], 5] call CBA_fnc_waitAndExecute;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_waitAndExecute.sqf

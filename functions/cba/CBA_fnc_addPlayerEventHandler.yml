@@ -1,0 +1,47 @@
+name: CBA_fnc_addPlayerEventHandler
+desc: |-
+  Adds a player event handler.
+
+  Possible events:
+  "unit"              - player controlled unit changed
+  "weapon"            - currently selected weapon change
+  "turretweapon"      - currently selected turret weapon change
+  "muzzle"            - currently selected muzzle change
+  "weaponMode"        - currently selected weapon mode change
+  "loadout"           - players loadout changed
+  "vehicle"           - players current vehicle changed
+  "turret"            - position in vehicle changed
+  "turretOpticsMode"  - turret zoom (FOV) changed
+  "visionMode"        - player changed to normal/night/thermal view
+  "cameraView"        - camera mode changed ("Internal", "External", "Gunner" etc.)
+  "featureCamera"     - camera changed (Curator, Arsenal, Spectator etc.)
+  "visibleMap"        - opened or closed map
+  "group"             - player group changes
+  "leader"            - leader of player changes
+syntax:
+- call: !Unary
+  - type
+  - function
+  - applyRetroactively
+  ret:
+    type: Number
+    desc: The ID of the event handler.
+  right: !Array
+  - !Item
+    name: type
+    desc: Event handler type.
+    type: String
+  - !Item
+    name: function
+    desc: Function to add to event.
+    type: Code
+  - !Item
+    name: applyRetroactively
+    desc: Call function immediately if player is defined already
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _id = ["unit", {systemChat str _this}] call CBA_fnc_addPlayerEventHandler;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_addPlayerEventHandler.sqf

@@ -1,0 +1,47 @@
+name: acre_sys_sounds_fnc_playSound
+desc: Plays a loaded sound from teamspeak.
+syntax:
+- call: !Unary
+  - className
+  - position
+  - direction
+  - volume
+  - isWorld
+  - scaleGlobalVolume
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: className
+    desc: Sound classname - Same classname as used in the loadSound function.
+    type: String
+  - !Item
+    name: position
+    desc: Relative position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: direction
+    desc: Direction of sound
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: volume
+    desc: Volume
+    type: Number
+  - !Item
+    name: isWorld
+    desc: World
+    type: Boolean
+  - !Item
+    name: scaleGlobalVolume
+    desc: Scale with Global Volume
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  ["Acre_GenericClick", [0,0,0], [0,0,0], 1, false] call acre_sys_sounds_fnc_playSound
+  ["Acre_GodPingOn", [0,0,0], [0,0,0], 1, false, false] call acre_sys_sounds_fnc_playSound
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_sounds/fnc_playSound.sqf

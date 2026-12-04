@@ -1,0 +1,17 @@
+name: ace_arsenal_fnc_removeStat
+desc: Remove a stat from ACE Arsenal.
+syntax:
+- call: !Unary
+  - IDList
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: IDList
+    desc: Array of IDs
+    type: !ArrayUnsized
+      value: String
+examples:
+- '[["scopeStatL00", "scopeStatL01", "scopeStatL02", "scopeStatR07"]] call ace_arsenal_fnc_removeStat;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_removeStat.sqf

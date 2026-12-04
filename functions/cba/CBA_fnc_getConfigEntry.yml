@@ -1,0 +1,41 @@
+name: CBA_fnc_getConfigEntry
+desc: |-
+  Gets a configuration entry.
+
+  Will check if _cfg exists, and will return either the config value, or
+  supplied default value.
+syntax:
+- call: !Unary
+  - configEntry
+  - entryType
+  - defaultValue
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    desc: Value found
+  right: !Array
+  - !Item
+    name: configEntry
+    desc: Entry to get value of
+    type: Config
+  - !Item
+    name: entryType
+    desc: '"STRING", "NUMBER" or "ARRAY"'
+    type: String
+  - !Item
+    name: defaultValue
+    desc: Value to return if config entry unavailable
+    type: Anything
+examples:
+- '[configFile >> "CfgJellies" >> "Wobbliness", "NUMBER", 0] call CBA_fnc_getConfigEntry'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getConfigEntry.sqf

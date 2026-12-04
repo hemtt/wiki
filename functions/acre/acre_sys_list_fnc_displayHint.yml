@@ -1,0 +1,46 @@
+name: acre_sys_list_fnc_displayHint
+desc: Displays an ACRE notification in the lower left corner. Capable of holding three lines of text and configurable colors.
+syntax:
+- call: !Unary
+  - id
+  - title
+  - line1
+  - line2
+  - duration
+  - color
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Unique prefixed ID
+    type: String
+  - !Item
+    name: title
+    desc: Title String
+    type: String
+  - !Item
+    name: line1
+    desc: Line 1 String
+    type: String
+  - !Item
+    name: line2
+    desc: Line 2 String
+    type: String
+  - !Item
+    name: duration
+    desc: Optional display duration
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: color
+    desc: Optional color in RGBA format
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[1, 0.8, 0, 1]'
+examples:
+- '["tag_x", "Title Line", "Line 1", "Line 2", 1, [1, 1, 1, 1]] call acre_sys_list_fnc_displayHint'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_list/fnc_displayHint.sqf

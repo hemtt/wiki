@@ -1,0 +1,87 @@
+name: BIS_fnc_MP
+desc: |-
+  Send function for remote execution (and executes locally if conditions are met).
+  {{Feature|warning|{{GVI|arma3|1.50}} This function has been replaced by [[remoteExec]] and [[remoteExecCall]]. While [[BIS_fnc_MP]] still works (to provide backwards compatibility), it is now deprecated and should no longer be used. See [[Arma 3: Remote Execution]] for more information.}}
+syntax:
+- call: !Unary
+  - params
+  - functionName
+  - target
+  - isPersistent
+  - isCall
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: sent packet
+  right: !Array
+  - !Item
+    name: params
+    desc: function arguments. Variables can be local.
+    type: Anything
+  - !Item
+    name: functionName
+    desc: '[[:Category:Functions|function]] or [[:Category:Scripting_Commands|scripting command]] name.'
+    type: String
+  - !Item
+    name: target
+    type: !OneOf
+    - type: Object
+      desc: 'the function will be executed only where unit is local [default: everyone]'
+      since: null
+    - type: String
+      desc: the function will be executed only where object or group defined by the variable with passed name is local
+      since: null
+    - type: Boolean
+      desc: '[[true]] to execute on each machine (including the one where the function was called from), false to execute it on server only'
+      since: null
+    - type: Number
+      desc: function will be executed only on client with the given [[owner]] ID
+      since: null
+    - type: Side
+      desc: function will be executed only on clients where the player is on the specified side
+      since: null
+    - type: Group
+      desc: function will be executed only on clients where the player is in the specified group
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: array of targets of types listed above
+      since: null
+  - !Item
+    name: isPersistent
+    desc: true for persistent call (will be called now and for every JIP client)
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: isCall
+    desc: true if function should be [[call|called]] on target machine, false to [[spawn]] it
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Multiplayer
+since:
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  // logs a message for every player on the server.
+  ["Imma spamming your log!", "BIS_fnc_log"] call BIS_fnc_MP;
+  </sqf>
+- |-
+  <sqf>
+  // send a hint containing "Hello World" to every player, including the ones who joins later using JIP.
+  ["Hello World", "hint", true, true] call BIS_fnc_MP;
+  </sqf>
+- |-
+  <sqf>
+  // executes "playerConnected.sqf" script on server every time a player joins the game.
+  [[[], "playerConnected.sqf"], "BIS_fnc_execVM", false, true] call BIS_fnc_MP;</sqf>
+- |-
+  <sqf>
+  // adds action to every player including JIP. "..." = further optional arguments (see addAction)
+  [[player], ["My Action Title", "myAction.sqf" /* etc */]], "addAction", true, true] call BIS_fnc_MP;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_MP

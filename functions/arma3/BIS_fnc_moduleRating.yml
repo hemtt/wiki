@@ -1,0 +1,34 @@
+name: BIS_fnc_moduleRating
+desc: Function used by the Rating [[Arma_3:_Editor_Modules|module]].
+syntax:
+- call: !Unary
+  - logic
+  - units
+  - activated
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: logic
+    desc: a logic, but can be any object. Rating and Score are set with [[setVariable]]
+    type: Object
+  - !Item
+    name: units
+    desc: units to add rating/score to
+    type: !ArrayUnsized
+      value: Object
+  - !Item
+    name: activated
+    desc: '[[true]] to activate'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[myLogic, units group player, true] call BIS_fnc_moduleRating;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleRating

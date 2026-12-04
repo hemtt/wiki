@@ -1,0 +1,14 @@
+name: acre_sys_list_fnc_getActiveDisplay
+desc: |-
+  Returns currently visible display of registered displays by acre_sys_list_fnc_addDisplaySupport.
+  If multiple displays are visible (except mission display), it returns the first registered one.
+  Returns mission display if none other found.
+syntax:
+- call: Nular
+  ret:
+    type: Number
+    desc: '0: Active Display <DISPLAY> 1: Active Display ID'
+examples:
+- _displayData = call acre_sys_list_fnc_getActiveDisplay
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_list/fnc_getActiveDisplay.sqf

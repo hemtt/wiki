@@ -1,0 +1,41 @@
+name: BIS_fnc_synchronizedObjects
+desc: Get all objects of given type directly synchronised to the given object. Works in [[:Category:Eden Editor|Eden Editor]] too.
+syntax:
+- call: !Unary
+  - object
+  - filter
+  - preciseMatch
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: of synchronised objects
+  right: !Array
+  - !Item
+    name: object
+    desc: parent object
+    type: Object
+  - !Item
+    name: filter
+    desc: class name filter; 1 or more class name of objects in which we are interested
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+  - !Item
+    name: preciseMatch
+    desc: if [[true]] only precise class names are considered, if [[false]] inheritance is considered
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_Poliakko, "LocationArea_F"] call BIS_fnc_synchronizedObjects;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_synchronizedObjects

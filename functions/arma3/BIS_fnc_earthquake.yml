@@ -1,0 +1,26 @@
+name: BIS_fnc_earthquake
+desc: |-
+  Earthquake simulated through camera shake and sound. [[Arma 3: Stamina|Stamina]] is impacted by the earthquake too.
+  Earthquake will last between 13 and 20 seconds. While earthquake is in progress [[missionNamespace]] variable {{hl|BIS_fnc_earthquake_inprogress}} will be [[true]].
+syntax:
+- call: !Unary
+  - intensity
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: intensity
+    desc: can be 1, 2, 3 or 4. Any other value will fall back to the default value
+    type: Number
+    optional: true
+    default: '2'
+groups:
+- Environment
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[4] spawn BIS_fnc_earthquake;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_earthquake

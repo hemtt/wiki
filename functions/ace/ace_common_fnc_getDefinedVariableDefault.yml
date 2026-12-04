@@ -1,0 +1,17 @@
+name: ace_common_fnc_getDefinedVariableDefault
+desc: Get the variable default value
+syntax:
+- call: !Unary
+  - varName
+  ret:
+    type: Anything
+    desc: Default value of variable
+  right: !Array
+  - !Item
+    name: varName
+    desc: Variable Name
+    type: String
+examples:
+- '["name"] call ace_common_fnc_getDefinedVariableDefault'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getDefinedVariableDefault.sqf

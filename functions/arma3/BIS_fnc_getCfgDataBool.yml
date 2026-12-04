@@ -1,0 +1,30 @@
+name: BIS_fnc_getCfgDataBool
+desc: |-
+  Gets a number defined in config and retype it into a boolean. Everything greater than 0 is [[true]], otherwise it is [[false]].
+  * Default syntax works for any config
+  * Alternative syntax is for comfortable working with mission's [[Description.ext]].
+syntax:
+- call: !Unary config
+  ret:
+    type: Boolean
+  right: !Item
+    name: config
+    desc: '[[Config]] path'
+    type: Config
+- call: !Unary array
+  ret:
+    type: Boolean
+  right: !Item
+    name: array
+    desc: '[[missionConfigFile]] classes and an attribute'
+    type: !ArrayUnsized
+      value: String
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _value = (missionConfigFile >> "Characters" >> "Default" >> "equipAdjust") call BIS_fnc_getCfgDataBool;</sqf>
+- <sqf>private _value = ["Characters", "Default", "equipAdjust"] call BIS_fnc_getCfgDataBool;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getCfgDataBool

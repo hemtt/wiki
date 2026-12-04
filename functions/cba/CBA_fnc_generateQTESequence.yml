@@ -1,0 +1,18 @@
+name: CBA_fnc_generateQTESequence
+desc: Generate a Quick-Time sequence of a given length.
+syntax:
+- call: !Unary
+  - length
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Quick-Time sequence of requested length made up of ["^", "v", ">", "<"]
+  right: !Array
+  - !Item
+    name: length
+    desc: Length of QTE sequence
+    type: Number
+examples:
+- '[5] call CBA_fnc_generateQTESequence;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/quicktime/fnc_generateQTESequence.sqf

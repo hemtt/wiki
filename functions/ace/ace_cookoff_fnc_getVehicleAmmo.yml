@@ -1,0 +1,24 @@
+name: ace_cookoff_fnc_getVehicleAmmo
+desc: Gets all magazines inside of an object.
+syntax:
+- call: !Unary
+  - object
+  - setVirtualAmmoCount
+  ret:
+    type: Number
+    desc: '0: Ammo array <ARRAY> - 0: Magazine classname <STRING> - 1: Ammo count <NUMBER> - 2: If a projectile should be spawned upon detonation <BOOL> - 3: Additional info for detonation <ARRAY or BOOL> 1: Total ammo count'
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: setVirtualAmmoCount
+    desc: If the virtual magazine count should be set
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- cursorObject call ace_cookoff_fnc_getVehicleAmmo
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_getVehicleAmmo.sqf

@@ -1,0 +1,23 @@
+name: BIS_fnc_numberDigits
+desc: Break number into array of digits.
+syntax:
+- call: !Unary number
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: array of ''number'' digits
+  right: !Item
+    name: number
+    desc: number that should be broken down. A float will be truncated, not rounded
+    type: Number
+groups:
+- Arrays
+- Strings
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>12345678 call BIS_fnc_numberDigits; // returns [1,2,3,4,5,6,7,8]</sqf>
+- <sqf>123.9999 call BIS_fnc_numberDigits; // returns [1,2,3]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_numberDigits

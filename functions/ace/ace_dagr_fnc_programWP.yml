@@ -1,0 +1,31 @@
+name: ace_dagr_fnc_programWP
+desc: API to program Waypoints into the DAGR
+syntax:
+- call: !Unary
+  - pos
+  - displayName
+  - index
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: pos
+    desc: Position (2D,3D)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: displayName
+    desc: Waypoint Name
+    type: String
+    optional: true
+    default: '"Waypoint"'
+  - !Item
+    name: index
+    desc: Index
+    type: Number
+    optional: true
+    default: auto-assign
+examples:
+- '[[0,0], "Home" ] call ace_dagr_fnc_programWP;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dagr/functions/fnc_programWP.sqf

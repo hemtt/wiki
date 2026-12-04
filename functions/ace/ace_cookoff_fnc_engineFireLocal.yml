@@ -1,0 +1,21 @@
+name: ace_cookoff_fnc_engineFireLocal
+desc: Start fire in engine block of a car.
+syntax:
+- call: !Unary
+  - vehicle
+  - endTime
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: endTime
+    desc: End time
+    type: Number
+examples:
+- '[cursorObject, CBA_missionTime + 10] call ace_cookoff_fnc_engineFireLocal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_engineFireLocal.sqf

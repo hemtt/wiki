@@ -1,0 +1,44 @@
+name: BIS_fnc_boatRack01ActionAdd
+desc: |-
+  Part of the boat recovery system: adds the "Recover Boat" hold action (see [[BIS_fnc_holdActionAdd]]) to the boat that the player is driving near a boat rack.
+  The function is the on-activation statement of the trigger that [[BIS_fnc_boatRack01Init]] creates around the boat rack; it is meant for internal use.
+
+  The function:
+  * gets the boat rack from the trigger's {{hl|"BIS_linkedBoatRack"}} variable and, if a list of objects is given, takes the boat from it: the first object of kind {{hl|"Ship"}} that is [[cameraOn]]
+  * stores the boat on the trigger in the variable {{hl|"bis_loadedVehicle"}}
+  * adds a 5 seconds hold action with priority 1000 to the boat; whether it is shown and can progress is decided once, when it is added, by [[BIS_fnc_boatRack01CanExetuteAction]] and [[BIS_fnc_boatRack01CanProgressAction]]
+  * while the action is held, the boat is slowed down and then held in place
+  * when it is completed, the boat is loaded onto the empty rack with [[setVehicleCargo]] and [[BIS_fnc_boatRack01AdjustZOffset]] is called; the action is then removed
+  * appends {{hl|[boat, trigger, actionID]}} to the boat's {{hl|"bis_attachedActionID"}} variable, which [[BIS_fnc_boatRack01ActionRemove]] uses (a boat can have actions from several racks)
+syntax:
+- call: !Unary
+  - trigger
+  - boat
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: trigger
+    desc: the boat rack's trigger
+    type: Object
+  - !Item
+    name: boat
+    desc: the boat, or the trigger's list of objects ({{hl|thisList}}) to find the boat in
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: objNull
+groups:
+- Boat Recovery
+since:
+  arma3: '1.84'
+examples:
+- "Trigger statements set by [[BIS_fnc_boatRack01Init]]:\n<sqf>\n_triggerLoad setTriggerStatements\n[\n\tformat [\"%1 call BIS_fnc_boatRack01ActionCondition\", [_triggerAreaSizeX, _triggerAreaSizeY, _triggerAreaSizeZ, _boatRecoveryPointList]],\n\t\"[thisTrigger,thisList] call bis_fnc_boatRack01ActionAdd;\",\n\t\"[thisTrigger] call bis_fnc_boatRack01ActionRemove;\"\n];\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_boatRack01ActionAdd

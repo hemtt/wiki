@@ -1,0 +1,26 @@
+name: ace_csw_fnc_reload_handleReturnAmmo
+desc: Handles returned ammo (either from unloading or leftovers from linking).
+syntax:
+- call: !Unary
+  - unloadTo
+  - carryMag
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unloadTo
+    desc: Man or Vehicle
+    type: Object
+  - !Item
+    name: carryMag
+    desc: Carry Magazine
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo in magazine
+    type: Number
+examples:
+- '[player, "ace_csw_100Rnd_127x99_mag", 70] call ace_csw_fnc_reload_handleReturnAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_reload_handleReturnAmmo.sqf

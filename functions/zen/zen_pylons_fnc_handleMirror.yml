@@ -1,0 +1,21 @@
+name: zen_pylons_fnc_handleMirror
+desc: Handles toggling the mirror state of the pylons.
+syntax:
+- call: !Unary
+  - display
+  - mirrored
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: mirrored
+    desc: Mirrored
+    type: Boolean
+examples:
+- '[DISPLAY, true] call zen_pylons_fnc_handleMirror'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/pylons/functions/fnc_handleMirror.sqf

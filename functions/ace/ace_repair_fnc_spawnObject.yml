@@ -1,0 +1,28 @@
+name: ace_repair_fnc_spawnObject
+desc: Spawns an object of specified string, at specified position with specified damage taken.
+syntax:
+- call: !Unary
+  - item
+  - position
+  - damage
+  ret:
+    type: Object
+    desc: The new object
+  right: !Array
+  - !Item
+    name: item
+    desc: Item classname
+    type: String
+  - !Item
+    name: position
+    desc: Position ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: damage
+    desc: Damage
+    type: Number
+examples:
+- '["classname", [0, 0, 0], 1] call ace_repair_fnc_spawnObject'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_spawnObject.sqf

@@ -1,0 +1,26 @@
+name: zen_area_markers_fnc_createMarker
+desc: |-
+  Creates an area marker.
+  Should only be called on the server for unique marker names.
+syntax:
+- call: !Unary
+  - position
+  - shape
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: position
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: shape
+    desc: Shape - Should be either "ELLIPSE" or "RECTANGLE".
+    type: String
+    optional: true
+    default: '"RECTANGLE"'
+examples:
+- '[[0, 0, 0], "RECTANGLE"] call zen_area_markers_fnc_createMarker'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/area_markers/functions/fnc_createMarker.sqf

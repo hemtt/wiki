@@ -1,0 +1,17 @@
+name: ace_overheating_fnc_getWeaponData
+desc: Get weapon data with caching
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: Number
+    desc: '0: dispersion <NUMBER> 1: slowdownFactor <NUMBER> 2: jamChance <NUMBER> 3: modes <ARRAY> 4: muzzle <STRING> 5: reloadTime <NUMBER> 6: closedBolt <NUMBER> 7: barrelMass'
+  right: !Array
+  - !Item
+    name: weapon
+    desc: weapon type
+    type: String
+examples:
+- '["gun"] call ace_overheating_fnc_getWeaponData'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_getWeaponData.sqf

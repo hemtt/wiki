@@ -1,0 +1,23 @@
+name: BIS_fnc_deleteVehicleCrew
+desc: Deletes specific crew member directly from the vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - crewMember
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    type: Object
+  - !Item
+    name: crewMember
+    type: Object
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_tank, gunner BIS_tank] call BIS_fnc_deleteVehicleCrew;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_deleteVehicleCrew

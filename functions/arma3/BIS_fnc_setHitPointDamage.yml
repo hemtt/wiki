@@ -1,0 +1,39 @@
+name: BIS_fnc_setHitPointDamage
+desc: Sets damage to HitPoint with dependency or not.
+syntax:
+- call: !Unary
+  - object
+  - hitPoint
+  - damage
+  - useDependency
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: entity to which damage applies
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: hitPoint to which damage applies
+    type: String
+  - !Item
+    name: damage
+    desc: amount of damage to apply
+    type: Number
+  - !Item
+    name: useDependency
+    desc: |-
+      * [[true]] - distribute damage to dependent HitPoints as well
+      * [[false]] - apply damage to given HitPoint only
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Object Manipulation
+since:
+  arma3: '1.68'
+examples:
+- <sqf>[player, "HitFace", 0.9] call BIS_fnc_setHitPointDamage;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setHitPointDamage

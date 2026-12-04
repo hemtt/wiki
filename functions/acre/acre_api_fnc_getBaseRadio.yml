@@ -1,0 +1,17 @@
+name: acre_api_fnc_getBaseRadio
+desc: Takes an actual unique radio ID, and returns its actual base radio type
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: String
+    desc: The base radio class
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio item name with ID
+    type: String
+examples:
+- '["ACRE_PRC148_ID_15"] call acre_api_fnc_getBaseRadio;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getBaseRadio.sqf

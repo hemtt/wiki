@@ -1,0 +1,20 @@
+name: BIS_fnc_enemyTargets
+desc: Return list of nearby enemy targets for given unit.
+syntax:
+- call: !Unary unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: of enemies, empty if unit doesn't know about any enemy
+  right: !Item
+    name: unit
+    desc: unit that is inspected
+    type: Object
+groups:
+- Combat
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _targets = _unit call BIS_fnc_enemyTargets;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_enemyTargets

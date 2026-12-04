@@ -1,0 +1,29 @@
+name: CBA_settings_fnc_gui_reflow
+desc: |-
+  Lays out the settings table of one category. Hidden settings are collapsed to
+  nothing so they leave no gap, and sub-category headers with nothing left below
+  them are hidden.
+
+  This is the only place settings are positioned. They are created without a
+  position and laid out here once, after it is known which of them are shown.
+syntax:
+- call: !Unary
+  - ctrlOptionsGroup
+  - resetScroll
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlOptionsGroup
+    desc: Options controls group of a category
+    type: Control
+  - !Item
+    name: resetScroll
+    desc: Scroll back to the top afterwards
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _ctrlOptionsGroup call CBA_settings_fnc_gui_reflow;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_reflow.sqf

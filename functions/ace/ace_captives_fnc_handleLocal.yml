@@ -1,0 +1,21 @@
+name: ace_captives_fnc_handleLocal
+desc: Called when a unit switched locality
+syntax:
+- call: !Unary
+  - unit
+  - local
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: local
+    desc: Is local
+    type: Boolean
+examples:
+- '[bob, true] call ACE_captives_fnc_handleLocal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_handleLocal.sqf

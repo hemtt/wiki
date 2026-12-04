@@ -1,0 +1,28 @@
+name: ace_disarming_fnc_eventTargetFinish
+desc: |-
+  After FUNC(disarmDropItems) has completed, passing a possible error code.
+  Passes that error back to orginal caller.
+syntax:
+- call: !Unary
+  - caller
+  - target
+  - errorMsg
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: caller
+    desc: Caller
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: errorMsg
+    desc: Error message
+    type: String
+examples:
+- '[player, cursorTarget, "Something fucked up"] call ace_disarming_fnc_eventTargetFinish'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/disarming/functions/fnc_eventTargetFinish.sqf

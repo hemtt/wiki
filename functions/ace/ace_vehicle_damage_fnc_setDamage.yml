@@ -1,0 +1,41 @@
+name: ace_vehicle_damage_fnc_setDamage
+desc: Sets vehicle damage based on HitIndex. Failing that it falls back to HitPoint name.
+syntax:
+- call: !Unary
+  - vehicle
+  - hitPoint
+  - hitIndex
+  - damage
+  - source
+  - instigator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Hit point
+    type: String
+  - !Item
+    name: hitIndex
+    desc: Hit index
+    type: Number
+  - !Item
+    name: damage
+    desc: Damage
+    type: Number
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+examples:
+- '[cursorObject, "HitEngine", 1, 0.25, player, player] call ace_vehicle_damage_fnc_setDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_setDamage.sqf

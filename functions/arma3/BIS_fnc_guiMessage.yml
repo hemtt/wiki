@@ -1,0 +1,93 @@
+name: BIS_fnc_guiMessage
+desc: |-
+  [[File:BIS_fnc_guiMessage.jpg|thumb|[[BIS_fnc_guiMessage]] dialog in {{arma3}}]]
+  Displays an interactive message dialog in the center of the screen.
+  {{Feature|important|This function internally utilizes suspension ([[waitUntil]] to be specific) and therefore has to be executed in a [[Scheduler#Scheduled_Environment|scheduled environment]].}}
+syntax:
+- call: !Unary
+  - message
+  - header
+  - okButton
+  - cancelButton
+  - parent
+  - useParentBox
+  - pause
+  ret:
+    type: Boolean
+    desc: '[[true]] if the "OK" button was pressed, otherwise [[false]]. Returned only after the message box is closed.'
+  right: !Array
+  - !Item
+    name: message
+    desc: message
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: StructuredText
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+  - !Item
+    name: header
+    desc: header text
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: okButton
+    desc: |-
+      (Optional, default [[true]])
+      * [[Boolean]] - enable the "OK" button
+      * [[String]] - custom text for the "OK" button
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: cancelButton
+    desc: |-
+      (Optional, default [[false]])
+      * [[Boolean]] - enable the "Cancel" button
+      * [[String]] - custom text for the "Cancel" button
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: parent
+    desc: parent display
+    type: Display
+    optional: true
+    default: <sqf inline>[] call BIS_fnc_displayMission</sqf>
+  - !Item
+    name: useParentBox
+    desc: try to use control inherited from "RscMessageBox" in parent instead of creating a new one
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: pause
+    desc: pause simulation while message dialog is open (no effect in multiplayer)
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma3: '0.50'
+examples:
+- |-
+  Because this example uses [[spawn]], the return value of [[BIS_fnc_guiMessage]] is lost and can not be used.
+  <sqf>["Hello World"] spawn BIS_fnc_guiMessage;</sqf>
+- "<sqf>\nprivate _result = [\"Are you sure?\", \"Confirm\", true, true] call BIS_fnc_guiMessage;\n\nif (_result) then {\n\tsystemChat \"The player is sure.\";\n} else {\n\tsystemChat \"The player is not sure.\";\n};\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_guiMessage

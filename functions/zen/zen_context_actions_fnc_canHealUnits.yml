@@ -1,0 +1,23 @@
+name: zen_context_actions_fnc_canHealUnits
+desc: Checks if infantry units from the given objects list can be healed based on the mode.
+syntax:
+- call: !Unary
+  - objects
+  - mode
+  ret:
+    type: Boolean
+    desc: Can Heal Units
+  right: !Array
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: mode
+    desc: Mode (0 - All, 1 - Players, 2 - AI)
+    type: Number
+examples:
+- '[_objects, 2] call zen_context_actions_fnc_canHealUnits'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_actions/functions/fnc_canHealUnits.sqf

@@ -1,0 +1,22 @@
+name: ace_mk6mortar_fnc_rangeTableCanUse
+desc: Can player open 82mm rangetable.
+syntax:
+- call: !Unary
+  - vehicle
+  - player
+  ret:
+    type: Boolean
+    desc: Can Open
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[bob, bob] call ace_mk6mortar_fnc_rangeTableCanUse'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/mk6mortar/functions/fnc_rangeTableCanUse.sqf

@@ -1,0 +1,19 @@
+name: BIS_fnc_functionPath
+desc: Returns path to function file.
+syntax:
+- call: !Unary functionName
+  ret:
+    type: String
+  right: !Item
+    name: functionName
+    desc: function name (if not defined, name of parent function is used)
+    type: String
+groups:
+- Diagnostic
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _path = "BIS_fnc_wpLand" call BIS_fnc_functionPath;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_functionPath

@@ -1,0 +1,36 @@
+name: acre_api_fnc_filterUnitLoadout
+desc: Filters unitLoadout for ACRE ID classes and replacing them for base classes.
+syntax:
+- call: !Unary
+  - loadout
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Loadout
+  right: !Array
+  - !Item
+    name: loadout
+    desc: Loadout
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+    optional: true
+    default: getUnitLoadout acre_player
+examples:
+- |-
+  _loadout = [_loadout] call acre_api_fnc_filterUnitLoadout;
+  _loadout = [getUnitLoadout _unit] call acre_api_fnc_filterUnitLoadout;
+  _loadout = [player] call acre_api_fnc_filterUnitLoadout;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_filterUnitLoadout.sqf

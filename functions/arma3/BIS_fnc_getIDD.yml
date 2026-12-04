@@ -1,0 +1,22 @@
+name: BIS_fnc_getIDD
+desc: Returns IDD of given display.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: Number
+    desc: IDD
+  right: !Array
+  - !Item
+    name: config
+    desc: config path to display
+    type: Config
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _IDD = [configFile >> "display3DENPublishMissionSelectImage"] call BIS_fnc_getIDD;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getIDD

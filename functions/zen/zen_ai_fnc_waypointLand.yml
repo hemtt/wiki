@@ -1,0 +1,25 @@
+name: zen_ai_fnc_waypointLand
+desc: |-
+  Scripted waypoint that makes a group land at the waypoint's position.
+  Edited to improve AI behaviour and landing consistency.
+syntax:
+- call: !Unary
+  - group
+  - waypointPosition
+  ret:
+    type: Boolean
+    desc: Waypoint Finished
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: waypointPosition
+    desc: Waypoint Position
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- _waypoint setWaypointScript "\x\zen\addons\ai\functions\fnc_waypointLand.sqf"
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/ai/functions/fnc_waypointLand.sqf

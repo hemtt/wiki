@@ -1,0 +1,16 @@
+name: CBA_fnc_deletePerFrameHandlerObject
+desc: Deletes a PFH object that was previously created via CBA_fnc_createPerFrameHandlerObject
+syntax:
+- call: !Unary
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: The PFH object
+    type: Location
+examples:
+- _pfhLogic call CBA_fnc_deletePerFrameHandlerObject;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_deletePerFrameHandlerObject.sqf

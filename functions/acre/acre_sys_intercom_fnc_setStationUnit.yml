@@ -1,0 +1,33 @@
+name: acre_sys_intercom_fnc_setStationUnit
+desc: Sets the intercom connection status of the vehicle seat the unit is in.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  - intercomNetwork
+  - varName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle with intercom
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit to be checked
+    type: Object
+  - !Item
+    name: intercomNetwork
+    desc: Intercom network
+    type: Number
+  - !Item
+    name: varName
+    desc: Variable name of the vehicle seat the unit is in <STRING>
+    type: Anything
+    optional: true
+    default: '""'
+examples:
+- '[vehicle acre_player, acre_player, 1] call acre_sys_intercom_fnc_setStationUnit'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_setStationUnit.sqf

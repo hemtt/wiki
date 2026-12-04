@@ -1,0 +1,47 @@
+name: BIS_fnc_timeToString
+desc: This function returns a 24-hour time as a string (or array) from a decimal.
+syntax:
+- call: !Unary
+  - time
+  - format
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: time
+    desc: time to convert (format [[dayTime]])
+    type: Number
+  - !Item
+    name: format
+    desc: |-
+      one of the following:
+      * "HH"          - Hour
+      * "HH:MM"       - Hour:Minute
+      * "HH:MM:SS"    - Hour:Minute:Seconds
+      * "HH:MM:SS:MM" - Hour:Minute:Seconds:Milliseconds
+      * "ARRAY"       - [Hour, Minute, Seconds, Milliseconds]
+    type: String
+    optional: true
+    default: '"HH:MM:SS"'
+groups:
+- Strings
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>private _time = 7.36;
+  [_time] call BIS_fnc_timeToString; // 07:21:36</sqf>
+- |-
+  <sqf>private _time = 7.36;
+  [_time, "HH:MM"] call BIS_fnc_timeToString; // 07:21</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeToString

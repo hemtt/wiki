@@ -1,0 +1,32 @@
+name: ace_reloadlaunchers_fnc_canLoad
+desc: Check if the unit can reload the launcher of the target unit.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - weapon
+  - magazine
+  ret:
+    type: Boolean
+    desc: Can Load
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit wanting to execute the reload
+    type: Object
+  - !Item
+    name: target
+    desc: Unit equipped with the launcher
+    type: Object
+  - !Item
+    name: weapon
+    desc: Launcher name
+    type: String
+  - !Item
+    name: magazine
+    desc: Missile name
+    type: String
+examples:
+- '[player, cursorTarget, "launch_RPG32_F", "RPG32_F"] call ace_reloadlaunchers_fnc_canLoad'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reloadlaunchers/functions/fnc_canLoad.sqf

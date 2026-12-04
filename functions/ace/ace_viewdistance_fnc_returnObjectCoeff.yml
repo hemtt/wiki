@@ -1,0 +1,17 @@
+name: ace_viewdistance_fnc_returnObjectCoeff
+desc: Returns the object view distance coefficient according to the given index
+syntax:
+- call: !Unary
+  - index
+  ret:
+    type: Number
+    desc: Object View Distance
+  right: !Array
+  - !Item
+    name: index
+    desc: Object View Distance setting Index
+    type: Number
+examples:
+- '[2] call ace_viewdistance_fnc_returnObjectCoeff;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewdistance/functions/fnc_returnObjectCoeff.sqf

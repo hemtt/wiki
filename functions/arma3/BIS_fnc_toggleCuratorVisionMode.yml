@@ -1,0 +1,27 @@
+name: BIS_fnc_toggleCuratorVisionMode
+desc: Toggle curator vision mode.
+syntax:
+- call: !Unary
+  - curator
+  - mode
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: curator
+    desc: curator
+    type: Object
+  - !Item
+    name: mode
+    desc: mode index
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[Curator, -2] call BIS_fnc_toggleCuratorVisionMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_toggleCuratorVisionMode

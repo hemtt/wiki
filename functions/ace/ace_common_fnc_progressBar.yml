@@ -1,0 +1,75 @@
+name: ace_common_fnc_progressBar
+desc: |-
+  Draw progress bar and execute given function if successful.
+  Finish/Failure/Conditional are all passed [_args, _elapsedTime, _totalTime, _errorCode]
+syntax:
+- call: !Unary
+  - totalTime
+  - args
+  - onFinish
+  - onFail
+  - localizedTitle
+  - condition
+  - exceptions
+  - dialog
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: totalTime
+    desc: Total Time (in game "time" seconds)
+    type: Number
+  - !Item
+    name: args
+    desc: Arguments, passed to condition, fail and finish
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: onFinish
+    desc: 'On Finish: Code called or STRING raised as event.'
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: onFail
+    desc: 'On Failure: Code called or STRING raised as event.'
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: localizedTitle
+    desc: Localized Title
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: condition
+    desc: Code to check each frame
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: exceptions
+    desc: Exceptions for checking ace_common_fnc_canInteractWith (works like a permission system, if there is an exception, it will return true; e.g. "isNotSwimming" in the exceptions, the progress bar will work while swimming)
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: dialog
+    desc: Create progress bar as dialog, this blocks user input
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[5, [], {Hint "Finished!"}, {hint "Failure!"}, "My Title"] call ace_common_fnc_progressBar'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_progressBar.sqf

@@ -1,0 +1,49 @@
+name: BIS_fnc_setRespawnInventory
+desc: Set respawn loadouts.
+syntax:
+- call: !Unary
+  - target
+  - inventory
+  ret:
+    type: !ArraySized
+    - name: target
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: id
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: used in [[BIS_fnc_removeRespawnInventory]]
+  right: !Array
+  - !Item
+    name: target
+    desc: target where respawn inventories should be saved
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: inventory
+    desc: classes from CfgInventory or CfgVehicles
+    type: !ArrayUnsized
+      value: String
+groups:
+- Respawn
+since:
+  arma3: '1.60'
+examples:
+- <sqf>[player, ["B_T_Recon_TL_F"]] call BIS_fnc_setRespawnInventory;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setRespawnInventory

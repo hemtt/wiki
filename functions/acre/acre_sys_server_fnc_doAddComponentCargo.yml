@@ -1,0 +1,22 @@
+name: acre_sys_server_fnc_doAddComponentCargo
+desc: SHORT DESCRIPTION
+syntax:
+- call: !Unary
+  - container
+  - type
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: container
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: type
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_server_fnc_doAddComponentCargo;'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_doAddComponentCargo.sqf

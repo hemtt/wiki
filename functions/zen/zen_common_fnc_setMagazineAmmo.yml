@@ -1,0 +1,43 @@
+name: zen_common_fnc_setMagazineAmmo
+desc: |-
+  Sets the ammo level of the given magazine in the given turret of a vehicle.
+  All magazines of the given type are removed from the turret and then the given number are re-added.
+  The number of rounds in individual magazines depends on the ammo level.
+  This will add as many full magazines as possible instead of evenly distributing the rounds among the magazines.
+syntax:
+- call: !Unary
+  - vehicle
+  - turretPath
+  - magazineClass
+  - magazineCount
+  - percentage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: magazineClass
+    desc: Magazine Class
+    type: String
+  - !Item
+    name: magazineCount
+    desc: Magazine Count
+    type: Number
+  - !Item
+    name: percentage
+    desc: Ammo Level
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[vehicle player, [0], "680Rnd_35mm_AA_shells_Tracer_Red", 2, 0.8] call zen_common_fnc_setMagazineAmmo'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_setMagazineAmmo.sqf

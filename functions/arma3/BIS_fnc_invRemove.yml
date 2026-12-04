@@ -1,0 +1,35 @@
+name: BIS_fnc_invRemove
+desc: Removes from inventory. Given number of items. Returns actually removed items count.
+syntax:
+- call: !Unary
+  - object
+  - class
+  - count
+  ret:
+    type: Number
+    desc: number of items which were removed
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: class
+    desc: item class to be added
+    type: String
+  - !Item
+    name: count
+    desc: number of items to be removed
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Inventory
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player,"someClass",5] call BIS_fnc_invRemove;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_invRemove

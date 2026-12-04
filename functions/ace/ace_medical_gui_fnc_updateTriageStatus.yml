@@ -1,0 +1,21 @@
+name: ace_medical_gui_fnc_updateTriageStatus
+desc: Updates the triage status control for the given target.
+syntax:
+- call: !Unary
+  - display
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[_display, _target] call ace_medical_gui_fnc_updateTriageStatus'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_updateTriageStatus.sqf

@@ -1,0 +1,26 @@
+name: ace_intelitems_fnc_setObjectData
+desc: Sets the intel data for an object. Used by 3DEN and Zeus attributes.
+syntax:
+- call: !Unary
+  - object
+  - data
+  - header
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: data
+    desc: Data
+    type: String
+  - !Item
+    name: header
+    desc: Header
+    type: String
+examples:
+- '[cursorObject, "123"] call ace_intelitems_fnc_setObjectData'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_setObjectData.sqf

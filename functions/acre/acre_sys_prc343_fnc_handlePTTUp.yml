@@ -1,0 +1,41 @@
+name: acre_sys_prc343_fnc_handlePTTUp
+desc: |-
+  Function called when PTT key is released. The most important aspect is setting the PTTDown flag
+  of the radio to false.
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - ''
+  - ''
+  - ''
+  ret:
+    type: Boolean
+    desc: 'True'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "handlePTTUp" (Unused)'
+    type: String
+  - !Item
+    name: ''
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", "handlePTTUp", [], [], false] call acre_sys_prc343_fnc_handlePTTUp'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_handlePTTUp.sqf

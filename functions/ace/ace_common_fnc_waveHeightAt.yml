@@ -1,0 +1,18 @@
+name: ace_common_fnc_waveHeightAt
+desc: Gets the wave height at a specific location. Uses a logic, so may be performance iffy
+syntax:
+- call: !Unary
+  - position
+  ret:
+    type: Number
+    desc: Wave height in meters
+  right: !Array
+  - !Item
+    name: position
+    desc: Position ASL to get height at
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[5, 2, 5]]] call ace_common_fnc_waveHeightAt'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_waveHeightAt.sqf

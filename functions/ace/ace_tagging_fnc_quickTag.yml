@@ -1,0 +1,16 @@
+name: ace_tagging_fnc_quickTag
+desc: Selects random tag and applies it.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_tagging_fnc_quickTag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_quickTag.sqf

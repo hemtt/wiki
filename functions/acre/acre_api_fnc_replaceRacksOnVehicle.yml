@@ -1,0 +1,42 @@
+name: acre_api_fnc_replaceRacksOnVehicle
+desc: |-
+  Replaces all config-defined Racks on a vehicle with a different class of Rack, while keeping the same name, allowedPositions, etc.
+  Must be executed on the server.
+syntax:
+- call: !Unary
+  - vehicle
+  - fromRack
+  - toRack
+  - condition
+  ret:
+    type: Boolean
+    desc: Racks replaced successfully
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: fromRack
+    desc: Rack classname to remove
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: toRack
+    desc: Rack classname to add
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: condition
+    desc: Condition called with argument "_unit" for rack init. If a longer function is given, it should be precompiled.
+    type: Code
+    optional: true
+    default: '{}'
+examples:
+- '[cursorTarget, "ACRE_VRC103", "ACRE_VRC64", {}] call acre_api_fnc_replaceRacksOnVehicle'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_replaceRacksOnVehicle.sqf

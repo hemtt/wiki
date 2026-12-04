@@ -1,0 +1,31 @@
+name: ace_vehicles_fnc_speedControl
+desc: Toggle speed control for Driver in Vehicle.
+syntax:
+- call: !Unary
+  - driver
+  - vehicle
+  - cruiseControl
+  - preserveSpeedLimit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: driver
+    desc: Driver
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: cruiseControl
+    desc: Cruise Control
+    type: Boolean
+  - !Item
+    name: preserveSpeedLimit
+    desc: Preserve Speed Limit
+    type: Boolean
+examples:
+- '[player, car, true] call ace_vehicles_fnc_speedControl'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicles/functions/fnc_speedControl.sqf

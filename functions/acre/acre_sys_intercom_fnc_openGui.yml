@@ -1,0 +1,26 @@
+name: acre_sys_intercom_fnc_openGui
+desc: Opens the intercom gui.
+syntax:
+- call: !Unary
+  - intercomNetwork
+  - openMasterStation
+  ret:
+    type: Boolean
+    desc: GUI successfully opened
+  right: !Array
+  - !Item
+    name: intercomNetwork
+    desc: Intercom network
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: openMasterStation
+    desc: Open master statio
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[1, true] call acre_sys_intercom_fnc_openGui'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_openGui.sqf

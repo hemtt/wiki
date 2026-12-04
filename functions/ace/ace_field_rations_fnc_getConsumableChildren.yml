@@ -1,0 +1,18 @@
+name: ace_field_rations_fnc_getConsumableChildren
+desc: Returns children actions for consumable items in player's inventory.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Actions
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[_player] call ace_field_rations_fnc_getConsumableChildren'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_getConsumableChildren.sqf

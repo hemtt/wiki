@@ -1,0 +1,17 @@
+name: ace_csw_fnc_getCarryMagazine
+desc: Gets magazine that the player can carry, suitable to vehicle magazine.
+syntax:
+- call: !Unary
+  - vehicleMag
+  ret:
+    type: String
+    desc: Carry Magazine
+  right: !Array
+  - !Item
+    name: vehicleMag
+    desc: Vehicle Magazine
+    type: String
+examples:
+- '"1Rnd_GAT_missiles" call ace_csw_fnc_getCarryMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_getCarryMagazine.sqf

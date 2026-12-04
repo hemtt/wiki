@@ -1,0 +1,22 @@
+name: zen_editor_previews_fnc_handleMouseUpdate
+desc: Handles tree mouse update events by updating the editor preview image.
+syntax:
+- call: !Unary
+  - ctrlTree
+  - path
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlTree
+    desc: Tree
+    type: Control
+  - !Item
+    name: path
+    desc: Path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[CONTROL, []] call zen_editor_previews_fnc_handleMouseUpdate'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor_previews/functions/fnc_handleMouseUpdate.sqf

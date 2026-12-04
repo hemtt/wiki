@@ -1,0 +1,57 @@
+name: BIS_fnc_addWeapon
+desc: |-
+  Adds a weapon to the specified unit, with magazine classnames taken from the weapon's config (in [[:Category:Weapons|CfgWeapons]]).
+  This function does not remove magazines nor weapons prior to adding the new weapon, so that still has to be done manually.
+syntax:
+- call: !Unary
+  - unit
+  - weaponClassName
+  - quantity
+  - type
+  ret:
+    type: String
+    desc: primary(!) muzzle name of weapon.
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to add weapon to.
+    type: Object
+  - !Item
+    name: weaponClassName
+    desc: weapon Classname (found in [[:Category:Weapons|CfgWeapons]]).
+    type: String
+  - !Item
+    name: quantity
+    desc: amount of magazines.
+    type: Number
+  - !Item
+    name: type
+    desc: |-
+      * [[Number]] - Index of magazine name that should be used - found in <syntaxhighlight lang="cpp" inline>magazines = {}</syntaxhighlight> array.
+      * [[String]] - Magazine name to be used.
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+groups:
+- Inventory
+- Weapons
+since:
+  arma3: '1.00'
+examples:
+- |-
+  Add 6 dual-purpose magazines and the underwater gun to the player:
+  <sqf>[player, "arifle_SDAR_F", 6] call BIS_fnc_addWeapon;</sqf>
+- |-
+  Adds 2 &times; 30 Rnd Stanag Tracer (Red) magazines to bluforUnit, with an Mk20_F:
+  <sqf>[bluforUnit, "arifle_Mk20_F", 2, 1] call BIS_fnc_addWeapon;</sqf>
+- |-
+  Alternative syntax of second example, with magazine name written out:
+  <sqf>[bluforUnit, "arifle_Mk20_F", 2, "30Rnd_556x45_Stanag_Tracer_red"] call BIS_fnc_addWeapon;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addWeapon

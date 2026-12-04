@@ -1,0 +1,20 @@
+name: BIS_fnc_isLocalized
+desc: Checks if string is localized. Obsolete variant before [[isLocalized]] command was introduced.
+syntax:
+- call: !Unary
+  - localizationString
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: localizationString
+    type: String
+groups:
+- Strings
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["STR_someLocalizedString"] call BIS_fnc_isLocalized;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isLocalized

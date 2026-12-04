@@ -1,0 +1,17 @@
+name: zen_comments_fnc_is3DENComment
+desc: Checks if the comment with the given ID is a 3DEN comment.
+syntax:
+- call: !Unary
+  - id
+  ret:
+    type: Boolean
+    desc: Is 3DEN Comment
+  right: !Array
+  - !Item
+    name: id
+    desc: Comment ID
+    type: String
+examples:
+- '["3den:0"] call zen_comments_fnc_is3DENComment'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_is3DENComment.sqf

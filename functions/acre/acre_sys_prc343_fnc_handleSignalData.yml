@@ -1,0 +1,40 @@
+name: acre_sys_prc343_fnc_handleSignalData
+desc: Allows for further processing of signal data.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - ''
+  - remote
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array returning the modified signal data
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "handleSignalData" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: remote
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", "handleSignalData", _eventData, [], false] call acre_sys_prc343_fnc_handleSignalData'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_handleSignalData.sqf

@@ -1,0 +1,28 @@
+name: BIS_fnc_exportCfgPatches
+desc: Export list of addons for Community Wiki - {{GameCategory|arma3|Assets|link= y}}.
+syntax:
+- call: !Unary
+  - config
+  - classes
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: config
+    type: String
+    optional: true
+    default: '"CfgVehicles"'
+  - !Item
+    name: classes
+    desc: list of {{hl|CfgPatches}} classes
+    type: !ArrayUnsized
+      value: String
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>call BIS_fnc_exportCfgPatches;</sqf>
+- "<sqf>\n[\"CfgVehicles\"] call BIS_fnc_exportCfgPatches;\t// exports [[Arma 3: CfgPatches CfgVehicles]]\n[\"CfgWeapons\"]  call BIS_fnc_exportCfgPatches;\t// exports [[Arma 3: CfgPatches CfgWeapons]]\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportCfgPatches

@@ -1,0 +1,16 @@
+name: zen_attached_objects_fnc_module
+desc: Zeus module function to attach an object to another.
+syntax:
+- call: !Unary
+  - logic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+examples:
+- '[LOGIC] call zen_attached_objects_fnc_module'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attached_objects/functions/fnc_module.sqf

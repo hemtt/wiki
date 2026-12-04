@@ -1,0 +1,78 @@
+name: BIS_fnc_fireSupport
+desc: Mortar/artillery fire support.
+syntax:
+- call: !Unary
+  - arty
+  - target
+  - mag
+  - radius
+  - rounds
+  - delay
+  - conditionEnd
+  - safezone
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful'
+  right: !Array
+  - !Item
+    name: arty
+    desc: artillery unit.
+    type: Object
+  - !Item
+    name: target
+    desc: target position, can be object/position 3D or marker name
+    type: !OneOf
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: mag
+    desc: magazine (if left empy, first magazine available will be used)
+    type: String
+  - !Item
+    name: radius
+    desc: radius of target area in meters
+    type: Number
+  - !Item
+    name: rounds
+    desc: number of rounds to be fired
+    type: Number
+  - !Item
+    name: delay
+    desc: |-
+      [[Array]]
+      Precise delay
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: Precise delay
+      since: null
+  - !Item
+    name: conditionEnd
+    desc: condition to end bombardment before all rounds are fired
+    type: Code
+  - !Item
+    name: safezone
+    desc: safezone radius - minimal distance from the target position where shells may be directed at
+    type: Number
+groups:
+- Supports
+- Combat
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_Mortar, [3600,3600,0], "", 100, 24, 10] spawn BIS_fnc_fireSupport;</sqf>
+- <sqf>[BIS_Mortar, BIS_Player, "8Rnd_82mm_Mo_shells", 100, 24, 10] spawn BIS_fnc_fireSupport;</sqf>
+- <sqf>[BIS_Mortar, "BIS_mrkTargetArea", "8Rnd_82mm_Mo_shells", 100, 24, 10, { BIS_Player distance BIS_EscapeZone < 100 }] spawn BIS_fnc_fireSupport;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_fireSupport

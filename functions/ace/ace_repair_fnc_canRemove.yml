@@ -1,0 +1,27 @@
+name: ace_repair_fnc_canRemove
+desc: Check if the unit can remove given wheel/track of the vehicle.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - hitPoint
+  ret:
+    type: Boolean
+    desc: Can Remove
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that does the repairing
+    type: Object
+  - !Item
+    name: target
+    desc: Vehicle to repair
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Selected hitpoint
+    type: String
+examples:
+- '[unit, vehicle, "hitpoint"] call ace_repair_fnc_canRemove'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_canRemove.sqf

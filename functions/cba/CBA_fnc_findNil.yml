@@ -1,0 +1,18 @@
+name: CBA_fnc_findNil
+desc: A function that returns the index of the first empty (nil) entry in an array.
+syntax:
+- call: !Unary
+  - array
+  ret:
+    type: Number
+    desc: Index of the first nil entry in the array. If there is no nil entry, the function returns -1
+  right: !Array
+  - !Item
+    name: array
+    desc: to search in.
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- _index = ["", player, "test", nil, _variable, nil] call CBA_fnc_findNil
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_findNil.sqf

@@ -1,0 +1,19 @@
+name: ace_arsenal_fnc_baseAttachment
+desc: |-
+  Returns base attachment for CBA scripted attachment
+  Adapted from CBA_fnc_switchableAttachments
+syntax:
+- call: !Unary
+  - item
+  ret:
+    type: String
+    desc: Base attachment
+  right: !Array
+  - !Item
+    name: item
+    desc: Attachment
+    type: String
+examples:
+- '"ACE_acc_pointer_green_IR" call ace_arsenal_fnc_baseAttachment'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_baseAttachment.sqf

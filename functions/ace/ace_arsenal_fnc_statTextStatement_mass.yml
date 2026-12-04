@@ -1,0 +1,21 @@
+name: ace_arsenal_fnc_statTextStatement_mass
+desc: Text statement for the mass stat.
+syntax:
+- call: !Unary
+  - ''
+  - config
+  ret:
+    type: String
+    desc: Stat Text
+  right: !Array
+  - !Item
+    name: ''
+    desc: Stats array (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_statTextStatement_mass.sqf

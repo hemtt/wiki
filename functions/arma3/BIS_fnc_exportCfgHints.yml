@@ -1,0 +1,24 @@
+name: BIS_fnc_exportCfgHints
+desc: 'Exports {{hl|CfgHints}} to wiki format (see [[:Category:Arma 3: Field Manual]]).'
+syntax:
+- call: !Unary
+  - category
+  - class
+  ret:
+    type: String
+    desc: wiki content
+  right: !Array
+  - !Item
+    name: category
+    type: String
+  - !Item
+    name: class
+    type: String
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[] call BIS_fnc_exportCfgHints;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportCfgHints

@@ -1,0 +1,47 @@
+name: BIS_fnc_genericSentence
+desc: Play generic sentence with probablity set by bis_genericSentenceMode variable (0.5 = 50%, 1 = 100%)
+syntax:
+- call: !Unary
+  - class
+  - speaker
+  - delay
+  - canRepeat
+  ret:
+    type: Boolean
+    desc: true if sentence was played
+  right: !Array
+  - !Item
+    name: class
+    desc: sentence name (from ''class RadioProtocol_EN_H'')
+    type: String
+  - !Item
+    name: speaker
+    desc: sentence speaker (when code, speaker is it is returned value). Default is 2nd [[crew]] member.
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    optional: true
+  - !Item
+    name: delay
+    desc: 'delay from previous generic sentence: When negative, sentence is played always.'
+    type: Number
+    optional: true
+  - !Item
+    name: canRepeat
+    desc: true to allow repeating same sentence
+    type: Boolean
+    optional: true
+groups:
+- Conversations
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["FeedbackFlightNegativeHeightTooHigh"] call BIS_fnc_genericSentence;</sqf>
+- <sqf>["FeedbackFlightNegativeSpeedTooSlow",nil,5,true] call BIS_fnc_genericSentence;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_genericSentence

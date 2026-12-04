@@ -1,0 +1,22 @@
+name: BIS_fnc_boundingBoxDimensions
+desc: Returns the sizes of the three dimensions of an object's bounding box.
+syntax:
+- call: !Unary object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: bounding box dimensions in [X, Y, Z]
+  right: !Item
+    name: object
+    desc: object which bounding box should be returned.
+    type: Object
+groups:
+- Object Manipulation
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>player call BIS_fnc_boundingBoxDimensions;//Returns [1.6,2.2,2] for soldier</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_boundingBoxDimensions

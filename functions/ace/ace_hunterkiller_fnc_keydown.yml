@@ -1,0 +1,16 @@
+name: ace_hunterkiller_fnc_keydown
+desc: Slew keybind pressed
+syntax:
+- call: !Unary
+  - modeOverride
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: modeOverride
+    desc: Override if true, Observe if false
+    type: Boolean
+examples:
+- '[true] call ace_hunterkiller_fnc_keydown'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hunterkiller/functions/fnc_keydown.sqf

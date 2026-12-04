@@ -1,0 +1,54 @@
+name: ace_common_fnc_uniqueUnitItems
+desc: |-
+  Returns list of items (including magazines, backpacks and other) in a unit's inventory.
+  Number definition: 0: Do not return value, 1: Return container only, 2: Return container and content, 3: Return content only
+syntax:
+- call: !Unary
+  - unit
+  - weaponItems
+  - uniformItems
+  - vestItems
+  - backpackItems
+  - assignedItems
+  ret:
+    type: HashMapUnknown
+    desc: Items
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weaponItems
+    desc: Weapon items
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: uniformItems
+    desc: Uniform items
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: vestItems
+    desc: Vest items
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: backpackItems
+    desc: Backpack items
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: assignedItems
+    desc: Assigned items
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[player] call ace_common_fnc_uniqueUnitItems'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_uniqueUnitItems.sqf

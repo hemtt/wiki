@@ -1,0 +1,16 @@
+name: acre_sys_rack_fnc_stopUsingMountedRadio
+desc: Handles a player when they opt to stop using a mounted radio. Safely handles off usage of the radio.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Radio ID
+    type: String
+examples:
+- '[vehicle acre_player, acre_player, "ACRE_PRC152_ID_1"] call acre_sys_rack_fnc_stopUsingMountedRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_stopUsingMountedRadio.sqf

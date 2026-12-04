@@ -1,0 +1,27 @@
+name: ace_repair_fnc_getPatchWheelTime
+desc: Calculate the time to patch the wheel
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  - hitPoint
+  ret:
+    type: Number
+    desc: Patching time
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that does the patching
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle to patch
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Selected wheel hitpoint
+    type: String
+examples:
+- '[unit, vehicle, "hitpoint"] call ace_repair_fnc_getPatchWheelTime'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_getPatchWheelTime.sqf

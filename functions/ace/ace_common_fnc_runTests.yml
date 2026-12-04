@@ -1,0 +1,20 @@
+name: ace_common_fnc_runTests
+desc: Run test functions.
+syntax:
+- call: !Unary
+  - specificTest
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: specificTest
+    desc: Specific test to run
+    type: String
+    optional: true
+    default: '#all'
+examples:
+- |-
+  [] call ace_common_fnc_runTests
+  ["fcs"] call ace_common_fnc_runTests
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_runTests.sqf

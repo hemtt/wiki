@@ -1,0 +1,27 @@
+name: ace_medical_gui_fnc_formatItemCounts
+desc: Format item counts to be shown in the tooltip.
+syntax:
+- call: !Unary
+  - medicCount
+  - patientCount
+  - vehicleCount
+  ret:
+    type: String
+    desc: Item count string
+  right: !Array
+  - !Item
+    name: medicCount
+    desc: Medic count
+    type: Number
+  - !Item
+    name: patientCount
+    desc: Patient count
+    type: Number
+  - !Item
+    name: vehicleCount
+    desc: Vehicle count
+    type: Number
+examples:
+- '[medicCount, patientCount, vehicleCount] call ace_medical_gui_fnc_formatItemCounts'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_formatItemCounts.sqf

@@ -1,0 +1,28 @@
+name: BIS_fnc_3DENCamera
+desc: |-
+  Moves Eden's camera depending on one of two modes:
+  * "random" - A random position over land preferring non forested areas
+  * "selected" - The current selected Eden entity or users cursor position if nothing is selected
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: option mode to use
+    type: String
+groups:
+- Eden Editor
+since:
+  arma3: '1.00'
+examples:
+- |-
+  Move Eden's camera to the currently selected Eden entity
+  <sqf>["selected"] call BIS_fnc_3DENCamera;</sqf>
+- |-
+  Move Eden's camera to a random position
+  <sqf>["random"] call BIS_fnc_3DENCamera;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENCamera

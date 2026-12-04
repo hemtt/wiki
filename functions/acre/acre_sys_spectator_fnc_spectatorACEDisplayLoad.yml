@@ -1,0 +1,16 @@
+name: acre_sys_spectator_fnc_spectatorACEDisplayLoad
+desc: Initializes ACRE spectator radios handling for the ACE Spectator display.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[DISPLAY] call acre_sys_spectator_fnc_spectatorACEDisplayLoad'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_spectator/fnc_spectatorACEDisplayLoad.sqf

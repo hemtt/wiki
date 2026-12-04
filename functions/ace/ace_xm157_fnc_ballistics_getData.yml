@@ -1,0 +1,18 @@
+name: ace_xm157_fnc_ballistics_getData
+desc: Gets ballistic info for a weapon, mag and ammo.
+syntax:
+- call: !Unary
+  - zeroRange
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Weapon Info
+  right: !Array
+  - !Item
+    name: zeroRange
+    desc: Zeroing
+    type: Number
+examples:
+- '[100] call ace_xm157_fnc_ballistics_getData'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/xm157/functions/fnc_ballistics_getData.sqf

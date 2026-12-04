@@ -1,0 +1,27 @@
+name: ace_advanced_fatigue_fnc_addDutyFactor
+desc: Adds a duty factor.
+syntax:
+- call: !Unary
+  - id
+  - factor
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Factor ID
+    type: String
+  - !Item
+    name: factor
+    desc: Factor
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+examples:
+- '["ID", 5] call ace_advanced_fatigue_fnc_addDutyFactor'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_addDutyFactor.sqf

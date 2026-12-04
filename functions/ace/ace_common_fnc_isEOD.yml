@@ -1,0 +1,21 @@
+name: ace_common_fnc_isEOD
+desc: |-
+  Checks whether the passed unit is an explosive specialist.
+  Either through config entry: "canDeactivateMines"
+  or
+  unit setVariable ["ACE_isEOD", true]
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: is the unit an EOD
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check if is a specialist
+    type: Object
+examples:
+- '[player] call ace_common_fnc_isEOD'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_isEOD.sqf

@@ -1,0 +1,31 @@
+name: CBA_fnc_globalExecute
+desc: |-
+  Executes code on given destinations.
+
+  DEPRECATED. Use <remoteExec at https://community.bistudio.com/wiki/remoteExec> instead.
+syntax:
+- call: !Unary
+  - channel
+  - code
+  - parameters
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: channel
+    desc: 'All: -2, ClientsOnly: -1, ServerOnly: 0'
+    type: Number
+  - !Item
+    name: code
+    desc: Code to execute
+    type: Code
+  - !Item
+    name: parameters
+    desc: Parameter to pass in the _this variable.
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[-1, {player globalChat _this}, "TEST"] call CBA_fnc_globalExecute;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/network/fnc_globalExecute.sqf

@@ -1,0 +1,53 @@
+name: zen_position_logics_fnc_initList
+desc: |-
+  Initializes a combo or list box with entries for position logics of the given type.
+  If the position arugment is not nil, the distance from each logic to the position will be displayed.
+syntax:
+- call: !Unary
+  - ctrlList
+  - type
+  - default
+  - includeNone
+  - position
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlList
+    desc: List
+    type: Control
+  - !Item
+    name: type
+    desc: Type
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: default
+    desc: Default Value
+    type: Number
+  - !Item
+    name: includeNone
+    desc: Include None
+    type: Boolean
+  - !Item
+    name: position
+    desc: Position
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+    default: nil
+examples:
+- '[_ctrlList, _logicType, 0, false] call zen_position_logics_fnc_initList'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/position_logics/functions/fnc_initList.sqf

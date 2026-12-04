@@ -1,0 +1,21 @@
+name: ace_parachute_fnc_handleFailureChance
+desc: Handles percentage chance parachute failure.
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[player, vehicle player] call ace_parachute_fnc_handleFailureChance'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/parachute/functions/fnc_handleFailureChance.sqf

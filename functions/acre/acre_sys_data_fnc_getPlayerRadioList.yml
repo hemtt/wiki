@@ -1,0 +1,14 @@
+name: acre_sys_data_fnc_getPlayerRadioList
+desc: |-
+  Retrieves a list of unique radio IDs that can be accessed by a player. This includes radios in the inventory that are not being
+  used externally and those radios that are used externally.
+syntax:
+- call: Nular
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of unique radio IDs
+examples:
+- '[] call acre_sys_data_fnc_getPlayerRadioList'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_data/fnc_getPlayerRadioList.sqf

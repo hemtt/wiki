@@ -1,0 +1,17 @@
+name: ace_compat_spe_fnc_can_disassemble_weapon
+desc: Checks if the static weapon can be disassembled.
+syntax:
+- call: !Unary
+  - weaponPlatform
+  ret:
+    type: Boolean
+    desc: If the player can disassemble the static weapon
+  right: !Array
+  - !Item
+    name: weaponPlatform
+    desc: Static Weapon
+    type: Object
+examples:
+- cursorObject call SPE_Weapons_Static_fnc_can_disassemble_weapon
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_spe/compat_spe_csw/functions/fnc_can_disassemble_weapon.sqf

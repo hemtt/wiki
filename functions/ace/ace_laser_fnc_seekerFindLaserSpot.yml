@@ -1,0 +1,70 @@
+name: ace_laser_fnc_seekerFindLaserSpot
+desc: |-
+  Searches for a laser spot given a seekers params.
+  Provides the interface for Missile Guidance
+syntax:
+- call: !Unary
+  - posASL
+  - dir
+  - seekerFov
+  - seekerMaxDistance
+  - seekerWavelengths
+  - seekerCode
+  - ignoreObj1
+  - ignoreObj2
+  - ignoreOwners
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '[Strongest compatible laser spot ASL pos, owner object] Nil array values if nothing found'
+  right: !Array
+  - !Item
+    name: posASL
+    desc: Position of seeker (ASL)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: dir
+    desc: Direction vector (will be normalized)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: seekerFov
+    desc: Seeker FOV in degrees
+    type: Number
+  - !Item
+    name: seekerMaxDistance
+    desc: Seeker max distance in meters
+    type: Number
+  - !Item
+    name: seekerWavelengths
+    desc: Seeker wavelength sensitivity range, [1550,1550] is common
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: seekerCode
+    desc: Seeker laser code.
+    type: Number
+  - !Item
+    name: ignoreObj1
+    desc: Ignore 1 (e.g. Player's vehicle)
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: ignoreObj2
+    desc: Ignore 2 (e.g. Attached object)
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: ignoreOwners
+    desc: Owners to ignore (e.g. Player's vehicle)
+    type: !ArrayUnsized
+      value: Object
+    optional: true
+    default: '[]'
+examples:
+- '[getPosASL player, [0,1,0], 90, [1550, 1550], 1111, player] call ace_laser_fnc_seekerFindLaserSpot'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_seekerFindLaserSpot.sqf

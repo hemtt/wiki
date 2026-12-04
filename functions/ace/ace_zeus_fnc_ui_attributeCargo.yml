@@ -1,0 +1,18 @@
+name: ace_zeus_fnc_ui_attributeCargo
+desc: |-
+  Initializes the ace_cargo attribute of the zeus vehicle attributes display.
+  (the display shown on double click)
+syntax:
+- call: !Unary
+  - control
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: control
+    desc: ace_cargo controls group
+    type: Control
+examples:
+- '[CONTROL] call ace_zeus_fnc_ui_attributeCargo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_ui_attributeCargo.sqf

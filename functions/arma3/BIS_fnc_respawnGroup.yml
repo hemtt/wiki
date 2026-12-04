@@ -1,0 +1,29 @@
+name: BIS_fnc_respawnGroup
+desc: Camera script used by the "group respawn" template - when the player dies and gets transferred to the new group member.
+syntax:
+- call: !Unary
+  - oldUnit
+  - newUnit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: oldUnit
+    type: Object
+  - !Item
+    name: newUnit
+    type: Object
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  // in onPlayerRespawn.sqf
+  params ["_newUnit", "_oldUnit", "_respawn", "_respawnDelay"];
+  [_oldUnit, _newUnit] spawn BIS_fnc_respawnGroup;
+  </sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnGroup

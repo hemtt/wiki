@@ -1,0 +1,21 @@
+name: zen_markers_tree_fnc_handleMouseButtonDown
+desc: Handles pressing a mouse button on the map.
+syntax:
+- call: !Unary
+  - ctrlMap
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMap
+    desc: Map
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+examples:
+- '[CONTROL, 0] call zen_markers_tree_fnc_handleMouseButtonDown'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/markers_tree/functions/fnc_handleMouseButtonDown.sqf

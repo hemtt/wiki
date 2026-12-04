@@ -1,0 +1,21 @@
+name: CBA_fnc_registerKeybindModPrettyName
+desc: Associates a pretty name to a keybinding mod entry.
+syntax:
+- call: !Unary
+  - addonName
+  - prettyName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: addonName
+    desc: Name of the registering mod
+    type: String
+  - !Item
+    name: prettyName
+    desc: Pretty name of the mod (localized, etc)
+    type: String
+examples:
+- '["mymod", "My Cool Mod!"] call CBA_fnc_registerKeybindModPrettyName;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/keybinding/fnc_registerKeybindModPrettyName.sqf

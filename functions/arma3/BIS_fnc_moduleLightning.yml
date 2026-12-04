@@ -1,0 +1,34 @@
+name: BIS_fnc_moduleLightning
+desc: |-
+  Zeus lightning strike.
+  {{Feature|important|Note that the ''target'' object will be deleted by the function (part of how Zeus modules work) if it can be edited by any curators (which is checked by the [[objectCurators]] command).}}
+syntax:
+- call: !Unary
+  - target
+  - nil
+  - activate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: where the lightning bolt hits - will be deleted by the function!
+    type: Object
+  - !Item
+    name: nil
+    desc: not used
+    type: Nothing
+  - !Item
+    name: activate
+    desc: '[[true]] to activate, [[false]] does nothing'
+    type: Boolean
+groups:
+- Modules
+since:
+  arma3: '1.16'
+examples:
+- "<sqf>player addAction \n[\n\t\"Eat that!\", \n\t{\n\t\tprivate _tempTarget = createSimpleObject [\"Land_HelipadEmpty_F\", getPosASL cursorTarget];\n\t\t[_tempTarget, nil, true] spawn BIS_fnc_moduleLightning;\n\t\tcursorTarget setDamage 1;\n\t},\n\t[],\n\t1.5, \n\ttrue, \n\ttrue, \n\t\"\",\n\t\"!isNull cursorTarget\"\n];</sqf>"
+- "<sqf>[] spawn // Who gets hit first? ;-)\n{\n\t{\n\t\tprivate _tempTarget = createSimpleObject [\"Land_HelipadEmpty_F\", getPosASL _x];\n\t\t[_tempTarget, nil, true] spawn BIS_fnc_moduleLightning;\n\t\tsleep (1 + random 4);\n\t} forEach (allPlayers call BIS_fnc_arrayShuffle);\n};</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleLightning

@@ -1,0 +1,18 @@
+name: ace_medical_statemachine_fnc_enteredStateCardiacArrest
+desc: |-
+  Handles a unit entering cardiac arrest (calls for a status update).
+  Sets required variables for countdown timer until death.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+examples:
+- '[player] call ace_medical_statemachine_fnc_enteredStateCardiacArrest'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_statemachine/functions/fnc_enteredStateCardiacArrest.sqf

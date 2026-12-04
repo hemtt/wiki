@@ -1,0 +1,23 @@
+name: ace_inventory_fnc_onLBSelChanged
+desc: |-
+  Executed when the filter list box is changed.
+  Sets new filter list index.
+syntax:
+- call: !Unary
+  - filter
+  - index
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: filter
+    desc: Filter list box
+    type: Control
+  - !Item
+    name: index
+    desc: Filter list index
+    type: Number
+examples:
+- '[CONTROL, 5] call ace_inventory_fnc_onLBSelChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/inventory/functions/fnc_onLBSelChanged.sqf

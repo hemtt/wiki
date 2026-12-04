@@ -1,0 +1,49 @@
+name: acre_sys_spectator_fnc_handleUpdate
+desc: |-
+  Handles updating the given spectator display's radios list to
+  match the radios of the currently focused target.
+  Also handles updating the visibility of the speaking list.
+syntax:
+- call: !Unary
+  - args
+  - pfhID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Display
+      default: null
+      desc: Display
+      since: null
+    - name: element1
+      type: Code
+      default: null
+      desc: Target Function
+      since: null
+    - name: element2
+      type: Code
+      default: null
+      desc: Visible Function
+      since: null
+    - name: element3
+      type: Number
+      default: null
+      desc: Started Speaking ID
+      since: null
+    - name: element4
+      type: Number
+      default: null
+      desc: Stopped Speaking ID
+      since: null
+  - !Item
+    name: pfhID
+    desc: PFH Handle
+    type: Number
+examples:
+- '[_args, _pfhID] call acre_sys_spectator_fnc_handleUpdate'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_spectator/fnc_handleUpdate.sqf

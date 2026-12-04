@@ -1,0 +1,21 @@
+name: acre_sys_gestures_fnc_stoppedSpeaking
+desc: Checks the unit isn't on radio and mid-reload then stops the gesture.
+syntax:
+- call: !Unary
+  - unit
+  - onRadio
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that stopped speaking
+    type: Object
+  - !Item
+    name: onRadio
+    desc: Was unit on radio
+    type: Boolean
+examples:
+- '[acre_player, false] call acre_sys_gesture_fnc_stoppedSpeaking'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gestures/fnc_stoppedSpeaking.sqf

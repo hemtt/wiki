@@ -1,0 +1,19 @@
+name: BIS_fnc_disableSaving
+desc: Controls the disabling of saving, stacking each request to prevent saving being enabled too early.
+syntax:
+- call: !Unary id
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Item
+    name: id
+    desc: unique id to be used with [[BIS_fnc_enableSaving]]
+    type: String
+groups:
+- Missions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"savingID" call BIS_fnc_disableSaving;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_disableSaving

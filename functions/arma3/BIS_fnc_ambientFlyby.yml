@@ -1,0 +1,61 @@
+name: BIS_fnc_ambientFlyby
+desc: |-
+  Spawns an air unit that moves from point A to point B, never engaging nor being engaged. It is set as captive and will despawn once it reaches its destination.
+  {{Feature|informative|Created vehicle is [[setCaptive|set captive]], making its side [[civilian]].}}
+syntax:
+- call: !Unary
+  - startPos
+  - endPos
+  - altitude
+  - speedMode
+  - classname
+  - side
+  ret:
+    type: Boolean
+    desc: '[[true]] if function executed successfully.'
+  right: !Array
+  - !Item
+    name: startPos
+    desc: start position of the air unit. The Z value does not matter and is replaced by ''altitude''
+    type: Position
+  - !Item
+    name: endPos
+    desc: end position where the air unit moves to and despawns (through [[addWaypoint]])
+    type: Position3dAGL
+  - !Item
+    name: altitude
+    desc: height at which air unit will spawn and fly above ground level
+    type: Number
+    optional: true
+    default: '100'
+  - !Item
+    name: speedMode
+    desc: '[[speedMode|speed mode]] at which air unit travels. Possible values are "LIMITED", "NORMAL" and "FULL"'
+    type: String
+    optional: true
+    default: '"NORMAL"'
+  - !Item
+    name: classname
+    desc: vehicle classname defined in [[CfgVehicles]]
+    type: String
+    optional: true
+    default: '"B_Heli_Light_01_F"'
+  - !Item
+    name: side
+    desc: side to which the vehicle belongs
+    type: Side
+    optional: true
+    default: west
+groups:
+- Ambient
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  // spawns a Littlebird that flies from position 200,200,50 to 250,250,75 at altitude 100 and normal speed
+  [[200,200,50], [250,250,75]] call BIS_fnc_ambientFlyby;
+  </sqf>
+- <sqf>[getPosATL player, getPosATL opforUnit, 400, "FULL", "B_Heli_Light_01_Armed_F", west] call BIS_fnc_ambientFlyby;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ambientFlyby

@@ -1,0 +1,21 @@
+name: BIS_fnc_rscLayer
+desc: Register RSC layer and returns a '''unique''' ID.
+syntax:
+- call: !Unary
+  - layerName
+  ret:
+    type: Number
+    desc: layer ID
+  right: !Array
+  - !Item
+    name: layerName
+    desc: layer name. Parent function name is used automatically when param is [[nil]].
+    type: String
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _id = ["myLayerName"] call BIS_fnc_rscLayer;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_rscLayer

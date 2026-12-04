@@ -1,0 +1,26 @@
+name: ace_repair_fnc_setDamage
+desc: Sets the structural damage of a vehicle without altering the hitPoints, requires local vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - damage
+  - useEffects
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Local Vehicle to Damage
+    type: Object
+  - !Item
+    name: damage
+    desc: Total Damage
+    type: Number
+  - !Item
+    name: useEffects
+    desc: Use destruction effects
+    type: Boolean
+examples:
+- '[vehicle, 0.5] call ace_repair_fnc_setDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_setDamage.sqf

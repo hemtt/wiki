@@ -1,0 +1,21 @@
+name: zen_comments_fnc_handleMouseZChanged
+desc: Handles the mouse wheel being scrolled over a comment's icon.
+syntax:
+- call: !Unary
+  - ctrlMouse
+  - scroll
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMouse
+    desc: Mouse Control
+    type: Control
+  - !Item
+    name: scroll
+    desc: Scroll
+    type: Number
+examples:
+- '[CONTROL, 1.2] call zen_comments_fnc_handleMouseZChanged'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_handleMouseZChanged.sqf

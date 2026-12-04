@@ -1,0 +1,16 @@
+name: acre_sys_prc343_fnc_zoomChannelBlockSelector
+desc: Triggers an animation when zooming in or out of the channel block selector
+syntax:
+- call: !Unary
+  - direction
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: direction
+    desc: Zoom in (0) or out (1)
+    type: Boolean
+examples:
+- '[1] call acre_sys_prc343_fnc_zoomChannelBlockSelector'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/functions/fnc_zoomChannelBlockSelector.sqf

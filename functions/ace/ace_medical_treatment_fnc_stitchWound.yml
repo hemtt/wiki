@@ -1,0 +1,30 @@
+name: ace_medical_treatment_fnc_stitchWound
+desc: Stitches a wound (either the first or a specific wound) from a body part.
+syntax:
+- call: !Unary
+  - patient
+  - bodyPart
+  - treatedWound
+  ret:
+    type: Boolean
+    desc: Wound was stitched
+  right: !Array
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+  - !Item
+    name: treatedWound
+    desc: Wound Array, will close first wound on body part if empty
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[player, "head"] call ace_medical_treatment_fnc_stitchWound'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_stitchWound.sqf

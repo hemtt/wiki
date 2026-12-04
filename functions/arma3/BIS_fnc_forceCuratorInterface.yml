@@ -1,0 +1,27 @@
+name: BIS_fnc_forceCuratorInterface
+desc: Force curator interface, so user cannot exit it by pressing Zeus key.
+syntax:
+- call: !Unary
+  - mode
+  - waitUntil
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: mode
+    desc: '[[true]] to force'
+    type: Boolean
+  - !Item
+    name: waitUntil
+    desc: '[[true]] to keep trying until the interface is actually opened'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[true, true] call BIS_fnc_forceCuratorInterface;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_forceCuratorInterface

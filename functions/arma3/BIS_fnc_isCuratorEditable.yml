@@ -1,0 +1,21 @@
+name: BIS_fnc_isCuratorEditable
+desc: Return [[true]] if given object is editable by player (when he's curator).
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Boolean
+    desc: '[[true]] if editable, otherwise [[false]]'
+  right: !Array
+  - !Item
+    name: object
+    desc: object to be checked
+    type: Object
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[object_1] call BIS_fnc_isCuratorEditable;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isCuratorEditable

@@ -1,0 +1,21 @@
+name: BIS_fnc_dbImportXML
+desc: Import XML file into Scripted Database.
+syntax:
+- call: !Unary xmlFile
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: database
+  right: !Item
+    name: xmlFile
+    desc: XML file path
+    type: String
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _xmlDB = "myFile.xml" call BIS_fnc_dbImportXML;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbImportXML

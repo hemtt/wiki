@@ -1,0 +1,37 @@
+name: zen_common_fnc_serializeObjects
+desc: |-
+  Returns serialized object data for the given objects.
+  Position offset for the objects is calculated relative to the center position.
+  If a center position is not given, the centroid of the objects is used.
+syntax:
+- call: !Unary
+  - objects
+  - centerPos
+  - includeWaypoints
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Serialized Data
+  right: !Array
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: centerPos
+    desc: Center Position
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: nil
+  - !Item
+    name: includeWaypoints
+    desc: Include Waypoints
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[_objects] call zen_common_fnc_serializeObjects'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_serializeObjects.sqf

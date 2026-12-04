@@ -1,0 +1,17 @@
+name: ace_fcs_fnc_canResetFCS
+desc: Called from config. Can player reset FCS?
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Boolean
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- player call ace_fcs_fnc_canResetFCS
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_canResetFCS.sqf

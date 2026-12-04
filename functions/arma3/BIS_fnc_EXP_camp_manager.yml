@@ -1,0 +1,89 @@
+name: BIS_fnc_EXP_camp_manager
+desc: |-
+  Synchronises the start of an Apex campaign mission between the server and the clients by moving the mission through the states {{hl|"Waiting"}}, {{hl|"Intro"}}, {{hl|"Loadout"}} and {{hl|"Started"}}. Each state change fires a scripted event (see [[BIS_fnc_EXP_camp_manager_triggerEvent]]).
+  The function is spawned on every machine by the campaign's shared init script ({{hl|\A3\Missions_F_Exp\Campaign\Scripts\init.sqf}}, included by each mission's {{hl|init.sqf}}), after the handlers for these events have been added. It is meant for internal use by the campaign.
+
+  On every machine, it stores the intro videos, their subtitle scripts and the ''noCinematics'' flag in [[missionNamespace]].
+
+  On a machine with a player ([[hasInterface]]), it waits for [[player]], fires the {{hl|"Waiting"}} event locally, adds a [[addPublicVariableEventHandler|public variable event handler]] that fires the event of every new state received from the server, and adds a "Respawn" event handler that deletes the player's old body (once).
+
+  On the server, after the mission time has started:
+  # [[setTimeMultiplier]] is set to 0.1 so the synchronisation does not move the time of day.
+  # It waits until every player has registered as preloaded (see [[BIS_fnc_EXP_camp_manager_onPlayerRegistered]]) or until mission [[time]] reaches ''maxWaitDelay'', then waits ''minWaitDelay'' seconds.
+  # In multiplayer, if intro videos are given, it sets the state {{hl|"Intro"}}.
+  # In multiplayer, if ''wantsLoadoutSelection'' is [[true]], it sets the state {{hl|"Loadout"}}, waits until every player has registered a finished loadout selection or ''maxLoadoutDelay'' seconds have passed, forces respawn on all machines (<sqf inline>0 remoteExecCall ["setPlayerRespawnTime", 0]</sqf>) and waits ''minLoadoutDelay'' seconds.
+  # It sets the state {{hl|"Started"}} and restores the previous time multiplier.
+
+  In single-player the mission goes directly from {{hl|"Waiting"}} to {{hl|"Started"}}.
+syntax:
+- call: !Unary
+  - introVideos
+  - introVideosSubtitles
+  - minWaitDelay
+  - minLoadoutDelay
+  - maxWaitDelay
+  - maxLoadoutDelay
+  - wantsLoadoutSelection
+  - noCinematics
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: introVideos
+    desc: paths of the intro videos to play in order; an empty array skips the intro
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: '[]'
+  - !Item
+    name: introVideosSubtitles
+    desc: for each intro video, the path of a subtitle script run with [[execVM]], or "" for none
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: '[]'
+  - !Item
+    name: minWaitDelay
+    desc: seconds to wait after all players have preloaded
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: minLoadoutDelay
+    desc: seconds to wait after the loadout selection has ended
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: maxWaitDelay
+    desc: mission time in seconds after which the server stops waiting for players to preload
+    type: Number
+    optional: true
+    default: '30'
+  - !Item
+    name: maxLoadoutDelay
+    desc: maximum time in seconds to wait for all players to finish the loadout selection
+    type: Number
+    optional: true
+    default: '300'
+  - !Item
+    name: wantsLoadoutSelection
+    desc: '[[false]] to skip the loadout selection'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: noCinematics
+    desc: '[[true]] to disable [[BIS_fnc_EXP_camp_setCinematicMode]]; cinematics must then be handled manually'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- CampaignManager
+since:
+  arma3: '1.62'
+examples:
+- "As in the Apex campaign mission EXP_m02:\n<sqf>\n[\n\t[\"A3\\Missions_F_Exp\\video\\EXP_m02_vTitlecard.ogv\", \"A3\\Missions_F_Exp\\video\\EXP_m02_vIN.ogv\"],\n\t[\"\", \"a3\\Missions_F_Exp\\Campaign\\Briefings\\EXP_m02_briefing.sqf\"],\n\tnil, nil, nil, nil,\n\ttrue,\n\tfalse\n] spawn BIS_fnc_EXP_camp_manager;\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_manager

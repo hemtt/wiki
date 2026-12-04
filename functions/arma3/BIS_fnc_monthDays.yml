@@ -1,0 +1,27 @@
+name: BIS_fnc_monthDays
+desc: Returns number of days in given month. Takes in account for leap year.
+syntax:
+- call: !Unary
+  - year
+  - month
+  ret:
+    type: Number
+    desc: number of days in given month
+  right: !Array
+  - !Item
+    name: year
+    desc: a non-decimal number
+    type: Number
+  - !Item
+    name: month
+    desc: a non-decimal number in range 1..12
+    type: Number
+groups:
+- Math
+- Environment
+since:
+  arma3: '1.10'
+examples:
+- <sqf>private _daysInThisMonth = [date select 0, date select 1] call BIS_fnc_monthDays;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_monthDays

@@ -1,0 +1,30 @@
+name: BIS_fnc_taskHint
+desc: 'Shows a task hint. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - taskName
+  - taskState
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: taskName
+    type: String
+  - !Item
+    name: taskState
+    desc: |-
+      can be:
+      *"CREATED"
+      *"ASSIGNED"
+      *"SUCCEEDED"
+      *"FAILED"
+      *"CANCELED"
+    type: String
+groups:
+- Tasks
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["BIS_task_01","CANCELED"] call BIS_fnc_taskHint;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskHint

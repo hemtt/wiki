@@ -1,0 +1,30 @@
+name: acre_sys_gsa_fnc_deploy
+desc: |-
+  Removes a ground spike antenna from the inventory and deploys it on the ground.
+  Deployment is vertical for optimal antenna direction.
+syntax:
+- call: !Unary
+  - unit
+  - gsaItem
+  - withMast
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: gsaItem
+    desc: Ground Spike Antenna classname
+    type: String
+  - !Item
+    name: withMast
+    desc: Include Mast
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[acre_player, "ACRE_VHF30108"] call acre_sys_gsa_fnc_deploy'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gsa/fnc_deploy.sqf

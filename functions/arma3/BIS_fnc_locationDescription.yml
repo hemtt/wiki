@@ -1,0 +1,20 @@
+name: BIS_fnc_locationDescription
+desc: Return location description (e.g. "NE of Agia Marina")
+syntax:
+- call: !Unary position
+  ret:
+    type: String
+  right: !Item
+    name: position
+    type: Position
+    optional: true
+    default: <sqf inline>cameraOn call BIS_fnc_position</sqf>
+groups:
+- Map and Markers
+- Positions
+since:
+  arma3: '1.00'
+examples:
+- '<sqf>hint format ["Player''s position: %1", player call BIS_fnc_locationDescription];</sqf>'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_locationDescription

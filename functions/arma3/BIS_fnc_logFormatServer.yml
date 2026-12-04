@@ -1,0 +1,35 @@
+name: BIS_fnc_logFormatServer
+desc: |-
+  Logs (using [[diag_log]]) a debug message ([[profileName]], [[getPlayerUID|playerUID]], [[Magic Variables#fnc_scriptName|_fnc_scriptName]], provided text) to '''server''''s [[Crash Files|.RPT]]. In singleplayer, [[BIS_fnc_logFormat]] is used.
+  {{Feature|informative|{{hl|[[Description.ext#allowFunctionsLog|allowFunctionsLog]]}} has to be set to '''1''' in [[Description.ext]] for this function to have any effect.}}
+syntax:
+- call: !Unary
+  - text
+  - argumentN
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: text
+    desc: text using [[format]] standard (with %). Any non-[[String]] value will be converted (with [[str]])
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Anything
+      desc: null
+      since: null
+  - !Infinite
+    - !Item
+      name: argumentN
+      desc: same as [[format]] arguments - referenced in ''text'' as %1, %2 etc
+      type: Anything
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>private _currentFPS = diag_fps;\nif (_currentFPS < 10) then\n{\n\t[\"Player %1 has performance issues (%2 FPS)\", name player, _currentFPS] call BIS_fnc_logFormatServer;\n};\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_logFormatServer

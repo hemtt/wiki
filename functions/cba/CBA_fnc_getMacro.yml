@@ -1,0 +1,16 @@
+name: CBA_fnc_getMacro
+desc: Gets the value of special macros
+syntax:
+- call: !Unary
+  - macro
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: macro
+    desc: Macro Name
+    type: String
+examples:
+- '"__DATE_ARR__" call CBA_fnc_getMacro;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getMacro.sqf

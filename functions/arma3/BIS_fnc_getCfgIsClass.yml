@@ -1,0 +1,31 @@
+name: BIS_fnc_getCfgIsClass
+desc: |-
+  Return true if it is a class. Can by called in two ways:
+  * first way (general) works for any config
+  * second way is for comfortable working with mission description.ext
+syntax:
+- call: !Unary configEntry
+  ret:
+    type: Boolean
+    desc: '[[true]] if it is a class'
+  right: !Item
+    name: configEntry
+    type: Config
+- call: !Unary classNames
+  ret:
+    type: Boolean
+    desc: '[[true]] if it is a class'
+  right: !Item
+    name: classNames
+    desc: '[[missionConfigFile]] classes and an attribute'
+    type: !ArrayUnsized
+      value: String
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _isClass = (missionConfigFile >> "Hubs" >> "A1" >> "QuickStart") call BIS_fnc_getCfgIsClass;</sqf>
+- <sqf>private _isClass = ["Hubs"] call BIS_fnc_getCfgIsClass;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getCfgIsClass

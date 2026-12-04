@@ -1,0 +1,22 @@
+name: ace_compat_spe_fnc_can_resupply_ammo
+desc: Checks if resupply of ammo to a static weapon is available.
+syntax:
+- call: !Unary
+  - weaponPlatform
+  - defaultMagazineTo
+  ret:
+    type: Boolean
+    desc: If the player can load the static weapon's ammo
+  right: !Array
+  - !Item
+    name: weaponPlatform
+    desc: Static Weapon
+    type: Object
+  - !Item
+    name: defaultMagazineTo
+    desc: Default magazine to load (unused)
+    type: Anything
+examples:
+- cursorObject call SPE_Weapons_Static_fnc_can_resupply_ammo
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_spe/compat_spe_csw/functions/fnc_can_resupply_ammo.sqf

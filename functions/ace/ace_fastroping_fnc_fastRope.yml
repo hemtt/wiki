@@ -1,0 +1,21 @@
+name: ace_fastroping_fnc_fastRope
+desc: Lets the unit fast rope.
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit occupying the helicopter
+    type: Object
+  - !Item
+    name: vehicle
+    desc: The helicopter itself
+    type: Object
+examples:
+- '[_player, _vehicle] call ace_fastroping_fnc_fastRope'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_fastRope.sqf

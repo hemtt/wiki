@@ -1,0 +1,22 @@
+name: BIS_fnc_mapSize
+desc: Returns map size from config. Do not confuse with [[worldSize]]. The engine command calculates the map size and doesn't read it from config.
+syntax:
+- call: !Unary terrainName
+  ret:
+    type: Number
+  right: !Item
+    name: terrainName
+    desc: world name
+    type: String
+    optional: true
+    default: worldName
+groups:
+- Map and Markers
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"Altis" call BIS_fnc_mapSize;</sqf>
+- <sqf>worldName call BIS_fnc_mapSize;</sqf>
+- <sqf>call BIS_fnc_mapSize;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_mapSize

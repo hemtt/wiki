@@ -1,0 +1,28 @@
+name: zen_tour_fnc_renderHeader
+desc: Renders the title and description of a feature.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - position
+  - feature
+  ret:
+    type: Control
+    desc: Header
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: position
+    desc: Position - The height is determined by the content.
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: feature
+    desc: Feature
+    type: Config
+examples:
+- '[CONTROL, [0, 0, 1], _feature] call zen_tour_fnc_renderHeader'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_renderHeader.sqf

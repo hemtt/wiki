@@ -1,0 +1,33 @@
+name: acre_sys_rack_fnc_setState
+desc: Update the different rack states.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - radioData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unique Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: Event
+    type: String
+  - !Item
+    name: eventData
+    desc: Event Data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio Data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_rack_fnc_setState'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_setState.sqf

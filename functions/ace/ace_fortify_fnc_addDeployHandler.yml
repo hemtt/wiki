@@ -1,0 +1,18 @@
+name: ace_fortify_fnc_addDeployHandler
+desc: |-
+  Adds a custom deploy handler.
+  Code needs to return BOOL: true (allowed) / false (blocked).
+syntax:
+- call: !Unary
+  - code
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: code
+    desc: Code - Passed [Unit <OBJECT>, Object being placed <OBJECT>, Cost <NUMBER>]
+    type: Code
+examples:
+- '[{(_this select 0) getVariable ["isBobTheBuilder", false]}] call ace_fortify_fnc_addDeployHandler'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_addDeployHandler.sqf

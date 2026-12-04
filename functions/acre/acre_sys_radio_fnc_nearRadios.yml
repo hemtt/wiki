@@ -1,0 +1,24 @@
+name: acre_sys_radio_fnc_nearRadios
+desc: Returns the radios within a certain distance.
+syntax:
+- call: !Unary
+  - position
+  - radius
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of near radios
+  right: !Array
+  - !Item
+    name: position
+    desc: Position in ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radius
+    desc: Radius
+    type: Number
+examples:
+- '[[0, 0, 0], 150] call acre_sys_radio_fnc_nearRadios'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_nearRadios.sqf

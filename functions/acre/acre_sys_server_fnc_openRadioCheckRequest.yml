@@ -1,0 +1,21 @@
+name: acre_sys_server_fnc_openRadioCheckRequest
+desc: Handles the request of a client checking if a radio is opened.
+syntax:
+- call: !Unary
+  - radioId
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio to check
+    type: String
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '["acre_prc152_id_1", acre_player] call acre_sys_server_fnc_openRadioCheckRequest'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_openRadioCheckRequest.sqf

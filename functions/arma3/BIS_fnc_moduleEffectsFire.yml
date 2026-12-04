@@ -1,0 +1,20 @@
+name: BIS_fnc_moduleEffectsFire
+desc: Creates fire on position of module (called usually by [[BIS_fnc_moduleEffectsEmitterCreator]]). {{Feature|informative|Mainly meant to be used by modules available in [[:Category:Eden Editor|Eden Editor]]}}
+syntax:
+- call: !Unary
+  - module
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: module
+    desc: module
+    type: Object
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_module] call BIS_fnc_moduleEffectsFire;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleEffectsFire

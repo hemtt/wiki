@@ -1,0 +1,19 @@
+name: BIS_fnc_basicBackpack
+desc: Determines basic backpack with no equipment present (ie empty).
+syntax:
+- call: !Unary backPackClassName
+  ret:
+    type: String
+    desc: returns classname of base backpack.
+  right: !Item
+    name: backPackClassName
+    desc: backpack classname.
+    type: String
+groups:
+- Inventory
+since:
+  arma3: '1.00'
+examples:
+- <sqf>baseBackpack = "b_assaultpack_rgr_medic" call BIS_fnc_basicBackpack; // returns "b_assaultpack_rgr", the base class</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_basicBackpack

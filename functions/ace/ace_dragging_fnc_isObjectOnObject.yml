@@ -1,0 +1,17 @@
+name: ace_dragging_fnc_isObjectOnObject
+desc: Checks if an object is overlapping another object.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Boolean
+    desc: If object is overlapping another
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- '[player] call ace_dragging_fnc_isObjectOnObject;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_isObjectOnObject.sqf

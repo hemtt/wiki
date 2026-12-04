@@ -1,0 +1,23 @@
+name: zen_editor_fnc_bi_curatorObjectPlaced
+desc: |-
+  Handles placement of an object by Zeus.
+  Edited to allow control over radio messages.
+syntax:
+- call: !Unary
+  - ''
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Curator (not used)
+    type: Object
+  - !Item
+    name: object
+    desc: Placed Object
+    type: Object
+examples:
+- '[_curator, _object] call BIS_fnc_curatorObjectPlaced'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_bi_curatorObjectPlaced.sqf

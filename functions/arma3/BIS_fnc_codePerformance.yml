@@ -1,0 +1,59 @@
+name: BIS_fnc_codePerformance
+desc: |-
+  [[File:BIS_fnc_codePerformance.png|300px|right]]
+  Measures how much time it takes to execute given expression.
+  Results may vary based on overall performance; use this function to compare alternative scripting approaches rather than to measure specific values.
+  Upon function execution, window with results is opened. The user then has a choice to copy the result into clipboard or not.<br>
+  This function is using [[diag_codePerformance]] command.
+
+  {{Feature|informative|Use [[toString]] to stringify [[Code]], as [[str]] adds curly braces - See {{Link|#Example 2}}.}}
+syntax:
+- call: !Unary
+  - expression
+  - arguments
+  - cycles
+  - display
+  ret:
+    type: Number
+    desc: average execution time of the expression
+  right: !Array
+  - !Item
+    name: expression
+    desc: tested expression
+    type: String
+  - !Item
+    name: arguments
+    desc: arguments to pass into the code
+    type: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: cycles
+    desc: number of wanted cycles
+    type: Number
+    optional: true
+    default: '10000'
+  - !Item
+    name: display
+    desc: display in which the message window with results will be opened. Use [[displayNull]] to disable the window
+    type: Display
+    optional: true
+    default: <sqf inline>findDisplay 46</sqf>
+groups:
+- Diagnostic
+since:
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  // compare three methods of adding elements into array
+  testArray = [];
+  ["testArray = testArray + [1]"] call BIS_fnc_codePerformance;
+  testArray = [];
+  ["testArray set [count testArray, 1]"] call BIS_fnc_codePerformance;
+  testArray = [];
+  ["testArray pushBack 1"] call BIS_fnc_codePerformance;
+  </sqf>
+- <sqf>[toString { hint "Hello there" }] call BIS_fnc_codePerformance;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_codePerformance

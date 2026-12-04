@@ -1,0 +1,21 @@
+name: ace_common_fnc_disableAI
+desc: Disables/Enables AI
+syntax:
+- call: !Unary
+  - unit
+  - disable
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: disable
+    desc: Disable AI
+    type: Boolean
+examples:
+- '[bob, true] call ace_common_fnc_disableAI'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_disableAI.sqf

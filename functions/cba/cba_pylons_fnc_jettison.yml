@@ -1,0 +1,21 @@
+name: cba_pylons_fnc_jettison
+desc: Makes a vehicle jettison its pylons.
+syntax:
+- call: !Unary
+  - vehicle
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: mode
+    desc: Mode
+    type: Number
+examples:
+- '[_vehicle, 0] call cba_pylons_fnc_jettison'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/pylons/fnc_jettison.sqf

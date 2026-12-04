@@ -1,0 +1,28 @@
+name: ace_common_fnc_readSettingFromModule
+desc: |-
+  Reads a setting value from a module, set it and force it. Logs if the setting is missing from the module.
+  Must be called on all machines!!!!!!!
+syntax:
+- call: !Unary
+  - logic
+  - settingName
+  - moduleVariable
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Module
+    type: Object
+  - !Item
+    name: settingName
+    desc: ACE_Parameter name
+    type: String
+  - !Item
+    name: moduleVariable
+    desc: Module parameter name
+    type: String
+examples:
+- '[MODULE, "Param", "paramname"] call ace_common_fnc_readSettingFromModule'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_readSettingFromModule.sqf

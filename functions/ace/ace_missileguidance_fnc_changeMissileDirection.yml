@@ -1,0 +1,33 @@
+name: ace_missileguidance_fnc_changeMissileDirection
+desc: |-
+  Change a projectile's direction, maintaing speed
+  No longer used in guidancePFH, kept for backwards compatibility
+syntax:
+- call: !Unary
+  - projectile
+  - pitch
+  - yaw
+  - roll
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+  - !Item
+    name: pitch
+    desc: Direction Pitch
+    type: Number
+  - !Item
+    name: yaw
+    desc: Direction Yaw
+    type: Number
+  - !Item
+    name: roll
+    desc: Direction Roll
+    type: Number
+examples:
+- '[missile, 0, 1, 0] call ace_missileguidance_fnc_changeMissileDirection;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_changeMissileDirection.sqf

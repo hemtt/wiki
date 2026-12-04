@@ -1,0 +1,17 @@
+name: ace_common_fnc_isAwake
+desc: Check if unit is awake. Will be false when death or unit is unconscious.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: if unit is awake
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[bob] call ace_common_fnc_isAwake'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_isAwake.sqf

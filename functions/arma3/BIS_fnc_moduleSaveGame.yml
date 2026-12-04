@@ -1,0 +1,33 @@
+name: BIS_fnc_moduleSaveGame
+desc: Saves the game. Saving has to be enabled.
+syntax:
+- call: !Unary
+  - nil
+  - nil
+  - activated
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: nil
+    desc: not used
+    type: Nothing
+  - !Item
+    name: nil
+    desc: not used
+    type: Nothing
+  - !Item
+    name: activated
+    desc: when [[true]] game will be saved
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- <sqf>call BIS_fnc_moduleSaveGame;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleSaveGame

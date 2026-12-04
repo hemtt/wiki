@@ -1,0 +1,16 @@
+name: ace_laser_fnc_laserOff
+desc: Turn a laser designator off.
+syntax:
+- call: !Unary
+  - uuid
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: uuid
+    desc: UUID (from laserOn)
+    type: String
+examples:
+- '["yourLaserUID"] call ace_laser_fnc_laserOff;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_laserOff.sqf

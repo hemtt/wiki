@@ -1,0 +1,77 @@
+name: zen_context_menu_fnc_createAction
+desc: |-
+  Creates an isolated context menu action.
+  Used to ensure that the action array is in the correct format.
+syntax:
+- call: !Unary
+  - actionName
+  - displayName
+  - iconArg
+  - statement
+  - condition
+  - args
+  - insertChildren
+  - modifierFunction
+  - isSeparator
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Action
+  right: !Array
+  - !Item
+    name: actionName
+    desc: Action Name
+    type: String
+  - !Item
+    name: displayName
+    desc: Display Name
+    type: String
+  - !Item
+    name: iconArg
+    desc: Icon and Icon Color
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: statement
+    desc: Statement
+    type: Code
+  - !Item
+    name: condition
+    desc: Condition
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: args
+    desc: Arguments
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: insertChildren
+    desc: Dynamic Children
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: modifierFunction
+    desc: Modifier Function
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: isSeparator
+    desc: Is Separator
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["HintTime", "Hint Time", "", {hint ([daytime] call BIS_fnc_timeToString)}] call zen_context_menu_fnc_createAction'
+public: true
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_menu/functions/fnc_createAction.sqf

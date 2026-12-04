@@ -1,0 +1,17 @@
+name: ace_ui_fnc_checkWeaponZeroing
+desc: Display the zeroing of the player's current muzzle.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: Current Zero
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ace_player] call ace_ui_fnc_checkWeaponZeroing'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/ui/functions/fnc_checkWeaponZeroing.sqf

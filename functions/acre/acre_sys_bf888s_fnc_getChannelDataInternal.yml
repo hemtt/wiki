@@ -1,0 +1,22 @@
+name: acre_sys_bf888s_fnc_getChannelDataInternal
+desc: SHORT DESCRIPTION
+syntax:
+- call: !Unary
+  - channelNumber
+  - radioData
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: channelNumber
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: radioData
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_bf888s_fnc_getChannelDataInternal'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_bf888s/radio/fnc_getChannelDataInternal.sqf

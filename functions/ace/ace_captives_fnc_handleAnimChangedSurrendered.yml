@@ -1,0 +1,21 @@
+name: ace_captives_fnc_handleAnimChangedSurrendered
+desc: Restart the surrendering animation if it got interrupted. Called from a AnimChanged EH.
+syntax:
+- call: !Unary
+  - unit
+  - newAnimation
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: newAnimation
+    desc: New animation
+    type: String
+examples:
+- '[bob, "movearm"] call ACE_captives_fnc_handleAnimChangedSurrendered'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_handleAnimChangedSurrendered.sqf

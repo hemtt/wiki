@@ -1,0 +1,29 @@
+name: ace_zeus_fnc_bi_moduleRemoteControl
+desc: |-
+  Module function for remote controlling units as zeus
+  Edited to remove global wind sound
+syntax:
+- call: !Unary
+  - theModuleLogic
+  - units
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: theModuleLogic
+    desc: The module logic
+    type: Object
+  - !Item
+    name: units
+    desc: units
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: activated
+    desc: activated
+    type: Boolean
+examples:
+- '[LOGIC, [bob, kevin], true] call ace_zeus_fnc_bi_moduleRemoteControl'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_bi_moduleRemoteControl.sqf

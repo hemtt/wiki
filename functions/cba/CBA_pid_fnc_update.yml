@@ -1,0 +1,29 @@
+name: CBA_pid_fnc_update
+desc: Updates a PID controller and returns the controller output.
+syntax:
+- call: !Unary
+  - pid
+  - value
+  - time
+  ret:
+    type: Number
+    desc: The output of the controller
+  right: !Array
+  - !Item
+    name: pid
+    desc: a pid controller
+    type: HashMapUnknown
+  - !Item
+    name: value
+    desc: the measured value for this update
+    type: Number
+  - !Item
+    name: time
+    desc: the time for which the value was measured
+    type: Number
+    optional: true
+    default: CBA_missionTime
+examples:
+- private _delta = [_pid, 6, CBA_missionTime] call CBA_pid_fnc_update;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/pid/fnc_update.sqf

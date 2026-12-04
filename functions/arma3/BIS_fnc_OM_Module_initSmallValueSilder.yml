@@ -1,0 +1,40 @@
+name: BIS_fnc_OM_Module_initSmallValueSilder
+desc: Initialize slider with edit box showing its value supporting small decimal numbers.
+syntax:
+- call: !Unary
+  - ctrlSlider
+  - ctrlEdit
+  - unit
+  - defaultValue
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: ctrlSlider
+    desc: slider Control
+    type: Control
+  - !Item
+    name: ctrlEdit
+    desc: edit Control
+    type: Control
+  - !Item
+    name: unit
+    desc: measurement unit added behind the number
+    type: String
+    optional: true
+    default: '"%"'
+  - !Item
+    name: defaultValue
+    desc: when present, only the value is set, functionality is not initialized
+    type: Number
+    optional: true
+    default: nil
+groups:
+- Old Man
+since:
+  arma3: '1.98'
+examples:
+- <sqf>[_ctrlSlider,_ctrlEdit,"m",500] call BIS_fnc_OM_Module_initSmallValueSilder;//Set default value only.</sqf>
+- <sqf>[_ctrlSlider,_ctrlEdit,"m"] call BIS_fnc_OM_Module_initSmallValueSilder;//Initialize functionality.</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_OM_Module_initSmallValueSilder

@@ -1,0 +1,35 @@
+name: BIS_fnc_setPitchBank
+desc: |-
+  Rotate an object, giving it the specified pitch and bank, in degrees.<br>
+  '''Pitch''' is 0 when the object is level; 90 when pointing straight up; and -90 when pointing straight down.<br>
+  '''Bank''' is 0 when level; 90 when the object is rolled to the right, -90 when rolled to the left, and 180 when rolled upside down.<br>
+  Note that the object's '''yaw''' can be set with the [[setDir]] command, which should be issued before using this function, if required.<br>
+  The pitch/bank can be leveled out (set to 0) by using the [[setDir]] command.
+syntax:
+- call: !Unary
+  - object
+  - pitch
+  - bank
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: pitch
+    type: Number
+  - !Item
+    name: bank
+    type: Number
+groups:
+- Object Manipulation
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player, 45, -45] call BIS_fnc_setPitchBank;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setPitchBank

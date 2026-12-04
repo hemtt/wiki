@@ -1,0 +1,22 @@
+name: ace_artillerytables_fnc_calculateMuzzleVelocity
+desc: Calculates the muzzleVelocity change with advanced calculations.
+syntax:
+- call: !Unary
+  - muzzleVelocity
+  - temperature
+  ret:
+    type: Number
+    desc: Adjusted Muzzle Velocity; Meters
+  right: !Array
+  - !Item
+    name: muzzleVelocity
+    desc: Initial Muzzle velocity; meters/second
+    type: Number
+  - !Item
+    name: temperature
+    desc: Temperature; degrees Celsius
+    type: Number
+examples:
+- '[200, 15] call ace_artilleryTables_fnc_calculateMuzzleVelocity'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_calculateMuzzleVelocity.sqf

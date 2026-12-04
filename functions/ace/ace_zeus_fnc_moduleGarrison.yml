@@ -1,0 +1,44 @@
+name: ace_zeus_fnc_moduleGarrison
+desc: Module calling the garrison function.
+syntax:
+- call: !Unary
+  - logic
+  - pos
+  - radius
+  - mode
+  - topDownMode
+  - teleport
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Module logic
+    type: Object
+  - !Item
+    name: pos
+    desc: Position of the module
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radius
+    desc: Radius of the task
+    type: Number
+  - !Item
+    name: mode
+    desc: Filling mode of the garrison function
+    type: Number
+  - !Item
+    name: topDownMode
+    desc: Enable or not top down filling
+    type: Boolean
+  - !Item
+    name: teleport
+    desc: Teleport units
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[LOGIC, [2203.64, 2281.47, 1], 20, 2, true, false] call ace_zeus_fnc_moduleGarrison'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleGarrison.sqf

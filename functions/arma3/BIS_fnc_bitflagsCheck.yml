@@ -1,0 +1,38 @@
+name: BIS_fnc_bitflagsCheck
+desc: |-
+  Checks if one or more flags are set in the given flagset, represented with decimal or hexadecimal number<br>
+  (Hexadecimal number representation is simply auto-converted into decimal by the engine)<br>
+  In other words, it simply performs a [[BIS_fnc_bitwiseAND|bitwise AND (&)]] operation on the two numbers: {{hl|flags & flagset > 0}}<br>
+  To check which flags are present in given flagset use [[BIS_fnc_bitflagsToArray]]<br><br>
+syntax:
+- call: !Unary
+  - flagset
+  - flag
+  ret:
+    type: Boolean
+    desc: |-
+      * [[true]]: one or more flags are set in given flagset
+      * [[false]]: no given flag or flags are set in the given flagset
+  right: !Array
+  - !Item
+    name: flagset
+    desc: flagset
+    type: Number
+  - !Item
+    name: flag
+    desc: one or more flags to check
+    type: Number
+groups:
+- Bitwise
+since:
+  arma3: '1.66'
+examples:
+- |-
+  <sqf>
+  [2 + 4 + 8, 8] call BIS_fnc_bitflagsCheck; // true
+  [2 + 4 + 8, 2 + 32] call BIS_fnc_bitflagsCheck; // true
+  [2 + 4 + 8, 1] call BIS_fnc_bitflagsCheck; // false
+  [2 + 4 + 8, 1 + 32] call BIS_fnc_bitflagsCheck; // false
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_bitflagsCheck

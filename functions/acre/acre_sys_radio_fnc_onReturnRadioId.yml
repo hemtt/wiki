@@ -1,0 +1,32 @@
+name: acre_sys_radio_fnc_onReturnRadioId
+desc: Returns a unique radio ID of the given class.
+syntax:
+- call: !Unary
+  - player
+  - class
+  - ''
+  - replacementId
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: class
+    desc: Base radio class
+    type: String
+  - !Item
+    name: ''
+    desc: Return ID number
+    type: Number
+  - !Item
+    name: replacementId
+    desc: Replacement number
+    type: Number
+examples:
+- '[player, "ACRE_PRC343", 0, 2] call acre_sys_radio_fnc_onReturnRadioId'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_onReturnRadioId.sqf

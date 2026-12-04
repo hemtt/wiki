@@ -1,0 +1,21 @@
+name: ace_medical_treatment_fnc_placeBodyBagInGrave
+desc: Places a body bag inside a grave.
+syntax:
+- call: !Unary
+  - bodybag
+  - medic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: bodybag
+    desc: Medic
+    type: Object
+  - !Item
+    name: medic
+    desc: Patient
+    type: Object
+examples:
+- '[cursorObject, player] call ace_medical_treatment_fnc_placeBodyBagInGrave'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_placeBodyBagInGrave.sqf

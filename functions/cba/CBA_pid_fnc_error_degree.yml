@@ -1,0 +1,26 @@
+name: CBA_pid_fnc_error_degree
+desc: |-
+  Error function that is adjusted for degree values.
+  This function will account for wraparound with values in the domain of [-180, 180] or [0, 360]
+syntax:
+- call: !Unary
+  - observed
+  - setpoint
+  ret:
+    type: Number
+    desc: Wrapped error of `setpoint - observed`
+  right: !Array
+  - !Item
+    name: observed
+    desc: the observed value
+    type: Number
+  - !Item
+    name: setpoint
+    desc: the setpoint
+    type: Number
+examples:
+- |-
+  private _error = [350, 5] call CBA_pid_fnc_error_degree;
+  // _error == 15
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/pid/fnc_error_degree.sqf

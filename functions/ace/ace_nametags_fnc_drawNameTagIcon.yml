@@ -1,0 +1,46 @@
+name: ace_nametags_fnc_drawNameTagIcon
+desc: Draw the nametag and rank icon.
+syntax:
+- call: !Unary
+  - ''
+  - target
+  - ''
+  - heightOffset
+  - drawName
+  - drawRank
+  - drawSoundwave
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unit (Player)
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: ''
+    desc: Alpha
+    type: Number
+  - !Item
+    name: heightOffset
+    desc: Height offset
+    type: Number
+  - !Item
+    name: drawName
+    desc: Draw name
+    type: Boolean
+  - !Item
+    name: drawRank
+    desc: Draw rank
+    type: Boolean
+  - !Item
+    name: drawSoundwave
+    desc: Draw soundwave
+    type: Boolean
+examples:
+- '[ACE_player, bob, 0.5, height, true, true, true] call ace_nametags_fnc_drawNameTagIcon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nametags/functions/fnc_drawNameTagIcon.sqf

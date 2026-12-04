@@ -1,0 +1,41 @@
+name: BIS_fnc_exportInventory
+desc: Exports unit's loadout as a [[String]], also [[copyToClipboard|copies]] it to clipboard.
+syntax:
+- call: !Unary
+  - unit
+  - type
+  - includeIdentity
+  ret:
+    type: String
+    desc: '[[SQF Syntax|SQF]] code or [[Config]] text when "config" option is chosen'
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit whose loadout should be saved
+    type: Object
+    optional: true
+    default: player
+  - !Item
+    name: type
+    desc: |-
+      export type, can be:
+      * "script" - scripting commands, target is referred to as {{hl|_unit}}
+      * "init" - scripting commands, target is referred to as {{hl|this}}
+      * "config" - config attributes
+    type: String
+    optional: true
+    default: '"script"'
+  - !Item
+    name: includeIdentity
+    desc: '[[true]] to also export face, voice and insignia (applicable to "script" and "init" only)'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Inventory
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, "init", true] call BIS_fnc_exportInventory;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportInventory

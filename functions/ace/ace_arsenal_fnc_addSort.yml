@@ -1,0 +1,53 @@
+name: ace_arsenal_fnc_addSort
+desc: Adds a custom sorting method.
+syntax:
+- call: !Unary
+  - tabs
+  - class
+  - title
+  - statement
+  - condition
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: '0: Array of IDs'
+  right: !Array
+  - !Item
+    name: tabs
+    desc: 'Tabs to add sort to - 0: Left Tab Indexes <ARRAY of NUMBERs> - 1: Right Tab Indexes <ARRAY of NUMBERs>'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: class
+    desc: Sort class (a unique string for each algorithm)
+    type: String
+  - !Item
+    name: title
+    desc: Title
+    type: String
+  - !Item
+    name: statement
+    desc: Algorithm
+    type: Code
+  - !Item
+    name: condition
+    desc: Condition
+    type: Code
+    optional: true
+    default: '{true}'
+examples:
+- |-
+  [[[0, 1], []], "fireRateSort", "Sort by fire rate", {
+      params ["_itemCfg"];
+      private _fireModes = getArray (_itemCfg >> "modes");
+      private _fireRate = [];
+
+      {
+          _fireRate pushBackUnique (getNumber (_itemCfg >> _x >> "reloadTime"));
+      } forEach _fireModes;
+
+      _fireRate sort true;
+      _fireRate param [0, 0]
+  }] call ace_arsenal_fnc_addSort
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addSort.sqf

@@ -1,0 +1,28 @@
+name: ace_gunbag_fnc_updateMass
+desc: |-
+  Makes the virtual load of a unit's gunbag match the weapon stored in it.
+  The mass already applied is kept on the gunbag, so this can be called any time the stored weapon may have changed
+  (stowing, taking out, swapping, loadout set, respawn, arsenal) and only the difference is added.
+  Runs where the unit is local (the movement load coefficient is only applied there).
+syntax:
+- call: !Unary
+  - unit
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: state
+    desc: Gunbag weapon, [weapon, attachments, magazines] or []
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: read from the gunbag
+examples:
+- '[player] call ace_gunbag_fnc_updateMass'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/gunbag/functions/fnc_updateMass.sqf

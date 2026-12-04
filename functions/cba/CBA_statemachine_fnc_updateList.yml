@@ -1,0 +1,22 @@
+name: CBA_statemachine_fnc_updateList
+desc: Manually updates the list of a state machine.
+syntax:
+- call: !Unary
+  - stateMachine
+  - list
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: stateMachine
+    desc: a state machine
+    type: Location
+  - !Item
+    name: list
+    desc: list of anything over which the state machine will run (type needs to support setVariable)
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_stateMachine, _list] call CBA_statemachine_fnc_updateList;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statemachine/fnc_updateList.sqf

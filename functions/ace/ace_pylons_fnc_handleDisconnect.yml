@@ -1,0 +1,26 @@
+name: ace_pylons_fnc_handleDisconnect
+desc: Cleans up pylons on client disconnect.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - uid
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unit (not used)
+    type: Object
+  - !Item
+    name: ''
+    desc: ID (not used)
+    type: Number
+  - !Item
+    name: uid
+    desc: UID
+    type: String
+examples:
+- '[_unit, _id, _uid] call ace_pylons_fnc_handleDisconnect'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/pylons/functions/fnc_handleDisconnect.sqf

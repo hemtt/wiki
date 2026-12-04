@@ -1,0 +1,42 @@
+name: ace_field_rations_fnc_canRefillItem
+desc: Checks whether the player can refill an item from given water source.
+syntax:
+- call: !Unary
+  - source
+  - player
+  - itemData
+  ret:
+    type: Boolean
+    desc: Can refill item
+  right: !Array
+  - !Item
+    name: source
+    desc: Water source
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: itemData
+    desc: Item data
+    type: !ArraySized
+    - name: element0
+      type: String
+      default: null
+      desc: Item classname
+      since: null
+    - name: element1
+      type: Config
+      default: null
+      desc: Item config
+      since: null
+    - name: element2
+      type: Boolean
+      default: null
+      desc: Is item magazine
+      since: null
+examples:
+- '[_source, _player, ["ACE_WaterBottle_Empty", configFile >> "CfgWeapons" >> "ACE_WaterBottle_Empty", false]] call ace_field_rations_fnc_canRefillItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_canRefillItem.sqf

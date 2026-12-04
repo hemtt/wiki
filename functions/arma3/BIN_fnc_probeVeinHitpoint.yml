@@ -1,0 +1,60 @@
+name: BIN_fnc_probeVeinHitpoint
+desc: |-
+  Reacts to a hit on a vein of the alien probe: the vein is retracted with [[BIN_fnc_probeAnim]] (retract sound, the looping sound fades out and is deleted), and after a delay it is expanded again (expand sound, a new looping sound is created).
+  The delay is 4 seconds by default and can be changed by setting the variable "bin_probe_retractTime" on the probe itself.
+  The function does nothing if the hit part index is -1.
+
+  Its parameters match the [[Arma 3: Event Handlers#Dammaged|Dammaged]] event handler, from which it is meant to be executed; no other Contact function calls it. As it uses [[sleep]], it must run in a [[Scheduler#Scheduled Environment|scheduled environment]].
+
+  {{Feature|arma3contact}}
+syntax:
+- call: !Unary
+  - probe
+  - selection
+  - damage
+  - hitIndex
+  - hitPoint
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: probe
+    desc: the alien probe
+    type: Object
+  - !Item
+    name: selection
+    desc: name of the damaged selection; not used
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: damage
+    desc: resulting damage; not used
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: hitIndex
+    desc: hit part index of the damaged hitpoint; the function exits if it is -1
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: hitPoint
+    desc: hitpoint name; not used
+    type: String
+    optional: true
+    default: '""'
+groups:
+- Probe
+since:
+  arma3: '1.94'
+examples:
+- |-
+  <sqf>
+  myProbe setVariable ["bin_probe_retractTime", 10]; // keep the vein retracted for 10 seconds
+  myProbe addEventHandler ["Dammaged", { _this spawn BIN_fnc_probeVeinHitpoint }];
+  </sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIN_fnc_probeVeinHitpoint

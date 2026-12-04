@@ -1,0 +1,32 @@
+name: BIS_fnc_weaponDirectionRelative
+desc: Returns relative direction vector of given weapon for the given vehicle
+syntax:
+- call: !Unary
+  - vehicle
+  - weapon
+  - visual
+  ret:
+    type: Vector3d
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: vehicle
+    type: Object
+  - !Item
+    name: weapon
+    desc: vehicle weapon
+    type: String
+  - !Item
+    name: visual
+    desc: if [[true]] - result is in render scope, [[false]] - simulation scope
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Weapons
+since:
+  arma3: '1.64'
+examples:
+- <sqf>private _relweapondir = [tank, "cannon_105mm"] call BIS_fnc_weaponDirectionRelative;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_weaponDirectionRelative

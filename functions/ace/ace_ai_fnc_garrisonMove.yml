@@ -1,0 +1,27 @@
+name: ace_ai_fnc_garrisonMove
+desc: Internal function used by ace_ai_fnc_garrison to make the units move to the positions it picked.
+syntax:
+- call: !Unary
+  - unitMoveList
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unitMoveList
+    desc: Array of arrays
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Unit needing to be placed
+      since: null
+    - name: element1
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Position the unit need to be placed at
+      since: null
+examples:
+- '[ [unit1, [10, 10, 10]], [unit2, [30, 30, 30]], [unitN, getPos player] ] call ace_ai_fnc_garrisonMove'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/ai/functions/fnc_garrisonMove.sqf

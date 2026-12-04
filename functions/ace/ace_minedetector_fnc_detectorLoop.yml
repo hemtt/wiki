@@ -1,0 +1,22 @@
+name: ace_minedetector_fnc_detectorLoop
+desc: Handles mine detection in a PFH loop.
+syntax:
+- call: !Unary
+  - args
+  - pfhID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Args
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: pfhID
+    desc: PFH ID
+    type: Number
+examples:
+- '[[args], 2] call ace_minedetector_fnc_detectorLoop'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/minedetector/functions/fnc_detectorLoop.sqf

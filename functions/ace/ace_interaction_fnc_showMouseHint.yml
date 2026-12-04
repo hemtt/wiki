@@ -1,0 +1,38 @@
+name: ace_interaction_fnc_showMouseHint
+desc: |-
+  Shows an interaction hint for mouse buttons.
+  Empty strings will hide their respective button.
+syntax:
+- call: !Unary
+  - textLMB
+  - textRMB
+  - textMMB
+  - extraIconSets
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: textLMB
+    desc: Left click text
+    type: String
+  - !Item
+    name: textRMB
+    desc: Right click text
+    type: String
+  - !Item
+    name: textMMB
+    desc: Scroll text
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: extraIconSets
+    desc: Extra icon/text pairs
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["Place Explosive", "Cancel"] call ace_interaction_fnc_showMouseHint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_showMouseHint.sqf

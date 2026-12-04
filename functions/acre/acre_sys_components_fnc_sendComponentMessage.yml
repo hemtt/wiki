@@ -1,0 +1,27 @@
+name: acre_sys_components_fnc_sendComponentMessage
+desc: Send a message to a component.
+syntax:
+- call: !Unary
+  - parentComponentId
+  - parentConnector
+  - message
+  ret:
+    type: Boolean
+    desc: Message sent
+  right: !Array
+  - !Item
+    name: parentComponentId
+    desc: Parent component class
+    type: String
+  - !Item
+    name: parentConnector
+    desc: Connector ID
+    type: Number
+  - !Item
+    name: message
+    desc: Message
+    type: Anything
+examples:
+- '["ACRE_PRC343_ID_1",0,"hello"] call acre_sys_components_fnc_sendComponentMessage'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_sendComponentMessage.sqf

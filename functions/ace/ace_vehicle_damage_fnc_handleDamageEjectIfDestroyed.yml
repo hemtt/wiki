@@ -1,0 +1,38 @@
+name: ace_vehicle_damage_fnc_handleDamageEjectIfDestroyed
+desc: |-
+  Ejects crew from destroyed vehicle.
+  Should be called from HandleDamage EH.
+syntax:
+- call: !Unary
+  - vehicle
+  - ''
+  - ''
+  - ''
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: ''
+    desc: Selection (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: New level of damage (not used)
+    type: Number
+  - !Item
+    name: ''
+    desc: Source of damage (not used)
+    type: Object
+  - !Item
+    name: ammo
+    desc: Projectile that caused damage
+    type: String
+examples:
+- _this call ace_vehicle_damage_fnc_handleDamageEjectIfDestroyed
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_handleDamageEjectIfDestroyed.sqf

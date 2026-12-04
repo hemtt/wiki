@@ -1,0 +1,28 @@
+name: BIS_fnc_gridToPos
+desc: |-
+  Converts grid coordinates to world position.
+  {{Feature|important|
+  * Correct results outside of the map area are not guaranteed.
+  * Does not work on machines with no UI like [[Arma 3: Dedicated Server|Dedicated Server]] or [[Arma 3: Headless Client|Headless Client]] - see [[hasInterface]].
+  }}
+syntax:
+- call: !Unary gridPosition
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: in format [[gridX, gridY], [gridWidth, gridHeight]]
+  right: !Item
+    name: gridPosition
+    desc: accepts both "024577" or "De82" format
+    type: String
+    optional: true
+    default: <sqf inline>mapGridPosition position cameraOn</sqf>
+groups:
+- Positions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _realPosition = "183221" call BIS_fnc_gridToPos;</sqf>
+- <sqf>private _realPosition = "He11" call BIS_fnc_gridToPos;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_gridToPos

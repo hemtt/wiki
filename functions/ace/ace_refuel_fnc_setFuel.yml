@@ -1,0 +1,21 @@
+name: ace_refuel_fnc_setFuel
+desc: Sets the remaining fuel amount.
+syntax:
+- call: !Unary
+  - source
+  - fuel
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: source
+    desc: Fuel Source
+    type: Object
+  - !Item
+    name: fuel
+    desc: Amount (in liters)
+    type: Number
+examples:
+- '[cursorObject, 42] call ace_refuel_fnc_setFuel'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_setFuel.sqf

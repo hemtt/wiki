@@ -1,0 +1,32 @@
+name: BIS_fnc_missionRespawnType
+desc: Return respawn type defined in [[Description.ext]]. Can return as [[Number]] (e.g 1) or [[String]] (e.g "BIRD").
+syntax:
+- call: !Unary type
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    desc: return type depends on ''type''
+  right: !Item
+    name: type
+    desc: wanted return value type
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _respawnAsNumber = 0 call BIS_fnc_missionRespawnType;</sqf>
+- <sqf>private _respawnAsString = "" call BIS_fnc_missionRespawnType;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_missionRespawnType

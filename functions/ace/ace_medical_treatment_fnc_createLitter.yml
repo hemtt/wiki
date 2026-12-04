@@ -1,0 +1,31 @@
+name: ace_medical_treatment_fnc_createLitter
+desc: Creates litter around the patient based on the treatment.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - bodyPart
+  - classname
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+  - !Item
+    name: classname
+    desc: Treatment
+    type: String
+examples:
+- '[player, cursorObject, "Head", "BasicBandage"] call ace_medical_treatment_fnc_createLitter'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_createLitter.sqf

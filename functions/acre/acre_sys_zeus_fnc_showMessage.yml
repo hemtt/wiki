@@ -1,0 +1,20 @@
+name: acre_sys_zeus_fnc_showMessage
+desc: |-
+  Shows a Zeus message through the BIS function, handles localization.
+  If multiple args are given, they get formatted.
+syntax:
+- call: !Unary
+  - messageN
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: messageN
+    desc: 'Message N: Anything <ANY> (default: nil)'
+    type: String
+examples:
+- |-
+  ["something"] call acre_sys_zeus_fnc_showMessage
+  ["something %1 in %2", "strange", getPos neighborhood] call acre_sys_zeus_fnc_showMessage
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_zeus/fnc_showMessage.sqf

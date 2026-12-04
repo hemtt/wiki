@@ -1,0 +1,21 @@
+name: ace_switchunits_fnc_switchBack
+desc: Switches back to the original player unit
+syntax:
+- call: !Unary
+  - originalPlayerUnit
+  - respawnedUnit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: originalPlayerUnit
+    desc: Original player unit
+    type: Object
+  - !Item
+    name: respawnedUnit
+    desc: Respawned unit
+    type: Object
+examples:
+- '[_originalPlayerUnit, _currentUnit] call ace_switchunits_fnc_switchBack'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/switchunits/functions/fnc_switchBack.sqf

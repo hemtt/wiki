@@ -1,0 +1,24 @@
+name: ace_advanced_ballistics_fnc_readWeaponDataFromConfig
+desc: Reads the weapon class config and caches it.
+syntax:
+- call: !Unary
+  - weapon
+  - muzzle
+  ret:
+    type: Number
+    desc: '0: Barrel twist <NUMBER> 1: Twist direction <NUMBER> 2: Barrel length'
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: Muzzle
+    type: String
+    optional: true
+    default: Weapon
+examples:
+- '[currentWeapon player, currentMuzzle player] call ace_advanced_ballistics_fnc_readWeaponDataFromConfig'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_ballistics/functions/fnc_readWeaponDataFromConfig.sqf

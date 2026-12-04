@@ -1,0 +1,23 @@
+name: ace_inventory_fnc_addCustomFilter
+desc: |-
+  Adds a custom filter list to the inventory display.
+  Functions are here as strings, because list boxes can only store numbers and strings.
+syntax:
+- call: !Unary
+  - filterName
+  - fncName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: filterName
+    desc: Localized filter display name
+    type: String
+  - !Item
+    name: fncName
+    desc: Filter function name
+    type: String
+examples:
+- '["displayname", "filter"] call ace_inventory_fnc_addCustomFilter'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/inventory/functions/fnc_addCustomFilter.sqf

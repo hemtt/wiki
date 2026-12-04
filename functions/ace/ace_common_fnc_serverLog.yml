@@ -1,0 +1,16 @@
+name: ace_common_fnc_serverLog
+desc: Log a RPT messaged on just the server
+syntax:
+- call: !Unary
+  - msg
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: msg
+    desc: Text to display
+    type: String
+examples:
+- '["x happened"] call ace_common_fnc_serverLog;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_serverLog.sqf

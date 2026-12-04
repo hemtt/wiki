@@ -1,0 +1,45 @@
+name: BIS_fnc_bleedTickets
+desc: Function that handles bleeding ticket system. Tickets are set beforehand using [[BIS_fnc_respawnTickets]].
+syntax:
+- call: !Unary
+  - sides
+  - dominanceRatio
+  - bleedingAmount
+  - bleedingDelay
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: sides
+    desc: array of effected sides
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: All sides
+  - !Item
+    name: dominanceRatio
+    desc: dominance ratio, values from 0 to 1. Determines how much of a sector a side must hold for bleeding tickets to start
+    type: Number
+    optional: true
+    default: '0.5'
+  - !Item
+    name: bleedingAmount
+    desc: amount of tickets bled every step. Optional parameter
+    type: Number
+    optional: true
+    default: '3'
+  - !Item
+    name: bleedingDelay
+    desc: delay in seconds between every bleeding step
+    type: Object
+    optional: true
+    default: '5'
+groups:
+- Missions
+since:
+  arma3: '1.10'
+examples:
+- <sqf>call BIS_fnc_bleedTickets;</sqf>
+- <sqf>[[west, east], 1, 1, 10] call BIS_fnc_bleedTickets;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_bleedTickets

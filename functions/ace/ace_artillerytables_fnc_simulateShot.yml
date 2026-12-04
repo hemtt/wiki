@@ -1,0 +1,52 @@
+name: ace_artillerytables_fnc_simulateShot
+desc: Simulates an indirect shot on a target of known height with given drag, wind, and atmospheric conditions
+syntax:
+- call: !Unary
+  - angle
+  - targetHeight
+  - muzzleVelocity
+  - airFriction
+  - crossWind
+  - tailWind
+  - temperature
+  - atmosphericDensity
+  ret:
+    type: Number
+    desc: 'array of returns <ARRAY> 0: Deflection Adjustment To Hit; Milliradians (negative is Left) <NUMBER> 1: Distance of Shot; meters <NUMBER> 2: Time of Flight; seconds'
+  right: !Array
+  - !Item
+    name: angle
+    desc: Gun Elevation Angle; milliradians
+    type: Number
+  - !Item
+    name: targetHeight
+    desc: Relative Target Height; meters, relative to gun altitude (positive means target higher than gun)
+    type: Number
+  - !Item
+    name: muzzleVelocity
+    desc: Muzzle Velocity; meters/second
+    type: Number
+  - !Item
+    name: airFriction
+    desc: Air Friction; meters^-1 [(m/s^2)/(m^2/s^2)]
+    type: Number
+  - !Item
+    name: crossWind
+    desc: Cross wind; meters/second (negative is Right to Left)
+    type: Number
+  - !Item
+    name: tailWind
+    desc: Tail wind; meters/second (negative is flying against the wind)
+    type: Number
+  - !Item
+    name: temperature
+    desc: Temperature; degrees Celsius
+    type: Number
+  - !Item
+    name: atmosphericDensity
+    desc: Atmospheric Density; kg/(meters^3)
+    type: Number
+examples:
+- '[900, 10, 200, -0.0001, 4, 0, 15, 1.225] call ace_artilleryTables_fnc_simulateShot'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_simulateShot.sqf

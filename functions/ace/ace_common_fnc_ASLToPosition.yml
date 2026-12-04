@@ -1,0 +1,28 @@
+name: ace_common_fnc_ASLToPosition
+desc: Converts ASL to Arma "Position"
+syntax:
+- call: !Unary
+  - positionX
+  - positionY
+  - positionZ
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Position (ASL over water, ATL over land)
+  right: !Array
+  - !Item
+    name: positionX
+    desc: position x
+    type: Number
+  - !Item
+    name: positionY
+    desc: position y
+    type: Number
+  - !Item
+    name: positionZ
+    desc: position z
+    type: Number
+examples:
+- '[1, 2, 3] call ace_common_fnc_ASLToPosition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_ASLToPosition.sqf

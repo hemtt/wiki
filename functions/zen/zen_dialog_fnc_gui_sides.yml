@@ -1,0 +1,28 @@
+name: zen_dialog_fnc_gui_sides
+desc: Initializes the SIDES content control.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: !OneOf
+    - type: Side
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[CONTROL, west] call zen_dialog_fnc_gui_sides'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_gui_sides.sqf

@@ -1,0 +1,24 @@
+name: ace_fire_fnc_getScreamSounds
+desc: Returns a list of scream sounds that a unit will play when on fire.
+syntax:
+- call: !Unary
+  - unitClass
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: Scream sounds
+  right: !Array
+  - !Item
+    name: unitClass
+    desc: Unit
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- player call ace_fire_fnc_getScreamSounds
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fire/functions/fnc_getScreamSounds.sqf

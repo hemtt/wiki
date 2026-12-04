@@ -1,0 +1,17 @@
+name: zen_common_fnc_isUnitFFV
+desc: Checks if the given unit is in a FFV turret.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is Unit FFV
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[_unit] call zen_common_fnc_isUnitFFV'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_isUnitFFV.sqf

@@ -1,0 +1,29 @@
+name: ace_rearm_fnc_addVehicleMagazinesToSupply
+desc: Adds all magazines of a vehicle to the supply.
+syntax:
+- call: !Unary
+  - truck
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle object or Vehicle class
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- |-
+  [ammo_truck, tank] call ace_rearm_fnc_addVehicleMagazinesToSupply
+  [ammo_truck, "B_MBT_01_arty_F"] call ace_rearm_fnc_addVehicleMagazinesToSupply
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_addVehicleMagazinesToSupply.sqf

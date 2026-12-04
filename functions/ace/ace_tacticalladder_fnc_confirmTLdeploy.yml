@@ -1,0 +1,22 @@
+name: ace_tacticalladder_fnc_confirmTLdeploy
+desc: Confirm tactical ladder deployment
+syntax:
+- call: !Unary
+  - unit
+  - ladder
+  ret:
+    type: Boolean
+    desc: Success
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: ladder
+    desc: ladder
+    type: Object
+examples:
+- '[_ladder] call ace_tacticalladder_fnc_confirmTLdeploy'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tacticalladder/functions/fnc_confirmTLdeploy.sqf

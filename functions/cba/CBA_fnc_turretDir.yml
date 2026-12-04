@@ -1,0 +1,30 @@
+name: CBA_fnc_turretDir
+desc: Reports azimuth and inclination of a vehicles turret.
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  - relativeToModel
+  ret:
+    type: Number
+    desc: 'Azimuth + Inclination <ARRAY> 0: _azimuth (0-360 degree) <NUMBER> 1: _inclination (90 to -90 degree, 0: forward)'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The Vehicle.
+    type: Object
+  - !Item
+    name: turret
+    desc: A Turret. (e.g. [0] for "main turret")
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: relativeToModel
+    desc: 'false : report directions relative to world, true: relative to model'
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[vehicle player, [0], true] call CBA_fnc_turretDir'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_turretDir.sqf

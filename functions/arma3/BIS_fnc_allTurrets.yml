@@ -1,0 +1,36 @@
+name: BIS_fnc_allTurrets
+desc: Returns all vehicle turrets from config with options. Does what [[allTurrets]] command does, except the param is vehicle's config classname.
+syntax:
+- call: !Unary vehicleClass
+  ret:
+    type: !ArrayUnsized
+      value: TurretPath
+  right: !Item
+    name: vehicleClass
+    desc: classname of the vehicle
+    type: String
+- call: !Unary
+  - vehicleClass
+  - personTurrets
+  ret:
+    type: !ArrayUnsized
+      value: TurretPath
+  right: !Array
+  - !Item
+    name: vehicleClass
+    desc: classname of the vehicle
+    type: String
+  - !Item
+    name: personTurrets
+    desc: '[[true]] to include FFV (firing from vehicle) turrets, [[false]] to exclude them'
+    type: Boolean
+groups:
+- Object Manipulation
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _allTurrets = "C_Offroad_01_F" call BIS_fnc_allTurrets; // []</sqf>
+- <sqf>private _allTurrets = ["C_Offroad_01_F", true] call BIS_fnc_allTurrets; // [[0],[1],[2],[3]]</sqf>
+- <sqf>private _allTurrets = ["C_Offroad_01_F", false] call BIS_fnc_allTurrets; // []</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_allTurrets

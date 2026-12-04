@@ -1,0 +1,49 @@
+name: zen_common_fnc_messageBox
+desc: |-
+  Opens a message box dialog with the given title and message text.
+  When an empty picture path is provided, the message width is increased.
+syntax:
+- call: !Unary
+  - title
+  - message
+  - fnc_confirm
+  - fnc_cancel
+  - args
+  - picture
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: title
+    desc: Title
+    type: String
+  - !Item
+    name: message
+    desc: Message
+    type: String
+  - !Item
+    name: fnc_confirm
+    desc: Confirm
+    type: Code
+  - !Item
+    name: fnc_cancel
+    desc: Cancel
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: args
+    desc: Arguments
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: picture
+    desc: Picture
+    type: String
+    optional: true
+    default: '"\a3\3den\data\displays\display3denmsgbox\picture_ca.paa"'
+examples:
+- '["Confirm", "Are you sure?", {hint "Confirmed!"}] call zen_common_fnc_messageBox'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_messageBox.sqf

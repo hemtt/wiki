@@ -1,0 +1,27 @@
+name: ace_medical_treatment_fnc_canStitch
+desc: Checks if the patient's body part can be stitched.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - bodyPart
+  ret:
+    type: Boolean
+    desc: Can Stitch
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+examples:
+- '[player, cursorTarget, "head"] call ace_medical_treatment_fnc_canStitch'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_canStitch.sqf

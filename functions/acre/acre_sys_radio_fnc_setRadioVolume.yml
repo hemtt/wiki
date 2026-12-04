@@ -1,0 +1,21 @@
+name: acre_sys_radio_fnc_setRadioVolume
+desc: Sets the radio volume.
+syntax:
+- call: !Unary
+  - radio
+  - volume
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radio
+    desc: Unique Radio ID
+    type: String
+  - !Item
+    name: volume
+    desc: Volume between 0 and 1
+    type: Number
+examples:
+- '["ACRE_RPC343_ID_1", 0.8] call acre_sys_radio_fnc_setRadioVolume'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_setRadioVolume.sqf

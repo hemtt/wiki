@@ -1,0 +1,33 @@
+name: ace_common_fnc_setAimCoef
+desc: Handle set AimCoef calls. Will use the highest available setting.
+syntax:
+- call: !Unary
+  - unit
+  - id
+  - setting
+  - add
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: id
+    desc: Unique ID
+    type: String
+  - !Item
+    name: setting
+    desc: Aim coefficient (a higher value causes more shaking)
+    type: Number
+  - !Item
+    name: add
+    desc: Add (true) or remove (false)
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[player, "ace_advanced_fatigue", 1, true] call ace_common_fnc_setAimCoef'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setAimCoef.sqf

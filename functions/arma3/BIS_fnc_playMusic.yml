@@ -1,0 +1,31 @@
+name: BIS_fnc_playMusic
+desc: Plays given song.
+syntax:
+- call: !Unary
+  - class
+  - start
+  - volume
+  ret:
+    type: Boolean
+    desc: 'true'
+  right: !Array
+  - !Item
+    name: class
+    desc: classname of song
+    type: String
+  - !Item
+    name: start
+    desc: 'time of start in seconds - Default: 0'
+    type: Number
+  - !Item
+    name: volume
+    desc: 'music volume from 0 to 1 - Default: [[musicVolume]]'
+    type: Number
+groups:
+- Sound
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["LeadTrack04_F", 10, 0.5] call BIS_fnc_playMusic; // song starts at 10 seconds with 50% volume.</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_playMusic

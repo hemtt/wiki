@@ -1,0 +1,27 @@
+name: ace_cargo_fnc_setSpace
+desc: |-
+  Sets the cargo space of any object. Has global effect.
+  Adds the cargo action menu if necessary.
+syntax:
+- call: !Unary
+  - vehicle
+  - space
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: space
+    desc: Cargo space
+    type: Number
+    optional: true
+    default: nil
+examples:
+- '[vehicle player, 20] call ace_cargo_fnc_setSpace'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_setSpace.sqf

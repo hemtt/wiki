@@ -1,0 +1,29 @@
+name: BIS_fnc_dataTerminalAnimate
+desc: Animate a Data Terminal ("Land_DataTerminal_01_F").
+syntax:
+- call: !Unary
+  - dataTerminal
+  - step
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: dataTerminal
+    type: Object
+  - !Item
+    name: step
+    desc: |-
+      in range 0..3, steps being:
+      * 0: closed terminal
+      * 1: case opened
+      * 2: antenna up (but closed)
+      * 3: antenna opened and transmitting.
+    type: Number
+groups:
+- Scripts
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[myTerminal, 3] call BIS_fnc_dataTerminalAnimate;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dataTerminalAnimate

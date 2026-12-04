@@ -1,0 +1,23 @@
+name: CBA_fnc_readKeyFromConfig
+desc: Reads key setting from config.
+syntax:
+- call: !Unary
+  - component
+  - action
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Key (DIK-Code) <NUMBER> _settings - Shift, Ctrl, Alt modifiers
+  right: !Array
+  - !Item
+    name: component
+    desc: Classname under "CfgSettings" >> "CBA" >> "events"
+    type: String
+  - !Item
+    name: action
+    desc: Action name
+    type: String
+examples:
+- _keyConfig = ["cba_sys_nvg", "nvgon"] call CBA_fnc_readKeyFromConfig;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_readKeyFromConfig.sqf

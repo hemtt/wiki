@@ -1,0 +1,60 @@
+name: BIS_fnc_paramIn
+desc: |-
+  See [[BIS_fnc_param]].
+  Overloading default values is disabled in this variant.
+  It's intended to be used where [[Magic Variables#this|_this]] is not used as an input param.
+syntax:
+- call: !Unary
+  - input
+  - index
+  - defaultValue
+  - dataTypes
+  - requiredCount
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: input
+    desc: list of params
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: index
+    desc: selected index
+    type: Number
+  - !Item
+    name: defaultValue
+    desc: default param (used when param is missing or of wrong type).<br>You can overload default value by declaring variable ''BIS_fnc_<functionName>_<index>'' in [[Namespace]] where BIS_fnc_param is called from.<br>[[BIS_fnc_paramIn]] is a variant of the function with overloading disabled.
+    type: Anything
+    optional: true
+    default: Nothing
+  - !Item
+    name: dataTypes
+    desc: list of allowed type examples (e.g. ["",[],0,[[objNull]]])
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: Anything
+  - !Item
+    name: requiredCount
+    desc: if value is Array, checks if it has required number of elements
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+groups:
+- Arrays
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>private _array = [_this, 0, [], [[]]] call BIS_fnc_param;
+  _item = [_array,0,true,[true]] call BIS_fnc_paramIn;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_paramIn

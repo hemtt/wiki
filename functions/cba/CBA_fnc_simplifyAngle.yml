@@ -1,0 +1,20 @@
+name: CBA_fnc_simplifyAngle
+desc: |-
+  Returns an equivalent angle to the specified angle in the range 0 to 360.
+
+  If the input angle is in the range 0 to 360, it will be returned unchanged.
+syntax:
+- call: !Unary
+  - angle
+  ret:
+    type: Number
+    desc: Simplified angle
+  right: !Array
+  - !Item
+    name: angle
+    desc: The unadjusted angle
+    type: Number
+examples:
+- _angle = [912] call CBA_fnc_simplifyAngle;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/vectors/fnc_simplifyAngle.sqf

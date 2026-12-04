@@ -1,0 +1,54 @@
+name: ace_cargo_fnc_unloadItem
+desc: Unloads an object from a vehicle.
+syntax:
+- call: !Unary
+  - item
+  - vehicle
+  - unloader
+  - deploy
+  - checkVehicleIsStable
+  ret:
+    type: Boolean
+    desc: Object unloaded
+  right: !Array
+  - !Item
+    name: item
+    desc: Item to be unloaded
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+  - !Item
+    name: vehicle
+    desc: Holder object (vehicle)
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: unloader
+    desc: Unloader
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: deploy
+    desc: 'Deploy parameters - 0: Position AGL <ARRAY> - 1: Direction <NUMBER>'
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: checkVehicleIsStable
+    desc: Unload only if stable (Applies only if argument 3 is [])
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '["ACE_Wheel", cursorObject] call ace_cargo_fnc_unloadItem'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_unloadItem.sqf

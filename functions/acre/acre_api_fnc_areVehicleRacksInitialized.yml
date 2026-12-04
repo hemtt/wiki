@@ -1,0 +1,17 @@
+name: acre_api_fnc_areVehicleRacksInitialized
+desc: Checks whether the vehicle racks have been initialized for the given vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Vehicle racks initialized
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[cursorTarget] call acre_api_fnc_areVehicleRacksInitialized'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_areVehicleRacksInitialized.sqf

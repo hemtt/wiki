@@ -1,0 +1,36 @@
+name: ace_intelitems_fnc_addIntel
+desc: |-
+  Adds the given intel item (magazine) to the given unit.
+  Must be called on the server.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - data
+  - header
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: item
+    desc: Item
+    type: String
+  - !Item
+    name: data
+    desc: Data
+    type: String
+  - !Item
+    name: header
+    desc: Header
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[_unit, "acex_intelitems_notepad", "Notes!", "New Header"] call ace_intelitems_fnc_addIntel'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_addIntel.sqf

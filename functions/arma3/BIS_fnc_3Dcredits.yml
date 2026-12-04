@@ -1,0 +1,43 @@
+name: BIS_fnc_3Dcredits
+desc: Displays structured text in 3D world. GUI layer for indicator is {{hl|2733}}.
+syntax:
+- call: !Unary
+  - text
+  - position
+  - minDist
+  - fadeDist
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: text
+    desc: with optional [[Structured Text]] formatting
+    type: String
+  - !Item
+    name: position
+    type: Position
+  - !Item
+    name: minDist
+    desc: distance in which text is displayed
+    type: Number
+    optional: true
+    default: '20'
+  - !Item
+    name: fadeDist
+    desc: distance in which text starts fading again
+    type: Number
+    optional: true
+    default: is 1.5
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["<t size='2'>Hello World</t>", getPosATL helloWorld, 15, 0] spawn BIS_fnc_3Dcredits;</sqf>
+- <sqf>["<img size='2' image='img\myImage.paa'/><br />Some text on the second line", getPosATL someObject] spawn BIS_fnc_3Dcredits;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3Dcredits

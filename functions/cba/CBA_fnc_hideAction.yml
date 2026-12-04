@@ -1,0 +1,37 @@
+name: CBA_fnc_hideAction
+desc: |-
+  Registers or unregisters a hideActions entry for an action index and updates the current hidden state.
+  See https://community.bistudio.com/wiki/shownAction for CfgAction enums.
+syntax:
+- call: !Unary
+  - index
+  - key
+  - hide
+  - forceRemove
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '[hiddenIndices, unhiddenIndices] or empty array if no changes were made.'
+  right: !Array
+  - !Item
+    name: index
+    desc: The action index.
+    type: Number
+  - !Item
+    name: key
+    desc: The key (case-sensitive).
+    type: String
+  - !Item
+    name: hide
+    desc: Whether to hide the action.
+    type: Boolean
+  - !Item
+    name: forceRemove
+    desc: Force remove if all keys have been removed. This can cause unexpected behavior if the action was hidden on a previous unit and the player switches back to it.
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[15, "noEngineAction", true] call CBA_fnc_hideAction;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_hideAction.sqf

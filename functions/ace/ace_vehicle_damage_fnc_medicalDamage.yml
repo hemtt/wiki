@@ -1,0 +1,33 @@
+name: ace_vehicle_damage_fnc_medicalDamage
+desc: Applies medical damage to a unit.
+syntax:
+- call: !Unary
+  - unit
+  - source
+  - instigator
+  - guaranteeDeath
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Target
+    type: Object
+  - !Item
+    name: source
+    desc: Source
+    type: Object
+  - !Item
+    name: instigator
+    desc: Instigator
+    type: Object
+  - !Item
+    name: guaranteeDeath
+    desc: Guarantee death?
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorObject, player, player] call ace_vehicle_damage_fnc_medicalDamage;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_medicalDamage.sqf

@@ -1,0 +1,19 @@
+name: BIS_fnc_playEndMusic
+desc: Play mission end music (when it is nearing the end)
+syntax:
+- call: !Unary play
+  ret:
+    type: Boolean
+    desc: '[[true]] when function is done'
+  right: !Item
+    name: play
+    desc: '[[true]] to play it, [[false]] to stop playing'
+    type: Boolean
+groups:
+- Sound
+since:
+  arma3: '1.00'
+examples:
+- <sqf>true call BIS_fnc_playEndMusic;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_playEndMusic

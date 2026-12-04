@@ -1,0 +1,57 @@
+name: ace_artillerytables_fnc_calculateElevation
+desc: Adjusts a target point north and east, and recalculates a solution in air based on atmospheric conditions
+syntax:
+- call: !Unary
+  - targetDistance
+  - targetHeight
+  - muzzleVelocity
+  - highArc
+  - airFriction
+  - temperature
+  - airDensity
+  - crossWind
+  - tailWind
+  ret:
+    type: Number
+    desc: 'Array of returns <ARRAY> 0: Angle of shot; Milliradians <NUMBER> 1: Angle adjust left or right; Milliradians <NUMBER> 2: Time of flight; seconds'
+  right: !Array
+  - !Item
+    name: targetDistance
+    desc: Distance to Target; meters
+    type: Number
+  - !Item
+    name: targetHeight
+    desc: Height of target; meters, relative to gun altitude (positive means target higher than gun)
+    type: Number
+  - !Item
+    name: muzzleVelocity
+    desc: Muzzle velocity; meters/second
+    type: Number
+  - !Item
+    name: highArc
+    desc: High angle boolean (true is high angle)
+    type: Boolean
+  - !Item
+    name: airFriction
+    desc: Air Friction; meters^-1 [(m/s^2)/(m^2/s^2)]
+    type: Number
+  - !Item
+    name: temperature
+    desc: Temperature; degrees Celsius
+    type: Number
+  - !Item
+    name: airDensity
+    desc: Atmospheric Density; kg/(meters^3)
+    type: Number
+  - !Item
+    name: crossWind
+    desc: Cross wind; meters/second (negative is Right to Left)
+    type: Number
+  - !Item
+    name: tailWind
+    desc: Tail wind; meters/second (negative is flying against the wind)
+    type: Number
+examples:
+- '[myPos, 0, 200, true, -0.0001, 15, 1.225, 5, -10] call ace_artilleryTables_fnc_calculateElevation'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_calculateElevation.sqf

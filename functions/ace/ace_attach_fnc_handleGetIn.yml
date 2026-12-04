@@ -1,0 +1,26 @@
+name: ace_attach_fnc_handleGetIn
+desc: Handles when a unit gets in to a vehicle.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: vehicle
+    type: Object
+  - !Item
+    name: ''
+    desc: dunno
+    type: Object
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[car2, x, player] call ACE_attach_fnc_handleGetIn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/attach/functions/fnc_handleGetIn.sqf

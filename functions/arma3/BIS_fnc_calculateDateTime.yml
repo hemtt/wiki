@@ -1,0 +1,45 @@
+name: BIS_fnc_calculateDateTime
+desc: Returns the end datetime if an offset is passed, or the offset between start and end dates.
+syntax:
+- call: !Unary
+  - startDate
+  - endDateOrOffset
+  - timeUnit
+  ret:
+    type: !OneOf
+    - type: ArrayDate
+      desc: if ''endDateOrOffset'' is a [[Number]]
+      since: null
+    - type: Number
+      desc: is ''endDateOrOffset'' is a [[Date]]
+      since: null
+  right: !Array
+  - !Item
+    name: startDate
+    desc: in [[Date]] format - (Optional, default [[date]])
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: endDateOrOffset
+    desc: in [[Date]] format or [[Number]] - (Optional, default [[date]]) either the end date of the period to calculate, or time in seconds from ''startDate''
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: timeUnit
+    desc: |-
+      one of:
+      * "s" - seconds
+      * "m" - minutes
+      * "h" - hours
+      * "d" - days
+    type: String
+    optional: true
+    default: '"s"'
+groups:
+- Environment
+since:
+  arma3: '1.86'
+examples:
+- "<sqf>\n[date, 3600] call BIS_fnc_calculateDateTime;\t\t\t\t\t\t\t\t// returns date in 3600 seconds (60min, 1h)\n[date, 60, \"m\"] call BIS_fnc_calculateDateTime;\t\t\t\t\t\t\t\t// returns date in 60 minutes (1h)\n[[2035,8,28,11,55], [2035,8,29,11,55], \"h\"] call BIS_fnc_calculateDateTime;\t// returns 24\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_calculateDateTime

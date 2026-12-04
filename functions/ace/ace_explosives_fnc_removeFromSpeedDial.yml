@@ -1,0 +1,16 @@
+name: ace_explosives_fnc_removeFromSpeedDial
+desc: Removes the specified speed dial from unit's speed dial.
+syntax:
+- call: !Unary
+  - name
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: Speed dial name
+    type: String
+examples:
+- '"IED 1" call ace_explosives_fnc_removeFromSpeedDial'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_removeFromSpeedDial.sqf

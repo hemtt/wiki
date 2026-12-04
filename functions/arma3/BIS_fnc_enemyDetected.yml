@@ -1,0 +1,19 @@
+name: BIS_fnc_enemyDetected
+desc: Returns true if unit knows about nearby enemy unit or driven vehicle.
+syntax:
+- call: !Unary unit
+  ret:
+    type: Boolean
+    desc: True if an enemy was detected
+  right: !Item
+    name: unit
+    desc: unit that is inspected
+    type: Object
+groups:
+- Combat
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _enemyDetected = _unit call BIS_fnc_enemyDetected;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_enemyDetected

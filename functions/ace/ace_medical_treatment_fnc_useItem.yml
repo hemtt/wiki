@@ -1,0 +1,31 @@
+name: ace_medical_treatment_fnc_useItem
+desc: |-
+  Uses one of the treatment items. Respects the priority defined by the allowSharedEquipment setting.
+  Can use items from vehicle inventory if either unit is in a vehicle.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - items
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: User and Item and Litter Created
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: items
+    desc: Items
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, cursorObject, ["bandage"]] call ace_medical_treatment_fnc_useItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_useItem.sqf

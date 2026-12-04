@@ -1,0 +1,21 @@
+name: ace_advanced_fatigue_fnc_handlePlayerChanged
+desc: Handles switching units (once on init and afterwards via Zeus). Also handles CBA setting change for performance factor.
+syntax:
+- call: !Unary
+  - newUnit
+  - oldUnit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newUnit
+    desc: New Unit
+    type: Object
+  - !Item
+    name: oldUnit
+    desc: Old Unit
+    type: Object
+examples:
+- '[newbob, oldbob] call ace_advanced_fatigue_fnc_handlePlayerChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_handlePlayerChanged.sqf

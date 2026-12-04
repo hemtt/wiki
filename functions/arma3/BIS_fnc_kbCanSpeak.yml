@@ -1,0 +1,20 @@
+name: BIS_fnc_kbCanSpeak
+desc: Check if person is not locked by some [[Conversations|conversation]].
+syntax:
+- call: !Unary unit
+  ret:
+    type: Boolean
+    desc: if the person can speak
+  right: !Item
+    name: unit
+    desc: checked person
+    type: Object
+groups:
+- Conversations
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _canPlayerTalk = player call BIS_fnc_kbCanSpeak;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_kbCanSpeak

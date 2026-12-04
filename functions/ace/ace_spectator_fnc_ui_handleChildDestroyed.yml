@@ -1,0 +1,29 @@
+name: ace_spectator_fnc_ui_handleChildDestroyed
+desc: |-
+  Function used to handle child destroyed event
+  This only matters when abort button is pressed in child escape menu
+  Will close main display to exit client from mission
+syntax:
+- call: !Unary
+  - display
+  - child
+  - exitCode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Spectator display
+    type: Display
+  - !Item
+    name: child
+    desc: Child display
+    type: Display
+  - !Item
+    name: exitCode
+    desc: Exit code of child
+    type: Number
+examples:
+- _this call ace_spectator_fnc_ui_handleChildDestroyed
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_ui_handleChildDestroyed.sqf

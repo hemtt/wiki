@@ -1,0 +1,63 @@
+name: zen_dialog_fnc_gui_toolbox
+desc: Initializes the TOOLBOX content control.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - settings
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+  - !Item
+    name: settings
+    desc: Settings
+    type: !ArraySized
+    - name: element0
+      type: Boolean
+      default: null
+      desc: Return Bool
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Rows
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Columns
+      since: null
+    - name: element3
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Strings
+      since: null
+    - name: element4
+      type: Number
+      default: null
+      desc: Height
+      since: null
+    - name: element5
+      type: Boolean
+      default: null
+      desc: Is Wide
+      since: null
+examples:
+- '[CONTROL, true, [true, 1, 2, ["No", "Yes"], 1, false]] call zen_dialog_fnc_gui_toolbox'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_gui_toolbox.sqf

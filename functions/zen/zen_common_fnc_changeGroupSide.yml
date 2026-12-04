@@ -1,0 +1,23 @@
+name: zen_common_fnc_changeGroupSide
+desc: |-
+  Changes the given group's side to the specified side.
+  Preserves team assignments and group ID (when possible).
+syntax:
+- call: !Unary
+  - group
+  - side
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+examples:
+- '[_group, west] call zen_common_fnc_changeGroupSide'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_changeGroupSide.sqf

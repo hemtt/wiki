@@ -1,0 +1,44 @@
+name: BIS_fnc_execVM
+desc: |-
+  {{Feature|obsolete|use [[remoteExec]]/[[remoteExecCall]] instead.|arma3|1.50}}
+  [[execVM]] desired script with desired argument(s). This function is only really useful when combined with [[BIS_fnc_MP]] to execute a script remotely.
+syntax:
+- call: !Unary filename
+  ret:
+    type: ScriptHandle
+    desc: can be used to determine (via [[scriptDone]]) when the script has finished.
+  right: !Item
+    name: filename
+    type: String
+- call: !Unary
+  - arguments
+  - filename
+  ret:
+    type: ScriptHandle
+    desc: can be used to determine (via [[scriptDone]]) when the script has finished.
+  right: !Array
+  - !Item
+    name: arguments
+    desc: arguments are passed to script as magic variable [[Magic Variables#this|_this]].
+    type: Anything
+  - !Item
+    name: filename
+    type: String
+groups:
+- Program Flow
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"Bonus\initializeExtras.sqf" call BIS_fnc_execVM;</sqf>
+- <sqf>[player, "reposition.sqf"] call BIS_fnc_execVM;</sqf>
+- |-
+  <sqf>
+  // before Arma 3 v1.50
+  [[[_param1, _param2], "addBonus.sqf"], "BIS_fnc_execVM", true] call BIS_fnc_MP;
+
+  // since Arma 3 v1.50
+  [[_param1, _param2], "addBonus.sqf"] remoteExec ["execVM"];
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_execVM

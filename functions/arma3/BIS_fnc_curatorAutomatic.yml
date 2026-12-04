@@ -1,0 +1,52 @@
+name: BIS_fnc_curatorAutomatic
+desc: Spawn units based on curator settings. Used when curator role is not taken.
+syntax:
+- call: !Unary
+  - curator
+  - sides
+  - cheatCoef
+  - infantryProb
+  - groundProb
+  - airProb
+  - marineProb
+  ret:
+    type: !ArrayUnsized
+      value: Group
+  right: !Array
+  - !Item
+    name: curator
+    desc: curator module, costs and coefficients will be read from it
+    type: Object
+  - !Item
+    name: sides
+    desc: array of [[side|sides]] of the placed entities
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: cheatCoef
+    desc: cheat coefficient (1 means default costs, 0.5 means 50% values; allows spawning of more units)
+    type: Number
+  - !Item
+    name: infantryProb
+    desc: infantry probability (probabilities are compared together, the ones with higher number have better chance of spawning)
+    type: Number
+  - !Item
+    name: groundProb
+    desc: ground vehicle probability
+    type: Number
+  - !Item
+    name: airProb
+    desc: aircraft probability
+    type: Number
+  - !Item
+    name: marineProb
+    desc: marine probability
+    type: Number
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[curator_module, [west, independent, 0.1, 40, 30, 20, 10] call BIS_fnc_curatorAutomatic;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_curatorAutomatic

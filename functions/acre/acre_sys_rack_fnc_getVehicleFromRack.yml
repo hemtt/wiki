@@ -1,0 +1,17 @@
+name: acre_sys_rack_fnc_getVehicleFromRack
+desc: Returns the vehicle object for a given rack ID.
+syntax:
+- call: !Unary
+  - rackId
+  ret:
+    type: Object
+    desc: Vehicle
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Rack ID
+    type: String
+examples:
+- '["ACRE_VRC110_ID_1"] call acre_sys_rack_fnc_getVehicleFromRack'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_getVehicleFromRack.sqf

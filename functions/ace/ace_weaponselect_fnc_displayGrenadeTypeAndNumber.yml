@@ -1,0 +1,21 @@
+name: ace_weaponselect_fnc_displayGrenadeTypeAndNumber
+desc: Display a grenade type and quantity.
+syntax:
+- call: !Unary
+  - magazine
+  - numberofGrenades
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: magazine
+    desc: grenade magazine class
+    type: String
+  - !Item
+    name: numberofGrenades
+    desc: number of grenades
+    type: Number
+examples:
+- '[currentMagazine player, 3] call ace_weaponselect_fnc_displayGrenadeTypeAndNumber'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weaponselect/functions/fnc_displayGrenadeTypeAndNumber.sqf

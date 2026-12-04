@@ -1,0 +1,24 @@
+name: CBA_fnc_randomizeFacewear
+desc: |-
+  Add config defined weighted random facewear to unit.
+
+  CBA_facewearList[] = {}; // default: ignore and use facewear from BIS_fnc_unitHeadgear instead
+  CBA_facewearList[] = {"", 1}; // no facewear, delete and overwrite facewear from BIS_fnc_unitHeadgear
+
+  // 40% no facewear, 30% balaclava, 30% bandana. Weighted randomization: Sum of propabilites must not necessarily equal 1.
+  CBA_facewearList[] = {"", 0.4, "G_Balaclava_blk", 0.3, "G_Bandanna_blk", 0.3};
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: true on success, false on error
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[unit] call CBA_fnc_randomizeFacewear;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_randomizeFacewear.sqf

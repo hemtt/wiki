@@ -1,0 +1,27 @@
+name: zen_comments_fnc_updateIconPosition
+desc: Updates the positioning of the given icon control.
+syntax:
+- call: !Unary
+  - ctrlIcon
+  - screenPos
+  - scale
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlIcon
+    desc: Icon
+    type: Control
+  - !Item
+    name: screenPos
+    desc: Screen Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: scale
+    desc: Scale
+    type: Number
+examples:
+- '[CONTROL, [0.5, 0.5], 1] call zen_comments_fnc_updateIconPosition'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_updateIconPosition.sqf

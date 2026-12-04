@@ -1,0 +1,31 @@
+name: ace_common_fnc_getFiremodeIndex
+desc: Get the firemode index of the weapon for use with "SwitchWeapon"
+syntax:
+- call: !Unary
+  - unit
+  - muzzle
+  - firemode
+  ret:
+    type: Number
+    desc: Weapon/Mode index
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: muzzle
+    desc: Muzzle
+    type: String
+    optional: true
+    default: current weapon muzzle
+  - !Item
+    name: firemode
+    desc: Firemode
+    type: String
+    optional: true
+    default: current weapon fire mode
+examples:
+- '[player] call ace_common_fnc_getFiremodeIndex'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getFiremodeIndex.sqf

@@ -1,0 +1,33 @@
+name: ace_map_fnc_simulateMapLight
+desc: Draw nearby lighting and sexy flashlight beams on main map.
+syntax:
+- call: !Unary
+  - mapCtrl
+  - mapScale
+  - mapCentre
+  - lightLevel
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mapCtrl
+    desc: Map control
+    type: Control
+  - !Item
+    name: mapScale
+    desc: Map zoom level
+    type: Number
+  - !Item
+    name: mapCentre
+    desc: Current map centre
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: lightLevel
+    desc: Light level from ace_map_fnc_determineMapLight
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[CONTROL, 5, [5, 4, 6], []] call ace_map_fnc_simulateMapLight'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map/functions/fnc_simulateMapLight.sqf

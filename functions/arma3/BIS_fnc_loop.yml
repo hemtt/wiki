@@ -1,0 +1,63 @@
+name: BIS_fnc_loop
+desc: Loop stacked code/function with timing and conditional control. Code and conditions are executed in [[Scheduler#Unscheduled_Environment|non-scheduled environment]].
+syntax:
+- call: !Unary
+  - action
+  - parameters
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: action
+    desc: ''
+    type: !StringEnum
+    - value: initialize
+      desc: Initializes game loop (not required as internal AUTO_INITIALIZE variable is set to true)
+      since: null
+    - value: terminate
+      desc: Terminates game loop (required as internal AUTO_TERMINATE variable is ''not'' set to true)
+      since: null
+    - value: itemAdd
+      desc: Adds an item to loop
+      since: null
+    - value: itemRemove
+      desc: Remove item from loop with id "uniqueId"
+      since: null
+  - !Item
+    name: parameters
+    desc: |-
+      used with "itemAdd" and "itemRemove" ''action'' ("itemRemove" only takes id):
+      * id: [[String]] - loop unique id
+      * code: [[Code]] or [[String]] - code to be executed
+      * timer: [[Number]] - (Optional, default 0) delay between executions
+      * timerType: [[String]] - (Optional, default "seconds") can be "seconds" or "frames"
+      * conditionStart: [[Code]] - (Optional, default <sqf inline>{ true }</sqf>) will ''wait'' until the condition is met to start the code
+      * conditionEnd:  [[Code]] - (Optional, default <sqf inline>{ false }</sqf>) stops the loop as soon as the ending condition is met (after the end of ''code'')
+      * executeOnce: [[Boolean]] - (Optional, default [[false]])
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Program Flow
+since:
+  arma3: '1.16'
+examples:
+- |-
+  <sqf>// hints time every five seconds
+  ["itemAdd", ["uniqueId", { hint str time; }, 5]] call BIS_fnc_loop;</sqf>
+- |-
+  <sqf>// removes stacked loop with id of uniqueId
+  ["itemRemove", ["uniqueId"]] call BIS_fnc_loop;</sqf>
+- |-
+  <sqf>// hints time every frame after BIS_variable is assigned
+  ["itemAdd", ["uniqueId", { hint str time; }, nil, nil, { !isNil { BIS_variable } }]] call BIS_fnc_loop;</sqf>
+- |-
+  <sqf>// hints time every five seconds after BIS_variable is assigned
+  ["itemAdd", ["uniqueId", { hint str time; }, 5, "seconds", { !isNil { BIS_variable } }]] call BIS_fnc_loop;</sqf>
+- |-
+  <sqf>// hints time every frame
+  ["itemAdd", ["uniqueId", { hint str time; }]] call BIS_fnc_loop;</sqf>
+- |-
+  <sqf>// remove item from loop with id "uniqueId"
+  ["itemRemove", ["uniqueId"]] call BIS_fnc_loop;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_loop

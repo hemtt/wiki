@@ -1,0 +1,21 @@
+name: ace_atragmx_fnc_recalculate_muzzle_velocity
+desc: Recalculates the muzzle velocity based on the muzzle velocity vs. temperature interpolation input
+syntax:
+- call: !Unary
+  - parseInput
+  - updateDisplay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: parseInput
+    desc: Parse input
+    type: Boolean
+  - !Item
+    name: updateDisplay
+    desc: Update display
+    type: Boolean
+examples:
+- '[false, false] call ace_atragmx_fnc_recalculate_muzzle_velocity'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/atragmx/functions/fnc_recalculate_muzzle_velocity.sqf

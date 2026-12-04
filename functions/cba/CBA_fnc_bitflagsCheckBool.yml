@@ -1,0 +1,32 @@
+name: CBA_fnc_bitflagsCheckBool
+desc: |-
+  Checks if a given flagset has the specified flags set.
+
+  * Values above 2^24 suffer inaccuracy at the hands of the Virtual Reality Engine. Inputs exceeding this value will error.
+syntax:
+- call: !Unary
+  - flagset
+  - flags
+  ret:
+    type: Boolean
+    desc: True on success, false otherwise.
+  right: !Array
+  - !Item
+    name: flagset
+    desc: flagset to check for flags within
+    type: Number
+  - !Item
+    name: flags
+    desc: flags to check for
+    type: Number
+examples:
+- |-
+  [70,47] call CBA_fnc_bitflagsCheckBool // returns false:
+  // 70's set bits    = 1000110 (64,4,2)
+  // 47's set bits    = 0101111 (32,8,4,2,1)
+  // common set bits  = 0000110 (4,2)
+  // 47's unique bits = 0101001 (32,8,1)
+  // sum of 47's unique bits = 41
+  // 41 != 0 so return false
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_bitflagsCheckBool.sqf

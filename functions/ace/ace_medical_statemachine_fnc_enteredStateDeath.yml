@@ -1,0 +1,16 @@
+name: ace_medical_statemachine_fnc_enteredStateDeath
+desc: Handles a unit reaching the point of death (calls for a status update).
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+examples:
+- '[player] call ace_medical_statemachine_fnc_enteredStateDeath'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_statemachine/functions/fnc_enteredStateDeath.sqf

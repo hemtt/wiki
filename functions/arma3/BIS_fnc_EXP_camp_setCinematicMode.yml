@@ -1,0 +1,36 @@
+name: BIS_fnc_EXP_camp_setCinematicMode
+desc: Sets cinematic mode, with cinematic mode enabled the sounds are muted and screen is black.
+syntax:
+- call: !Unary
+  - mode
+  - fadeBlack
+  - fadeSound
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: '[[true]] to enable, [[false]] to disable'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: fadeBlack
+    desc: how long it takes in seconds to fade the screen
+    type: Number
+    optional: true
+    default: '5'
+  - !Item
+    name: fadeSound
+    desc: how long it takes in seconds to fade the sound
+    type: Number
+    optional: true
+    default: '5'
+groups:
+- Campaign
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[true, 3, 3] call BIS_fnc_EXP_camp_setCinematicMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_setCinematicMode

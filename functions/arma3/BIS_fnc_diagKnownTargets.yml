@@ -1,0 +1,29 @@
+name: BIS_fnc_diagKnownTargets
+desc: Visualize and profile which units one specific unit knows about and how much. Calling function again stops diagnostics.
+syntax:
+- call: !Unary
+  - target
+  - radius
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: profiled unit
+    type: Object
+    optional: true
+    default: player
+  - !Item
+    name: radius
+    desc: radius of the scanned area
+    type: Number
+    optional: true
+    default: '3000'
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[leader player, 500] call BIS_fnc_diagKnownTargets;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagKnownTargets

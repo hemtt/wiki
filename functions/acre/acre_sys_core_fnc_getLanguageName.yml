@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_getLanguageName
+desc: Get the language display name from the language key.
+syntax:
+- call: !Unary
+  - languageKey
+  ret:
+    type: String
+    desc: Language display name ("" if not found)
+  right: !Array
+  - !Item
+    name: languageKey
+    desc: Language key
+    type: String
+examples:
+- '["en"] call acre_sys_core_fnc_getLanguageName'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_getLanguageName.sqf

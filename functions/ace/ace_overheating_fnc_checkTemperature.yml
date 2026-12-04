@@ -1,0 +1,26 @@
+name: ace_overheating_fnc_checkTemperature
+desc: Make the player check the temperature of his weapon
+syntax:
+- call: !Unary
+  - assistant
+  - gunner
+  - weapon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: assistant
+    desc: Unit checking
+    type: Object
+  - !Item
+    name: gunner
+    desc: Unit that has the weapon
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+examples:
+- '[player, player, currentWeapon player] call ace_overheating_fnc_checkTemperature'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_checkTemperature.sqf

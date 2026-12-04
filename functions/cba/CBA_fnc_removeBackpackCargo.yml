@@ -1,0 +1,48 @@
+name: CBA_fnc_removeBackpackCargo
+desc: |-
+  Removes specific backpack(s) from cargo space.
+
+  Warning: All weapon attachments/magazines in all backpacks in container will become detached.
+  Warning: Preset weapons without non-preset parents will get their attachments re-added (engine limitation).
+syntax:
+- call: !Unary
+  - container
+  - item
+  - count
+  - keepContents
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: container
+    desc: Object with cargo
+    type: Object
+  - !Item
+    name: item
+    desc: Classname of backpack(s) to remove
+    type: String
+  - !Item
+    name: count
+    desc: Number of backpack(s) to remove
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: keepContents
+    desc: Keep contents of the removed backpack
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  // Remove 1 Kitbag Tan backpack from a box
+  _success = [myCoolBackpackBox, "B_Kitbag_cbr"] call CBA_fnc_removeBackpackCargo;
+
+  // Remove 2 Carryall Desert Camo backpacks from a box
+  _success = [myCoolBackpackBox, "B_Carryall_ocamo", 2] call CBA_fnc_removeBackpackCargo;
+
+  // Remove 1 Backpack from a box and keep contents
+  _success = [myCoolWeaponBox, "B_AssaultPack_khk", 1, true] call CBA_fnc_removeBackpackCargo;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removeBackpackCargo.sqf

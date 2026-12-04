@@ -1,0 +1,19 @@
+name: BIS_fnc_completedCuratorChallengesCount
+desc: Return number of completed curator challenges.
+syntax:
+- call: !Unary curator
+  ret:
+    type: Number
+    desc: number of completed challenges
+  right: !Item
+    name: curator
+    desc: curator module
+    type: Object
+groups:
+- CuratorChallenges
+since:
+  arma3: '1.16'
+examples:
+- <sqf>curatorModule call BIS_fnc_completedCuratorChallengesCount;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_completedCuratorChallengesCount

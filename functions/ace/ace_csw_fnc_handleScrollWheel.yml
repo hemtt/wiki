@@ -1,0 +1,16 @@
+name: ace_csw_fnc_handleScrollWheel
+desc: Handles rotation of object to unload.
+syntax:
+- call: !Unary
+  - scrollAmount
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: scrollAmount
+    desc: Scroll amount
+    type: Number
+examples:
+- 1.2 call ace_csw_fnc_handleScrollWheel
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_handleScrollWheel.sqf

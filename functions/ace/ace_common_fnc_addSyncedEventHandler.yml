@@ -1,0 +1,35 @@
+name: ace_common_fnc_addSyncedEventHandler
+desc: Register an event handler for an ACE synced event
+syntax:
+- call: !Unary
+  - name
+  - handler
+  - ttl
+  ret:
+    type: Boolean
+    desc: Boolean of success
+  right: !Array
+  - !Item
+    name: name
+    desc: Name
+    type: String
+  - !Item
+    name: handler
+    desc: Handler
+    type: Code
+  - !Item
+    name: ttl
+    desc: TTL
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+examples:
+- '["myEvent", {_this call x}, 0] call ace_common_fnc_addSyncedEventHandler'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addSyncedEventHandler.sqf

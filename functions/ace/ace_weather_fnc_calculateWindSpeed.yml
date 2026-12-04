@@ -1,0 +1,33 @@
+name: ace_weather_fnc_calculateWindSpeed
+desc: Calculates the true wind speed at a given world position
+syntax:
+- call: !Unary
+  - position
+  - windGradientEnabled
+  - terrainEffectEnabled
+  - obstacleEffectEnabled
+  ret:
+    type: Number
+    desc: wind speed - m/s
+  right: !Array
+  - !Item
+    name: position
+    desc: World position ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: windGradientEnabled
+    desc: Account for wind gradient (used in advanced ballistics)
+    type: Boolean
+  - !Item
+    name: terrainEffectEnabled
+    desc: Account for terrain
+    type: Boolean
+  - !Item
+    name: obstacleEffectEnabled
+    desc: Account for obstacles
+    type: Boolean
+examples:
+- '[eyePos ACE_player, true, true, true] call ace_weather_fnc_calculateWindSpeed;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_calculateWindSpeed.sqf

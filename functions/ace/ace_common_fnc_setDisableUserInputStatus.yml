@@ -1,0 +1,21 @@
+name: ace_common_fnc_setDisableUserInputStatus
+desc: Disables the user input. Works stacked.
+syntax:
+- call: !Unary
+  - id
+  - disable
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: id
+    type: String
+  - !Item
+    name: disable
+    desc: disable
+    type: Boolean
+examples:
+- '["id", true] call ace_common_fnc_setDisableUserInputStatus'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setDisableUserInputStatus.sqf

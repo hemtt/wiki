@@ -1,0 +1,29 @@
+name: BIN_fnc_enableSaving
+desc: Sets a variable used in [[Arma 3 Contact]] which handles saving. {{Feature|arma3contact}}
+syntax:
+- call: !Unary
+  - enableSaving
+  - saveGame
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: enableSaving
+    desc: '[[true]] to enable, [[false]] to disable'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: saveGame
+    desc: '[[true]] to save, [[false]] to not disable'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Missions
+since:
+  arma3: '1.94'
+examples:
+- <sqf>[true, true] call BIN_fnc_enableSaving;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_enableSaving

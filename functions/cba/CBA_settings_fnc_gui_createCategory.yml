@@ -1,0 +1,28 @@
+name: CBA_settings_fnc_gui_createCategory
+desc: |-
+  Creates the controls of one category of the Addon Options menu. Categories are
+  created the first time they are selected and kept for as long as the menu is
+  open.
+
+  The settings and the position of their sub-category headers are read from the
+  indices FUNC(gui_index) builds, so this doesn't have to look at any setting
+  outside the category.
+syntax:
+- call: !Unary
+  - display
+  - category
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Addon Options dialog
+    type: Display
+  - !Item
+    name: category
+    desc: Lower case category to create
+    type: String
+examples:
+- '[_display, "cba_ui"] call CBA_settings_fnc_gui_createCategory;'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_createCategory.sqf

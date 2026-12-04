@@ -1,0 +1,29 @@
+name: BIS_fnc_objectVar
+desc: Return a unique object variable. The variable is preserved after unit respawn.
+syntax:
+- call: !Unary
+  - object
+  - varNameRoot
+  ret:
+    type: String
+    desc: generated variable name
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: varNameRoot
+    desc: variable name root - a number will be added behind it
+    type: String
+    optional: true
+    default: '"bis_o"'
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>hint str (player call BIS_fnc_objectVar); // "bis_o1"
+  hint str (player == (missionNamespace getVariable "bis_o1")); // true</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_objectVar

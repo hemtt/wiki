@@ -1,0 +1,17 @@
+name: zen_common_fnc_getGroupIcon
+desc: Returns the file path of an appropriate icon for the given group.
+syntax:
+- call: !Unary
+  - group
+  ret:
+    type: String
+    desc: Icon File Path
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+examples:
+- '[_group] call zen_common_fnc_getGroupIcon'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getGroupIcon.sqf

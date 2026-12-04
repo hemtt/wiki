@@ -1,0 +1,14 @@
+name: CBA_fnc_findTypeOf
+desc: |-
+  Returns the index of the first entry of a given type in an array.
+
+  The type argument is either an object or a class name string.
+syntax:
+- call: Nular
+  ret:
+    type: Number
+    desc: Index of the first entry of the indicated type in the array or -1 if no entry of the type could be found.
+examples:
+- _index = [["", Player, "test", nil, VARIABLE, nil], player] call CBA_fnc_findTypeOf
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_findTypeOf.sqf

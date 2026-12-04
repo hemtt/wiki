@@ -1,0 +1,21 @@
+name: ace_csw_fnc_staticWeaponInit_unloadExtraMags
+desc: Dumps ammo to container.
+syntax:
+- call: !Unary
+  - vehicle
+  - emptyWeapon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+  - !Item
+    name: emptyWeapon
+    desc: Empty weapon
+    type: Boolean
+examples:
+- '[cursorObject, false] call ace_csw_fnc_staticWeaponInit_unloadExtraMags'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_staticWeaponInit_unloadExtraMags.sqf

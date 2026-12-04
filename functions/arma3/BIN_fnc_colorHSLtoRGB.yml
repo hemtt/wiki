@@ -1,0 +1,37 @@
+name: BIN_fnc_colorHSLtoRGB
+desc: |-
+  Converts {{Link|https://en.wikipedia.org/wiki/HSL_and_HSV|HSL colour format}} to RGB.
+  {{Feature|arma3contact}}
+syntax:
+- call: !Unary
+  - hue
+  - saturation
+  - lightness
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: to format [{{Color|red|R}}, {{Color|green|G}}, {{Color|blue|B}}]
+  right: !Array
+  - !Item
+    name: hue
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: saturation
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: lightness
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Contact
+since:
+  arma3: '1.94'
+examples:
+- <sqf>private _rgb = [0, 100, 50] call BIN_fnc_colorHSLtoRGB;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_colorHSLtoRGB

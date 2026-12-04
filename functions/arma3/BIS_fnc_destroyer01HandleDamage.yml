@@ -1,0 +1,15 @@
+name: BIS_fnc_destroyer01HandleDamage
+desc: "<pre>/*\n\tAuthor: Bravo Zero One development\n\t- John_Spartan\n\n\tDescription:\n\t- This is a damage visual FX simulation function designed to animate ships bridge windows when shot.\n\t  Due to engine limitation (damage simulation is disabled for indestructible objects e.g. ships components) this workaround is applied.\n\n\tExecution:\n\t- Call from EH on the ship's model part with windows.\n\n\t\tExample:\n\t\tclass Eventhandlers\n\t\t{\n\t\t\tHitPart = \"_this call BIS_fnc_Destroyer01HandleDamage;\";\n\t\t};\n\n\tRequirements:\n\t- Compatible object (e.g. ship component) must have a set of selections that are setup and named by convention.\n\t  Selections must be defined as hidden selections in order for setObjectTexture to work.\n\n\tParameter(s):\n\t\t_this select 0: mode (Scalar)\n\t\t0: event Handler Array as documented here - https://community.bistudio.com/wiki/Arma_3:_Event_Handlers#HitPart\n\n\tReturns: nothing\n\tResult: Destroyer (ship) window textures are swapped for damaged ones. Simple swap.\n\n*/</pre>{{Wiki|placeholder}}"
+syntax:
+- call: !Unary []
+  ret:
+    type: Anything
+  right: !Array []
+groups:
+- Destroyer
+since:
+  arma3: '1.84'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_destroyer01HandleDamage

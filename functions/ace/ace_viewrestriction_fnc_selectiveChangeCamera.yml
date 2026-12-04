@@ -1,0 +1,16 @@
+name: ace_viewrestriction_fnc_selectiveChangeCamera
+desc: Changes camera mode based on vehicle type the player is currently occupying.
+syntax:
+- call: !Unary
+  - cameraOn
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: cameraOn
+    desc: Vehicle
+    type: Object
+examples:
+- '[vehicle] call ace_viewrestriction_fnc_selectiveChangeCamera'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewrestriction/functions/fnc_selectiveChangeCamera.sqf

@@ -1,0 +1,21 @@
+name: BIS_fnc_unitAddon
+desc: Return addon from CfgPatches to which a given object belongs to.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: String
+    desc: addon class
+  right: !Array
+  - !Item
+    name: object
+    desc: object whose addon should be returned
+    type: Object
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player] call BIS_fnc_unitAddon;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_unitAddon

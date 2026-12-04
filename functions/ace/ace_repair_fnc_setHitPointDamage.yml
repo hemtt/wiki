@@ -1,0 +1,33 @@
+name: ace_repair_fnc_setHitPointDamage
+desc: |-
+  Set the hitpoint damage and change the structural damage acordingly, requires local vehicle.
+  Handles the ace_repair_setVehicleHitPointDamage event.
+syntax:
+- call: !Unary
+  - vehicle
+  - hitPointIndex
+  - hitPointDamage
+  - useEffects
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Local Vehicle to Damage
+    type: Object
+  - !Item
+    name: hitPointIndex
+    desc: Selected hitpoint INDEX
+    type: Number
+  - !Item
+    name: hitPointDamage
+    desc: Total Damage
+    type: Number
+  - !Item
+    name: useEffects
+    desc: Use destruction effects
+    type: Boolean
+examples:
+- '[vehicle, 1, 0.5] call ace_repair_fnc_setHitPointDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_setHitPointDamage.sqf

@@ -1,0 +1,78 @@
+name: ace_common_fnc_addActionMenuEventHandler
+desc: Add an addAction event to a unit. Used to handle multiple addAction events and add a action to the mouse wheel menu. Global arguments, local effects. Does only work for player controlled units.
+syntax:
+- call: !Unary
+  - unit
+  - displayName
+  - action
+  - condition
+  - statement
+  - condition2
+  - statement2
+  - priority
+  ret:
+    type: Number
+    desc: ID of the action (used to remove it later)
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit the action should be assigned to
+    type: Object
+  - !Item
+    name: displayName
+    desc: Menu title of the action
+    type: String
+  - !Item
+    name: action
+    desc: Name of the action, e.g. "DefaultAction"
+    type: String
+  - !Item
+    name: condition
+    desc: Condition
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: statement
+    desc: Code to execute by the action
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: condition2
+    desc: Condition for the menu action
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: statement2
+    desc: Code to execute from the menu
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: priority
+    desc: Priority of the action
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[bob, "Title", "DefaultAction", "condition", "execute", "conditionmenu", "executemenu", 5] call ace_common_fnc_addActionMenuEventHandler'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addActionMenuEventHandler.sqf

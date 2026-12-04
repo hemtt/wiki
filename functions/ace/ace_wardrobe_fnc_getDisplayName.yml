@@ -1,0 +1,24 @@
+name: ace_wardrobe_fnc_getDisplayName
+desc: |-
+  Getter Function for the displayName of a change - checks for directional property, if not, get from target.
+  Also checks for alternativeActionName
+syntax:
+- call: !Unary
+  - cfgOrigin
+  - cfgTarget
+  ret:
+    type: String
+    desc: Display name of the action
+  right: !Array
+  - !Item
+    name: cfgOrigin
+    desc: Current variant
+    type: Config
+  - !Item
+    name: cfgTarget
+    desc: Desired variant
+    type: Config
+examples:
+- '[(configFile >> "CfgWeapons" >> "U_B_CTRG_3"), (configFile >> "CfgWeapons" >> "U_B_CTRG_1")] call ace_wardrobe_fnc_getDisplayName'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_getDisplayName.sqf

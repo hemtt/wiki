@@ -1,0 +1,20 @@
+name: BIS_fnc_overviewTimeTrial
+desc: Returns the dynamically composed overview text for Time Trial scenarios.
+syntax:
+- call: !Unary class
+  ret:
+    type: String
+    desc: overview (structured text)
+  right: !Item
+    name: class
+    desc: scenario class name
+    type: String
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>"BIS_someTimeTrial" call BIS_fnc_overviewTimeTrial;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_overviewTimeTrial

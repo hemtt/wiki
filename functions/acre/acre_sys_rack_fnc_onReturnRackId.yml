@@ -1,0 +1,31 @@
+name: acre_sys_rack_fnc_onReturnRackId
+desc: Handles the return of a unique ID for a new rack from the server.
+syntax:
+- call: !Unary
+  - entity
+  - class
+  - returnIdNumber
+  - replacementId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: entity
+    desc: Vehicle rack is attached to
+    type: Object
+  - !Item
+    name: class
+    desc: Unique rack ID
+    type: String
+  - !Item
+    name: returnIdNumber
+    desc: Unique ID Number
+    type: Number
+  - !Item
+    name: replacementId
+    desc: Replacement ID - if the rack is replacing an older rack
+    type: String
+examples:
+- '[ARGUMENTS] call acre_sys_rack_fnc_onReturnRackId'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_onReturnRackId.sqf

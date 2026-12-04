@@ -1,0 +1,26 @@
+name: ace_vehicles_fnc_autoThrottle
+desc: Toggle speed limiter for Driver in Plane. Uses a simple PID controller to manage thrust
+syntax:
+- call: !Unary
+  - driver
+  - vehicle
+  - preserveSpeedLimit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: driver
+    desc: Driver
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: preserveSpeedLimit
+    desc: Preserve Speed Limit
+    type: Boolean
+examples:
+- '[player, car] call ace_vehicles_fnc_autoThrottle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicles/functions/fnc_autoThrottle.sqf

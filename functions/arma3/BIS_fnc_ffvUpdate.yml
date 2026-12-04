@@ -1,0 +1,17 @@
+name: BIS_fnc_ffvUpdate
+desc: Update Firing From Vehicle feature depending on condition defined in turret's config.
+syntax:
+- call: !Unary vehicle
+  ret:
+    type: Nothing
+  right: !Item
+    name: vehicle
+    type: Object
+groups:
+- Vehicles
+since:
+  arma3: '1.34'
+examples:
+- "<sqf>\nif (local _vehicle) then\n{\n\t_vehicle animate [\"Door_1\", 1];\n\t_vehicle call BIS_fnc_ffvUpdate;\n};\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ffvUpdate

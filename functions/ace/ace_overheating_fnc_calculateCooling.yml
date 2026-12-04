@@ -1,0 +1,32 @@
+name: ace_overheating_fnc_calculateCooling
+desc: Calculate the cooling down of a weapon over a time interval.
+syntax:
+- call: !Unary
+  - temperature
+  - barrelMass
+  - totalTime
+  - boltType
+  ret:
+    type: Number
+    desc: Final temperature
+  right: !Array
+  - !Item
+    name: temperature
+    desc: Initial temperature
+    type: Number
+  - !Item
+    name: barrelMass
+    desc: Barrel mass
+    type: Number
+  - !Item
+    name: totalTime
+    desc: Time interval
+    type: Number
+  - !Item
+    name: boltType
+    desc: Bolt type
+    type: Number
+examples:
+- '[_temperature, _barrelMass, _totalTime, _boltType] call ace_overheating_fnc_calculateCooling'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_calculateCooling.sqf

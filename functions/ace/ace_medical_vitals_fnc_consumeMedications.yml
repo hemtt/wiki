@@ -1,0 +1,27 @@
+name: ace_medical_vitals_fnc_consumeMedications
+desc: Consumes unit's medications and update relevant vitals
+syntax:
+- call: !Unary
+  - unit
+  - deltaT
+  - syncValues
+  ret:
+    type: Boolean
+    desc: Values should be synced
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: deltaT
+    desc: Time since last update
+    type: Number
+  - !Item
+    name: syncValues
+    desc: Global Sync Values (medications)
+    type: Boolean
+examples:
+- '[player, 1, true] call ace_medical_vitals_fnc_consumeMedications'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_vitals/functions/fnc_consumeMedications.sqf

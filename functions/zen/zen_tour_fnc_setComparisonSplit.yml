@@ -1,0 +1,21 @@
+name: zen_tour_fnc_setComparisonSplit
+desc: Moves the divider of a comparison group.
+syntax:
+- call: !Unary
+  - ctrlComparison
+  - split
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlComparison
+    desc: Comparison
+    type: Control
+  - !Item
+    name: split
+    desc: Split - Fraction of the group's width.
+    type: Number
+examples:
+- '[CONTROL, 0.5] call zen_tour_fnc_setComparisonSplit'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_setComparisonSplit.sqf

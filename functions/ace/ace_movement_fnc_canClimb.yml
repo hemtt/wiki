@@ -1,0 +1,17 @@
+name: ace_movement_fnc_canClimb
+desc: Tests whether the player can climb.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: The return value
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit (usually the player)
+    type: Object
+examples:
+- '[player] call ace_movement_fnc_canClimb'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/movement/functions/fnc_canClimb.sqf

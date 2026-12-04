@@ -1,0 +1,35 @@
+name: ace_interact_menu_fnc_renderMenu
+desc: Render an interaction menu and it's children recursively
+syntax:
+- call: !Unary
+  - parentPath
+  - action
+  - sPos
+  - angles
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: parentPath
+    desc: Parent path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: action
+    desc: Action data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: sPos
+    desc: 2D position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: angles
+    desc: Angle range available for rendering
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[], [], [5, 2], []] call ACE_interact_menu_fnc_renderMenu'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_renderMenu.sqf

@@ -1,0 +1,21 @@
+name: ace_tripod_fnc_handlePlayerChanged
+desc: Handle player changes.
+syntax:
+- call: !Unary
+  - newPlayer
+  - oldPlayer
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newPlayer
+    desc: New Player Unit
+    type: Object
+  - !Item
+    name: oldPlayer
+    desc: Old Player Unit
+    type: Object
+examples:
+- '[bob] call ace_tripod_fnc_handlePlayerChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tripod/functions/fnc_handlePlayerChanged.sqf

@@ -1,0 +1,19 @@
+name: zen_context_menu_fnc_getActiveActions
+desc: Returns the currently active actions from the given actions.
+syntax:
+- call: !Unary
+  - actions
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Active Actions
+  right: !Array
+  - !Item
+    name: actions
+    desc: Actions
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_actions] call zen_context_menu_fnc_getActiveActions'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_menu/functions/fnc_getActiveActions.sqf

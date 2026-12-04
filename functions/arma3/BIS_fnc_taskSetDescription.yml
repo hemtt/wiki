@@ -1,0 +1,34 @@
+name: BIS_fnc_taskSetDescription
+desc: 'Set a task description. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - taskId
+  - - taskDescription
+    - taskTitle
+    - taskMarker
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: taskId
+    type: String
+  - !Array
+    - !Item
+      name: taskDescription
+      type: String
+    - !Item
+      name: taskTitle
+      type: String
+    - !Item
+      name: taskMarker
+      type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>[\n\t\"tsk_destroyAA\",\n\t[\n\t\t\"You should plant Satchels under those Shilkas! Good luck.\",\n\t\t\"Destroy the Shilkas\",\n\t\t\"Shilkas\"\n\t]\n] call BIS_fnc_taskSetDescription;</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskSetDescription

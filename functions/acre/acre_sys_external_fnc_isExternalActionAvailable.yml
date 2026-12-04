@@ -1,0 +1,17 @@
+name: acre_sys_external_fnc_isExternalActionAvailable
+desc: Checks if the player can perform external actions on shared radios.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Boolean
+    desc: Can interact with external radios
+  right: !Array
+  - !Item
+    name: target
+    desc: Infantry unit
+    type: Object
+examples:
+- '[cursorTarget] call acre_sys_external_fnc_isExternalRadioAvailable'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_isExternalActionAvailable.sqf

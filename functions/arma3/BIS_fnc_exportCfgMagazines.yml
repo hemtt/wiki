@@ -1,0 +1,25 @@
+name: BIS_fnc_exportCfgMagazines
+desc: Export list of magazines for {{GameCategory|arma3|Reference Lists|text= {{arma3}} Assets}}.
+syntax:
+- call: !Unary
+  - classes
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: classes
+    desc: list of [[CfgPatches]] classes
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- '<sqf>[] spawn BIS_fnc_exportCfgMagazines; // exports [[Arma 3: CfgMagazines]]</sqf>'
+- <sqf>[["class1", "class2"]] spawn BIS_fnc_exportCfgMagazines;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportCfgMagazines

@@ -1,0 +1,46 @@
+name: BIS_fnc_destroyer01PlayHangarDoorSound
+desc: |-
+  Plays the sounds of the destroyer's moving hangar doors with [[playSound3D]] (volume 5, audible up to 15 m):
+  # a slam sound ({{hl|A3\sounds_f\structures\doors\servoramp\servorampslam.wss}})
+  # one second later, the servo sound ({{hl|A3\sounds_f\structures\doors\servoramp\servorampsound_2.wss}})
+  # the slam sound again once the part's {{hl|Door_Hangar_1_1_open}} animation phase equals the target phase.
+  The function is spawned by [[BIS_fnc_destroyer01AnimateHangarDoors]] when the doors are animated smoothly; it is meant for internal use.
+syntax:
+- call: !Unary
+  - shipPart
+  - position
+  - phase
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: shipPart
+    desc: the ship part whose hangar doors move; it is the sound source and its animation phase is watched
+    type: Object
+  - !Item
+    name: position
+    desc: where the sounds are played
+    type: Position3dASL
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: phase
+    desc: target phase of the doors; the last sound plays when {{hl|Door_Hangar_1_1_open}} reaches it
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Destroyer
+effect_loc: Global
+since:
+  arma3: '1.84'
+examples:
+- |-
+  How [[BIS_fnc_destroyer01AnimateHangarDoors]] uses it:
+  <sqf>
+  private _soundPos = _shipPart modelToWorldWorld (_shipPart selectionPosition "Door_Hangar_SoundPos");
+  [_shipPart, _soundPos, _animationState] spawn BIS_fnc_destroyer01PlayHangarDoorSound;
+  </sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_destroyer01PlayHangarDoorSound

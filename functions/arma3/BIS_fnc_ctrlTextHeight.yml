@@ -1,0 +1,21 @@
+name: BIS_fnc_ctrlTextHeight
+desc: Resize control according to it is text.
+syntax:
+- call: !Unary
+  - control
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: control
+    desc: the control which should changed
+    type: Control
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_ctrl] call BIS_fnc_ctrlTextHeight;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ctrlTextHeight

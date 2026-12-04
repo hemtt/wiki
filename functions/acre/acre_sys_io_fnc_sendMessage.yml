@@ -1,0 +1,17 @@
+name: acre_sys_io_fnc_sendMessage
+desc: Sends a message to the TeamSpeak plugin via the ACRE2Arma extension.
+syntax:
+- call: !Unary
+  - message
+  ret:
+    type: Boolean
+    desc: Successful Sending
+  right: !Array
+  - !Item
+    name: message
+    desc: Message
+    type: String
+examples:
+- '["getPluginVersion:,"] call acre_sys_io_fnc_sendMessage'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_io/fnc_sendMessage.sqf

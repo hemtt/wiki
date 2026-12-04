@@ -1,0 +1,32 @@
+name: ace_fcs_fnc_calculateSolution
+desc: Calculate FCS solution
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  - distance
+  - angleTarget
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turret
+    desc: Turret
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: distance
+    desc: Target distance
+    type: Number
+  - !Item
+    name: angleTarget
+    desc: Elevation angle to target (degrees)
+    type: Number
+examples:
+- '[car, [0], 1200, 2.5] call ace_fcs_fnc_calculateSolution'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_calculateSolution.sqf

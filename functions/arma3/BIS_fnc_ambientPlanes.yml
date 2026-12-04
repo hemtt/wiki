@@ -1,0 +1,37 @@
+name: BIS_fnc_ambientPlanes
+desc: Creates ambient airplanes fly-by near airports around the [[player]]. It will automatically get classes from <sqf inline>configFile >> "CfgVehicles"</sqf> on all planes that have "ambientType" attribute > 0.
+syntax:
+- call: !Unary
+  - quantity
+  - areaRadius
+  - dirStep
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: quantity
+    type: Number
+    optional: true
+    default: '5'
+  - !Item
+    name: areaRadius
+    desc: area radius around airports where planes can spawn/fly
+    type: Number
+    optional: true
+    default: '10000'
+  - !Item
+    name: dirStep
+    type: Number
+    optional: true
+    default: '30'
+groups:
+- Ambient
+effect_loc: Global
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[] call BIS_fnc_ambientPlanes;</sqf>
+- <sqf>[30, 3000] call BIS_fnc_ambientPlanes;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ambientPlanes

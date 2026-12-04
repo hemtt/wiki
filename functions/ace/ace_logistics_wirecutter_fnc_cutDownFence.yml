@@ -1,0 +1,21 @@
+name: ace_logistics_wirecutter_fnc_cutDownFence
+desc: Starts cutting down a fence. Triggers global "ace_wireCuttingStarted" event.
+syntax:
+- call: !Unary
+  - unit
+  - fence
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: fence
+    desc: Fence
+    type: Object
+examples:
+- '[player, cursorObject] call ace_logistics_wirecutter_fnc_cutDownFence'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/logistics_wirecutter/functions/fnc_cutDownFence.sqf

@@ -1,0 +1,27 @@
+name: ace_wardrobe_fnc_checkMissingComponents
+desc: Condition check if the unit can modify from current variant to target variant. Checks and compares components.
+syntax:
+- call: !Unary
+  - player
+  - cfgOrigin
+  - cfgTarget
+  ret:
+    type: Boolean
+    desc: True, if origin can be modified to target
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit
+    type: Object
+  - !Item
+    name: cfgOrigin
+    desc: Current variant
+    type: Config
+  - !Item
+    name: cfgTarget
+    desc: Desired variant
+    type: Config
+examples:
+- '[player, configFile >> "CfgWeapons" >> "U_B_CTRG_1", configFile >> "CfgWeapons" >> "U_B_CTRG_3"] call ace_wardrobe_fnc_checkMissingComponents'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_checkMissingComponents.sqf

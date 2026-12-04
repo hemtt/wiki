@@ -1,0 +1,30 @@
+name: acre_sys_intercom_fnc_infantryPhoneChildrenActions
+desc: Generates a list of actions for using vehicle intercoms externally.
+syntax:
+- call: !Unary
+  - target
+  - unit
+  - position
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Vehicle/Unit target of interaction
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit interacting with target
+    type: Object
+  - !Item
+    name: position
+    desc: Relative position of the infantry phone interaction on the vehicle
+    type: Position
+    optional: true
+    default: '[0, 0, 0]'
+examples:
+- '[cursorTarget] call acre_sys_intercom_fnc_infantryPhoneChildrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_infantryPhoneChildrenActions.sqf

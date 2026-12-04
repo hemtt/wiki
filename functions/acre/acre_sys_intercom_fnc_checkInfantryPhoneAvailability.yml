@@ -1,0 +1,17 @@
+name: acre_sys_intercom_fnc_checkInfantryPhoneAvailability
+desc: Check if intercom option is available on infantry units.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Boolean
+    desc: Interaction Available
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit
+    type: Object
+examples:
+- '[] call acre_sys_intercom_fnc_checkInfantryPhoneAvailability'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_checkInfantryPhoneAvailability.sqf

@@ -1,0 +1,42 @@
+name: BIS_fnc_relPos
+desc: |-
+  Returns a position that is a specified distance and compass direction from the passed position or object.
+  {{Feature|arma3|In {{arma3}} use [[getPos]]' [[getPos#Syntax 3|alternative syntax]] instead.}}
+syntax:
+- call: !Unary
+  - origin
+  - distance
+  - direction
+  ret:
+    type: Position
+  right: !Array
+  - !Item
+    name: origin
+    desc: object or position which should be used as initial point.
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+  - !Item
+    name: distance
+    desc: distance from initial point
+    type: Number
+  - !Item
+    name: direction
+    desc: direction from the intial position
+    type: Number
+groups:
+- Positions
+- Geometry
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[[0,0,0], 1000, 50] call BIS_fnc_relPos; // [766.044,642.788,0]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_relPos

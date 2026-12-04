@@ -1,0 +1,27 @@
+name: ace_missileguidance_fnc_attackProfile_AIR
+desc: |-
+  Attack profile: AIR
+  TODO: falls back to Linear
+syntax:
+- call: !Unary
+  - seekerTargetPosasl
+  - guidanceArgArray
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL
+  right: !Array
+  - !Item
+    name: seekerTargetPosasl
+    desc: Seeker Target PosASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: guidanceArgArray
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[1,2,3], [], []] call ace_missileguidance_fnc_attackProfile_AIR;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_attackProfile_AIR.sqf

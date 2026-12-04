@@ -1,0 +1,15 @@
+name: BIS_fnc_didJIP
+desc: Return whether or not the local player joined the game while it was already in progress. {{Feature|important|{{GVI|arma3|1.50|size= 0.75}} Use [[didJIP]] instead.}}
+syntax:
+- call: !Unary []
+  ret:
+    type: Boolean
+  right: !Array []
+groups:
+- Multiplayer
+since:
+  arma3: '1.34'
+examples:
+- <sqf>if ([] call BIS_fnc_didJIP) then { forceRespawn player };</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_didJIP

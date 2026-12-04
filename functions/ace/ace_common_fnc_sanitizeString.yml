@@ -1,0 +1,24 @@
+name: ace_common_fnc_sanitizeString
+desc: Removes quotation marks to avoid exploits and optionally HTML tags from text to avoid conflicts with structured text.
+syntax:
+- call: !Unary
+  - string
+  - removeTags
+  ret:
+    type: String
+    desc: Sanitized string
+  right: !Array
+  - !Item
+    name: string
+    desc: Source string
+    type: String
+  - !Item
+    name: removeTags
+    desc: Remove HTML tags
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["<CoolGroup>CoolGuy", true] call ace_common_fnc_sanitizeString;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_sanitizeString.sqf

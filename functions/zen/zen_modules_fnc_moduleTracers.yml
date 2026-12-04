@@ -1,0 +1,49 @@
+name: zen_modules_fnc_moduleTracers
+desc: Zeus module function create a tracers effect.
+syntax:
+- call: !Unary
+  - logic
+  - weapon
+  - magazine
+  - delay
+  - dispersion
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+  - !Item
+    name: delay
+    desc: Burst Delay
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: dispersion
+    desc: Dispersion
+    type: Number
+  - !Item
+    name: target
+    desc: Target
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[LOGIC, _weapon, _magazine, _delay, _dispersion, _target] call zen_modules_fnc_moduleTracers'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleTracers.sqf

@@ -1,0 +1,39 @@
+name: BIS_fnc_customGPSVideo
+desc: |-
+  Plays in-game video in GPS frame.<br>
+  If [[BIS_fnc_customGPS]] changed the GPS texture, it is used. GPS GUI layer is {{hl|19}}.
+  {{Feature|arma3|Does not work in {{arma3}}. See [[BIS_fnc_playVideo]] instead.}}
+syntax:
+- call: !Unary
+  - path
+  - sizeCoef
+  ret:
+    type: ScriptHandle
+    desc: script which terminates itself once video ends
+  right: !Array
+  - !Item
+    name: path
+    desc: full path to image file
+    type: String
+  - !Item
+    name: sizeCoef
+    desc: screen size coefficient
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  private _script = ["\ca\video_pmc\CP00_Reynolds_b.ogv", 1.04] spawn BIS_fnc_customGPSVideo;
+  waitUntil { scriptDone _script };
+  </sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_customGPSVideo

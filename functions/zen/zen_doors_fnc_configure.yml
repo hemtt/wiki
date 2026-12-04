@@ -1,0 +1,16 @@
+name: zen_doors_fnc_configure
+desc: Starts configuring the doors of a building.
+syntax:
+- call: !Unary
+  - building
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: building
+    desc: Building
+    type: Object
+examples:
+- '[building] call zen_doors_fnc_configure'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/doors/functions/fnc_configure.sqf

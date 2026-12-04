@@ -1,0 +1,18 @@
+name: ace_common_fnc_getDisplayConfigName
+desc: Get display classnames from config with given idd.
+syntax:
+- call: !Unary
+  - idd
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Display Classnames
+  right: !Array
+  - !Item
+    name: idd
+    desc: Display ID (idd)
+    type: Number
+examples:
+- '[5] call ace_common_fnc_getDisplayConfigName'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getDisplayConfigName.sqf

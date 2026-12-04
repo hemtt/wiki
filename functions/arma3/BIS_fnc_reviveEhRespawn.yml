@@ -1,0 +1,23 @@
+name: BIS_fnc_reviveEhRespawn
+desc: Sets  unit's state to respawned. Should probably only be called on respawn event.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- |-
+  <sqf>BIS_unit call BIS_fnc_reviveEhRespawn;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveEhRespawn

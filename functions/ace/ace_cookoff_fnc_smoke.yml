@@ -1,0 +1,22 @@
+name: ace_cookoff_fnc_smoke
+desc: Starts vehicle barrel smoke effect.
+syntax:
+- call: !Unary
+  - vehicle
+  - selections
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: selections
+    desc: Selections for smoke to come out of
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[vehicle player, ["commander_turret"]] call ace_cookoff_fnc_smoke'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_smoke.sqf

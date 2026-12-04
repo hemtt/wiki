@@ -1,0 +1,47 @@
+name: ace_common_fnc_assignObjectsInList
+desc: |-
+  Loops through a string and filters out object names/variables to assign a value for given variable.
+  Used by moduleAssign* within various parts of the ACE3 project.
+syntax:
+- call: !Unary
+  - list
+  - variable
+  - setting
+  - global
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: list
+    desc: List
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: variable
+    desc: Variable Name
+    type: String
+  - !Item
+    name: setting
+    desc: Value
+    type: Anything
+  - !Item
+    name: global
+    desc: Global
+    type: Boolean
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["text", "variable", value, true] call ace_common_fnc_assignObjectsInList'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_assignObjectsInList.sqf

@@ -1,0 +1,26 @@
+name: ace_zeus_fnc_moduleTeleportPlayers
+desc: Zeus module function to teleport players on dialog confirmation
+syntax:
+- call: !Unary
+  - logic
+  - uid
+  - group
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Teleport to
+    type: Object
+  - !Item
+    name: uid
+    desc: Player UID
+    type: String
+  - !Item
+    name: group
+    desc: Teleport group
+    type: Boolean
+examples:
+- '[player, "5854854754", false] call ace_zeus_fnc_moduleTeleportPlayers'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleTeleportPlayers.sqf

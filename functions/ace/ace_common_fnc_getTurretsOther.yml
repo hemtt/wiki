@@ -1,0 +1,18 @@
+name: ace_common_fnc_getTurretsOther
+desc: Get the turret indices of other turrets (not gunner, commander, copilot or ffv).
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Vehicle Other Turret indices
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[car] call ace_common_fnc_getTurretsOther'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getTurretsOther.sqf

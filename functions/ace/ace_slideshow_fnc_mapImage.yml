@@ -1,0 +1,67 @@
+name: ace_slideshow_fnc_mapImage
+desc: |-
+  Returns a procedural texture that will display a custom map.
+  Needs to be run on all machines.
+syntax:
+- call: !Unary
+  - pos
+  - scale
+  - markers
+  - mapType
+  - userCode
+  - resolution
+  ret:
+    type: String
+    desc: Procedural Texture
+  right: !Array
+  - !Item
+    name: pos
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: center of map
+  - !Item
+    name: scale
+    desc: Scale (1.0 fits entire map in x-dimension)
+    type: Number
+    optional: true
+    default: '1.25'
+  - !Item
+    name: markers
+    desc: 'Markers - 0: Position 2D/3D <ARRAY> (default: [0, 0, 0]) - 1: Text <STRING> (default: "") - 2: Marker Type or Icon Name <STRING> (default: "mil_dot") - 3: Color <ARRAY> (default: [1, 0, 0, 1])'
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: mapType
+    desc: 'Map Type (0: Normal, 1: Topographic, 2: Satellite) or any custom class (even mission config)'
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+  - !Item
+    name: userCode
+    desc: Code to run on init (will be passed [_map, _display, _displayID])
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: resolution
+    desc: Resolution
+    type: Number
+    optional: true
+    default: '4096'
+examples:
+- |-
+  [] call ace_slideshow_fnc_mapImage
+  [getPos player, 0.3, [], 1] call ace_slideshow_fnc_mapImage
+  [[5000, 5000], 0.5, [[getpos player, "obj"]], 2, {}] call ace_slideshow_fnc_mapImage
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/slideshow/functions/fnc_mapImage.sqf

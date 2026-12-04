@@ -1,0 +1,18 @@
+name: acre_sys_components_fnc_getAllConnectedComponents
+desc: Returns all the connected components for a given component ID.
+syntax:
+- call: !Unary
+  - componentId
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of component data, nil if component ID does not exist
+  right: !Array
+  - !Item
+    name: componentId
+    desc: Component ID
+    type: String
+examples:
+- '["ACRE_PRC152_ID_1"] call acre_sys_components_fnc_getAllConnectedComponents'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_getAllConnectedComponents.sqf

@@ -1,0 +1,34 @@
+name: ace_medical_treatment_fnc_canBandage
+desc: |-
+  Prevents bandage actions from showing if selected body part isn't bleeding.
+  Toggles between showing all or only basic bandage action for advanced setting.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - bodyPart
+  - bandage
+  ret:
+    type: Boolean
+    desc: Can Bandage
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+  - !Item
+    name: bandage
+    desc: Treatment
+    type: String
+examples:
+- '[player, cursorTarget, "Head", "FieldDressing"] call ace_medical_treatment_fnc_canBandage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_canBandage.sqf

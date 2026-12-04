@@ -1,0 +1,75 @@
+name: BIS_fnc_FTLmanager
+desc: |-
+  '''FTL''' ('''F'''riendly '''T'''o '''L'''ocal) manager tracks relationship between player and civilian side.<br>
+  '''FTL State''' can be one of the following: "LOW", "NEUTRAL", "HIGH". See [[FriendlyToLocal System]].
+syntax:
+- call: !Unary
+  - functionCalled
+  - type
+  ret:
+    type: Boolean
+    desc: '[[false]] if the manager is not initialised yet'
+  right: !Array
+  - !Item
+    name: functionCalled
+    desc: |-
+      one of the following:
+      * "Init" - initialises the FTL manager<br>Return: [[Number]] - FTL State
+      * "Destroy" - destroys the current FTL manager instance<br>Return:
+      * "GetFTLState" - returns current FTL state<br>Return: [[String]] - FTL state: "LOW", "NEUTRAL" or "HIGH"
+      * "SetFTLState" - computes and sets the new FTLValue and FTLState afterwards<br>Return:
+      * "GetNearestTownRespect" - Returns nearest (in 500m radius) town respect for player<br>Return: [[Number]] - respect
+    type: String
+  - !Item
+    name: type
+    desc: ''
+    type: !StringEnum
+    - value: sysUpdate
+      desc: null
+      since: null
+    - value: NONE
+      desc: null
+      since: null
+    - value: CivKilled
+      desc: null
+      since: null
+    - value: VIPCivKilled
+      desc: null
+      since: null
+    - value: RebelKilled
+      desc: null
+      since: null
+    - value: TaskSmallRefused
+      desc: null
+      since: null
+    - value: TaskSmallDone
+      desc: null
+      since: null
+    - value: TaskSmallFailed
+      desc: null
+      since: null
+    - value: TaskGreatRefused
+      desc: null
+      since: null
+    - value: TaskGreatDone
+      desc: null
+      since: null
+    - value: TaskGreatFailed
+      desc: null
+      since: null
+    - value: CivHouseDestroyed
+      desc: null
+      since: null
+    - value: GreatHouseDestroyed
+      desc: null
+      since: null
+groups:
+- Sides
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["Init"] call BIS_fnc_FTLmanager;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_FTLmanager

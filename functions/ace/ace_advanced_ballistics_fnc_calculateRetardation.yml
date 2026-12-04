@@ -1,0 +1,27 @@
+name: ace_advanced_ballistics_fnc_calculateRetardation
+desc: Calculates the retardation of the bullet.
+syntax:
+- call: !Unary
+  - dragModel
+  - dragCoefficient
+  - velocity
+  ret:
+    type: Number
+    desc: Retardation - m/(s^2)
+  right: !Array
+  - !Item
+    name: dragModel
+    desc: Drag model - integer 1-7
+    type: Number
+  - !Item
+    name: dragCoefficient
+    desc: Drag coefficient - bc
+    type: Number
+  - !Item
+    name: velocity
+    desc: Velocity - m/s
+    type: Number
+examples:
+- '[7, 0.151, 878] call ace_advanced_ballistics_fnc_calculateRetardation'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_ballistics/functions/fnc_calculateRetardation.sqf

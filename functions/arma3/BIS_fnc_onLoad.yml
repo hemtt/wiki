@@ -1,0 +1,32 @@
+name: BIS_fnc_onLoad
+desc: |-
+  Register code to be executed after a mission load (from a save, for example).
+  {{Feature|important|Replaced by [[Arma 3: Mission Event Handlers#Loaded|"loaded" mission event handler]].<br>
+  This function now exists only because of backward compatibility}}
+syntax:
+- call: !Unary parameter
+  ret:
+    type: Number
+    desc: index of onLoad code
+  right: !Item
+    name: parameter
+    desc: |-
+      code to be executed on mission load
+      index of code to remove
+    type: !OneOf
+    - type: Code
+      desc: code to be executed on mission load
+      since: null
+    - type: Number
+      desc: index of code to remove
+      since: null
+groups:
+- Event Handlers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _codeIndex = { hint "Welcome back!"; } call BIS_fnc_onLoad;</sqf>
+- <sqf>0 call BIS_fnc_onLoad; // removes code with index 0</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_onLoad

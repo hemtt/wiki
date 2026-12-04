@@ -1,0 +1,101 @@
+name: zen_common_fnc_selectPosition
+desc: |-
+  Allows Zeus to select a position by clicking in the world or on the map.
+  Will not overwrite an already active instance.
+
+  The function is called when a position is successfully selected or failure
+  occurs due to one of the following conditions:
+  - aborted by pressing ESCAPE or opening pause menu.
+  - one or more of the given objects was deleted.
+  - closing the Zeus display.
+
+  The function is passed the following:
+  0: Successful <BOOL>
+  1: Object(s) <OBJECT|ARRAY>
+  2: Position ASL <ARRAY>
+  3: Arguments <ANY>
+  4: Shift State <BOOL>
+  5: Control State <BOOL>
+  6: Alt State <BOOL>
+
+  The modifier function allows the visual properties to be dynamically changed every frame.
+  On each call, this code can modify the passed visual properties array by reference.
+
+  The modifier function is passed the following:
+  0: Object(s) <OBJECT|ARRAY>
+  1: Position ASL <ARRAY>
+  2: Arguments <ANY>
+  3: Visual Properties <ARRAY>
+  0: Text <STRING>
+  1: Icon <STRING>
+  2: Icon Angle <NUMBER>
+  4: Color <ARRAY>
+syntax:
+- call: !Unary
+  - objects
+  - function
+  - args
+  - text
+  - icon
+  - angle
+  - color
+  - modifierFunction
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objects
+    desc: Object(s)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: function
+    desc: Function
+    type: Code
+  - !Item
+    name: args
+    desc: Arguments
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: text
+    desc: Text
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: icon
+    desc: Icon
+    type: String
+    optional: true
+    default: '"\a3\ui_f\data\igui\cfg\cursors\select_target_ca.paa"'
+  - !Item
+    name: angle
+    desc: Icon Angle
+    type: Number
+    optional: true
+    default: '45'
+  - !Item
+    name: color
+    desc: Color
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[1, 0, 0, 1]'
+  - !Item
+    name: modifierFunction
+    desc: Modifier Function
+    type: Code
+    optional: true
+    default: '{}'
+examples:
+- '[_object, {systemChat str _this}, [], "Target"] call zen_common_fnc_selectPosition'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_selectPosition.sqf

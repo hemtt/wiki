@@ -1,0 +1,51 @@
+name: BIS_fnc_showRespawnMenuDisableItem
+desc: "Disables respawn loadout, role or position for [[Arma 3: Respawn]].\n* Only role or only loadout can be limited at one moment, if there is limit for both, then only role uses limit.\n* If the limit definition for role is called multiple times with different numbers, then the highest number is used. \n* If disabling a position then respawnReference must be supplied"
+syntax:
+- call: !Unary
+  - mode
+  - uiControl
+  - listboxItem
+  - message
+  - respawnReference
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: available options are ''disable'', ''enable'' and ''state''
+    type: String
+  - !Item
+    name: uiControl
+    desc: |-
+      list in which item should be disabled/enabled
+      *BIS_RscRespawnControlsMap_ctrlLocList
+      *BIS_RscRespawnControlsMap_ctrlRoleList
+      *BIS_RscRespawnControlsMap_ctrlComboLoadout
+    type: Control
+  - !Item
+    name: listboxItem
+    desc: index or name of item in the respawn loadout/role/position listbox
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: message
+    desc: message shown when disabled item is selected, use "" for default message
+    type: String
+  - !Item
+    name: respawnReference
+    desc: reference to respawn position either Marker name or [[vehicleVarName|Object var name]]
+    type: String
+groups:
+- Respawn
+effect_loc: Global
+since:
+  arma3: '1.60'
+examples:
+- "<sqf>[\n\t\"disable\",\n\tuiNamespace getVariable \"BIS_RscRespawnControlsMap_ctrlLocList\",\n\t2,\n\t\"Restricted for this part of mission!\",\n\tmyRespawnModule call BIS_fnc_objectVar\n] call BIS_fnc_showRespawnMenuDisableItem;</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showRespawnMenuDisableItem

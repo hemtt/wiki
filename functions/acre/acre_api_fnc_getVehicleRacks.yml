@@ -1,0 +1,18 @@
+name: acre_api_fnc_getVehicleRacks
+desc: Gets all racks in a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of vehicle racks
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[cursorTarget] call acre_api_fnc_getVehicleRacks'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getVehicleRacks.sqf

@@ -1,0 +1,20 @@
+name: ace_nightvision_fnc_statTextStatement_NVGeneration
+desc: Text statement for the NV Generation stat.
+syntax:
+- call: !Unary
+  - ''
+  - config
+  ret:
+    type: String
+    desc: Stat Text
+  right: !Array
+  - !Item
+    name: ''
+    desc: Not used
+    type: Anything
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nightvision/functions/fnc_statTextStatement_NVGeneration.sqf

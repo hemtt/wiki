@@ -1,0 +1,16 @@
+name: ace_interaction_fnc_initAnimActions
+desc: Initializes object interactions based on animations.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Target
+    type: Object
+examples:
+- cursorObject call ace_interaction_fnc_initAnimActions
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_initAnimActions.sqf

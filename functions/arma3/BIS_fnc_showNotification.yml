@@ -1,0 +1,30 @@
+name: BIS_fnc_showNotification
+desc: 'Show a config-defined [[Arma 3: Notification|notification]].'
+syntax:
+- call: !Unary
+  - template
+  - arguments
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: template
+    desc: 'notification class name from [[Arma 3: Notification|CfgNotifications]]'
+    type: String
+  - !Item
+    name: arguments
+    desc: additional [[format]] arguments to fill notification's fields ({{hl|title}}, {{hl|description}}, {{hl|iconPicture}}, {{hl|iconText}}, {{hl|soundRadio}})
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma3: '0.50'
+examples:
+- <sqf>["TaskSucceeded", ["", "Disable the nuke"]] call BIS_fnc_showNotification;</sqf>
+- <sqf>["ScoreAdded", ["Disabled the nuke without triggering an alarm.", 5]] call BIS_fnc_showNotification;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showNotification

@@ -1,0 +1,30 @@
+name: BIS_fnc_numberText
+desc: Convert a number into string (avoiding scientific notation).
+syntax:
+- call: !Unary
+  - number
+  - modulo
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: number
+    type: Number
+  - !Item
+    name: modulo
+    type: Number
+    optional: true
+    default: '3'
+groups:
+- Math
+- Strings
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[4096] call BIS_fnc_numberText; // "4 096"</sqf>
+- <sqf>[512, 1] call BIS_fnc_numberText; // "5 1 2"</sqf>
+- <sqf>[999999999999] call BIS_fnc_numberText; // "909 999 995 904"</sqf>
+- <sqf>[1234.5678] call BIS_fnc_numberText; // "1 234"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_numberText

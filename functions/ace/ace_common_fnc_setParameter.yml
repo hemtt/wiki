@@ -1,0 +1,29 @@
+name: ace_common_fnc_setParameter
+desc: |-
+  Sets the value of an ACE_Parameter and makes it public.
+  Deprecated
+syntax:
+- call: !Unary
+  - name
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: Parameter name
+    type: String
+  - !Item
+    name: value
+    desc: Value
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+examples:
+- '["Name", 5] call ace_common_fnc_setParameter'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setParameter.sqf

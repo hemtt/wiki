@@ -1,0 +1,42 @@
+name: BIS_fnc_3DENTutorial
+desc: Show tutorial in [[:Category:Eden Editor|Eden Editor]].
+syntax:
+- call: !Unary
+  - path
+  - index
+  - oneStep
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: path
+    desc: path in format [<categoryClass>,<tutorialClass>], classes are from Cfg3DEN >> Tutorials
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: index
+    desc: index of step at which tutorial starts
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: oneStep
+    desc: true to show only one step, without ability to go forward or backward
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: display
+    desc: display used
+    type: Display
+    optional: true
+    default: Eden display
+groups:
+- Eden Editor
+since:
+  arma3: '1.56'
+examples:
+- <sqf>[["Editing", "Connecting"], 0, false] call BIS_fnc_3DENTutorial;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENTutorial

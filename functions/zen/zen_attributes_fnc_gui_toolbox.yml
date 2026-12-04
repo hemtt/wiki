@@ -1,0 +1,47 @@
+name: zen_attributes_fnc_gui_toolbox
+desc: Initializes the "toolbox" attribute control type.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - valueInfo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+  - !Item
+    name: valueInfo
+    desc: Value Info
+    type: !ArraySized
+    - name: element0
+      type: Number
+      default: null
+      desc: Rows
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Columns
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Strings
+      since: null
+examples:
+- '[_controlsGroup, _defaultValue, _valueInfo] call zen_attributes_fnc_gui_toolbox'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_gui_toolbox.sqf

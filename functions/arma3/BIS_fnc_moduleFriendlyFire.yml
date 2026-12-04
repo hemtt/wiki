@@ -1,0 +1,112 @@
+name: BIS_fnc_moduleFriendlyFire
+desc: |-
+  Handles friendly fire. This is the function of the Friendly Fire module (''ModuleFriendlyFire_F''): when the module is placed in the editor, it is called with the module logic and the units synchronised to the module are checked. It can also be called by scripts with one of the modes below.
+  "Init" creates the global logic ''BIS_FriendlyFire'' and checks once per second whether the [[player]] committed friendly fire, which happens when:
+  * the player becomes a renegade ([[side]] [[sideEnemy]]),
+  * the player (or the player's vehicle or connected UAV) kills one of the checked men,
+  * the player hits one of the checked vehicles whose priority is above 0, or hits it so that it can no longer move ([[canMove]]).
+  The mission then ends for everyone with the failed ending "FriendlyFire" (see [[BIS_fnc_endMission]]).
+  Every mode except "Init" returns [[false]] while the module is not initialised.
+syntax:
+- call: !Unary
+  - '"Init"'
+  - - units
+    - activated
+  ret:
+    type: Boolean
+    desc: '[[false]] if the module was already initialised, otherwise [[true]]'
+  right: !Array
+  - !Item
+    name: '"Init"'
+    desc: initialises the module
+    type: String
+  - !Array
+    - !Item
+      name: units
+      desc: units and vehicles to check; the crew of a given vehicle is checked as well
+      type: !ArrayUnsized
+        value: Object
+      optional: true
+      default: <sqf inline>[]</sqf>
+    - !Item
+      name: activated
+      desc: not used
+      type: Boolean
+      optional: true
+      default: 'true'
+- call: !Unary
+  - '"Destroy"'
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: '"Destroy"'
+    desc: deletes the module logic
+    type: String
+- call: !Unary
+  - '"AddUnits"'
+  - - units
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: '"AddUnits"'
+    desc: adds units to the checked units
+    type: String
+  - !Array
+    - !Item
+      name: units
+      desc: units and vehicles to add (vehicle crews are not added)
+      type: !ArrayUnsized
+        value: Object
+- call: !Unary
+  - '"RemoveUnits"'
+  - - units
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: '"RemoveUnits"'
+    desc: removes units from the checked units
+    type: String
+  - !Array
+    - !Item
+      name: units
+      desc: units to remove
+      type: !ArrayUnsized
+        value: Object
+- call: !Unary
+  - '"ChangePriority"'
+  - - vehicle
+    - priority
+  ret:
+    type: Boolean
+    desc: '[[true]]'
+  right: !Array
+  - !Item
+    name: '"ChangePriority"'
+    desc: changes the priority of a checked vehicle
+    type: String
+  - !Array
+    - !Item
+      name: vehicle
+      desc: checked vehicle
+      type: Object
+    - !Item
+      name: priority
+      desc: if above 0, a single hit by the player counts as friendly fire
+      type: Number
+      optional: true
+      default: '0'
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n[\"Init\", [[BIS_vip1, BIS_vip2, BIS_vipCar]]] call BIS_fnc_moduleFriendlyFire;\t// BIS_vip1, BIS_vip2, BIS_vipCar and its crew are checked\n[\"AddUnits\", [[BIS_vip3]]] call BIS_fnc_moduleFriendlyFire;\t\t\t\t\t\t// BIS_vip3 is checked too\n[\"ChangePriority\", [BIS_vipCar, 1]] call BIS_fnc_moduleFriendlyFire;\t\t\t// one hit on BIS_vipCar is friendly fire\n[\"RemoveUnits\", [[BIS_vip1]]] call BIS_fnc_moduleFriendlyFire;\t\t\t\t\t// BIS_vip1 is no longer checked\n</sqf>"
+- <sqf>["Init", []] call BIS_fnc_moduleFriendlyFire; // only the renegade state is checked</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleFriendlyFire

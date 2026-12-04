@@ -1,0 +1,34 @@
+name: CBA_fnc_addKeyHandlerFromConfig
+desc: Adds an action to a keybind from config.
+syntax:
+- call: !Unary
+  - component
+  - action
+  - code
+  - type
+  ret:
+    type: String
+    desc: Key handler identifier. Used to remove or change the key handler.
+  right: !Array
+  - !Item
+    name: component
+    desc: Classname under "CfgSettings" >> "CBA" >> "events"
+    type: String
+  - !Item
+    name: action
+    desc: Action name
+    type: String
+  - !Item
+    name: code
+    desc: Code to execute upon event.
+    type: Code
+  - !Item
+    name: type
+    desc: '"keydown" or "keyup".'
+    type: String
+    optional: true
+    default: '"keydown"'
+examples:
+- '["cba_sys_nvg", "nvgon", {_this call myAction}] call CBA_fnc_addKeyHandlerFromConfig'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_addKeyHandlerFromConfig.sqf

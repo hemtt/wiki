@@ -1,0 +1,17 @@
+name: ace_common_fnc_isBeingCarried
+desc: Returns if an object is being carried. (from ace_dragging)
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Boolean
+    desc: Is being carried
+  right: !Array
+  - !Item
+    name: target
+    desc: Object
+    type: Object
+examples:
+- bob call ace_common_fnc_isBeingCarried
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_isBeingCarried.sqf

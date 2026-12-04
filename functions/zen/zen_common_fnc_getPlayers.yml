@@ -1,0 +1,31 @@
+name: zen_common_fnc_getPlayers
+desc: Returns a list of players based on the given entities.
+syntax:
+- call: !Unary
+  - entities
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Players
+  right: !Array
+  - !Item
+    name: entities
+    desc: Entities
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[player] call zen_common_fnc_getPlayers'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getPlayers.sqf

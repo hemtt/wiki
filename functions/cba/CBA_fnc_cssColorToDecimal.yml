@@ -1,0 +1,20 @@
+name: CBA_fnc_cssColorToDecimal
+desc: |-
+  Converts a CSS extended color keyword to the ingame decimal color format.
+  Reference for colors: https://www.w3.org/TR/css-color-3/#svg-color
+syntax:
+- call: !Unary
+  - colorKeyword
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Ingame RGB color format
+  right: !Array
+  - !Item
+    name: colorKeyword
+    desc: A color keyword as defined as part of W3c's CSS color module level 3.
+    type: String
+examples:
+- '"chartreuse" call CBA_fnc_cssColorToDecimal'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_cssColorToDecimal.sqf

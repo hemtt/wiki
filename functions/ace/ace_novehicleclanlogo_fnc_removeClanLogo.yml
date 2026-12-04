@@ -1,0 +1,16 @@
+name: ace_novehicleclanlogo_fnc_removeClanLogo
+desc: Replaces the vehicle clan logo with an empty texture.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[vehicle player] call ace_novehicleclanlogo_fnc_removeClanLogo'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/novehicleclanlogo/functions/fnc_removeClanLogo.sqf

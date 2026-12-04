@@ -1,0 +1,22 @@
+name: CBA_fnc_addEventHandler
+desc: Registers an event handler for a specific CBA event.
+syntax:
+- call: !Unary
+  - eventName
+  - eventFunc
+  ret:
+    type: Anything
+    desc: Unique ID of the event handler (can be used with CBA_fnc_removeEventHandler).
+  right: !Array
+  - !Item
+    name: eventName
+    desc: Type of event to handle.
+    type: String
+  - !Item
+    name: eventFunc
+    desc: Function to call when event is raised.
+    type: Code
+examples:
+- _id = ["test", {systemChat str _this}] call CBA_fnc_addEventHandler;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_addEventHandler.sqf

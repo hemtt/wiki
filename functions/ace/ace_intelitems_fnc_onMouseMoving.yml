@@ -1,0 +1,26 @@
+name: ace_intelitems_fnc_onMouseMoving
+desc: Handles the mouse moving event for an intel control.
+syntax:
+- call: !Unary
+  - ctrlHeader
+  - posX
+  - posY
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlHeader
+    desc: Header control
+    type: Control
+  - !Item
+    name: posX
+    desc: X position
+    type: Number
+  - !Item
+    name: posY
+    desc: Y position
+    type: Number
+examples:
+- '[CONTROL, 0.1, 0.2] call ace_intelitems_fnc_onMouseMoving'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_onMouseMoving.sqf

@@ -1,0 +1,20 @@
+name: ace_csw_fnc_getNearbySources
+desc: |-
+  Gets available ammo sources for loading a CSW. Units are replaced by their containers, since
+  magazineCargo does not read a unit's inventory.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Object
+    desc: Ammo sources
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit or vehicle attempting to load
+    type: Object
+examples:
+- '[player] call ace_csw_fnc_getNearbySources'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_getNearbySources.sqf

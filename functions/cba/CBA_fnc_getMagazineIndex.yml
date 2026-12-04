@@ -1,0 +1,21 @@
+name: CBA_fnc_getMagazineIndex
+desc: Finds out the magazine ID of all magazines of given type in the inventory of given unit.
+syntax:
+- call: !Unary
+  - unit
+  - magazine
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: Magazine IDs
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check
+    type: Object
+  - !Item
+    name: magazine
+    desc: Magazines to check
+    type: String
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getMagazineIndex.sqf

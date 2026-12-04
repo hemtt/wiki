@@ -1,0 +1,24 @@
+name: ace_arsenal_fnc_buttonStatsPage
+desc: Handles the previous / next page buttons for stats.
+syntax:
+- call: !Unary
+  - display
+  - control
+  - nextPage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Arsenal display
+    type: Display
+  - !Item
+    name: control
+    desc: Stats page
+    type: Control
+  - !Item
+    name: nextPage
+    desc: Previous (false) or next (true) page
+    type: Boolean
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_buttonStatsPage.sqf

@@ -1,0 +1,23 @@
+name: ace_explosives_fnc_addDetonateActions
+desc: Opens the UI for explosive detonation selection.
+syntax:
+- call: !Unary
+  - unit
+  - detonator
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Actions
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: detonator
+    desc: Trigger classname
+    type: String
+examples:
+- '[player, "ACE_M26_Clacker"] call ace_explosives_fnc_addDetonateActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_addDetonateActions.sqf

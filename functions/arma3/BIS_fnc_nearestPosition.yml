@@ -1,0 +1,71 @@
+name: BIS_fnc_nearestPosition
+desc: Function to find the nearest Object or position from a list, when compared to a given reference.
+syntax:
+- call: !Unary
+  - items
+  - origin
+  ret:
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    desc: (marker) or [[Position]] - the closest from ''items''
+  right: !Array
+  - !Item
+    name: items
+    desc: (marker) and/or [[Position]] - note that for a group, leader's position is used
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Location
+        desc: null
+        since: null
+      - type: Group
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+  - !Item
+    name: origin
+    desc: (marker) or [[Position]]
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+groups:
+- Positions
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>// Find the nearest marker from player
+  _nearestMarker = [allMapMarkers, player] call BIS_fnc_nearestPosition;</sqf>
+- |-
+  <sqf>// Find the nearest marker to trigger using trigger onActivation code
+  _nearestMarker = [allMapMarkers, thisTrigger] call BIS_fnc_nearestPosition;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_nearestPosition

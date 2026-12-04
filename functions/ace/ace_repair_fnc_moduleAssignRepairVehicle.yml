@@ -1,0 +1,27 @@
+name: ace_repair_fnc_moduleAssignRepairVehicle
+desc: Assign a repair vehicle.
+syntax:
+- call: !Unary
+  - logic
+  - synchronizedUnits
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: The module logic
+    type: Object
+  - !Item
+    name: synchronizedUnits
+    desc: Synchronized units
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: activated
+    desc: Activated
+    type: Boolean
+examples:
+- '[logic] call ace_repair_fnc_moduleAssignRepairVehicle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_moduleAssignRepairVehicle.sqf

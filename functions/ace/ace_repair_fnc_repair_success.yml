@@ -1,0 +1,60 @@
+name: ace_repair_fnc_repair_success
+desc: Callback when repair completes.
+syntax:
+- call: !Unary
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Unit that does the repairing
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Vehicle to repair
+      since: null
+    - name: element2
+      type: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: Number
+        desc: null
+        since: null
+      default: null
+      desc: Selected hitpoint or hitpointIndex
+      since: null
+    - name: element3
+      type: String
+      default: null
+      desc: Repair Action Classname
+      since: null
+    - name: element4
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Items
+      since: null
+    - name: element5
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: User of Items
+      since: null
+    - name: element6
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Claimed Repair Objects
+      since: null
+examples:
+- '[[unit, vehicle, "hitpoint", "classname", [], [], [aWheel]]] call ace_repair_fnc_repair_success'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_repair_success.sqf

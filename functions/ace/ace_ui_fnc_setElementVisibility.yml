@@ -1,0 +1,34 @@
+name: ace_ui_fnc_setElementVisibility
+desc: Setter for toggling advanced element visibility.
+syntax:
+- call: !Unary
+  - source
+  - set
+  - element
+  - show
+  ret:
+    type: Boolean
+    desc: Successfully Modified
+  right: !Array
+  - !Item
+    name: source
+    desc: Source
+    type: String
+  - !Item
+    name: set
+    desc: Set/Unset
+    type: Boolean
+  - !Item
+    name: element
+    desc: Element Name
+    type: String
+  - !Item
+    name: show
+    desc: Show/Hide Element
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _successfullyModified = ["ace_reload", true, "ammoCount", false] call ace_ui_fnc_setElementVisibility
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/ui/functions/fnc_setElementVisibility.sqf

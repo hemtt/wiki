@@ -1,0 +1,36 @@
+name: ace_medical_engine_fnc_updateBodyPartVisuals
+desc: Damages a body part of a local unit. Does not kill the unit.
+syntax:
+- call: !Unary
+  - unit
+  - updateHead
+  - updateBody
+  - updateArms
+  - updateLegs
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: updateHead
+    desc: Update Head
+    type: Boolean
+  - !Item
+    name: updateBody
+    desc: Update Body
+    type: Boolean
+  - !Item
+    name: updateArms
+    desc: Update Arms
+    type: Boolean
+  - !Item
+    name: updateLegs
+    desc: Update Legs
+    type: Boolean
+examples:
+- '[player, true, true, true, true] call ace_medical_engine_fnc_updateBodyPartVisuals'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_engine/functions/fnc_updateBodyPartVisuals.sqf

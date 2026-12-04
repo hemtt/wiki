@@ -1,0 +1,69 @@
+name: BIS_fnc_showCuratorFeedbackMessage
+desc: |-
+  Show feedback message when illegal operation is attempted in curator interface.<br>
+
+  {{{!}} class="valign-top"
+  {{!}} style="padding-right: 2em" {{!}}
+  '''Interface'''
+  * '''000''': Cannot exit Zeus interface
+  * '''003''': Cannot move camera outside the camera area
+  '''Placing'''
+  * '''101''': Placing objects is not available
+  * '''102''': Insufficient resources
+  * '''103''': Selected position is not in an editing area
+  '''Placing waypoints'''
+  * '''201''': Placing waypoints is not available
+  * '''206''': No objects, groups or waypoints selected
+  '''Editing'''
+  * '''301''': Editing entities is not available
+  * '''303''': Selected position is not inside editing area
+  * '''304''': One of the selected entities is not in an editing area
+  * '''307''': Players cannot be edited
+  * '''308''': The vehicle is full
+  {{!}}
+  '''Deleting'''
+  * '''401''': Deleting entities is not available
+  * '''404''': One of the selected objects is not in an editing area
+  * '''405''': One of selected vehicles has non-editable crew in it
+  * '''407''': Players cannot be deleted
+  ''' Destroying'''
+  * '''501''': Destroying entities is not available
+  * '''504''': One of the selected objects is not in an editing area
+  * '''505''': One of the selected vehicles has non-editable crew in it
+  * '''506''': No objects selected
+  * '''507''': Players cannot be destroyed
+  '''Syncing'''
+  * '''609''': At least one AI unit has to be present in synchronization
+  * '''610''': Cannot change player side (typo: ''"changle"'')
+  {{!}}}
+syntax:
+- call: !Unary
+  - curator
+  - messageInfo
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: curator
+    desc: '''''not used'''''
+    type: Object
+  - !Item
+    name: messageInfo
+    desc: error ID, or text message to be displayed
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[objNull, 404] call BIS_fnc_showCuratorFeedbackMessage;</sqf>
+- <sqf>[objNull, "You can't do that!"] call BIS_fnc_showCuratorFeedbackMessage;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showCuratorFeedbackMessage

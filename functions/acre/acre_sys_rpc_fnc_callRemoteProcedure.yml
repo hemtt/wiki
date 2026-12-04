@@ -1,0 +1,21 @@
+name: acre_sys_rpc_fnc_callRemoteProcedure
+desc: Calls a procedure in the teamspeak plugin.
+syntax:
+- call: !Unary
+  - name
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: Procedure name
+    type: String
+  - !Item
+    name: params
+    desc: Arguments
+    type: Anything
+examples:
+- '["getPluginVersion", ","] call acre_sys_rpc_fnc_callRemoteProcedure'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rpc/fnc_callRemoteProcedure.sqf

@@ -1,0 +1,19 @@
+name: ace_medical_fnc_isInStableCondition
+desc: |-
+  Checks if a unit is in stable condition (stable vitals, awake, and not bleeding).
+  Unit shouldn't require further treatment if true and not injured.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is unit stable
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- player call ace_medical_fnc_isInStableCondition
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_isInStableCondition.sqf

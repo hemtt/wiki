@@ -1,0 +1,17 @@
+name: acre_api_fnc_getRadioSpatial
+desc: Gets what spatialization zone the specified radio ID is currently in. “LEFT”, “RIGHT” or “CENTER”
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: String
+    desc: '"LEFT", "RIGHT" or "CENTER"'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+examples:
+- '["ACRE_PRC148_ID_1"] call acre_api_fnc_getRadioSpatial;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getRadioSpatial.sqf

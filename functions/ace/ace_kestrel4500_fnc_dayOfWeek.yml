@@ -1,0 +1,27 @@
+name: ace_kestrel4500_fnc_dayOfWeek
+desc: Calculate Current Day in the Week
+syntax:
+- call: !Unary
+  - year
+  - month
+  - day
+  ret:
+    type: Number
+    desc: Day of The Week
+  right: !Array
+  - !Item
+    name: year
+    desc: Year
+    type: Number
+  - !Item
+    name: month
+    desc: Month
+    type: Number
+  - !Item
+    name: day
+    desc: Day
+    type: Number
+examples:
+- '[1995, 10, 21] call ace_kestrel4500_fnc_dayOfWeek'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/kestrel4500/functions/fnc_dayOfWeek.sqf

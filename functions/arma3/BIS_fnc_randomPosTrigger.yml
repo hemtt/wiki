@@ -1,0 +1,38 @@
+name: BIS_fnc_randomPosTrigger
+desc: Selects random position within trigger, marker, location area or area defined by array
+syntax:
+- call: !Unary param
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: random position in format [x,y,z]
+  right: !Item
+    name: param
+    desc: |-
+      * [[Object]] - trigger
+      * [[String]] - marker
+      * [[Location]] - location
+      * [[Array]] - array in format [center, distance] or [center, [a, b, angle, rect]] or [center, [a, b, angle, rect, height]]
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+groups:
+- Map and Markers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>marker1 call BIS_fnc_randomPosTrigger;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_randomPosTrigger

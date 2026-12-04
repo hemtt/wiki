@@ -1,0 +1,42 @@
+name: BIS_fnc_sceneRotate
+desc: Compute new object coordinates from given center and angle from MOTION BUILDER
+syntax:
+- call: !Unary
+  - center
+  - centerAngle
+  - angle
+  - iniPosition
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array in format [[PositionX,PositionY,PositionZ], Rotation]
+  right: !Array
+  - !Item
+    name: center
+    desc: center position from MOTION BUILDER
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: centerAngle
+    desc: rotation of center from MOTION BUILDER
+    type: Number
+  - !Item
+    name: angle
+    desc: rotation
+    type: Number
+  - !Item
+    name: iniPosition
+    desc: inital position
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Scenes
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[[1337,1337,0], 42, 120, [200,200,0]] call BIS_fnc_sceneRotate; // returns [[1337.15,1334.18,0],-258]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sceneRotate

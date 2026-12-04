@@ -1,0 +1,17 @@
+name: ace_trenches_fnc_handleScrollWheel
+desc: Handles sandbag rotation
+syntax:
+- call: !Unary
+  - scroll
+  ret:
+    type: Boolean
+    desc: handled
+  right: !Array
+  - !Item
+    name: scroll
+    desc: scroll amount
+    type: Number
+examples:
+- '[1.2] call ace_trenches_fnc_handleScrollWheel'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/trenches/functions/fnc_handleScrollWheel.sqf

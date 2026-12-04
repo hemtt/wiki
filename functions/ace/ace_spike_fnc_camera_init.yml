@@ -1,0 +1,33 @@
+name: ace_spike_fnc_camera_init
+desc: Initializes camera for player to view missile from its nose
+syntax:
+- call: !Unary
+  - projectile
+  - cameraArray
+  - shooter
+  - switchOnFireInit
+  ret:
+    type: Object
+    desc: The camera
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Missile
+    type: Object
+  - !Item
+    name: cameraArray
+    desc: Cam Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: shooter
+    desc: Shooter
+    type: Object
+  - !Item
+    name: switchOnFireInit
+    desc: Switch On Fire
+    type: Boolean
+examples:
+- '[m, [], player, false] call ace_spike_fnc_camera_init'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_camera_init.sqf

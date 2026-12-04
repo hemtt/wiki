@@ -1,0 +1,23 @@
+name: BIS_fnc_updatePlayerArray
+desc: Updates dead player objects to their current respawned objects.
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array with new player objects
+  right: !Array
+  - !Item
+    name: input
+    desc: array of old player objects
+    type: !ArrayUnsized
+      value: Object
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _newPlayerObjects = _oldPlayerObjects call BIS_fnc_updatePlayerArray;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_updatePlayerArray

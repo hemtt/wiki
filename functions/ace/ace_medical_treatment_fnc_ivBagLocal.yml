@@ -1,0 +1,41 @@
+name: ace_medical_treatment_fnc_ivBagLocal
+desc: Local callback for administering an IV bag to a patient.
+syntax:
+- call: !Unary
+  - patient
+  - bodyPart
+  - treatment
+  - medic
+  - itemUser
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+  - !Item
+    name: treatment
+    desc: Treatment
+    type: String
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: itemUser
+    desc: Item User
+    type: Object
+  - !Item
+    name: item
+    desc: Used item
+    type: String
+examples:
+- '[player, "RightArm", "BloodIV", player, player, "ACE_BloodIV"] call ace_medical_treatment_fnc_ivBagLocal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_ivBagLocal.sqf

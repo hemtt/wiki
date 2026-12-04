@@ -1,0 +1,38 @@
+name: acre_sys_components_fnc_attachComponentHandler
+desc: Handles the receipt of an attachComponent message.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - data
+  - radioData
+  - ''
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: Event Name
+    type: String
+  - !Item
+    name: data
+    desc: Data
+    type: Anything
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Event Kind
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1","attachComponent",["ACRE_PRC343_ID_1",0,1,nil],acre_sys_data_radioData getVariable "ACRE_PRC343_ID_1"] call acre_sys_components_fnc_attachComponentHandler'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_attachComponentHandler.sqf

@@ -1,0 +1,17 @@
+name: ace_logistics_wirecutter_fnc_hasWirecutter
+desc: Function to check if the provided Unit has a wirecutter.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: hasWirecutter
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[cursorObject] call ace_logistics_wirecutter_fnc_hasWirecutter'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/logistics_wirecutter/functions/fnc_hasWirecutter.sqf

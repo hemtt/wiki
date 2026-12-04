@@ -1,0 +1,38 @@
+name: BIS_fnc_isInsideArea
+desc: Detects whether a position is within a square area of given size about center.
+syntax:
+- call: !Unary
+  - center
+  - size
+  - position
+  ret:
+    type: Boolean
+    desc: true when position is in area, false otherwise
+  right: !Array
+  - !Item
+    name: center
+    desc: center [[Position]] of area to check
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: size
+    desc: '[x,y] offsets from center'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: position
+    desc: '[[Position]] to check'
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Geometry
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>// Check an area, centered on the player that is 10m wide and 10m tall
+  _size = [5, 5];
+  _checkPos = getPos player;
+  _inArea = [_checkPos, _size, _checkPos] call BIS_fnc_isInsideArea;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isInsideArea

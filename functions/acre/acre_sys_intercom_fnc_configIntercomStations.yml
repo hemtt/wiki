@@ -1,0 +1,46 @@
+name: acre_sys_intercom_fnc_configIntercomStations
+desc: Configures the initial intercom connectivity (disconnected/connected, ...) for all allowed seats.
+syntax:
+- call: !Unary
+  - vehicle
+  - allowedPositions
+  - forbiddenPositions
+  - limitedPositions
+  - initialConfiguration
+  - masterStation
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle with intercom
+    type: Object
+  - !Item
+    name: allowedPositions
+    desc: Allowed positions
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: forbiddenPositions
+    desc: Forbidden positions
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: limitedPositions
+    desc: Positions with limited connectivity
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: initialConfiguration
+    desc: Initial intercom configuration
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: masterStation
+    desc: Master station configuration
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[vehicle player, _allowedPositions, _forbiddenPositions, _initialConfiguration, _masterStation] call acre_sys_intercom_fnc_configIntercomStations'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_configIntercomStations.sqf

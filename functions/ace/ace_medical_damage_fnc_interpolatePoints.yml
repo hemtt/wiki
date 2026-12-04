@@ -1,0 +1,32 @@
+name: ace_medical_damage_fnc_interpolatePoints
+desc: |-
+  Returns the image of a value on a linear piecewise function defined by given points
+  Force integer causes decimals to be rounded up or down by chance based on their decimal part, i.e. 2.7 has a 70% chance to return 3 and 30% to return 2
+syntax:
+- call: !Unary
+  - input
+  - points
+  - randomRound
+  ret:
+    type: Number
+    desc: Interpolated result
+  right: !Array
+  - !Item
+    name: input
+    desc: Input value
+    type: Number
+  - !Item
+    name: points
+    desc: Function points, must be in descending order by X (input) value
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: randomRound
+    desc: Whether to force integer
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[0.2, [[1,0], [0.5,1], [0,0]]] call ace_medical_damage_fnc_interpolatePoints'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_damage/functions/fnc_interpolatePoints.sqf

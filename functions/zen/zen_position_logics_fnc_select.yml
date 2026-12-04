@@ -1,0 +1,53 @@
+name: zen_position_logics_fnc_select
+desc: |-
+  Returns a position logic of the given type based on the selection mode.
+  Mode strings and their number equivalents are: random (-3), nearest (-2), farthest (-1).
+  The selection mode can also be an index to select a specific logic.
+  Position is only used when the mode is based on distance (farthest or nearest).
+  objNull is returned if the list is empty or an invalid mode is provided.
+syntax:
+- call: !Unary
+  - type
+  - mode
+  - position
+  ret:
+    type: Object
+    desc: Logic
+  right: !Array
+  - !Item
+    name: type
+    desc: Type
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: mode
+    desc: Mode
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+  - !Item
+    name: position
+    desc: Position
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: '[0, 0, 0]'
+examples:
+- '[_logicType, "nearest", [0, 0, 0]] call zen_position_logics_fnc_select'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/position_logics/functions/fnc_select.sqf

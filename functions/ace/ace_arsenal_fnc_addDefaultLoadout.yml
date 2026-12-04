@@ -1,0 +1,31 @@
+name: ace_arsenal_fnc_addDefaultLoadout
+desc: |-
+  Adds a loadout to the "Default Loadouts" list.
+  If a loadout with a similar name exists (case insensitive), it is overwritten.
+syntax:
+- call: !Unary
+  - name
+  - loadout
+  - global
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: Name of loadout
+    type: String
+  - !Item
+    name: loadout
+    desc: CBA extended loadout or getUnitLoadout array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: global
+    desc: Add globally
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["Squad Leader", getUnitLoadout sql1] call ace_arsenal_fnc_addDefaultLoadout'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addDefaultLoadout.sqf

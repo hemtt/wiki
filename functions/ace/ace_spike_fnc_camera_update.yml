@@ -1,0 +1,32 @@
+name: ace_spike_fnc_camera_update
+desc: Updates camera to be on a fixed point
+syntax:
+- call: !Unary
+  - cameraArray
+  - projectile
+  - deltaTime
+  - cameraNamespace
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: cameraArray
+    desc: Camera Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+  - !Item
+    name: deltaTime
+    desc: Delta time
+    type: Number
+  - !Item
+    name: cameraNamespace
+    desc: Camera Namespace
+    type: Object
+examples:
+- '[[], 0] call ace_spike_fnc_camera_update'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_camera_update.sqf

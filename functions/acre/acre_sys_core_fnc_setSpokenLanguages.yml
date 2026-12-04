@@ -1,0 +1,19 @@
+name: acre_sys_core_fnc_setSpokenLanguages
+desc: Sets the spoken languages of the local player.
+syntax:
+- call: !Unary
+  - languagesById
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Spoken Languages
+  right: !Array
+  - !Item
+    name: languagesById
+    desc: Languages by Id
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["en"] call acre_sys_core_fnc_setSpokenLanguages'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_setSpokenLanguages.sqf

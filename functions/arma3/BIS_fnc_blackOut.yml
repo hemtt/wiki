@@ -1,0 +1,34 @@
+name: BIS_fnc_blackOut
+desc: Register a black screen. Start the black screen when the first request is registered.
+syntax:
+- call: !Unary
+  - id
+  - smoothing
+  - fadeSpeed
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: black screen id used for registration (case sensitive)
+    type: String
+  - !Item
+    name: smoothing
+    desc: smooth transition - [[false]] for an immediate blackout
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: fadeSpeed
+    desc: transition duration (if ''smoothing'' is [[true]])
+    type: Number
+    optional: true
+    default: '2'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["TAG_aVeryUniqueID", false, 5] call BIS_fnc_blackOut;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_blackOut

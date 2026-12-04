@@ -1,0 +1,21 @@
+name: ace_zeus_fnc_moduleGroupSide
+desc: Zeus module function to change side of a group on dialog confirmation
+syntax:
+- call: !Unary
+  - unit
+  - newSide
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to target
+    type: Object
+  - !Item
+    name: newSide
+    desc: Chosen side
+    type: Side
+examples:
+- '[this, west] call ace_zeus_fnc_moduleGroupSide'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleGroupSide.sqf

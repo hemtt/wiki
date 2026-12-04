@@ -1,0 +1,16 @@
+name: ace_common_fnc_removeMapMarkerCreatedEventHandler
+desc: Remove a map marker creation event handler.
+syntax:
+- call: !Unary
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: ID of the event handler
+    type: Number
+examples:
+- '[5] call ace_common_fnc_removeMapMarkerCreatedEventHandler'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_removeMapMarkerCreatedEventHandler.sqf

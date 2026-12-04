@@ -1,0 +1,22 @@
+name: ace_weather_fnc_calculateHeatIndex
+desc: Calculates heat index based on temperature and relative humidity
+syntax:
+- call: !Unary
+  - t
+  - rh
+  ret:
+    type: Number
+    desc: heat index
+  right: !Array
+  - !Item
+    name: t
+    desc: temperature - degrees celsius
+    type: Number
+  - !Item
+    name: rh
+    desc: relativeHumidity - value between 0.0 and 1.0
+    type: Number
+examples:
+- '[36, 0.75] call ace_weather_fnc_calculateHeatIndex'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_calculateHeatIndex.sqf

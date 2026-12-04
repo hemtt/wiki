@@ -1,0 +1,22 @@
+name: ace_weather_fnc_calculateDewPoint
+desc: Calculates dew point based on temperature and relative humidity
+syntax:
+- call: !Unary
+  - t
+  - rh
+  ret:
+    type: Number
+    desc: dew point
+  right: !Array
+  - !Item
+    name: t
+    desc: temperature - degrees celsius
+    type: Number
+  - !Item
+    name: rh
+    desc: relativeHumidity - value between 0.0 and 1.0
+    type: Number
+examples:
+- '[32, 0.4] call ace_weather_fnc_calculateDewPoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_calculateDewPoint.sqf

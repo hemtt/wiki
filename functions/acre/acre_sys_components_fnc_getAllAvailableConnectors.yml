@@ -1,0 +1,18 @@
+name: acre_sys_components_fnc_getAllAvailableConnectors
+desc: Returns the list of all connectors on a component that are unused.
+syntax:
+- call: !Unary
+  - componentId
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Connectors array of indexes
+  right: !Array
+  - !Item
+    name: componentId
+    desc: Component ID
+    type: String
+examples:
+- '["ACRE_PRC152_ID_1"] call acre_sys_components_fnc_getAllAvailableConnectors'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_getAllAvailableConnectors.sqf

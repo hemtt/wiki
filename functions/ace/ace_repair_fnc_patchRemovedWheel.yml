@@ -1,0 +1,21 @@
+name: ace_repair_fnc_patchRemovedWheel
+desc: Patch a wheel that is not on a vehicle
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that does the patching
+    type: Object
+  - !Item
+    name: target
+    desc: Wheel to patch
+    type: Object
+examples:
+- '[unit, vehicle] call ace_repair_fnc_patchRemovedWheel'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_patchRemovedWheel.sqf

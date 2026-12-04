@@ -1,0 +1,56 @@
+name: BIS_fnc_getCfgData
+desc: |-
+  Smart-return number, text or array value from config.
+  * Default syntax works for any config.
+  * Alternative syntax is for working comfortably with [[Description.ext]].
+syntax:
+- call: !Unary config
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+  right: !Item
+    name: config
+    desc: '[[Config]] path'
+    type: Config
+- call: !Unary array
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+  right: !Item
+    name: array
+    desc: '[[missionConfigFile]] classes and an attribute'
+    type: !ArrayUnsized
+      value: String
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _value = (configFile >> "BulletBubbles" >> "BulletBubbles1" >> "type") call BIS_fnc_getCfgData;</sqf>
+- <sqf>private _value = (missionConfigFile >> "Hubs" >> "A1" >> "QuickStart" >> "trigger") call BIS_fnc_getCfgData;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getCfgData

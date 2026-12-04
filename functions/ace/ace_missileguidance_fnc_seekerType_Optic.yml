@@ -1,0 +1,25 @@
+name: ace_missileguidance_fnc_seekerType_Optic
+desc: 'Seeker Type: Optic'
+syntax:
+- call: !Unary
+  - ''
+  - args
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL
+  right: !Array
+  - !Item
+    name: ''
+    desc: Seeker Target PosASL, always [0, 0, 0] (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[], [], []] call ace_missileguidance_fnc_seekerType_Optic;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_seekerType_Optic.sqf

@@ -1,0 +1,33 @@
+name: CBA_fnc_compatibleMagazines
+desc: Retrieves a list of magazines that are compatible with a weapon.
+syntax:
+- call: !Unary
+  - weapon
+  - allMuzzles
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of magazine classnames in config capitalization
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapon class name or config
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+  - !Item
+    name: allMuzzles
+    desc: Get magazines for all muzzles on this weapon
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  _mags = ["arifle_MX_SW_F"] call CBA_fnc_compatibleMagazines;
+  _mags = [configFile >> "CfgWeapons" >> _rifle >> _glMuzzle] call CBA_fnc_compatibleMagazines;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_compatibleMagazines.sqf

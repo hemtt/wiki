@@ -1,0 +1,103 @@
+name: BIS_fnc_execRemote
+desc: |-
+  This function is now an alias to [[BIS_fnc_MP]]: its file only includes the code of [[BIS_fnc_MP]], so it takes the same parameters and sends the given function or scripting command for remote execution through [[remoteExec]] or [[remoteExecCall]].
+  {{Feature|important|Use [[remoteExec]] and [[remoteExecCall]] instead!}}
+syntax:
+- call: !Unary
+  - params
+  - functionName
+  - targets
+  - isPersistent
+  - isCall
+  ret:
+    type: !ArraySized
+    - name: '0'
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: params
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: functionName
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: targets
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: isPersistent
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: isCall
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: where targets is the processed list of targets
+  right: !Array
+  - !Item
+    name: params
+    desc: arguments passed to the function or command
+    type: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: functionName
+    desc: name of the function or scripting command to execute
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: targets
+    desc: of these - (Optional, default 0) where to execute; [[true]] means every machine, [[false]] the server only, the other types are passed to [[remoteExec]] as targets
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: isPersistent
+    desc: '[[true]] to also execute for every [[Multiplayer Scripting#Join In Progress|JIP]] client'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: isCall
+    desc: '[[true]] to use [[remoteExecCall]], [[false]] to use [[remoteExec]]'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Multiplayer
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["Hello", "hint", true] call BIS_fnc_execRemote; // same as "Hello" remoteExec ["hint", 0];</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_execRemote

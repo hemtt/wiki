@@ -1,0 +1,19 @@
+name: BIS_fnc_planeAiEject
+desc: "<pre>/*\n\tAuthor: Bravo Zero One development\n\t- John_Spartan\n\n\tDescription:\n\t- This function is designed as part of set of functions to implement semi-authenthic ejection system on fixed wing aircrfat that have such functionality enabled/configured.\n\t- AI behaviour handler.\n\n\tExucution:\n\t- Call the function via attached EH to the aircrfat itself.\n\n\t\tExample:\n\t\tclass Eventhandlers : Eventhandlers\n\t\t{\n\t\t\tHit = \"_this call BIS_fnc_planeAiEject\";\n\t\t};\n\n\tRequirments:\n\t- Compatible aircrfat must have a config definition for all subsytems that will be invoked by ejection system (see BIS_fnc_PlaneEjection).\n\n\tParameter(s):\n\t\t_this select 0: mode (Scalar)\n\t\t0: plane/object\n\n\tReturns: nothing\n\tResult: AI pilot will be forced to eject from aircrfat upon damage treshold reached. Semi-authenthic behaviour.\n\n*/</pre>\n\n{{Wiki|placeholder}}"
+syntax:
+- call: !Unary plane
+  ret:
+    type: Nothing
+    desc: if plane was invalid or no ejection was needed, otherwise [[Script Handle]] - script handle of spawned [[BIS_fnc_planeEjection]]
+  right: !Item
+    name: plane
+    desc: living vehicle with a pilot and with ejection systems set up in its config
+    type: Object
+groups:
+- Aircraft Functionality
+since:
+  arma3: '1.70'
+examples:
+- <sqf>_myPlane call BIS_fnc_planeAiEject;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_planeAiEject

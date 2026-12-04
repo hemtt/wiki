@@ -1,0 +1,33 @@
+name: CBA_fnc_removeMagazine
+desc: |-
+  Remove a magazine.
+
+  Function which verifies existence of _item and _unit, returns false in case
+  of trouble, or when able to remove _item from _unit true in case of success.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - ammo
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit or vehicle
+    type: Object
+  - !Item
+    name: item
+    desc: name of the magazine to remove
+    type: String
+  - !Item
+    name: ammo
+    desc: ammo count. used to remove a specific magazine
+    type: Number
+    optional: true
+    default: '-1'
+examples:
+- _result = [player, "SmokeShell"] call CBA_fnc_removeMagazine
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removeMagazine.sqf

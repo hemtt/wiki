@@ -1,0 +1,18 @@
+name: ace_common_fnc_actionKeysNamesConverted
+desc: Reports same as actionKeysNames(Array) but in a format processable by "keyDown".
+syntax:
+- call: !Unary
+  - action
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'Keybinds, format: [DIK, _shift, _ctrl, _alt]'
+  right: !Array
+  - !Item
+    name: action
+    desc: Action name
+    type: String
+examples:
+- '"ReloadMagazine" call ace_common_fnc_actionKeysNamesConverted'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_actionKeysNamesConverted.sqf

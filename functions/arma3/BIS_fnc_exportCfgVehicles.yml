@@ -1,0 +1,47 @@
+name: BIS_fnc_exportCfgVehicles
+desc: Export list of objects for Community Wiki ([[:Category:Arma_3:_Assets|Assets]]).
+syntax:
+- call: !Unary
+  - mode
+  - sides
+  - classes
+  - useAI
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: mode
+    desc: mode
+    type: !StringEnum
+    - value: config
+      desc: copy the objects table to clipboard
+      since: null
+    - value: screenshots
+      desc: create objects one by one and take their screenshot. Works only on "[[Render_Worlds|Render]]" terrain.
+      since: null
+    - value: screenshotsTest
+      desc: create objects one by one without taking screen (to verify everything is ok)
+      since: null
+  - !Item
+    name: sides
+    desc: only objects of these sides will be used
+    type: !ArrayUnsized
+      value: Side
+  - !Item
+    name: classes
+    desc: list of CfgPatches classes. Only objects belonging to these addons will be used
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: useAI
+    desc: true to use only AI units (soldiers, vehicles), false to use empty ones
+    type: Boolean
+groups:
+- Diagnostic
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[] call BIS_fnc_exportCfgVehicles;</sqf>
+- <sqf>["config", [3], ["A3_Characters_F_Beta","A3_Characters_F_EPA","A3_Characters_F_EPB"], true] call BIS_fnc_exportCfgVehicles;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportCfgVehicles

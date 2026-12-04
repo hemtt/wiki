@@ -1,0 +1,29 @@
+name: BIS_fnc_selectRandom
+desc: |-
+  Selects one of the arguments at random.
+  {{Feature|arma3|Use [[selectRandom]] instead.}}
+syntax:
+- call: !Unary values
+  ret:
+    type: Anything
+    desc: one of the values you passed, chosen at random<br><br>
+  right: !Item
+    name: values
+    desc: array of values of which one will be selected at random
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Arrays
+effect_loc: Local
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>private _bestShooter = [_rento, _ben, _trit] call BIS_fnc_selectRandom; // returns one of the variables
+  _bestSeries = [["halo1","halo2"],["ofp","arma2"]] call BIS_fnc_selectRandom; // returns one of the arrays
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_selectRandom

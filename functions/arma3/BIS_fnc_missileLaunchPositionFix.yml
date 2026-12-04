@@ -1,0 +1,36 @@
+name: BIS_fnc_missileLaunchPositionFix
+desc: Workaround fix for ATGM/SAM launch positions
+syntax:
+- call: !Unary
+  - vehicle
+  - projectile
+  - selection
+  - projectileType
+  ret:
+    type: Boolean
+    desc: returns [[true]] if successful
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: vehicle
+    type: Object
+  - !Item
+    name: projectile
+    desc: projectile
+    type: Object
+  - !Item
+    name: selection
+    desc: selection to adjust the missile's position to
+    type: Object
+  - !Item
+    name: projectileType
+    desc: type of projectile that should be adjusted
+    type: Object
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_vehicle,_missile,"missile_move","MissileBase"] call BIS_fnc_missileLaunchPositionFix;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_missileLaunchPositionFix

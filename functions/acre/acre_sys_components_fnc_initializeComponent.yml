@@ -1,0 +1,42 @@
+name: acre_sys_components_fnc_initializeComponent
+desc: Creates a complex component and attaches all the default components.
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - ''
+  - radioData
+  - ''
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Component ID
+    type: String
+  - !Item
+    name: ''
+    desc: Event
+    type: String
+  - !Item
+    name: ''
+    desc: Data
+    type: Anything
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Event Kind
+    type: String
+  - !Item
+    name: ''
+    desc: Remote
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", "initializeComponent, nil, acre_sys_data_radioData getVariable "ACRE_PRC343_ID_1"] call acre_sys_components_fnc_initializeComponent'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_initializeComponent.sqf

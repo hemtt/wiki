@@ -1,0 +1,29 @@
+name: ace_missileguidance_fnc_checkLos
+desc: Returns whether the seeker object can see the target position with checkVisibility
+syntax:
+- call: !Unary
+  - seeker
+  - target
+  - checkVisibilityTest
+  ret:
+    type: Boolean
+    desc: Has LOS
+  right: !Array
+  - !Item
+    name: seeker
+    desc: Seeker
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: checkVisibilityTest
+    desc: Whether or not to use checkVisibility to test for LOS
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[player, cursorTarget] call ace_missileguidance_fnc_checkLos;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_checkLos.sqf

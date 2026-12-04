@@ -1,0 +1,24 @@
+name: BIS_fnc_tridentGetRelationship
+desc: Gets the relationship of competing Trident sides. The value slowly decreases towards 0.
+syntax:
+- call: !Unary
+  - sideA
+  - sideB
+  ret:
+    type: Number
+    desc: relationship value
+  right: !Array
+  - !Item
+    name: sideA
+    type: Side
+  - !Item
+    name: sideB
+    type: Side
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[west, east] call BIS_fnc_tridentGetRelationship;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_tridentGetRelationship

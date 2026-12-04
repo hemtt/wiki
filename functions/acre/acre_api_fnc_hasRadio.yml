@@ -1,0 +1,17 @@
+name: acre_api_fnc_hasRadio
+desc: Checks whether the provided unit has an ACRE radio in their inventory.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Whether the unit or player has a radio
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- _hasRadio = [player] call acre_api_fnc_hasRadio;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_hasRadio.sqf

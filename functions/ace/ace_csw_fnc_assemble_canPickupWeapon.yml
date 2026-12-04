@@ -1,0 +1,17 @@
+name: ace_csw_fnc_assemble_canPickupWeapon
+desc: If the CSW is mounted or in use this will not allow you to dismount the weapon.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Can dismount weapon
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+examples:
+- cursorObject call ace_csw_fnc_assemble_canPickupWeapon
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_assemble_canPickupWeapon.sqf

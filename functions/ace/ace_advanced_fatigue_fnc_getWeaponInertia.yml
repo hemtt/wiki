@@ -1,0 +1,17 @@
+name: ace_advanced_fatigue_fnc_getWeaponInertia
+desc: Calculates total weapon inertia, accounting for attachments.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: Total inertia
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ACE_player] call ace_advanced_fatigue_fnc_getWeaponInertia'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_getWeaponInertia.sqf

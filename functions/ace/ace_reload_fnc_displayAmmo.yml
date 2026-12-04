@@ -1,0 +1,16 @@
+name: ace_reload_fnc_displayAmmo
+desc: Display the ammo of the currently loaded magazine of the target or count rifle grenades.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Unit equipped with the weapon
+    type: Object
+examples:
+- '[player] call ace_reload_fnc_displayAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reload/functions/fnc_displayAmmo.sqf

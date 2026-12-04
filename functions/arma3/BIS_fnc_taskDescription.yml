@@ -1,0 +1,21 @@
+name: BIS_fnc_taskDescription
+desc: 'Return a task''s description. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskName
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: task's description in the format ["description", "title", "marker"]
+  right: !Item
+    name: taskName
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"BIS_task_01" call BIS_fnc_taskDescription;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskDescription

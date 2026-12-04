@@ -1,0 +1,24 @@
+name: CBA_fnc_localEvent
+desc: Raises a CBA event on the local machine.
+syntax:
+- call: !Unary
+  - eventName
+  - params
+  ret:
+    type: Anything
+    desc: return value of the last added event function.
+  right: !Array
+  - !Item
+    name: eventName
+    desc: Type of event to publish.
+    type: String
+  - !Item
+    name: params
+    desc: Parameters to pass to the event handlers.
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["test", ["local"]] call CBA_fnc_localEvent;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_localEvent.sqf

@@ -1,0 +1,41 @@
+name: BIS_fnc_removeRespawnPosition
+desc: Remove a respawn position added by [[BIS_fnc_addRespawnPosition]].
+syntax:
+- call: !Unary
+  - target
+  - id
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: target
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: id
+    type: Number
+groups:
+- Respawn
+effect_loc: Global
+since:
+  arma3: '0.50'
+examples:
+- <sqf>[west, 1] call BIS_fnc_removeRespawnPosition;</sqf>
+- |-
+  <sqf>
+  myRespawn = [missionNamespace,"arena"] call BIS_fnc_addRespawnPosition;
+  myRespawn call BIS_fnc_removeRespawnPosition;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeRespawnPosition

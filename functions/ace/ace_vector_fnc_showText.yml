@@ -1,0 +1,16 @@
+name: ace_vector_fnc_showText
+desc: Shows a predefined text (e.g. config or unit labels) on the Vector display.
+syntax:
+- call: !Unary
+  - string
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: string
+    desc: String
+    type: String
+examples:
+- '["5"] call ace_vector_fnc_showText'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vector/functions/fnc_showText.sqf

@@ -1,0 +1,42 @@
+name: ace_medical_treatment_fnc_findMostEffectiveWounds
+desc: Finds the most effective wounds to bandage on the given bodypart of the patient for the given bandage type and remaining overall bandage effectiveness.
+syntax:
+- call: !Unary
+  - patient
+  - bandage
+  - bodyPart
+  - bandageRemaining
+  - foundWounds
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: 'Wounds to treat <HASHMAP> - key: Wound [class ID, amount, bleeding, damage] <ARRAY> - value: [effectiveness, wound index, impact]'
+  right: !Array
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bandage
+    desc: Treatment classname
+    type: String
+  - !Item
+    name: bodyPart
+    desc: Body part
+    type: String
+  - !Item
+    name: bandageRemaining
+    desc: Amount of bandage remaining
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: foundWounds
+    desc: Wounds found by earlier runs of the function, same format as the return value
+    type: HashMapUnknown
+    optional: true
+    default: createHashMap
+examples:
+- '[cursorObject, "FieldDressing", "rightleg"] call ace_medical_treatment_fnc_findMostEffectiveWounds'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_findMostEffectiveWounds.sqf

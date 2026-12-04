@@ -1,0 +1,18 @@
+name: ace_map_fnc_determineMapLight
+desc: Calculates the current map illumination for a given unit
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Does the map needs shading? <BOOL> 1: Color of the overlay'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ACE_map_fnc_determineMapLight'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map/functions/fnc_determineMapLight.sqf

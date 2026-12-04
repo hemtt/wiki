@@ -1,0 +1,116 @@
+name: BIS_fnc_spawnGroup
+desc: |-
+  Function which handles the spawning of a dynamic group of characters. The composition of the [[group]] can be passed to the function.
+  Alternatively, a number can be passed and the function will spawn that amount of characters with a random type.
+
+  {{Feature|informative|'''Before {{arma3}}''' a side's Center must have been created before a group may be spawned either by using [[createCenter]] or an editor placed (0% Probability of Presence is fine) unit of the appropriate side.}}
+syntax:
+- call: !Unary
+  - position
+  - side
+  - toSpawn
+  - relPositions
+  - ranks
+  - skillRange
+  - ammoRange
+  - randomControls
+  - azimuth
+  - precisePos
+  - maxVehicles
+  ret:
+    type: Group
+  right: !Array
+  - !Item
+    name: position
+    desc: group's starting position
+    type: Position
+  - !Item
+    name: side
+    desc: group's side
+    type: Side
+  - !Item
+    name: toSpawn
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: list of character types (only viable option for the [[civilian]] side as no civilian groups are defined in config)
+      since: null
+    - type: Number
+      desc: amount of characters to spawn
+      since: null
+    - type: Config
+      desc: '[[CfgGroups]] entry'
+      since: null
+  - !Item
+    name: relPositions
+    desc: a list of relative positions
+    type: !ArrayUnsized
+      value: Position
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: ranks
+    desc: /[[Number]]s - (Optional, default <sqf inline>[]</sqf>) ranks (see [[BIS_fnc_setRank]]) - must be same size as ''toSpawns array
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: skillRange
+    desc: skill range format [min, max]
+    type: !ArrayUnsized
+      value: Number
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: ammoRange
+    desc: ammunition range (0..1) format [min, max]
+    type: !ArrayUnsized
+      value: Number
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: randomControls
+    desc: |-
+      to format [minUnits, chance]:
+      * minUnits: [[Number]] - (Optional, default -1) amount of mandatory units
+      * chance: [[Number]] - (Optional, default -1) spawn chance for remaining units in range 0..1
+    type: !ArrayUnsized
+      value: Number
+    optional: true
+    default: '[-1, 1]'
+  - !Item
+    name: azimuth
+    desc: azimuth/[[direction]]
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: precisePos
+    desc: forces precise position placement
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: maxVehicles
+    desc: vehicle number limit
+    type: Number
+    optional: true
+    default: '10e10'
+groups:
+- Object Manipulation
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  Spawn five random EAST units at aPosition:
+  <sqf>[getPosATL aPosition, east, 5] call BIS_fnc_spawnGroup;</sqf>
+- |-
+  Spawn a Stryker MGS Platoon at marker "tankSpawn":
+  <sqf>[getMarkerPos "tankSpawn", side player, (configFile >> "CfgGroups" >> "West" >> "BIS_US" >> "Armored" >> "US_MGSPlatoon")] call BIS_fnc_spawnGroup;</sqf>
+- |-
+  Spawn a TK Militia Medic and Soldier at aPos facing south:
+  <sqf>[getPos aPos, east, ["TK_INS_Bonesetter_EP1", "TK_INS_Soldier_2_EP1"],[],[],[],[],[],180] call BIS_fnc_spawnGroup;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_spawnGroup

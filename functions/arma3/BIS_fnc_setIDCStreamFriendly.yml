@@ -1,0 +1,34 @@
+name: BIS_fnc_setIDCStreamFriendly
+desc: Shows or hides UI control according to state of the Stream Friendly UI switch in Game Options.
+syntax:
+- call: !Unary
+  - target
+  - IDC
+  ret:
+    type: Boolean
+    desc: '[[true]] when visible, [[false]] when hidden'
+  right: !Array
+  - !Item
+    name: target
+    type: !OneOf
+    - type: Display
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
+  - !Item
+    name: IDC
+    desc: control IDC when the first parameter is a display
+    type: Number
+    optional: true
+    default: '-1'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[(findDisplay 1337) displayCtrl 42] call BIS_fnc_setIDCStreamFriendly;</sqf>
+- <sqf>[findDisplay 1337, 42] call BIS_fnc_setIDCStreamFriendly;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setIDCStreamFriendly

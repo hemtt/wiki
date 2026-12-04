@@ -1,0 +1,33 @@
+name: BIS_fnc_reviveOnBeingRevived
+desc: Used to execute specific code locally on every client whenever "being revived" flag changes.
+syntax:
+- call: !Unary
+  - nil
+  - flagState
+  - unit
+  ret:
+    type: Boolean
+    desc: returns [[true]] or [[Nothing]] if state didn't change
+  right: !Array
+  - !Item
+    name: nil
+    desc: '''''This parameter has not been implemented'''''
+    type: Nothing
+  - !Item
+    name: flagState
+    desc: flag state - [[true]] or [[false]]
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: unit
+    desc: unit to set the flag for
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[nil, true, squadLeader] call BIS_fnc_reviveOnBeingRevived;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveOnBeingRevived

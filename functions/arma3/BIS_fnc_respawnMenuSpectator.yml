@@ -1,0 +1,27 @@
+name: BIS_fnc_respawnMenuSpectator
+desc: Handles the spectator mode.
+syntax:
+- call: !Unary
+  - player
+  - respawnDelay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: player unit
+    type: Object
+  - !Item
+    name: respawnDelay
+    desc: respawn delay
+    type: Number
+    optional: true
+    default: '3'
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player,5] call BIS_fnc_respawnMenuSpectator;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnMenuSpectator

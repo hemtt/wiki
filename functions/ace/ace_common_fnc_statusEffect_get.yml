@@ -1,0 +1,23 @@
+name: ace_common_fnc_statusEffect_get
+desc: Retrieves list of current status effects
+syntax:
+- call: !Unary
+  - object
+  - effectName
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'Effect status <ARRAY> 0: is actively set (if false, the effect is ignored and never modified) <BOOL> 1: reasons why it is set true (list of strings, count of 0 = false, 1+ = true)'
+  right: !Array
+  - !Item
+    name: object
+    desc: Vehicle that it will be attached to (player or vehicle)
+    type: Object
+  - !Item
+    name: effectName
+    desc: Effect Name
+    type: String
+examples:
+- '[player, "forceWalk"] call ace_common_fnc_statusEffect_get'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_statusEffect_get.sqf

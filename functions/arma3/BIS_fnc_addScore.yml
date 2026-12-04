@@ -1,0 +1,26 @@
+name: BIS_fnc_addScore
+desc: Adds a set amount of points to the score of a unit ''(MP only)''
+syntax:
+- call: !Unary
+  - object
+  - number
+  ret:
+    type: Number
+    desc: score added to unit
+  right: !Array
+  - !Item
+    name: object
+    desc: unit to add score to.
+    type: Object
+  - !Item
+    name: number
+    desc: number of points (score) to add to unit.
+    type: Number
+groups:
+- Multiplayer
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player,20] call BIS_fnc_addScore;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addScore

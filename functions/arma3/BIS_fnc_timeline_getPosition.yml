@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_getPosition
+desc: Returns the position of given timeline.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Number
+    desc: returns position of given timeline
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _position = [timeline] call BIS_fnc_timeline_getPosition;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getPosition

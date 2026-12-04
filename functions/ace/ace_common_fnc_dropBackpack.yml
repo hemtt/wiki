@@ -1,0 +1,17 @@
+name: ace_common_fnc_dropBackpack
+desc: Drops a backback. Also returns the ground weapon holder object of the dropped backpack.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Object
+    desc: Ground weapon holder with backpack
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that has a backpack
+    type: Object
+examples:
+- '[unit] call ace_common_fnc_dropBackpack'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_dropBackpack.sqf

@@ -1,0 +1,25 @@
+name: BIS_fnc_curatorPinged
+desc: Show effects when player pings [[Curator|curator]]. Icon and entity list highlighting is handled by engine
+syntax:
+- call: !Unary
+  - module
+  - player
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: module
+    desc: '[[Arma 3: Curator]] module'
+    type: Object
+  - !Item
+    name: player
+    desc: '[[player|Player]] entity'
+    type: Object
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[module_curator, player] call BIS_fnc_curatorPinged;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_curatorPinged

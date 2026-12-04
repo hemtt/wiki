@@ -1,0 +1,18 @@
+name: CBA_fnc_switchableAttachments
+desc: Returns all attachments the item can eventually switch to.
+syntax:
+- call: !Unary
+  - item
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of switchable items, contains original item.
+  right: !Array
+  - !Item
+    name: item
+    desc: _item - Attachment classname
+    type: String
+examples:
+- '"acc_pointer_IR" call CBA_fnc_switchableAttachments'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/accessory/fnc_switchableAttachments.sqf

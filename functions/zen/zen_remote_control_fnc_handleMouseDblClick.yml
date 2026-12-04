@@ -1,0 +1,41 @@
+name: zen_remote_control_fnc_handleMouseDblClick
+desc: Handles remote controlling a unit by ctrl double clicking.
+syntax:
+- call: !Unary
+  - ''
+  - button
+  - ''
+  - ''
+  - ''
+  - ctrl
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Control (not used)
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+  - !Item
+    name: ''
+    desc: X Pos (not used)
+    type: Number
+  - !Item
+    name: ''
+    desc: Y Pos (not used)
+    type: Number
+  - !Item
+    name: ''
+    desc: Shift State (not used)
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: Ctrl State
+    type: Boolean
+examples:
+- '[CONTROL, 0, 0, 0, false, true] call zen_remote_control_fnc_handleMouseDblClick'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/remote_control/functions/fnc_handleMouseDblClick.sqf

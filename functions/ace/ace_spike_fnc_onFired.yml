@@ -1,0 +1,17 @@
+name: ace_spike_fnc_onFired
+desc: Initialises SPIKE camera
+syntax:
+- call: !Unary
+  - firedEH
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: firedEH
+    desc: Fired EH
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[firedEH] call ace_spike_fnc_onFired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_onFired.sqf

@@ -1,0 +1,74 @@
+name: BIS_fnc_markerPath
+desc: Create marker(s) between two points.
+syntax:
+- call: !Unary
+  - start
+  - end
+  - spacing
+  - params
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of created markers
+  right: !Array
+  - !Item
+    name: start
+    type: !OneOf
+    - type: Position
+      desc: position [x,y] or [x,y,z]
+      since: null
+    - type: Waypoint
+      desc: format [group, index]
+      since: null
+    - type: Object
+      desc: object's position
+      since: null
+    - type: Location
+      desc: location's position
+      since: null
+    - type: String
+      desc: marker name
+      since: null
+  - !Item
+    name: end
+    desc: same as ''start''
+    type: !OneOf
+    - type: Position
+      desc: null
+      since: null
+    - type: Waypoint
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: spacing
+    desc: distance between markers. When value is negative, line marker is used instead with thickness of this value
+    type: Number
+    optional: true
+    default: '1000'
+  - !Item
+    name: params
+    desc: marker params (see [[BIS_fnc_markerCreate]] for details)
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '["BIS_fnc_markerPath_marker_''''#''''", "mil_triangle", "colorgreen"]'
+groups:
+- Map and Markers
+effect_loc: Global
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["markerStart", "markerEnd"] call BIS_fnc_markerPath;</sqf>
+- <sqf>[player, nearestLocation [getPos player, "nameCity"]] call BIS_fnc_markerPath;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_markerPath

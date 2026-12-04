@@ -1,0 +1,41 @@
+name: ace_missileguidance_fnc_IR_onFired
+desc: Sets up IR state arrays (called from missileGuidance's onFired).
+syntax:
+- call: !Unary
+  - firedEH
+  - launchParams
+  - ''
+  - ''
+  - stateParams
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: firedEH
+    desc: Fired EH arguments
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: launchParams
+    desc: Launch Parameters
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Flight Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Seeker Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: stateParams
+    desc: State Parameters
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call ace_missileguidance_fnc_IR_onFired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_IR_onFired.sqf

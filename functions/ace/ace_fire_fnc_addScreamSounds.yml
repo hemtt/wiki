@@ -1,0 +1,30 @@
+name: ace_fire_fnc_addScreamSounds
+desc: Adds custom fire scream sounds for a unit class.
+syntax:
+- call: !Unary
+  - unitClass
+  - screams
+  - append
+  ret:
+    type: Boolean
+    desc: Succeeded
+  right: !Array
+  - !Item
+    name: unitClass
+    desc: Unit class
+    type: String
+  - !Item
+    name: screams
+    desc: Array of CfgSounds classes
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: append
+    desc: 'Append to existing sounds array - true : Passed sounds will be added to unit''s existing sounds - false: Passed sounds will replace unit''s existing sounds'
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[typeOf player, ["sound1", "sound2"]] call ace_fire_fnc_addScreamSounds'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fire/functions/fnc_addScreamSounds.sqf

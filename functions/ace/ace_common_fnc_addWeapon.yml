@@ -1,0 +1,38 @@
+name: ace_common_fnc_addWeapon
+desc: |-
+  Adds weapon to unit without taking a magazine.
+  Same as CBA_fnc_addWeaponWithoutItems, but doesn't remove linked items by default.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - removeLinkedItems
+  - magazines
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to add the weapon to
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon to add
+    type: String
+  - !Item
+    name: removeLinkedItems
+    desc: If linked items should be removed or not
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: magazines
+    desc: 'Magazines that should be added to the weapon - 0: Magazine classname <STRING> - 1: Ammo count <NUMBER>'
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[player, "arifle_MX_GL_F", true, [["30Rnd_65x39_caseless_mag", 30], ["1Rnd_HE_Grenade_shell", 1]]] call ace_common_fnc_addWeapon'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addWeapon.sqf

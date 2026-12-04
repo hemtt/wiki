@@ -1,0 +1,17 @@
+name: ace_frag_fnc_getSpallInfo
+desc: This function returns spalling parameters for a specific ammo type.
+syntax:
+- call: !Unary
+  - ammo
+  ret:
+    type: Number
+    desc: '_ammoInfo <ARRAY> 0: Caliber config value <NUMBER> 1: What part of the hit damage is from ballistic vs explosive energy (1 for all explosive) <NUMBER> 2: Indirect hit damage'
+  right: !Array
+  - !Item
+    name: ammo
+    desc: Ammo classname
+    type: String
+examples:
+- '"B_556x45_Ball" call ace_frag_fnc_getSpallInfo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_getSpallInfo.sqf

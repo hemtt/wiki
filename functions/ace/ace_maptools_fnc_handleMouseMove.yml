@@ -1,0 +1,26 @@
+name: ace_maptools_fnc_handleMouseMove
+desc: Handle mouse movement over the map tool and plotting board.
+syntax:
+- call: !Unary
+  - mapCtrl
+  - mousePosX
+  - mousePosY
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mapCtrl
+    desc: Map control
+    type: Control
+  - !Item
+    name: mousePosX
+    desc: Mouse x position
+    type: Number
+  - !Item
+    name: mousePosY
+    desc: Mouse y position
+    type: Number
+examples:
+- '[CONTROL, [0, 5]] call ace_maptools_fnc_handleMouseMove'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/maptools/functions/fnc_handleMouseMove.sqf

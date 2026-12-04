@@ -1,0 +1,71 @@
+name: BIS_fnc_configPath
+desc: Returns config path to given entry in given format.
+syntax:
+- call: !Unary
+  - config
+  - format
+  - strict
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: config
+    desc: input config
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+  - !Item
+    name: format
+    desc: desired format of output
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+    optional: true
+    default: <sqf inline>[]</sqf> or <sqf inline>configNull</sqf> if ''config'' is [[Array]] - see {{Link|#Example 1}}
+  - !Item
+    name: strict
+    desc: if false, the function will not attempt to construct a valid config before certain format conversions (see {{Link|#Example 2}}).
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["configFile >> ""CfgVehicles"" >> ""Car"""] call BIS_fnc_configPath; // ["configFile","CfgVehicles","Car"]</sqf>
+- <sqf>[["mary", "had", "a", "little", "lamb"], ""] call BIS_fnc_configPath; // "mary >> ""had"" >> ""a"" >> ""little"" >> ""lamb"""</sqf>
+- <sqf>[["configFile","CfgVehicles","Car"]] call BIS_fnc_configPath; // bin\config.cpp/CfgVehicles/Car</sqf>
+- <sqf>["bin\config.cpp/CfgVehicles/Car"] call BIS_fnc_configPath; // ["configFile","CfgVehicles","Car"]</sqf>
+- <sqf>[configFile >> "CfgVehicles" >> "Car", ""] call BIS_fnc_configPath; // "configFile >> ""CfgVehicles"" >> ""Car"""</sqf>
+- <sqf>["bin\config.cpp/CfgVehicles/Car", "", true] call BIS_fnc_configPath; // "configFile >> ""CfgVehicles"" >> ""Car"""</sqf>
+- <sqf>["bin\config.cpp/CfgVehicles/Car", ""] call BIS_fnc_configPath; // "bin\config.cpp/CfgVehicles/Car"</sqf>
+- <sqf>[["mary", "had", "a", "little", "lamb"], "", true] call BIS_fnc_configPath; // "" invalid config</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_configPath

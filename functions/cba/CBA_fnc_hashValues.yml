@@ -1,0 +1,20 @@
+name: CBA_fnc_hashValues
+desc: |-
+  Returns all values in a Hash.
+
+  See <CBA_fnc_hashCreate>.
+syntax:
+- call: !Unary
+  - hash
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of all values
+  right: !Array
+  - !Item
+    name: hash
+    desc: Hash to get values for (CBA HASH)
+    type: !ArrayUnsized
+      value: Anything
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_hashValues.sqf

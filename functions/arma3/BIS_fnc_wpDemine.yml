@@ -1,0 +1,41 @@
+name: BIS_fnc_wpDemine
+desc: |-
+  Scripted "CLEAR MINES" [[Waypoints|Advanced Waypoint]].
+  The script needs a unit with the abiility to demine (engineer or explosive specialist [[getUnitTrait|trait]] '''and''' a toolkit).
+syntax:
+- call: !Unary
+  - group
+  - position
+  - target
+  - clearUnknownMines
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: a group with a mine expert
+    type: Group
+  - !Item
+    name: position
+    desc: the demining centre. Demining radius is defined by [[waypointCompletionRadius]], and defaults to 50 if set to 0
+    type: Position
+  - !Item
+    name: target
+    desc: unused parameter
+    type: Anything
+    optional: true
+    default: objNull
+  - !Item
+    name: clearUnknownMines
+    desc: should the group demine all mines or only the one [[detectedMines|its side knows about]]
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Waypoints
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[group player, getMarkerPos "mineField", objNull, false] call BIS_fnc_wpDemine;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_wpDemine

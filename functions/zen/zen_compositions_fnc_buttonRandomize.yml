@@ -1,0 +1,21 @@
+name: zen_compositions_fnc_buttonRandomize
+desc: Handles pressing the randomize button in the custom compositions panel.
+syntax:
+- call: !Unary
+  - ctrlRandomize
+  - toggle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlRandomize
+    desc: Button
+    type: Control
+  - !Item
+    name: toggle
+    desc: 'Toggle (defualt: true)'
+    type: Boolean
+examples:
+- '[CONTROL] call zen_compositions_fnc_buttonRandomize'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/compositions/functions/fnc_buttonRandomize.sqf

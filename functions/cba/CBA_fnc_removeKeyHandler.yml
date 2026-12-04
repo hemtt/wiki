@@ -1,0 +1,25 @@
+name: CBA_fnc_removeKeyHandler
+desc: Removes an action from a keybind.
+syntax:
+- call: !Unary
+  - hashKey
+  - type
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: hashKey
+    desc: Key handler identifier.
+    type: String
+  - !Item
+    name: type
+    desc: '"keydown" or "keyup".'
+    type: String
+    optional: true
+    default: '"keydown"'
+examples:
+- |-
+  _id call CBA_fnc_removeKeyHandler;
+  ["cba_anothersystem_keyup", "keyup"] call CBA_fnc_removeKeyHandler;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_removeKeyHandler.sqf

@@ -1,0 +1,61 @@
+name: ace_laser_fnc_laserOn
+desc: Turn a laser designator on.
+syntax:
+- call: !Unary
+  - emitter
+  - owner
+  - method
+  - wavelength
+  - laserCode
+  - beamDivergence
+  - methodArgs
+  ret:
+    type: String
+    desc: UUID for sending to laserOff function
+  right: !Array
+  - !Item
+    name: emitter
+    desc: Emitter
+    type: Object
+  - !Item
+    name: owner
+    desc: Owner
+    type: Object
+  - !Item
+    name: method
+    desc: Method, can be code, which emitter and owner are passed to, a string function name, an array with a position memory point and weapon name, or an array with a position memory point, a vector beginning memory point, and vector ending memory point.
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: wavelength
+    desc: Wavelength (1550nm is typical)
+    type: Number
+  - !Item
+    name: laserCode
+    desc: Laser code
+    type: Number
+  - !Item
+    name: beamDivergence
+    desc: Beam divergence (in mils off beam center)
+    type: Number
+  - !Item
+    name: methodArgs
+    desc: Method Args
+    type: Anything
+    optional: true
+    default: nil
+examples:
+- |-
+  [hmg, hmg, [[0,0,1], "HMG_static"], 1550, 1111, 1] call ace_laser_fnc_laserOn
+  [player, player, "ace_laser_fnc_findLaserSource", 1550, 1111, 1, ["pilot"]] call ace_laser_fnc_laserOn
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_laserOn.sqf

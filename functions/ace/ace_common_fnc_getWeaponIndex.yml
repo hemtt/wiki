@@ -1,0 +1,22 @@
+name: ace_common_fnc_getWeaponIndex
+desc: Get the index of the weapon.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  ret:
+    type: Number
+    desc: Weapon index 0 = primary 1 = secondary 2 = handgun -1 = other
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+examples:
+- '[bob, "gun"] call ace_common_fnc_getWeaponIndex'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getWeaponIndex.sqf

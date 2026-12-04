@@ -1,0 +1,16 @@
+name: ace_vector_fnc_nextMode
+desc: Cycles to the next option of the given Vector settings or config menu and shows it.
+syntax:
+- call: !Unary
+  - nameOfMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: nameOfMode
+    desc: Name of mode ("settings", "config")
+    type: String
+examples:
+- '["settings"] call ace_vector_fnc_nextMode'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vector/functions/fnc_nextMode.sqf

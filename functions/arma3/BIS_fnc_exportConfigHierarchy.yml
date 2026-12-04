@@ -1,0 +1,26 @@
+name: BIS_fnc_exportConfigHierarchy
+desc: Export config hierarchy of given config.
+syntax:
+- call: !Unary
+  - config
+  - class
+  ret:
+    type: String
+    desc: exported text in wikitable format
+  right: !Array
+  - !Item
+    name: config
+    type: Config
+  - !Item
+    name: class
+    desc: topmost class
+    type: String
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgWeapons"] call BIS_fnc_exportConfigHierarchy;</sqf>
+- <sqf>[configFile >> "CfgWeapons", "LandVehicle"] call BIS_fnc_exportConfigHierarchy;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportConfigHierarchy

@@ -1,0 +1,23 @@
+name: ace_hellfire_fnc_midCourseTransition
+desc: Condition to switch to next navigation profile
+syntax:
+- call: !Unary
+  - args
+  - timestep
+  ret:
+    type: Boolean
+    desc: Transition to next navigation state
+  right: !Array
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: timestep
+    desc: Timestep (not used)
+    type: Number
+examples:
+- '[] call ace_hellfire_fnc_midCourseTransition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hellfire/functions/fnc_midCourseTransition.sqf

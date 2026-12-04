@@ -1,0 +1,40 @@
+name: BIS_fnc_displayClouds
+desc: |-
+  Shows or removes the moving clouds background used by {{tkoh}} menus: the {{hl|RscClouds}} title resource on layer 759.
+  With mode 1 the function adds {{hl|MouseMoving}} and {{hl|MouseHolding}} event handlers to the given display; they create the layer on the first mouse movement.
+  {{Feature|informative|This is a {{tkoh}} leftover. In {{arma3}} the cloud animation is commented out and the only picture the function sets is the {{tkoh}} logo ({{hl|\HSim\UI_H\data\helisim_logo_ca.paa}}), which does not exist, so nothing is shown.
+  {{arma3}} calls it only without arguments, in the {{hl|onUnload}} of {{hl|RscDisplayInterruptRevert.sqf}} and {{hl|RscDisplayHeliportMain.sqf}}, to remove the layer.}}
+syntax:
+- call: !Unary
+  - display
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: display that gets the mouse event handlers (mode 1 only)
+    type: Display
+    optional: true
+    default: displayNull
+  - !Item
+    name: mode
+    desc: |-
+      * 1: add the mouse event handlers to the display
+      * 0: remove the clouds layer
+      * negative: toggle the fade of controls with IDC 1200 to 1210 in the layer
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[] call BIS_fnc_displayClouds; // removes the clouds layer</sqf>
+- |-
+  <sqf>// in a display's onLoad
+  [_this select 0, 1] call BIS_fnc_displayClouds;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_displayClouds

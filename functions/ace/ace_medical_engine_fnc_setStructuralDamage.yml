@@ -1,0 +1,21 @@
+name: ace_medical_engine_fnc_setStructuralDamage
+desc: Set structural damage of an object without modifying the individual hit points.
+syntax:
+- call: !Unary
+  - unit
+  - damage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: damage
+    desc: New damage value
+    type: Number
+examples:
+- '[player, 0.5] call ace_medical_engine_fnc_setStructuralDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_engine/functions/fnc_setStructuralDamage.sqf

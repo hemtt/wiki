@@ -1,0 +1,62 @@
+name: ace_arsenal_fnc_addAction
+desc: Adds custom action buttons.
+syntax:
+- call: !Unary
+  - tabs
+  - rootClass
+  - title
+  - actions
+  - rootCondition
+  - scopeEditor
+  - updateOnCargoChange
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: '0: Array of IDs'
+  right: !Array
+  - !Item
+    name: tabs
+    desc: Tabs to add action to
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: rootClass
+    desc: Action class (unique string for each action)
+    type: String
+  - !Item
+    name: title
+    desc: Title
+    type: String
+  - !Item
+    name: actions
+    desc: Actions
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+  - !Item
+    name: rootCondition
+    desc: Condition
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: scopeEditor
+    desc: Scope editor
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: updateOnCargoChange
+    desc: Update when cargo content changes
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  [[0, 5], "TAG_myActions", "My Actions", [
+      ["text", "Text", {true}, "Text"],
+      ["statement", "Statement", {true}, "", {[_this select 0] call tag_fnc_myTextStatement}],
+      ["button", "Button", {true}, "", {}, {_this call tag_fnc_myAction}]
+  ]] call ace_arsenal_fnc_addAction
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addAction.sqf

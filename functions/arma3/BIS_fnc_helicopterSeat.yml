@@ -1,0 +1,23 @@
+name: BIS_fnc_helicopterSeat
+desc: Check if unit sits on right or left seat.
+syntax:
+- call: !Unary unit
+  ret:
+    type: Number
+    desc: |-
+      * -1: Not in a vehicle
+      * &nbsp;0: left seat
+      * &nbsp;1: right seat
+  right: !Item
+    name: unit
+    desc: unit which should be checked.
+    type: Object
+groups:
+- Helicopters
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>player call BIS_fnc_helicopterSeat;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_helicopterSeat

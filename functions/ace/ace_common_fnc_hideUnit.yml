@@ -1,0 +1,21 @@
+name: ace_common_fnc_hideUnit
+desc: Globally hides a unit. This allows the handling of more than one reason to hide an object globally.
+syntax:
+- call: !Unary
+  - unit
+  - reason
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: reason
+    desc: Reason to hide the unit
+    type: String
+examples:
+- '[ACE_Player, "SpectatorMode"] call ace_common_fnc_hideUnit'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_hideUnit.sqf

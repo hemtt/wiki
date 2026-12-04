@@ -1,0 +1,35 @@
+name: zen_tour_fnc_createText
+desc: |-
+  Creates a text control of the given class within a controls group.
+  Structured text is resized to the height of its content.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - class
+  - position
+  - text
+  ret:
+    type: Control
+    desc: Text
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: class
+    desc: Class
+    type: String
+  - !Item
+    name: position
+    desc: Position - The height can be omitted for structured text.
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: text
+    desc: Text
+    type: String
+examples:
+- '[CONTROL, "RscText", [0, 0, 1], "Text"] call zen_tour_fnc_createText'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_createText.sqf

@@ -1,0 +1,15 @@
+name: BIS_fnc_diagMacrosSimpleObject
+desc: "<pre>/*\n\tGenerates simple object config data.\n\n\tParameters:\n\t\t0: OBJECT or ARRAY - ground position where ground objects will be created (default: position calculated 15 meters away from player)\n\t\t1: SCALAR or BOOL - autolog mode (default: false)\n\t\t\t0 or false - no autolog, results will be only stored in clipboard\n\t\t\t1 or true - autolog on, results will be stored in \\A3\\macros_CfgVehicles_simpleObject_auto_A3.hpp file.\n\t\t\t2 - autlog on + world name, random number and custom suffix are appended to name of generated file to prevent overwriting and provide extra info\n\t\t2: ARRAY - classes you want to scan, use [] to scan all (default: []).\n\t\t3: OBJECT or ARRAY - sea position where ground objects will be created (default: position calculated 15 meters away from player)\n\t\t4: STRING - custom suffix added to filename if autolog is used (default: \"\").\n\n\tExample:\n\tbis_scriptHandle = [] spawn BIS_fnc_diagMacrosSimpleObject;\n\n\tExpected output per class (animate and hide arrays can have varying amount of elements):\n\t#define CFGVEHICLES_SIMPLEOBJECT_class_F\\\n\t\tclass SimpleObject\\\n\t\t{\\\n\t\t\tanimate[] =\\\n\t\t\t{\\\n\t\t\t\t{\"animationName1\", 1},\\\n\t\t\t\t{\"animationName2\", 2}\\\n\t\t\t};\\\n\t\t\thide[] =\\\n\t\t\t{\\\n\t\t\t\t\"animationSelection1\",\\\n\t\t\t\t\"animationSelection2\"\\\n\t\t\t};\\\n\t\t\tverticalOffsetAsl = 0;\\\n\t\t};\n*/</pre>{{Wiki|placeholder}}"
+syntax:
+- call: !Unary []
+  ret:
+    type: Anything
+  right: !Array []
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagMacrosSimpleObject

@@ -1,0 +1,28 @@
+name: ace_medical_status_fnc_setStatusEffects
+desc: |-
+  Sets status effects for a unit.
+  For Internal Use: Called by FUNC(setUnconsciousState), FUNC(handleKilled), and on featureCamera changes.
+syntax:
+- call: !Unary
+  - unit
+  - set
+  - skipSetHidden
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit
+    type: Object
+  - !Item
+    name: set
+    desc: Status effects value
+    type: Boolean
+  - !Item
+    name: skipSetHidden
+    desc: Skip setHidden
+    type: Boolean
+    optional: true
+    default: 'false'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_setStatusEffects.sqf

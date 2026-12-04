@@ -1,0 +1,17 @@
+name: ace_dragging_fnc_handleScrollWheel
+desc: Handles raising and lowering the dragged weapon to be able to place it on top of objects.
+syntax:
+- call: !Unary
+  - scrollAmount
+  ret:
+    type: Boolean
+    desc: Handled or not.
+  right: !Array
+  - !Item
+    name: scrollAmount
+    desc: Scroll amount
+    type: Number
+examples:
+- '[0.1] call ace_dragging_fnc_handleScrollWheel;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_handleScrollWheel.sqf

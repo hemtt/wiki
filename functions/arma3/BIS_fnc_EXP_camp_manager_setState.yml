@@ -1,0 +1,30 @@
+name: BIS_fnc_EXP_camp_manager_setState
+desc: |-
+  Sets the mission state of an Apex campaign mission. The state is stored in the public [[missionNamespace]] variable {{hl|"BIS_coop_campaign_ss_state"}} (broadcast to all machines) and the state's event is fired on the server with [[BIS_fnc_EXP_camp_manager_triggerEvent]]. Clients running [[BIS_fnc_EXP_camp_manager]] fire the event when they receive the new value.
+  Called on a client, the function shows an error and does nothing.
+
+  Valid states are {{hl|"Waiting"}}, {{hl|"Intro"}}, {{hl|"Loadout"}} and {{hl|"Started"}}. The function is meant for internal use: it is called by [[BIS_fnc_EXP_camp_manager]] on the server.
+syntax:
+- call: !Unary
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: state
+    desc: 'the new mission state: "Waiting", "Intro", "Loadout" or "Started"'
+    type: String
+    optional: true
+    default: '"Waiting"'
+groups:
+- CampaignManager
+since:
+  arma3: '1.62'
+examples:
+- |-
+  <sqf>
+  // on the server
+  ["Started"] call BIS_fnc_EXP_camp_manager_setState;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_manager_setState

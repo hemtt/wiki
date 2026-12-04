@@ -1,0 +1,52 @@
+name: CBA_fnc_getCfgDataHashmap
+desc: |-
+  This function extracts all config properties of a class and returns them as a Hashmap with the properties as keys (string).
+  SubClasses will be returned as their own Hashmap.
+
+  The following Values will be converted:
+  Boolean as String ("true", "false") will be converted to boolean data-type.
+
+  Will check if _cfg exists, if not, returns nil.
+syntax:
+- call: !Unary
+  - cfg
+  - condition
+  - inherit
+  - convert
+  - toLower
+  ret:
+    type: Nothing
+    desc: properties <HASHMAP> (or if _cfg is invalid)
+  right: !Array
+  - !Item
+    name: cfg
+    desc: Entry to get value of
+    type: Config
+  - !Item
+    name: condition
+    desc: Condition for configProperties
+    type: String
+    optional: true
+    default: '"true"'
+  - !Item
+    name: inherit
+    desc: include inherited properties
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: convert
+    desc: convert certain values - see above
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: toLower
+    desc: applies toLowerANSI to keys of hashmap
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- private _hashMap = [configFile >> "CfgJellies" >> "Blue_Jelly"] call CBA_fnc_getCfgDataHashmap;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getCfgDataHashmap.sqf

@@ -1,0 +1,23 @@
+name: BIS_fnc_displayName
+desc: Return given class displayName value. Return base class name if displayName not defined.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: String
+    desc: displayName, else [[configName]]
+  right: !Array
+  - !Item
+    name: config
+    desc: config path
+    type: Config
+groups:
+- Configs
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _myDisplayName = [configFile >> "CfgVehicles" >> typeOf vehicle player] call BIS_fnc_displayName;</sqf>
+- <sqf>private _myDisplayName = [configOf player] call BIS_fnc_displayName; // Since Arma 3 2.00</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_displayName

@@ -1,0 +1,18 @@
+name: acre_sys_components_fnc_getComponentTree
+desc: Returns the tree of connected components
+syntax:
+- call: !Unary
+  - componentId
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Tree of component data
+  right: !Array
+  - !Item
+    name: componentId
+    desc: Complex component ID
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_components_fnc_getComponentTree'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_components/fnc_getComponentTree.sqf

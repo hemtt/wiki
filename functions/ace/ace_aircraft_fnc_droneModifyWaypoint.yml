@@ -1,0 +1,31 @@
+name: ace_aircraft_fnc_droneModifyWaypoint
+desc: Modify the current waypoint of a drone
+syntax:
+- call: !Unary
+  - vehicle
+  - group
+  - type
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: type
+    desc: Type
+    type: String
+  - !Item
+    name: value
+    desc: Value
+    type: Anything
+examples:
+- '[v, group v, "height", 2000] call ace_aircraft_fnc_droneModifyWaypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/aircraft/functions/fnc_droneModifyWaypoint.sqf

@@ -1,0 +1,26 @@
+name: ace_vehicle_damage_fnc_knockOut
+desc: Knock out a vehicle from battle by destroying all internal hitpoints.
+syntax:
+- call: !Unary
+  - vehicle
+  - source
+  - instigator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+examples:
+- '[cursorObject, player, player] call ace_vehicle_damage_fnc_knockOut'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_knockOut.sqf

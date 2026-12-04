@@ -1,0 +1,49 @@
+name: ace_laser_fnc_findLaserSource
+desc: Handler function for finding position and direction of a vanilla laser.
+syntax:
+- call: !Unary
+  - vehicle
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - methodArgs
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '[position, direction]'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Emitter (vehicle that is the laser source)
+    type: Object
+  - !Item
+    name: ''
+    desc: Owner (not used)
+    type: Object
+  - !Item
+    name: ''
+    desc: Method (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: Wavelength (not used)
+    type: Number
+  - !Item
+    name: ''
+    desc: Laser code (not used)
+    type: Number
+  - !Item
+    name: ''
+    desc: Beam divergence (not used)
+    type: Number
+  - !Item
+    name: methodArgs
+    desc: 'Method Args - 0: Laser Source selection on Vehicle <STRING>'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, x,x,x,x,x, ["pilot"]] call ace_laser_fnc_findLaserSource;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_findLaserSource.sqf

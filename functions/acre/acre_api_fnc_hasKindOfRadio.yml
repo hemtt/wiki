@@ -1,0 +1,29 @@
+name: acre_api_fnc_hasKindOfRadio
+desc: Checks whether the provided unit has a radio of the specified radio type in their inventory.
+syntax:
+- call: !Unary
+  - array
+  - type
+  ret:
+    type: Boolean
+    desc: Has kind of radio
+  right: !Array
+  - !Item
+    name: array
+    desc: Unit or array of item classnames
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: type
+    desc: Radio base type
+    type: String
+examples:
+- _hasRadio = [player, "ACRE_PRC148"] call acre_api_fnc_hasKindOfRadio
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_hasKindOfRadio.sqf

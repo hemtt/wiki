@@ -1,0 +1,22 @@
+name: acre_sys_modes_fnc_sem70akw_muting
+desc: Checks if two radios in sem70AKW mode can "hear" eachother
+syntax:
+- call: !Unary
+  - radioIdTX
+  - radioIdRX
+  ret:
+    type: Boolean
+    desc: TRUE if match
+  right: !Array
+  - !Item
+    name: radioIdTX
+    desc: Radio ID one
+    type: String
+  - !Item
+    name: radioIdRX
+    desc: Radio ID two
+    type: String
+examples:
+- '["_radioId1","_radioId2"] call acre_sys_modes_fnc_sem70akw_muting'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_modes/fnc_sem70akw_muting.sqf

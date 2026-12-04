@@ -1,0 +1,24 @@
+name: ace_microdagr_fnc_deviceAddWaypoint
+desc: |-
+  Adds a waypoint to the "device"
+  Device saving not implemented yet, just save to player object
+syntax:
+- call: !Unary
+  - waypointName
+  - waypointPosASL
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: waypointName
+    desc: Waypoint name
+    type: String
+  - !Item
+    name: waypointPosASL
+    desc: Waypoint Position ASL
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["Hill 55", [41,324, 12]] call ace_microdagr_fnc_deviceAddWaypoint'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/microdagr/functions/fnc_deviceAddWaypoint.sqf

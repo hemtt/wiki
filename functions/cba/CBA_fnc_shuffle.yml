@@ -1,0 +1,30 @@
+name: CBA_fnc_shuffle
+desc: Shuffles an array's contents into random order.
+syntax:
+- call: !Unary
+  - array
+  - inPlace
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array containing shuffled values
+  right: !Array
+  - !Item
+    name: array
+    desc: Array of values to shuffle
+    type: Anything
+  - !Item
+    name: inPlace
+    desc: 'true: alter array, false: copy array'
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  _result = [[1, 2, 3, 4, 5]] call CBA_fnc_shuffle;
+  // _result could be [4, 2, 5, 1, 3]
+  _array = [1, 2, 3, 4, 5];
+  [_array, true] call CBA_fnc_shuffle;
+  // _array could now be [4, 2, 5, 1, 3]
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_shuffle.sqf

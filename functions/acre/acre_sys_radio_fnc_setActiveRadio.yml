@@ -1,0 +1,17 @@
+name: acre_sys_radio_fnc_setActiveRadio
+desc: Updates the active radio.
+syntax:
+- call: !Unary
+  - uniqueRadioId
+  ret:
+    type: Boolean
+    desc: Active radio updated
+  right: !Array
+  - !Item
+    name: uniqueRadioId
+    desc: Unique radio ID
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_radio_fnc_setActiveRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_setActiveRadio.sqf

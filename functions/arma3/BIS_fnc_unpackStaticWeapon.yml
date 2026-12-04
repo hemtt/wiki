@@ -1,0 +1,86 @@
+name: BIS_fnc_unpackStaticWeapon
+desc: |-
+  This function will move given support team to the given weapon position.
+  The weapon crew will unpack carried weapon and start watching given target position.
+  Requires three personnel in the team: Team Leader, Gunner and Asst. Gunner.
+  This function is MP compatible.<br>
+  When the weapon is unpacked, the [[Arma 3: Scripted Event Handlers#Events|"StaticWeaponUnpacked"]] scripted EH is called.
+
+  {{Feature|informative|
+  If a unit flees, all bets are off and the function will exit leaving units on their own.<br>To guarantee weapon disassembly, make sure the group has maximum courage: <sqf inline>_group allowFleeing 0;</sqf>.
+  }}
+syntax:
+- call: !Unary
+  - group
+  - weaponPos
+  - targetPos
+  - leaderPos
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: the support team group or a unit from this group
+    type: !OneOf
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: weaponPos
+    desc: weapon placement position, object position or marker
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: targetPos
+    desc: target position, object position to watch or marker
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: leaderPos
+    desc: position, object or marker group leader should move to
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+groups:
+- Weapons
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[leader1, "weapon_mrk", "target_mrk"] call BIS_fnc_unpackStaticWeapon;</sqf>
+- |-
+  <sqf>
+  group1 allowFleeing 0;
+  [group1, "weapon_mrk", tank1, "leader_mrk"] call BIS_fnc_unpackStaticWeapon;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_unpackStaticWeapon

@@ -1,0 +1,17 @@
+name: ace_medical_fnc_getBloodLoss
+desc: Calculate the total blood loss of a unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: Total blood loss of unit (litres/second)
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- player call ace_medical_fnc_getBloodLoss
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_getBloodLoss.sqf

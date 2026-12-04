@@ -1,0 +1,29 @@
+name: BIS_fnc_advHintCall
+desc: |-
+  Advanced hint call, creates hint itself.<br>
+  This function gets parameters from variable '''BIS_fnc_advHint_hint''' in format [class, fullText, shortText, shortDur, shortHideCond, fullDur, fullHideCond, showFull, sound]:
+  * class: [[String]] - class of hint<br>
+  * fullText: [[String]] - structured text of full hint<br>
+  * shortText: [[String]] - structured text of short hint<br>
+  * shortDur: [[Number]] - duration of short hint in seconds<br>
+  * hideCond: [[String]] - condition for hiding of short hint (default: "false")<br>
+  * fullDur: [[Number]] - duration of full hint in seconds<br>
+  * fullHideCond: [[String]] - condition for hiding of full hint (default: "false")<br>
+  * showFull: [[Boolean]] - true shows directly full hint (default: [[false]])<br>
+  * sound: [[Boolean]] - true for using of sound (default: [[true]])
+syntax:
+- call: !Unary fullText
+  ret:
+    type: Nothing
+  right: !Item
+    name: fullText
+    desc: '[[true]] to show full text, [[false]] to only show small hint notification'
+    type: Boolean
+groups:
+- GUI
+since:
+  arma3: '1.20'
+examples:
+- <sqf>false call BIS_fnc_advHintCall;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_advHintCall

@@ -1,0 +1,65 @@
+name: BIS_fnc_unitPlay
+desc: Plays back input movement data on input unit.
+syntax:
+- call: !Unary
+  - unit
+  - data
+  - varDone
+  - stateIgnore
+  - obsolete_1
+  - obsolete_2
+  - skipTime
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to play movement data on
+    type: Object
+  - !Item
+    name: data
+    desc: movement data recorder by [[BIS_fnc_unitCapture]]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: varDone
+    desc: |-
+      variable to set on specified Object once playback has finished in format:
+      * 0: [[Object]] - Target object
+      * 1: [[String]] - Variable name
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: stateIgnore
+    desc: whether to ignore if the Unit is dead and/or cannot move
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: obsolete_1
+    desc: obsolete param, preserved because of backward compatibility
+    type: Nothing
+  - !Item
+    name: obsolete_2
+    desc: obsolete param, preserved because of backward compatibility
+    type: Nothing
+  - !Item
+    name: skipTime
+    desc: amount of time to skip at the start of playback. For example if you wish to play the data from halfway instead of the start.
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Scenes
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[vehicle player, _unitCaptureData] spawn BIS_fnc_unitPlay</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_unitPlay

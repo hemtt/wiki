@@ -1,0 +1,22 @@
+name: BIS_fnc_reviveDamageReset
+desc: Resets player's damage data and received damage.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: player
+    type: Object
+groups:
+- Revive
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[player] call BIS_fnc_reviveDamageReset;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveDamageReset

@@ -1,0 +1,69 @@
+name: BIS_fnc_typeText
+desc: |-
+  Types a structured text on the screen, letter by letter, cursor blinking.<br>
+  [[File:BIS_fnc_typeText.gif|left|400px]]
+syntax:
+- call: !Unary
+  - stringLines
+  - posX
+  - posY
+  - rootFormat
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: stringLines
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: String
+      desc: array containing lines of text with same structured text formatting.
+      since: null
+    - type: !ArrayUnsized
+        value: !ArraySized
+        - name: text
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: format
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: blinkCount
+          type: Anything
+          default: null
+          desc: null
+          since: null
+      desc: |-
+        * text: [[String]] - (Optional, default "")
+        * format: [[String]] - (Optional, default "<t align = 'center' shadow = '1' size = '0.7'>%1</t>&lt;br/&gt;")
+        * blinkCount: [[Number]] - (Optional, default 5) number of cursor blinks after text typing
+      since: null
+  - !Item
+    name: posX
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: posY
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: rootFormat
+    desc: the parent format
+    type: String
+    optional: true
+    default: '"<t>%1</t>"'
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n[\n\t[\n\t\t[\"CAMP ROGAIN,\", \"<t align = 'center' shadow = '1' size = '0.7' font='PuristaBold'>%1</t>\"],\n\t\t[\"RESUPPLY POINT\", \"<t align = 'center' shadow = '1' size = '0.7'>%1</t><br/>\"],\n\t\t[\"10 MINUTES LATER ...\", \"<t align = 'center' shadow = '1' size = '1.0'>%1</t>\", 15]\n\t]\n] spawn BIS_fnc_typeText;\n</sqf>"
+- "<sqf>[\n\t[\n\t\t[\"Hello there...\", nil, 30]\n\t],\n\t0, safeZoneY + safeZoneH / 2\n] spawn BIS_fnc_typeText;</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_typeText

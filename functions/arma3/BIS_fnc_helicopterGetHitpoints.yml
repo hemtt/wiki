@@ -1,0 +1,20 @@
+name: BIS_fnc_helicopterGetHitpoints
+desc: Return all hitpoints for a helicopter.
+syntax:
+- call: !Unary object
+  ret:
+    type: !ArrayUnsized
+      value: String
+  right: !Item
+    name: object
+    desc: helicopter
+    type: Object
+groups:
+- Helicopters
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[BIS_helicopter] call BIS_fnc_helicopterGetHitpoints;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_helicopterGetHitpoints

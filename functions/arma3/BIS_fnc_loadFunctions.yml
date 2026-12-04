@@ -1,0 +1,49 @@
+name: BIS_fnc_loadFunctions
+desc: Compile scripts and save them into globally available functions. Defines [[_fnc_scriptName]] variable.
+syntax:
+- call: !Unary
+  - fileDirectory
+  - prefix
+  - nameVars
+  - global
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: fileDirectory
+    desc: script path
+    type: String
+  - !Item
+    name: prefix
+    desc: variable prefix {{Feature|informative|{{hl|"BIS_fnc_"}} prefix is reserved and cannot be used.}}
+    type: String
+  - !Item
+    name: nameVars
+    desc: |-
+      list of variables to be declared.
+      * [[Array]] of [[String]]s to format [variable, variable, …] - final variable is {{hl|prefix + variable}}, loaded from {{hl|path + variable + ".sqf"}}
+      * [[Array]] of [[Array]] to format [[variable, fileName], [variable, fileName], …] - final variable is {{hl|prefix + variable}}, loaded from {{hl|path + fileName + ".sqf"}}
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: !ArrayUnsized
+          value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: global
+    desc: '[[true]] for global persistent execution on all clients'
+    type: Boolean
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["scripts\myDir\", "MY_fnc_", ["script1", "script2"], true] call BIS_fnc_loadFunctions;</sqf>
+- <sqf>["scripts\myDir\", "MY_fnc_", [["script1", "script1file"], ["script2", "script2file"]], false] call BIS_fnc_loadFunctions;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_loadFunctions

@@ -1,0 +1,29 @@
+name: CBA_fnc_publicVariable
+desc: |-
+  Broadcast a variables value to all machines. Used to reduce network traffic.
+
+  Does only broadcast the new value if it doesn't exist in missionNamespace or
+  if the new value is different to the one in missionNamespace.
+  Nil as value gets always broadcasted.
+syntax:
+- call: !Unary
+  - varName
+  - value
+  ret:
+    type: Boolean
+    desc: True if if broadcasted, otherwise false
+  right: !Array
+  - !Item
+    name: varName
+    desc: Name of the public variable
+    type: String
+  - !Item
+    name: value
+    desc: Value to broadcast
+    type: Anything
+examples:
+- |-
+  // This will only broadcast "somefish" if it either doesn't exist yet in the missionNamespace or the value is not 50
+  _broadcasted = ["somefish", 50] call CBA_fnc_publicVariable;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/network/fnc_publicVariable.sqf

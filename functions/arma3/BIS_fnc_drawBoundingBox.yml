@@ -1,0 +1,37 @@
+name: BIS_fnc_drawBoundingBox
+desc: Draws bounding box around given objects.
+syntax:
+- call: !Unary
+  - objects
+  - color
+  - draw
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Array
+  - !Item
+    name: objects
+    type: !ArrayUnsized
+      value: Object
+    optional: true
+    default: <sqf inline>[objNull]</sqf>
+  - !Item
+    name: color
+    type: ArrayColorRgba
+    optional: true
+    default: '[1,0,1,1]'
+  - !Item
+    name: draw
+    desc: '[[true]] to draw, [[false]] to remove'
+    type: Boolean
+    optional: true
+    default: nil
+groups:
+- Object Manipulation
+since:
+  arma3: '1.98'
+examples:
+- <sqf>[[BIS_building], [1,0,1,1], true] call BIS_fnc_drawBoundingBox;</sqf>
+- <sqf>[[], [], false] call BIS_fnc_drawBoundingBox;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_drawBoundingBox

@@ -1,0 +1,57 @@
+name: ace_zeus_fnc_getModuleDestination
+desc: Allows zeus to click to indicate a 3d position.
+syntax:
+- call: !Unary
+  - object
+  - code
+  - text
+  - icon
+  - color
+  - angle
+  - drawCode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: The souce object
+    type: Object
+  - !Item
+    name: code
+    desc: 'Code to run when position is ready (will be passed the following array) - 0: Successful <BOOL> - 1: Object <OBJECT> - 2: Mouse Pos ASL <ARRAY> - 3: State of Shift <BOOL> - 4: State of Ctrl <BOOL> - 5: State of Alt <BOOL>'
+    type: Code
+  - !Item
+    name: text
+    desc: Text
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: icon
+    desc: Icon image file
+    type: String
+    optional: true
+    default: '"\a3\ui_f\data\IGUI\Cfg\Cursors\select_target_ca.paa"'
+  - !Item
+    name: color
+    desc: Icon color
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[1,0,0,1]'
+  - !Item
+    name: angle
+    desc: Icon Angle
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: drawCode
+    desc: 'Draw Code - 0: Object <OBJECT> - 1: Mouse Pos ASL <ARRAY>'
+    type: Code
+    optional: true
+    default: '{}'
+examples:
+- '[player, {systemChat format ["Done %1", _this]}] call ace_zeus_fnc_getModuleDestination'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_getModuleDestination.sqf

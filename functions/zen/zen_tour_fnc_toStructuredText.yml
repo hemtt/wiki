@@ -1,0 +1,19 @@
+name: zen_tour_fnc_toStructuredText
+desc: |-
+  Returns structured text for the given text.
+  Expands {key} tokens into keycaps (e.g., {ctrl}, {lmb}) and <b> tags into bold text.
+syntax:
+- call: !Unary
+  - text
+  ret:
+    type: String
+    desc: Structured Text
+  right: !Array
+  - !Item
+    name: text
+    desc: Text
+    type: String
+examples:
+- '["Hold {ctrl} and <b>click</b>"] call zen_tour_fnc_toStructuredText'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_toStructuredText.sqf

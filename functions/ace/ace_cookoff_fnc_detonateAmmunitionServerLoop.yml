@@ -1,0 +1,31 @@
+name: ace_cookoff_fnc_detonateAmmunitionServerLoop
+desc: Detonates ammunition from an object (e.g. vehicle or crate) until no ammo is left.
+syntax:
+- call: !Unary
+  - object
+  - destroyWhenFinished
+  - source
+  - instigator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: destroyWhenFinished
+    desc: Destroy when finished
+    type: Boolean
+  - !Item
+    name: source
+    desc: Source
+    type: Object
+  - !Item
+    name: instigator
+    desc: Instigator
+    type: Object
+examples:
+- '[cursorObject, true, player, player] call ace_cookoff_fnc_detonateAmmunitionServerLoop'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_detonateAmmunitionServerLoop.sqf

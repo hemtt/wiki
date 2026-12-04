@@ -1,0 +1,22 @@
+name: ace_medical_engine_fnc_getItemArmor
+desc: Returns the armor value provided by an item to a hitpoint. Armor may be scaled back if over the cap.
+syntax:
+- call: !Unary
+  - item
+  - hitpoint
+  ret:
+    type: Number
+    desc: Item armor for the given hitpoint, may be scaled.
+  right: !Array
+  - !Item
+    name: item
+    desc: Item Class
+    type: String
+  - !Item
+    name: hitpoint
+    desc: Hitpoint
+    type: String
+examples:
+- '["V_PlateCarrier_rgr", "HitChest"] call ace_medical_engine_fnc_getItemArmor'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_engine/functions/fnc_getItemArmor.sqf

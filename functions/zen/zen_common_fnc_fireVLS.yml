@@ -1,0 +1,46 @@
+name: zen_common_fnc_fireVLS
+desc: Makes the given VLS unit fire on the given position.
+syntax:
+- call: !Unary
+  - unit
+  - position
+  - spread
+  - magazine
+  - rounds
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: VLS Unit
+    type: Object
+  - !Item
+    name: position
+    desc: Position - in AGL format, or a Map Grid when STRING
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: spread
+    desc: Spread
+    type: Number
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+  - !Item
+    name: rounds
+    desc: Number of Rounds
+    type: Number
+examples:
+- '[_unit, _position, 0, _magazine, 1] call zen_common_fnc_fireVLS'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_fireVLS.sqf

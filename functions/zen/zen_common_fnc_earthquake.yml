@@ -1,0 +1,19 @@
+name: zen_common_fnc_earthquake
+desc: |-
+  Creates an earthquake effect (blur, camera shake, sound).
+  If an earthquake is already active, this earthquake will take place after it finishes.
+  Unscheduled equivalent of BIS_fnc_earthquake.
+syntax:
+- call: !Unary
+  - intensity
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: intensity
+    desc: Intensity (0..3)
+    type: Number
+examples:
+- '[2] call zen_common_fnc_earthquake'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_earthquake.sqf

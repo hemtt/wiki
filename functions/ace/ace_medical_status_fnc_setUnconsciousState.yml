@@ -1,0 +1,23 @@
+name: ace_medical_status_fnc_setUnconsciousState
+desc: |-
+  Sets a unit in the unconscious state.
+  For Internal Use: Called from the state machine.
+syntax:
+- call: !Unary
+  - unit
+  - active
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit that will be put in an unconscious state
+    type: Object
+  - !Item
+    name: active
+    desc: Set unconscious
+    type: Boolean
+examples:
+- '[player, true] call ace_medical_status_fnc_setUnconsciousState'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_setUnconsciousState.sqf

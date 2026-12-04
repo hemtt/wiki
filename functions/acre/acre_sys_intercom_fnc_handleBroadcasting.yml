@@ -1,0 +1,31 @@
+name: acre_sys_intercom_fnc_handleBroadcasting
+desc: Handles a unit broadcasting a message through all intercom stations.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  - intercomNetwork
+  - isBroadcasting
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle with intercom
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit broadcasting
+    type: Object
+  - !Item
+    name: intercomNetwork
+    desc: Intercom network
+    type: Number
+  - !Item
+    name: isBroadcasting
+    desc: Is broadcasting
+    type: Boolean
+examples:
+- '[(vehicle acre_player), acre_player, true] call acre_sys_intercom_fnc_handleBroadcasting'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_handleBroadcasting.sqf

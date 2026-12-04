@@ -1,0 +1,21 @@
+name: BIS_fnc_paramWeather
+desc: Sets overcast using [[BIS_fnc_setOvercast]].
+syntax:
+- call: !Unary
+  - '0'
+  ret:
+    type: Number
+    desc: overcast value (ranging from 0 to 1).
+  right: !Array
+  - !Item
+    name: '0'
+    desc: overcast value. ''Multiplied by 0.01 inside the function. Default value is current overcast value.''
+    type: Number
+groups:
+- Mission Parameters
+since:
+  arma3: '1.00'
+examples:
+- <sqf>overCastValue = [1] call BIS_fnc_paramWeather;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_paramWeather

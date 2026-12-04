@@ -1,0 +1,34 @@
+name: zen_attributes_fnc_addDisplay
+desc: |-
+  Registers the given attribute display type allowing attributes and buttons to be added to it.
+  The title is formatted with an entity description as the "%1" format specifier.
+  If the title is empty, a generic "Edit %1" title will be used.
+syntax:
+- call: !Unary
+  - displayType
+  - title
+  - checkEntity
+  ret:
+    type: Boolean
+    desc: Successfully Added
+  right: !Array
+  - !Item
+    name: displayType
+    desc: Display Type
+    type: String
+  - !Item
+    name: title
+    desc: Title
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: checkEntity
+    desc: Check Entity
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["Object", "", true] call zen_attributes_fnc_addDisplay'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_addDisplay.sqf

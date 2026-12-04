@@ -1,0 +1,21 @@
+name: acre_sys_intercom_fnc_handleIntercomActivation
+desc: Handles a unit pressing the PTT key when having the intercom in PTT configuration.
+syntax:
+- call: !Unary
+  - unit
+  - voiceActivation
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: voiceActivation
+    desc: Voice activation active
+    type: Boolean
+examples:
+- '[acre_player, true] call acre_sys_intercom_fnc_handleIntercomActivation'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_handleIntercomActivation.sqf

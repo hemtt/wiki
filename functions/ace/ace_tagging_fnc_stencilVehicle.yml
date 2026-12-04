@@ -1,0 +1,35 @@
+name: ace_tagging_fnc_stencilVehicle
+desc: Handles 3den attribute for vehicle ID markings
+syntax:
+- call: !Unary
+  - vehicle
+  - text
+  - textSize
+  - textcolor
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: text
+    desc: Display Text
+    type: String
+  - !Item
+    name: textSize
+    desc: Text Size
+    type: Number
+    optional: true
+    default: '0.3'
+  - !Item
+    name: textcolor
+    desc: Text Color
+    type: String
+    optional: true
+    default: f7e9e1f8
+examples:
+- '[truck, "BARVO-1 Bastards"] call ace_tagging_fnc_stencilVehicle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_stencilVehicle.sqf

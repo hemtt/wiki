@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_setLossModelScale
+desc: Setting it to 0 means the terrain loss model is disabled, 1 is default. Note this setting only effects loss caused by terrain, loss due to power dissipation over range will always occur.
+syntax:
+- call: !Unary
+  - scale
+  ret:
+    type: Number
+    desc: Terrain loss scale
+  right: !Array
+  - !Item
+    name: scale
+    desc: Terrain loss scale (value between 0 and 1)
+    type: Number
+examples:
+- '[0.5] call acre_sys_core_fnc_setLossModelScale'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_setLossModelScale.sqf

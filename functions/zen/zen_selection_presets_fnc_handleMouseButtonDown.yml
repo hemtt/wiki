@@ -1,0 +1,41 @@
+name: zen_selection_presets_fnc_handleMouseButtonDown
+desc: Handles pressing a mouse button down on a slot control.
+syntax:
+- call: !Unary
+  - ctrlMouse
+  - button
+  - ''
+  - ''
+  - shift
+  - ctrl
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMouse
+    desc: Mouse Area
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+  - !Item
+    name: ''
+    desc: X Position (not used)
+    type: Number
+  - !Item
+    name: ''
+    desc: Y Position (not used)
+    type: Number
+  - !Item
+    name: shift
+    desc: Shift State
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: Ctrl State
+    type: Boolean
+examples:
+- '[CONTROL, 0, 0.5, 0.5, false, false] call zen_selection_presets_fnc_handleMouseButtonDown'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_handleMouseButtonDown.sqf

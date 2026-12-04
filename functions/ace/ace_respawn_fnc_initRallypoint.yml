@@ -1,0 +1,26 @@
+name: ace_respawn_fnc_initRallypoint
+desc: Init code for rallypoints.
+syntax:
+- call: !Unary
+  - rallypoint
+  - respawnMarker
+  - side
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: rallypoint
+    desc: Rallypoint Object
+    type: Object
+  - !Item
+    name: respawnMarker
+    desc: Respawn Marker
+    type: String
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+examples:
+- '[respawn_object, "", west] call ace_respawn_fnc_initRallypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/respawn/functions/fnc_initRallypoint.sqf

@@ -1,0 +1,57 @@
+name: zen_modules_fnc_moduleEffectFireLocal
+desc: Zeus module function to create a custom fire effect.
+syntax:
+- call: !Unary
+  - logic
+  - color
+  - damage
+  - size
+  - density
+  - lifetime
+  - speed
+  - particleSize
+  - orientation
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+  - !Item
+    name: color
+    desc: Fire Color
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: damage
+    desc: Fire Damage
+    type: Number
+  - !Item
+    name: size
+    desc: Effect Size
+    type: Number
+  - !Item
+    name: density
+    desc: Particle Density
+    type: Number
+  - !Item
+    name: lifetime
+    desc: Particle Lifetime
+    type: Number
+  - !Item
+    name: speed
+    desc: Particle Speed
+    type: Number
+  - !Item
+    name: particleSize
+    desc: Particle Size
+    type: Number
+  - !Item
+    name: orientation
+    desc: Particle Orientation
+    type: Number
+examples:
+- '[_logic, [0.5, 0.5, 0.5], 1, 1, 25, 0.6, 1, 1, 0] call zen_modules_fnc_moduleEffectFireLocal'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleEffectFireLocal.sqf

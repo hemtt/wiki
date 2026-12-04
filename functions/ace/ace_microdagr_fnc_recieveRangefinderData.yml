@@ -1,0 +1,33 @@
+name: ace_microdagr_fnc_recieveRangefinderData
+desc: Receives the data packet from the vector rangefinder
+syntax:
+- call: !Unary
+  - slopeDistance
+  - azimuth
+  - inclination
+  - isMagnetic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: slopeDistance
+    desc: Slope distance (Meters)
+    type: Number
+  - !Item
+    name: azimuth
+    desc: Azimuth (Degrees)
+    type: Number
+  - !Item
+    name: inclination
+    desc: Inclination (Degrees)
+    type: Number
+  - !Item
+    name: isMagnetic
+    desc: Azimuth Is Magnetic
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[1000, 45, 1] call ace_microdagr_fnc_recieveRangefinderData'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/microdagr/functions/fnc_recieveRangefinderData.sqf

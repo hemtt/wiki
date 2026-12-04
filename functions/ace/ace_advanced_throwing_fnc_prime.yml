@@ -1,0 +1,23 @@
+name: ace_advanced_throwing_fnc_prime
+desc: Primes the throwable, creates global throwable vehicle and throws Fired XEH.
+syntax:
+- call: !Unary
+  - unit
+  - showHint
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: showHint
+    desc: Show Hint
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[unit] call ace_advanced_throwing_fnc_prime'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_throwing/functions/fnc_prime.sqf

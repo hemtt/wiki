@@ -1,0 +1,22 @@
+name: ace_rearm_fnc_makeDummy
+desc: Make a dummy object by disabling collision and turning it.
+syntax:
+- call: !Unary
+  - obj
+  - dirAndUp
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: obj
+    desc: Object
+    type: Object
+  - !Item
+    name: dirAndUp
+    desc: Vector dirAndUp
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[dummy, [[1,0,0],[0,0,1]]] call ace_rearm_fnc_makeDummy'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_makeDummy.sqf

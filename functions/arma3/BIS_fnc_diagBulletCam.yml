@@ -1,0 +1,28 @@
+name: BIS_fnc_diagBulletCam
+desc: Add a "bullet camera" to shots fired by the specified unit.
+syntax:
+- call: !Unary unit
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Item
+    name: unit
+    desc: the shooting unit. Can be a vehicle.
+    type: Object
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>player call BIS_fnc_diagBulletCam;</sqf>
+- |-
+  <sqf>
+  // bullet camera will be removed after 10s
+  _unit = player;
+  _unit call BIS_fnc_diagBulletCam;
+  _ehIndex = _unit getVariable "BIS_fnc_diagBulletCam_fired";
+  sleep 10;
+  _unit removeEventHandler ["fired", _ehIndex];
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagBulletCam

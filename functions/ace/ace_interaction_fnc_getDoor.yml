@@ -1,0 +1,17 @@
+name: ace_interaction_fnc_getDoor
+desc: Find door.
+syntax:
+- call: !Unary
+  - distance
+  ret:
+    type: String
+    desc: 'House objects and door <ARRAY> 0: House <OBJECT> 1: Door Name'
+  right: !Array
+  - !Item
+    name: distance
+    desc: Distance
+    type: Number
+examples:
+- 2 call ace_interaction_fnc_getDoor
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_getDoor.sqf

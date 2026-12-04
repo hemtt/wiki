@@ -1,0 +1,18 @@
+name: zen_compositions_fnc_removeFromTree
+desc: Removes the currently selected custom composition from the compositions tree.
+syntax:
+- call: !Unary
+  - deleteFromData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: deleteFromData
+    desc: Delete From Data
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[false] call zen_compositions_fnc_removeFromTree'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/compositions/functions/fnc_removeFromTree.sqf

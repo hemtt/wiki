@@ -1,0 +1,35 @@
+name: ace_interaction_fnc_addPassengerActions
+desc: Mount unit actions inside passenger submenu.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - parameters
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Children actions
+  right: !Array
+  - !Item
+    name: ''
+    desc: Vehicle (not used)
+    type: Object
+  - !Item
+    name: ''
+    desc: Player (not used)
+    type: Object
+  - !Item
+    name: parameters
+    desc: Parameters
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+examples:
+- '[cursorObject, player, [crew cursorObject select 0]] call ace_interaction_fnc_addPassengerActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_addPassengerActions.sqf

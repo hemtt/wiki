@@ -1,0 +1,26 @@
+name: ace_compat_spe_fnc_player_put_EH
+desc: EH to allow a player to drop a tripod from the launcher slot, converting it into a weapon base.
+syntax:
+- call: !Unary
+  - unit
+  - container
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: container
+    desc: Container
+    type: Object
+  - !Item
+    name: item
+    desc: Item
+    type: String
+examples:
+- '[player, cursorObject, "SPE_MLE_27_31_Stand"] call SPE_Weapons_Static_fnc_player_put_EH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_spe/compat_spe_csw/functions/fnc_player_put_EH.sqf

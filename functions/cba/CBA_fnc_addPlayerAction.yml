@@ -1,0 +1,24 @@
+name: CBA_fnc_addPlayerAction
+desc: |-
+  Adds persistent action to the player.
+
+  The action will be available in vehicles and after respawn or teamswitch.
+
+  Remove action with <CBA_fnc_removePlayerAction>. *Do not* use standard
+  removeAction command with these player-action indices!
+syntax:
+- call: !Unary
+  - actionArray
+  ret:
+    type: Number
+    desc: Index of action if added. -1 if used on a dedicated server
+  right: !Array
+  - !Item
+    name: actionArray
+    desc: Array that defines the action, as used in addAction command
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- _actionIndex = [["Teleport", "teleport.sqf"]] call CBA_fnc_addPlayerAction;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_addPlayerAction.sqf

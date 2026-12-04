@@ -1,0 +1,31 @@
+name: ace_medical_status_fnc_getMedicationCount
+desc: |-
+  Gets effective count of medications in a unit's system
+  (each medication dose is scaled from 0..1 based on time till max effect and max time in system)
+syntax:
+- call: !Unary
+  - target
+  - medication
+  - getCount
+  ret:
+    type: Number
+    desc: 'Medication count <ARRAY> - 0: Dose Count <NUMBER> - 1: Medication effectiveness (0-1)'
+  right: !Array
+  - !Item
+    name: target
+    desc: The patient
+    type: Object
+  - !Item
+    name: medication
+    desc: Medication (not case sensitive)
+    type: String
+  - !Item
+    name: getCount
+    desc: Get raw count (true) or effect ratio (false)
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[player, "Epinephrine"] call ace_medical_status_fnc_getMedicationCount'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_getMedicationCount.sqf

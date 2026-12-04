@@ -1,0 +1,38 @@
+name: BIS_fnc_effectFiredRifle
+desc: Used to add an effect to fired bullets. Should be executed from Fired Event Handler.
+syntax:
+- call: !Unary
+  - unit
+  - nil
+  - nil
+  - nil
+  - ammoType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit, the effect should be added to
+    type: Object
+  - !Item
+    name: nil
+    type: Nothing
+  - !Item
+    name: nil
+    type: Nothing
+  - !Item
+    name: nil
+    type: Nothing
+  - !Item
+    name: ammoType
+    desc: the type of ammo the effect should be triggered for
+    type: String
+groups:
+- Effects
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>unit addEventHandler [\"Fired\", \n{\n   _this call BIS_fnc_effectFiredRifle;\n}];</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_effectFiredRifle

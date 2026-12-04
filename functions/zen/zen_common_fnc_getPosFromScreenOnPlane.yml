@@ -1,0 +1,35 @@
+name: zen_common_fnc_getPosFromScreenOnPlane
+desc: |-
+  Returns the position where the ray from the Zeus camera through the given
+  screen position intersects the plane defined by a point and normal.
+syntax:
+- call: !Unary
+  - screenPos
+  - planePos
+  - planeNormal
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Position ASL - Empty array if the ray is parallel to the plane or the plane is behind the camera.
+  right: !Array
+  - !Item
+    name: screenPos
+    desc: Screen Position
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: getMousePosition
+  - !Item
+    name: planePos
+    desc: Point on Plane ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: planeNormal
+    desc: Plane Normal
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[0.5, 0.5], [0, 0, 10], [0, 0, 1]] call zen_common_fnc_getPosFromScreenOnPlane'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getPosFromScreenOnPlane.sqf

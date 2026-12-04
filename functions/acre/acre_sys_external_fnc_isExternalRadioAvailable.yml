@@ -1,0 +1,22 @@
+name: acre_sys_external_fnc_isExternalRadioAvailable
+desc: Checks if a radio is externally available to the player.
+syntax:
+- call: !Unary
+  - radioId
+  - owner
+  ret:
+    type: Boolean
+    desc: Radio is available for external use
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio identity
+    type: String
+  - !Item
+    name: owner
+    desc: Radio owner
+    type: Object
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_external_fnc_isExternalRadioAvailable'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_isExternalRadioAvailable.sqf

@@ -1,0 +1,30 @@
+name: zen_common_fnc_forceWatch
+desc: Makes the given unit watch the specified target.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: target
+    desc: Target - When given objNull, the unit stops watching its current target. - Positions must be in AGL format.
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+    default: objNull
+examples:
+- '[_unit, _target] call zen_common_fnc_forceWatch'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_forceWatch.sqf

@@ -1,0 +1,47 @@
+name: BIS_fnc_getRespawnInventories
+desc: Return respawn inventories available for the given target.
+syntax:
+- call: !Unary
+  - target
+  - showDisabled
+  - returnAllInfo
+  ret:
+    type: !ArrayUnsized
+      value: String
+  right: !Array
+  - !Item
+    name: target
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: showDisabled
+    desc: '[[true]] to show even inventories disabled by curator'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: returnAllInfo
+    desc: '[[true]] to return namespace, inventory and role limits (used in the new respawn screen), [[false]] to return only inventories'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Respawn
+since:
+  arma3: '1.60'
+examples:
+- <sqf>private _respawnInfo = [player] call BIS_fnc_getRespawnInventories;</sqf>
+- <sqf>private _respawnInfo = [west, true, false] call BIS_fnc_getRespawnInventories;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getRespawnInventories

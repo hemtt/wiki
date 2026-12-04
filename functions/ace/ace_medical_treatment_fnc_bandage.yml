@@ -1,0 +1,53 @@
+name: ace_medical_treatment_fnc_bandage
+desc: Bandages open wounds on the given body part of the patient.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - bodyPart
+  - classname
+  - ''
+  - ''
+  - ''
+  - bandageEffectiveness
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+  - !Item
+    name: classname
+    desc: Treatment
+    type: String
+  - !Item
+    name: ''
+    desc: Item User
+    type: Object
+  - !Item
+    name: ''
+    desc: Used Item
+    type: String
+  - !Item
+    name: ''
+    desc: Create litter
+    type: Boolean
+  - !Item
+    name: bandageEffectiveness
+    desc: Bandage effectiveness coefficient
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[player, cursorObject, "Head", "FieldDressing"] call ace_medical_treatment_fnc_bandage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_bandage.sqf

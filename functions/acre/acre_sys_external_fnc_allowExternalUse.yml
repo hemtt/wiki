@@ -1,0 +1,21 @@
+name: acre_sys_external_fnc_allowExternalUse
+desc: Mark a radio in order to enable/disable to be used by other units (external use).
+syntax:
+- call: !Unary
+  - radioId
+  - allowExternalUse
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio identity
+    type: String
+  - !Item
+    name: allowExternalUse
+    desc: Enable or disable sharing
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", false] call acre_sys_external_fnc_allowExternalUse'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_allowExternalUse.sqf

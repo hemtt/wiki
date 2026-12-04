@@ -1,0 +1,29 @@
+name: BIS_fnc_loadVehicle
+desc: Load vehicle appearance saved with [[BIS_fnc_saveVehicle]].
+syntax:
+- call: !Unary
+  - object
+  - target
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: object
+    desc: vehicle
+    type: Object
+  - !Item
+    name: target
+    desc: |-
+      in format:
+      *0: [[Namespace]], [[Group]] or [[Object]] - location of the previously saved appearance
+      *1: [[String]] - name of the saved appearance
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_tank, [missionNamespace, "BIS_someTankSave"]] call BIS_fnc_loadVehicle;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_loadVehicle

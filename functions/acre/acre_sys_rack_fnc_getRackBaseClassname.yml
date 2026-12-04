@@ -1,0 +1,17 @@
+name: acre_sys_rack_fnc_getRackBaseClassname
+desc: Returns whether the baseclass name for a given rack classname.
+syntax:
+- call: !Unary
+  - rack
+  ret:
+    type: Boolean
+    desc: Is Unique
+  right: !Array
+  - !Item
+    name: rack
+    desc: Classname
+    type: String
+examples:
+- '["acre_vrc111_id_1"] call acre_sys_rack_fnc_getRackBaseClassname'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_getRackBaseClassname.sqf

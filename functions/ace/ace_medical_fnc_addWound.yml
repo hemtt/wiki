@@ -1,0 +1,27 @@
+name: ace_medical_fnc_addWound
+desc: Adds an entry to the specified medical log of the unit.
+syntax:
+- call: !Unary
+  - unit
+  - bodyPart
+  - woundParams
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Bodypart
+    type: String
+  - !Item
+    name: woundParams
+    desc: 'Wound to add - 0: Wound Type (case-sensitive) <STRING> - 1: Amount <NUMBER> - 2: Size (0, 1 or 2) <NUMBER> - 3: Wound Damage <NUMBER>'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, "body", ["Avulsion", 1, 2, 1]] call ace_medical_fnc_addWound'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_addWound.sqf

@@ -1,0 +1,19 @@
+name: ace_arsenal_fnc_preventOverfilling
+desc: Checks the current loadout of the given unit for inventory containers (uniform/vest/backpack) filled beyond their max load, removing excess items if present.
+syntax:
+- call: !Unary
+  - unit
+  - container
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check for overfill
+    type: Object
+  - !Item
+    name: container
+    desc: Which container to check. If unit, will go through all containers starting from uniform
+    type: Object
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_preventOverfilling.sqf

@@ -1,0 +1,22 @@
+name: CBA_diagnostic_fnc_watchInput
+desc: Handle events on the watch input controls
+syntax:
+- call: !Unary
+  - event
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: event
+    desc: The event that triggered the function
+    type: String
+  - !Item
+    name: args
+    desc: The arguments passed to the event
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[1] call CBA_diagnostic_fnc_watchInput;'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/diagnostic/fnc_watchInput.sqf

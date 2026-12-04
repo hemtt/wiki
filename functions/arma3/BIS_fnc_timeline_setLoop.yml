@@ -1,0 +1,27 @@
+name: BIS_fnc_timeline_setLoop
+desc: Set's this timeline playback loop mode
+syntax:
+- call: !Unary
+  - timeline
+  - loop
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+  - !Item
+    name: loop
+    desc: '[[true]] to enable loop, [[false]] to disable'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline] call BIS_fnc_timeline_setLoop;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_setLoop

@@ -1,0 +1,23 @@
+name: ace_backpacks_fnc_isBackpack
+desc: Check if the given backpack is an actual backpack that can store items. Parachute, static weapon packs, etc. will return false.
+syntax:
+- call: !Unary
+  - backpack
+  ret:
+    type: Boolean
+    desc: Boolean
+  right: !Array
+  - !Item
+    name: backpack
+    desc: Backpack
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[bob] call ace_backpacks_fnc_isBackpack'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/backpacks/functions/fnc_isBackpack.sqf

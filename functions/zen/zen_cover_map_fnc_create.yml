@@ -1,0 +1,28 @@
+name: zen_cover_map_fnc_create
+desc: Creates the cover map effect.
+syntax:
+- call: !Unary
+  - center
+  - size
+  - angle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: center
+    desc: Center
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: size
+    desc: Size
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: angle
+    desc: Rotation
+    type: Number
+examples:
+- '[[0, 0], [1000, 1000], 0] call zen_cover_map_fnc_create'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/cover_map/functions/fnc_create.sqf

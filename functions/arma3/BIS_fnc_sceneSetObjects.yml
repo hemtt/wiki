@@ -1,0 +1,48 @@
+name: BIS_fnc_sceneSetObjects
+desc: |-
+  This function sets objects positions and direction relative to the chosen object.
+  {{Feature|warning|Same as its [[BIS_fnc_sceneGetObjects|GET]] counterpart (at least in {{arma3}}), this function does not work as intended as it does not set objects' direction properly. All objects will be created with a zero azimuth.}}
+syntax:
+- call: !Unary
+  - centre
+  - objectsArray
+  - applyOffset
+  - stopped
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: centre
+    desc: object or marker name - NOT a [[Position]]
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: objectsArray
+    desc: see [[BIS_fnc_sceneGetObjects]] for format information
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: applyOffset
+    desc: '[[true]] to apply height offset'
+    type: Boolean
+  - !Item
+    name: stopped
+    desc: if provided and if {{hl|BIS_debugModules}} is defined, units will be [[stop|stopped]]
+    type: Anything
+groups:
+- Broken Functions
+- Scenes
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player, _arrayOfObjects, false] call BIS_fnc_sceneSetObjects;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sceneSetObjects

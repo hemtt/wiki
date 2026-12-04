@@ -1,0 +1,17 @@
+name: zen_remote_control_fnc_canControl
+desc: Checks if the given entity can be remote controlled.
+syntax:
+- call: !Unary
+  - entity
+  ret:
+    type: Boolean
+    desc: Can Remote Control
+  right: !Array
+  - !Item
+    name: entity
+    desc: Entity
+    type: Anything
+examples:
+- '[_unit] call zen_remote_control_fnc_canControl'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/remote_control/functions/fnc_canControl.sqf

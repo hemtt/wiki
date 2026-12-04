@@ -1,0 +1,27 @@
+name: BIS_fnc_HEXtoRGB
+desc: Convert {{Color|red|R}}{{Color|green|G}}{{Color|blue|B}}{{Color|grey|A}} hexcode color into RGBA array format.
+syntax:
+- call: !Unary
+  - hexString
+  ret:
+    type: ArrayColorRgba
+    desc: array of 4 numbers in range 0..1
+  right: !Array
+  - !Item
+    name: hexString
+    desc: string representing 4 bytes of HEX color
+    type: String
+groups:
+- Math
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["025D00FF"] call BIS_fnc_HEXtoRGB; // [0.007843, 0.843138, 0, 1]</sqf>
+- |-
+  Usually HEX code is represented as 3 bytes without alpha, so you can add it yourself:
+  <sqf>
+  _hexstring = "025D00";
+  [_hexString + "FF"] call BIS_fnc_HEXtoRGB; // add alpha 4th byte
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_HEXtoRGB

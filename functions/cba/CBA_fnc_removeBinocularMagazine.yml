@@ -1,0 +1,19 @@
+name: CBA_fnc_removeBinocularMagazine
+desc: |-
+  Removes the magazine of the units rangefinder.
+
+  Has to be executed on the machine where the unit is local.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: A unit
+    type: Object
+examples:
+- player call CBA_fnc_removeBinocularMagazine
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removeBinocularMagazine.sqf

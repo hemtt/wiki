@@ -1,0 +1,23 @@
+name: acre_sys_prc77_fnc_onFunctionKnobPress
+desc: |-
+  Handles the event of turning the function radio knob and selects the radio mode:
+  off (0), on (1), squelch (2), retrans (3) and lite (4).
+syntax:
+- call: !Unary
+  - control
+  - key
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: control
+    desc: Control UI object
+    type: Control
+  - !Item
+    name: key
+    desc: Left or right click identifier
+    type: Number
+examples:
+- '[_this, 1] call acre_sys_prc77_fnc_onFunctionKnobPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/functions/fnc_onFunctionKnobPress.sqf

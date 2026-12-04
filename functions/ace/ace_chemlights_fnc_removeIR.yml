@@ -1,0 +1,21 @@
+name: ace_chemlights_fnc_removeIR
+desc: Kill chemlight and any dummy objects attached to it.
+syntax:
+- call: !Unary
+  - chemlight
+  - lightMarker
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: chemlight
+    desc: Chemlight object
+    type: Object
+  - !Item
+    name: lightMarker
+    desc: Light marker vehicle
+    type: Object
+examples:
+- '[_chemlight, _lightMarker] call ace_chemlights_fnc_removeIR;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/chemlights/functions/fnc_removeIR.sqf

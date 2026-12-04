@@ -1,0 +1,49 @@
+name: CBA_fnc_waitUntilAndExecute
+desc: |-
+  Executes a code once in unscheduled environment after a condition is true.
+  It's also possible to add a timeout >= 0, in which case a different code is executed.
+  Then it will be waited until _timeout time has elapsed or _condition evaluates to true.
+syntax:
+- call: !Unary
+  - condition
+  - statement
+  - args
+  - timeout
+  - timeoutCode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: condition
+    desc: The function to evaluate as condition.
+    type: Code
+  - !Item
+    name: statement
+    desc: The function to run if the condition is true before timeout.
+    type: Code
+  - !Item
+    name: args
+    desc: Parameters passed to the functions (statement and condition) executing.
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: timeout
+    desc: If >= 0, timeout for the condition in seconds.  If < 0, no timeout. Exactly 0 means timeout immediately on the next iteration.
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: timeoutCode
+    desc: When provided, will be executed if condition times out.
+    type: Code
+    optional: true
+    default: '{}'
+examples:
+- |-
+  [{(_this select 0) == vehicle (_this select 0)}, {(_this select 0) setDamage 1;}, [player]] call CBA_fnc_waitUntilAndExecute;
+  [{backpackCargo _this isEqualTo []}, {
+      deleteVehicle _this;
+  }, _holder, 5, {hint backpackCargo _this;}] call CBA_fnc_waitUntilAndExecute;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_waitUntilAndExecute.sqf

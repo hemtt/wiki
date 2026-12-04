@@ -1,0 +1,40 @@
+name: acre_sys_bf888s_fnc_handleEndTransmission
+desc: |-
+  Function called when the radio transmission is ended. It manages the radio behaviour if there
+  are more than one transmission.
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - eventData
+  - ''
+  - ''
+  ret:
+    type: Boolean
+    desc: 'True'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "handleEndTransmission" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data with transmitting ID
+    type: String
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_BF888S_ID_1", "handleEndTransmission", "ACRE_BF888S_ID_2", [], false] call acre_sys_BF888S_fnc_handleEndTransmission'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_bf888s/radio/fnc_handleEndTransmission.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_onPlayerKilled
+desc: Handles death of unit, primarily for handling local player death.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call acre_sys_core_fnc_onPlayerKilled'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_onPlayerKilled.sqf

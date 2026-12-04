@@ -1,0 +1,68 @@
+name: ace_vehicle_damage_fnc_handleDamage
+desc: Called by "HandleDamage" event handler. Sets up hit array for this frame's damage.
+syntax:
+- call: !Unary
+  - vehicle
+  - selection
+  - newDamage
+  - source
+  - projectile
+  - hitIndex
+  - instigator
+  - hitPoint
+  - ''
+  - context
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: Current or maximum damage of part (nil if not local)
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: selection
+    desc: Selection
+    type: String
+  - !Item
+    name: newDamage
+    desc: New level of damage
+    type: Number
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: projectile
+    desc: Projectile that caused damage
+    type: String
+  - !Item
+    name: hitIndex
+    desc: Hit index
+    type: Number
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Hit point
+    type: String
+  - !Item
+    name: ''
+    desc: Direct hit (not used)
+    type: Boolean
+  - !Item
+    name: context
+    desc: Context
+    type: Number
+examples:
+- '[cursorObject, "hit_engine_point", 0.5, player, projectile, 1, player, "HitEngine", true, 1] call ace_vehicle_damage_fnc_handleDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_handleDamage.sqf

@@ -1,0 +1,22 @@
+name: ace_medical_ai_fnc_itemCheck
+desc: Checks if AI healer has items.
+syntax:
+- call: !Unary
+  - healer
+  - treatementType
+  ret:
+    type: String
+    desc: '0: Has Item <BOOL> 1: Item Classname <STRING> (Optional) 2: Treatment (Optional)'
+  right: !Array
+  - !Item
+    name: healer
+    desc: Healer
+    type: Object
+  - !Item
+    name: treatementType
+    desc: Treatment Type
+    type: String
+examples:
+- '[cursorObject, "@bandage"] call ace_medical_ai_fnc_itemCheck'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_ai/functions/fnc_itemCheck.sqf

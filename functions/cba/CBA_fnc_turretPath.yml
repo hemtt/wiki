@@ -1,0 +1,21 @@
+name: CBA_fnc_turretPath
+desc: |-
+  Get a unit's turret path in the current vehicle.
+
+  Reverse version of the turretUnit scripting command.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Soldiers turret path. [] when on foot, driver or in cargo
+  right: !Array
+  - !Item
+    name: unit
+    desc: a soldier in a vehicle
+    type: Object
+examples:
+- _turretPath = player call CBA_fnc_turretPath
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_turretPath.sqf

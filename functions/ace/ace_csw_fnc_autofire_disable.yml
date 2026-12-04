@@ -1,0 +1,16 @@
+name: ace_csw_fnc_autofire_disable
+desc: Disable autofire mode for the turret.
+syntax:
+- call: !Unary
+  - csw
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: csw
+    desc: CSW
+    type: Object
+examples:
+- '[cursorObject] call ace_csw_fnc_autofire_disable'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_autofire_disable.sqf

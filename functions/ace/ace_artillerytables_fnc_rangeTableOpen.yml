@@ -1,0 +1,31 @@
+name: ace_artillerytables_fnc_rangeTableOpen
+desc: Opens the rangetable and fills the charge listbox.
+syntax:
+- call: !Unary
+  - weaponName
+  - elevMin
+  - elevMax
+  - advCorrection
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: weaponName
+    desc: Weapon configname
+    type: String
+  - !Item
+    name: elevMin
+    desc: Elevation Min (Deg)
+    type: Number
+  - !Item
+    name: elevMax
+    desc: Elevation Max (Deg)
+    type: Number
+  - !Item
+    name: advCorrection
+    desc: Advanced Corrections Enabled
+    type: Boolean
+examples:
+- '["mortar_155mm_AMOS", -5, 80, true] call ace_artillerytables_fnc_rangeTableOpen'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_rangeTableOpen.sqf

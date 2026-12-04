@@ -1,0 +1,23 @@
+name: ace_medical_fnc_adjustPainLevel
+desc: |-
+  Public interface to allow external modules to safely adjust pain levels.
+  Added pain can be positive or negative (Note: ignores painCoefficient setting)
+syntax:
+- call: !Unary
+  - unit
+  - addedPain
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The patient
+    type: Object
+  - !Item
+    name: addedPain
+    desc: Added amount of pain (can be negative)
+    type: Number
+examples:
+- '[guy, 0.5] call ace_medical_fnc_adjustPainLevel'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_adjustPainLevel.sqf

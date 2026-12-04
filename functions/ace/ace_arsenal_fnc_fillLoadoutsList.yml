@@ -1,0 +1,36 @@
+name: ace_arsenal_fnc_fillLoadoutsList
+desc: |-
+  Fill loadouts list over multiple frames. LOADOUTS_PER_FRAME macro does what it says on the tin.
+  Should only ever be called by display load (with optional params as default) and by itself.
+  Listen to ace_arsenal_loadoutsListFilled event if you need to iterate over the loadouts list.
+syntax:
+- call: !Unary
+  - display
+  - control
+  - currentFrame
+  - framesToFill
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Loadouts display
+    type: Display
+  - !Item
+    name: control
+    desc: Tab control
+    type: Control
+  - !Item
+    name: currentFrame
+    desc: Current frame filling loadouts list
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: framesToFill
+    desc: Frames necessary to fill loadouts list
+    type: Number
+    optional: true
+    default: '-1'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_fillLoadoutsList.sqf

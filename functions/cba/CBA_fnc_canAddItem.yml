@@ -1,0 +1,55 @@
+name: CBA_fnc_canAddItem
+desc: |-
+  Checks if unit or object has enough free space in inventory to store item.
+
+  Doesn't take current unit load into account unlike canAdd command.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - count
+  - checkUniform
+  - checkVest
+  - checkBackpack
+  ret:
+    type: Boolean
+    desc: True if unit or object has free space, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: item
+    desc: Item to store
+    type: String
+  - !Item
+    name: count
+    desc: Item count
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: checkUniform
+    desc: Check space in uniform
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: checkVest
+    desc: Check space in vest
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: checkBackpack
+    desc: Check space in backpack
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  [player, "acc_flashlight"] call CBA_fnc_canAddItem
+  [player, "30Rnd_556x45_Stanag", 7, false, true, false] call CBA_fnc_canAddItem
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_canAddItem.sqf

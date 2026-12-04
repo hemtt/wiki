@@ -1,0 +1,22 @@
+name: ace_common_fnc_getLightProperties
+desc: Read properties of given vehicles light.
+syntax:
+- call: !Unary
+  - vehicle
+  - light
+  ret:
+    type: Number
+    desc: '0: Light intensity <NUMBER> 1: Light position <STRING> 2: Light direction <STRING> 3: Light inner angle <NUMBER> 4: Light outer angle'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Object with lights
+    type: Object
+  - !Item
+    name: light
+    desc: Light classname
+    type: String
+examples:
+- '[car, "light"] call ace_common_fnc_getLightProperties'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getLightProperties.sqf

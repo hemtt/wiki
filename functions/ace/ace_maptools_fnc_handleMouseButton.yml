@@ -1,0 +1,22 @@
+name: ace_maptools_fnc_handleMouseButton
+desc: Handle mouse buttons.
+syntax:
+- call: !Unary
+  - dir
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: dir
+    desc: 1 if mouse button down, 0 if mouse button up
+    type: Number
+  - !Item
+    name: params
+    desc: Parameters of the mouse button event
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[0, []] call ace_maptools_fnc_handleMouseButton'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/maptools/functions/fnc_handleMouseButton.sqf

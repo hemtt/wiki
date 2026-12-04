@@ -1,0 +1,25 @@
+name: ace_slideshow_fnc_mapImage_init
+desc: Initializes the map texture display.
+syntax:
+- call: !Unary
+  - display
+  - displayID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+    optional: true
+    default: displayNull
+  - !Item
+    name: displayID
+    desc: Disply ID
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[findDisplay "ace_s_0"] call ace_slideshow_fnc_mapImage_init'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/slideshow/functions/fnc_mapImage_init.sqf

@@ -1,0 +1,32 @@
+name: BIS_fnc_compatibleMagazines
+desc: |-
+  {{Feature|obsolete|
+  Use [[compatibleMagazines]] instead.|arma3|2.10}}
+  Gets all compatible magazines for selected weapons. Function looks both for magazines listed in {{hl|magazines}} array and compatible {{hl|magazineWells}}.
+syntax:
+- call: !Unary
+  - weapon
+  - returnHidden
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array of magazine classes
+  right: !Array
+  - !Item
+    name: weapon
+    desc: weapon's classname
+    type: String
+  - !Item
+    name: returnHidden
+    desc: '[[true]] to also return magazines with scope 1'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Weapons
+since:
+  arma3: '1.96'
+examples:
+- <sqf>["arifle_mx_f"] call BIS_fnc_compatibleMagazines;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_compatibleMagazines

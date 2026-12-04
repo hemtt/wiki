@@ -1,0 +1,17 @@
+name: ace_refuel_fnc_getCapacity
+desc: Gets the capacity of a fuel source's tank.
+syntax:
+- call: !Unary
+  - source
+  ret:
+    type: Number
+    desc: Fuel capacity in liters, -10 for infinite fuel, -1 if not a fuel source
+  right: !Array
+  - !Item
+    name: source
+    desc: Fuel Source
+    type: Object
+examples:
+- cursorObject call ace_refuel_fnc_getCapacity
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_getCapacity.sqf

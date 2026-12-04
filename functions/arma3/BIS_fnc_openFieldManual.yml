@@ -1,0 +1,40 @@
+name: BIS_fnc_openFieldManual
+desc: |-
+  Opens Field Manual in briefing (SP, MP Server, MP Client) and players's map or journal.
+  Selects the topic and hint passed as parameters.
+  Can apply a (search) filter if desired.
+syntax:
+- call: !Unary
+  - topic
+  - hint
+  - display
+  - filter
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: topic
+    desc: class name of a topic that will be selected in the opened Field Manual (e.g. "Damage")
+    type: String
+  - !Item
+    name: hint
+    desc: class name of a hint that will be selected in the opened Field Manual (e.g. "HitDamage")
+    type: String
+  - !Item
+    name: display
+    desc: desired parent [[Display]] to open the Field Manual display under
+    type: Display
+    optional: true
+  - !Item
+    name: filter
+    desc: pre-filled search field filter in the opened Field Manual (recommended to use localized string)
+    type: String
+    optional: true
+groups:
+- Systems
+since:
+  arma3: '1.36'
+examples:
+- <sqf>["Damage", "HitDamage"] call BIS_fnc_openFieldManual;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_openFieldManual

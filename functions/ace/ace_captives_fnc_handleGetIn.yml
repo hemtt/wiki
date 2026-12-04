@@ -1,0 +1,32 @@
+name: ace_captives_fnc_handleGetIn
+desc: Handles when a unit gets in to a vehicle. Releases escorted captive when entering a vehicle.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - unit
+  - turretPath
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Vehicle (not used)
+    type: Object
+  - !Item
+    name: ''
+    desc: Role (not used)
+    type: String
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[cursorObject, "driver", player, []] call ace_captives_fnc_handleGetIn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_handleGetIn.sqf

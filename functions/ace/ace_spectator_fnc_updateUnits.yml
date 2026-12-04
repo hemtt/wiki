@@ -1,0 +1,23 @@
+name: ace_spectator_fnc_updateUnits
+desc: Adds and removed units from the spectator list. Local effect.
+syntax:
+- call: !Unary
+  - addUnits
+  - removeUnits
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: addUnits
+    desc: Units to show in the list
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: removeUnits
+    desc: Units to hide in the list
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[allPlayers, [player]] call ace_spectator_fnc_updateUnits'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_updateUnits.sqf

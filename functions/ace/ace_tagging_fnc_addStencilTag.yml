@@ -1,0 +1,54 @@
+name: ace_tagging_fnc_addStencilTag
+desc: Adds custom text tag. Has to be executed on one machine only.
+syntax:
+- call: !Unary
+  - text
+  - textSize
+  - requiredItem
+  - textColor
+  - backgroundColor
+  - autoMultiline
+  ret:
+    type: Boolean
+    desc: Sucessfully Added Tag
+  right: !Array
+  - !Item
+    name: text
+    desc: Display Text
+    type: String
+  - !Item
+    name: textSize
+    desc: Text Size
+    type: Number
+    optional: true
+    default: '0.3'
+  - !Item
+    name: requiredItem
+    desc: Required Item
+    type: String
+    optional: true
+    default: '"ACE_SpraypaintBlack"'
+  - !Item
+    name: textColor
+    desc: Text Color (in HEX 6 or 8)
+    type: String
+    optional: true
+    default: based on spray item
+  - !Item
+    name: backgroundColor
+    desc: Background Color (in HEX 6 or 8)
+    type: String
+    optional: true
+    default: '"00000000" - transparent'
+  - !Item
+    name: autoMultiline
+    desc: Auto newlines
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  ["Orcs Go Home", 0.22] call ace_tagging_fnc_addStencilTag
+  ["LOGI-2", 0.3, "ACE_SpraypaintBlack", "f7e9e1"] call ace_tagging_fnc_addStencilTag
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_addStencilTag.sqf

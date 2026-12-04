@@ -1,0 +1,19 @@
+name: ace_hearing_fnc_getAmmoLoudness
+desc: |-
+  Get the loudness of ammo.
+  However, because `initSpeed` is a magazine attribute, the magazine name needs to be used instead of the ammo.
+syntax:
+- call: !Unary
+  - magazine
+  ret:
+    type: Number
+    desc: Loudness
+  right: !Array
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+examples:
+- '"30Rnd_65x39_caseless_mag" call ace_hearing_fnc_getAmmoLoudness'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_getAmmoLoudness.sqf

@@ -1,0 +1,22 @@
+name: ace_repair_fnc_canPatchRemovedWheel
+desc: Check if the unit can patch a wheel not on a vehicle.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Boolean
+    desc: Can patch wheel?
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that does the patching
+    type: Object
+  - !Item
+    name: target
+    desc: Wheel to patch
+    type: Object
+examples:
+- '[unit, vehicle] call ace_repair_fnc_canPatchRemovedWheel'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_canPatchRemovedWheel.sqf

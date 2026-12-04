@@ -1,0 +1,38 @@
+name: ace_reloadlaunchers_fnc_reloadLauncher
+desc: |-
+  Reload a launcher for the unit who has the launcher.
+  If the ammo argument is nil, a full magazine will be given.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - weapon
+  - magazine
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit executing the reload
+    type: Object
+  - !Item
+    name: target
+    desc: Unit equipped with the launcher
+    type: Object
+  - !Item
+    name: weapon
+    desc: Launcher name
+    type: String
+  - !Item
+    name: magazine
+    desc: Missile name
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo count
+    type: Number
+examples:
+- '[player, cursorTarget, "launch_RPG32_F", "RPG32_F"] call ace_reloadlaunchers_fnc_reloadLauncher'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reloadlaunchers/functions/fnc_reloadLauncher.sqf

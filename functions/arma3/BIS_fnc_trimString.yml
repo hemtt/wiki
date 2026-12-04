@@ -1,0 +1,38 @@
+name: BIS_fnc_trimString
+desc: |-
+  Get a substring out of the string.
+  {{Feature|arma3|Use [[select#Alternative Syntax 3|select]] instead.}}
+syntax:
+- call: !Unary
+  - someText
+  - beginning
+  - length
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: someText
+    desc: source string
+    type: String
+  - !Item
+    name: beginning
+    desc: start index; indexing starts at 0
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: length
+    desc: end index. A negative number means X chars ''from the string end''
+    type: Number
+    optional: true
+    default: end of string
+groups:
+- Strings
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>[\"dreaded_is_the_man\", 0, 6] call BIS_fnc_trimString;\t// will return \"dreaded\"</sqf>"
+- "<sqf>[\"dreaded_is_the_man\", 15] call BIS_fnc_trimString;\t// will return \"man\"</sqf>"
+- "<sqf>[\"dreaded_is_the_man\"] call BIS_fnc_trimString;\t\t// will return \"dreaded_is_the_man\"</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_trimString

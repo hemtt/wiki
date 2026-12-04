@@ -1,0 +1,29 @@
+name: BIS_fnc_decodeFlags8
+desc: Decodes a single scalar into array of unique 8-state flags (values 0,1,2,3,4,5,6,7).
+syntax:
+- call: !Unary
+  - encodedFlags
+  - size
+  ret:
+    type: Number
+    desc: decoded flags
+  right: !Array
+  - !Item
+    name: encodedFlags
+    desc: non-decimal number between 0 and 16777215
+    type: Number
+  - !Item
+    name: size
+    desc: output size. Size -1 means output will not be resized
+    type: Number
+    optional: true
+    default: '-1'
+groups:
+- Bitwise
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _decodedFlags = 4311 call BIS_fnc_decodeFlags8; // [7,2,3,0,1]</sqf>
+- <sqf>private _decodedFlags = [4311, 8] call BIS_fnc_decodeFlags8; // [7,2,3,0,1,0,0,0]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_decodeFlags8

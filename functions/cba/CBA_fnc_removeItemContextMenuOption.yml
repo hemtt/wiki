@@ -1,0 +1,22 @@
+name: CBA_fnc_removeItemContextMenuOption
+desc: Removes context menu option.
+syntax:
+- call: !Unary
+  - item
+  - id
+  ret:
+    type: Boolean
+    desc: Success .
+  right: !Array
+  - !Item
+    name: item
+    desc: 'Item classname Can be base class. Can be item type as reported by BIS_fnc_itemType: ["Equipment","Headgear"] -> "#Equipment" and/or "##Headgear" Wildcard: #All'
+    type: String
+  - !Item
+    name: id
+    desc: 'ID of the option. Can be used to remove an option. If none provided, generic ID will be generated. An already existing ID will overwrite the previous settings. (optional, default: "") <STRING>'
+    type: Anything
+examples:
+- '["#All", "Tag_myOption_3"] call CBA_fnc_removeItemContextMenuOption;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_removeItemContextMenuOption.sqf

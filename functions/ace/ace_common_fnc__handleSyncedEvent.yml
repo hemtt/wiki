@@ -1,0 +1,28 @@
+name: ace_common_fnc__handleSyncedEvent
+desc: Handles synced events being received. Server will log them, and server/client will execute them.
+syntax:
+- call: !Unary
+  - name
+  - args
+  - ttl
+  ret:
+    type: Boolean
+    desc: Boolean of success
+  right: !Array
+  - !Item
+    name: name
+    desc: eventName
+    type: String
+  - !Item
+    name: args
+    desc: arguments
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ttl
+    desc: ttl
+    type: Number
+examples:
+- '["myEvent", [], 0] call ace_common_fnc__handleSyncedEvent'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc__handleSyncedEvent.sqf

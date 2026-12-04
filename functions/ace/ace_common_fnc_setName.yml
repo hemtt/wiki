@@ -1,0 +1,23 @@
+name: ace_common_fnc_setName
+desc: Sets the name variable of the object. Used to prevent issues with the name command.
+syntax:
+- call: !Unary
+  - unit
+  - forceSet
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Object
+    type: Object
+  - !Item
+    name: forceSet
+    desc: Force set name
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[bob] call ace_common_fnc_setName'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setName.sqf

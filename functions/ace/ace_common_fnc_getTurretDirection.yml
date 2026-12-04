@@ -1,0 +1,24 @@
+name: ace_common_fnc_getTurretDirection
+desc: Get the absolute turret direction for FOV/PIP turret.
+syntax:
+- call: !Unary
+  - vehicle
+  - position
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Position ASL <ARRAY> 1: Direction'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: position
+    desc: Turret Position
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[car, [5,6,5]] call ace_common_fnc_getTurretDirection'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getTurretDirection.sqf

@@ -1,0 +1,21 @@
+name: ace_fire_fnc_burnIndicator
+desc: Run once per second in a PFH. Update screen effects with burn indicator.
+syntax:
+- call: !Unary
+  - unit
+  - pfhID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit on fire
+    type: Object
+  - !Item
+    name: pfhID
+    desc: PFH Handle
+    type: Number
+examples:
+- '[player, _pfhID] call ace_fire_fnc_burnIndicator'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fire/functions/fnc_burnIndicator.sqf

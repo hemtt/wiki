@@ -1,0 +1,22 @@
+name: CBA_fnc_weaponComponents
+desc: |-
+  Reports class name of base weapon without attachments and all attachments belonging to a pre equipped weapon.
+
+  Base weapon and attachments are reported in lower case capitalization.
+  Fixed version of BIS_fnc_weaponComponents.
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: class names of base weapon + attachments. attachments are in random order, but weapon is always at first position empty array if weapon does not exist in config
+  right: !Array
+  - !Item
+    name: weapon
+    desc: a weapons class name with attachments build in
+    type: String
+examples:
+- _components = (primaryWeapon player) call CBA_fnc_weaponComponents;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_weaponComponents.sqf

@@ -1,0 +1,80 @@
+name: BIS_fnc_objectType
+desc: Return object category and type.
+syntax:
+- call: !Unary anObject
+  ret:
+    type: !ArraySized
+    - name: category
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: type
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: |-
+      . One of:
+      * AT
+      * Civilian
+      * Diver
+      * Infantry
+      * Medic
+      * MG
+      * Officer
+      * Pilot
+      * Sniper
+      * SpecialForces
+      * UAVPilot
+      * Car
+      * Helicopter
+      * Motorcycle
+      * Plane
+      * Ship
+      * StaticWeapon
+      * Submarine
+      * TrackedAPC
+      * Tank
+      * WheeledAPC
+      * Logic
+      * Module
+      * Ammobox
+      * Animal
+      * Backpack
+      * Camera
+      * Church
+      * Effect
+      * Fire
+      * Flag
+      * Helipad
+      * House
+      * Marker
+      * Mine
+      * Parachute
+      * Seagull
+      * Sound
+      * Target
+      * Thing
+      * Trigger
+      * UnknownObject
+      * VASI
+      * Wreck
+  right: !Item
+    name: anObject
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+groups:
+- Object Manipulation
+since:
+  arma3: '1.08'
+examples:
+- <sqf>private _myType = player call BIS_fnc_objectType;</sqf>
+- <sqf>private _myType = "B_MRAP_01_F" call BIS_fnc_objectType;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_objectType

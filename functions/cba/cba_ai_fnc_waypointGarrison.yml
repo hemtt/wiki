@@ -1,0 +1,26 @@
+name: cba_ai_fnc_waypointGarrison
+desc: Scripted waypoint that makes group garrision nearby buildings and static weapons.
+syntax:
+- call: !Unary
+  - group
+  - position
+  ret:
+    type: Boolean
+    desc: 'true'
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: position
+    desc: Waypoint position
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- |-
+  _group addWaypoint [_position, -1] setWaypointScript "\x\cba\addons\ai\fnc_waypointGarrison.sqf []";
+
+  [_group, _position] execVM "\x\cba\addons\ai\fnc_waypointGarrison.sqf";
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ai/fnc_waypointGarrison.sqf

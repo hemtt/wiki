@@ -1,0 +1,20 @@
+name: BIS_fnc_drawRespawnPositions
+desc: Draws respawn positions on the map which were added by [[BIS_fnc_addRespawnPosition]].
+syntax:
+- call: !Unary
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: state
+    desc: '[[true]] to start drawing, [[false]] to end it'
+    type: Boolean
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[true] call BIS_fnc_drawRespawnPositions;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_drawRespawnPositions

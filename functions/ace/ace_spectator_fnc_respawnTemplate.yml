@@ -1,0 +1,35 @@
+name: ace_spectator_fnc_respawnTemplate
+desc: |-
+  The ace_spectator respawn template, compatible with types 1,2,3,4 & 5
+
+  Handles killed and respawned events as per BI's respawn framework:
+  https://community.bistudio.com/wiki/Arma_3_Respawn
+syntax:
+- call: !Unary
+  - newCorpse
+  - oldKiller
+  - respawn
+  - respawnDelay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newCorpse
+    desc: Corpse/New Unit
+    type: Object
+  - !Item
+    name: oldKiller
+    desc: Killer/Old Unit
+    type: Object
+  - !Item
+    name: respawn
+    desc: Respawn Type
+    type: Number
+  - !Item
+    name: respawnDelay
+    desc: Respawn Delay
+    type: Number
+examples:
+- '[bob, kevin, 3, 6] call ace_spectator_fnc_respawnTemplate'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_respawnTemplate.sqf

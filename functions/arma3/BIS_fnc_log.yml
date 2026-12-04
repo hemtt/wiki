@@ -1,0 +1,21 @@
+name: BIS_fnc_log
+desc: |-
+  Log debug message.
+  {{Feature|informative|{{hl|[[Description.ext#allowFunctionsLog|allowFunctionsLog]]}} has to be set to '''1''' in [[Description.ext]] for this function to have any effect.}}
+syntax:
+- call: !Unary param
+  ret:
+    type: Boolean
+  right: !Item
+    name: param
+    type: Anything
+groups:
+- Diagnostic
+since:
+  arma3: '0.50'
+examples:
+- <sqf>diag_tickTime call BIS_fnc_log;</sqf>
+- <sqf>[dayTime, overcast, fog] call BIS_fnc_log;</sqf>
+- <sqf>(name player) call BIS_fnc_log;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_log

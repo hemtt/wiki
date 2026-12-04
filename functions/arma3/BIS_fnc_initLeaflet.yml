@@ -1,0 +1,40 @@
+name: BIS_fnc_initLeaflet
+desc: Initialise interactive leaflet.
+syntax:
+- call: !Unary
+  - mode
+  - parameters
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: '"init" for scripted initialisation, other mode ("fired") is used when leaflets are fired as a weapon'
+    type: String
+  - !Item
+    name: parameters
+    desc: |-
+      in format:
+      * [leaflet, texture, text]:
+      ** leaflet: [[Object]] - the leaflet object itself
+      ** texture: [[String]] - texture path
+      ** text: [[String]] - localized text, shown when previewing the leaflet in full screen
+      * [leaflet, cfgLeafletsClass]:
+      ** leaflet: [[Object]] - the leaflet object itself
+      ** cfgLeafletsClass: [[String]] - class name
+      * [position, cfgLeafletsClass]:
+      ** position: [[Array]] format [[Position]] - desired placement position (see [[createVehicle]])
+      ** cfgLeafletsClass: [[String]] - class name
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Interaction
+since:
+  arma3: '1.76'
+examples:
+- <sqf>["init", [myLeaflet, "#(argb,8,8,3)color(1,1,0,1)", "Yellow pages"]] call BIS_fnc_initLeaflet;</sqf>
+- <sqf>["init", [myLeaflet, "Custom_02"]] call BIS_fnc_initLeaflet;</sqf>
+- <sqf>["init", [myLeaflet, "West"]] call BIS_fnc_initLeaflet;</sqf>
+- <sqf>["init", [getPosATL player, "Custom_02"]] call BIS_fnc_initLeaflet;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initLeaflet

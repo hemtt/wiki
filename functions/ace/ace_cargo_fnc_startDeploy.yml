@@ -1,0 +1,16 @@
+name: ace_cargo_fnc_startDeploy
+desc: Starts the deploy process for unloading an object.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit deploying
+    type: Object
+examples:
+- player call ace_cargo_fnc_startDeploy
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_startDeploy.sqf

@@ -1,0 +1,16 @@
+name: ace_markinglaser_fnc_onLaserOn
+desc: Starts render PFEH
+syntax:
+- call: !Unary
+  - aircraft
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aircraft
+    desc: Aircraft
+    type: Object
+examples:
+- '[] call ace_markinglaser_fnc_onLaserOn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markinglaser/functions/fnc_onLaserOn.sqf

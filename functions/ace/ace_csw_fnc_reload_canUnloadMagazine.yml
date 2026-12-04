@@ -1,0 +1,38 @@
+name: ace_csw_fnc_reload_canUnloadMagazine
+desc: Tests if unit can unload a magazine from a CSW.
+syntax:
+- call: !Unary
+  - vehicle
+  - turretPath
+  - unit
+  - carryMag
+  - vehMag
+  ret:
+    type: Boolean
+    desc: Can unload magazine
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+  - !Item
+    name: carryMag
+    desc: Carryable Magazine
+    type: String
+  - !Item
+    name: vehMag
+    desc: Vehicle Magazine
+    type: String
+examples:
+- '[cursorTarget, [0], player, "ACE_csw_100Rnd_127x99_mag_red", "200Rnd_127x99_mag_Tracer_Red"] call ace_csw_fnc_reload_canUnloadMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_reload_canUnloadMagazine.sqf

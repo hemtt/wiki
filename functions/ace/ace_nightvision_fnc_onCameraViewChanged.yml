@@ -1,0 +1,21 @@
+name: ace_nightvision_fnc_onCameraViewChanged
+desc: Disables/re-enables NVGs when the player starts/stops aiming down his sight.
+syntax:
+- call: !Unary
+  - unit
+  - cameraView
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: cameraView
+    desc: New camera view
+    type: String
+examples:
+- '[player, "GUNNER"] call ace_nightvision_fnc_onCameraViewChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nightvision/functions/fnc_onCameraViewChanged.sqf

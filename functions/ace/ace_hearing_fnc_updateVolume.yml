@@ -1,0 +1,18 @@
+name: ace_hearing_fnc_updateVolume
+desc: Updates and applies the current deafness. Called every 1 sec from a PFEH.
+syntax:
+- call: !Unary
+  - updateVolumeOnly
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: updateVolumeOnly
+    desc: Update volume only (skip ringing/recovery)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- call ace_hearing_fnc_updateVolume
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_updateVolume.sqf

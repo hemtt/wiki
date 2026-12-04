@@ -1,0 +1,32 @@
+name: acre_sys_modes_fnc_checkAvailability
+desc: Calls the mode specific availability function and there checks if two list of radios are able to communicate with each other.
+syntax:
+- call: !Unary
+  - list1
+  - list2
+  - quick
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of Radios who can communicate
+  right: !Array
+  - !Item
+    name: list1
+    desc: First radio list
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: list2
+    desc: Second radio list
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: quick
+    desc: Quick, only check if any radio can communicate
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[[ACRE_ACTIVE_RADIO], [] call acre_sys_data_fnc_getPlayerRadioList, false] call acre_sys_modes_fnc_checkAvailability'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_modes/fnc_checkAvailability.sqf

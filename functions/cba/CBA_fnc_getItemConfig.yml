@@ -1,0 +1,20 @@
+name: CBA_fnc_getItemConfig
+desc: A function used to return the config of an item.
+syntax:
+- call: !Unary
+  - item
+  ret:
+    type: Config
+    desc: Item config.
+  right: !Array
+  - !Item
+    name: item
+    desc: Any kind of item, weapon or magazine class name
+    type: String
+examples:
+- |-
+  _config = currentWeapon player call CBA_fnc_getItemConfig;
+  (currentMagazine cameraOn) call CBA_fnc_getItemConfig;
+  (goggles player) call CBA_fnc_getItemConfig;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getItemConfig.sqf

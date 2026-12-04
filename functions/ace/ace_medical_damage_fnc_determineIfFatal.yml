@@ -1,0 +1,33 @@
+name: ace_medical_damage_fnc_determineIfFatal
+desc: Determines if damage is fatal
+syntax:
+- call: !Unary
+  - unit
+  - part
+  - bodyPartDamage
+  - woundDamage
+  ret:
+    type: Boolean
+    desc: Was Fatal
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: part
+    desc: Part No
+    type: Number
+  - !Item
+    name: bodyPartDamage
+    desc: Damage Array - QEGVAR(medical,bodyPartDamage)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: woundDamage
+    desc: New Damage
+    type: Number
+examples:
+- '[player, 0, 1.4, 0.7] call ace_medical_damage_fnc_determineIfFatal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_damage/functions/fnc_determineIfFatal.sqf

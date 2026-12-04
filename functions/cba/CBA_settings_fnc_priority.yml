@@ -1,0 +1,28 @@
+name: CBA_settings_fnc_priority
+desc: Check which source of the setting is set to the highest priority.
+syntax:
+- call: !Unary
+  - setting
+  - source
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    desc: 'If _source = "priority": source with highest priority <STRING> Otherwise: priority of given _source'
+  right: !Array
+  - !Item
+    name: setting
+    desc: Name of the setting
+    type: String
+  - !Item
+    name: source
+    desc: Can be "client", "mission", "server" or "priority"
+    type: String
+    optional: true
+    default: '"priority"'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_priority.sqf

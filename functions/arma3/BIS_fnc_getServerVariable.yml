@@ -1,0 +1,43 @@
+name: BIS_fnc_getServerVariable
+desc: |-
+  Fetch a variable saved on server.
+  Used when you want to share variables only to specific clients to prevent large traffic.
+  Must be run in [[Scheduler#Scheduled_Environment|scheduled environment]] because communication with server takes some time.
+syntax:
+- call: !Unary
+  - target
+  - varName
+  - default
+  ret:
+    type: Anything
+    desc: default value or saved variable
+  right: !Array
+  - !Item
+    name: target
+    desc: variable name space
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+  - !Item
+    name: varName
+    desc: variable name
+    type: String
+  - !Item
+    name: default
+    desc: default value returned when variable is [[nil]]
+    type: Anything
+groups:
+- Variables
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[missionNamespace, "BIS_someVar", "defaultValue"] call BIS_fnc_getServerVariable;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getServerVariable

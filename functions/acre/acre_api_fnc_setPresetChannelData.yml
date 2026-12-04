@@ -1,0 +1,36 @@
+name: acre_api_fnc_setPresetChannelData
+desc: |-
+  Sets the full data set to be utilized for the specified preset name. You should use the return value from getPresetChannelData to provide new data to this function. Improper data will most likely break ACRE on all clients.
+  The channel number must be a valid channel for that type of radio.
+  This function must be called on all clients and the server to work properly.
+syntax:
+- call: !Unary
+  - radioBaseType
+  - presetName
+  - channelNumber
+  - presetData
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: radioBaseType
+    desc: Radio base type
+    type: String
+  - !Item
+    name: presetName
+    desc: Preset name
+    type: String
+  - !Item
+    name: channelNumber
+    desc: Channel number
+    type: Number
+  - !Item
+    name: presetData
+    desc: Preset data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- _success = ["ACRE_PRC152", "new_preset", 4, _presetData] call acre_api_fnc_setPresetChannelData;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setPresetChannelData.sqf

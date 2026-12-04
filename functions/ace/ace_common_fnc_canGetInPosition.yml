@@ -1,0 +1,40 @@
+name: ace_common_fnc_canGetInPosition
+desc: Is the unit able to enter the vehicle in the given position?
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  - position
+  - checkDistance
+  - index
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to enter the vehicle
+    type: Object
+  - !Item
+    name: vehicle
+    desc: The vehicle to be entered
+    type: Object
+  - !Item
+    name: position
+    desc: Position. Can be "Driver", "Pilot", "Gunner", "Commander", "Copilot", "Turret", "FFV", "Codriver" or "Cargo"
+    type: String
+  - !Item
+    name: checkDistance
+    desc: Check current distance to vehicles memory point?
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: index
+    desc: 'Index. "Turret", "FFV", "Codriver" and "Cargo" support this optional parameter. Which position should be taken. Note: This index is different from Armas "cargoIndex".'
+    type: Number
+    optional: true
+    default: next free index
+examples:
+- '[bob, car, "Pilot", true, "Turret"] call ace_common_fnc_canGetInPosition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_canGetInPosition.sqf

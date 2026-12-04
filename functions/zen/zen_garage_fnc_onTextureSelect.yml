@@ -1,0 +1,21 @@
+name: zen_garage_fnc_onTextureSelect
+desc: Handles selecting a texture. Called from LBSelChanged event.
+syntax:
+- call: !Unary
+  - ctrlListTextures
+  - selectedIndex
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlListTextures
+    desc: Textures list
+    type: Control
+  - !Item
+    name: selectedIndex
+    desc: Selected index
+    type: Number
+examples:
+- '[CONTROL, 0] call zen_garage_fnc_onTextureSelect'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_onTextureSelect.sqf

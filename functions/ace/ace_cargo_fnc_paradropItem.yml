@@ -1,0 +1,35 @@
+name: ace_cargo_fnc_paradropItem
+desc: Unloads and paradrops an object from a plane or helicopter.
+syntax:
+- call: !Unary
+  - item
+  - vehicle
+  - showHint
+  ret:
+    type: Boolean
+    desc: Object unloaded
+  right: !Array
+  - !Item
+    name: item
+    desc: Item
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: vehicle
+    desc: Holder object (vehicle)
+    type: Object
+  - !Item
+    name: showHint
+    desc: Show Hint
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '["ACE_Wheel", vehicle player] call ace_cargo_fnc_paradropItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_paradropItem.sqf

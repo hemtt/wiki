@@ -1,0 +1,18 @@
+name: CBA_fnc_colorAHEXtoDecimal
+desc: Converts a hexidecimal coded color with transparency to the ingame decimal color format.
+syntax:
+- call: !Unary
+  - hexString
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Ingame color format
+  right: !Array
+  - !Item
+    name: hexString
+    desc: 'A hexidecimal color code, "AARRGGBB" with or without a leading #'
+    type: String
+examples:
+- '"AABA2619" call CBA_fnc_colorAHEXtoDecimal'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_colorAHEXtoDecimal.sqf

@@ -1,0 +1,21 @@
+name: ace_disarming_fnc_openDisarmDialog
+desc: Opens the disarm dialog, allowing a person to remove items.
+syntax:
+- call: !Unary
+  - caller
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: caller
+    desc: Caller
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[player, cursorTarget] call ace_disarming_fnc_openDisarmDialog'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/disarming/functions/fnc_openDisarmDialog.sqf

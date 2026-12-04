@@ -1,0 +1,16 @@
+name: zen_vision_fnc_changeBrightness
+desc: Changes the current NVG brightness. Called from keybindings.
+syntax:
+- call: !Unary
+  - change
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: change
+    desc: Change
+    type: Number
+examples:
+- '[1] call zen_vision_fnc_changeBrightness'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/vision/functions/fnc_changeBrightness.sqf

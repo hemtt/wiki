@@ -1,0 +1,22 @@
+name: ace_reload_fnc_canSwapTurretMagazine
+desc: Check if the player can reload their vehicle's magazine to one with more ammo.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  ret:
+    type: Boolean
+    desc: Can swap turret magazine
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+examples:
+- '[vehicle player, player] call ace_reload_fnc_canSwapTurretMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reload/functions/fnc_canSwapTurretMagazine.sqf

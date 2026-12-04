@@ -1,0 +1,21 @@
+name: zen_attributes_fnc_handleMarkerPlaced
+desc: Handles placement of a marker by Zeus.
+syntax:
+- call: !Unary
+  - ''
+  - marker
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Curator (not used)
+    type: Object
+  - !Item
+    name: marker
+    desc: Placed Marker
+    type: String
+examples:
+- '[_curator, _marker] call zen_attributes_fnc_handleMarkerPlaced'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_handleMarkerPlaced.sqf

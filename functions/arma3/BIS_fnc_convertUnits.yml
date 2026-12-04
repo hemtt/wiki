@@ -1,0 +1,69 @@
+name: BIS_fnc_convertUnits
+desc: Converts values to a target system of units.
+syntax:
+- call: !Unary
+  - value
+  - from
+  - to
+  - mode
+  - precision
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    desc: converted value
+  right: !Array
+  - !Item
+    name: value
+    desc: source value
+    type: Number
+  - !Item
+    name: from
+    desc: |-
+      source unit. Can be one of:
+      * 0: m (meters)
+      * 1: km (kilometers)
+      * 2: ms (meters per second)
+      * 3: kmh (kilometers per hour)
+      * 4: ft (feet)
+      * 5: mi (miles)
+      * 6: fts (feet per second)
+      * 7: mph (miles per hour)
+      * 8: nm (nautical miles)
+      * 9: kts (knots)
+    type: Number
+  - !Item
+    name: to
+    desc: destination unit. See ''from''.
+    type: Number
+    optional: true
+    default: detected system of units via [[systemOfUnits
+  - !Item
+    name: mode
+    desc: |-
+      can be one of:
+      * 0: destination value (Scalar)
+      * 1: destination text long (String) e.g "5 meters"
+      * 2: destination text short (String) e.g "5 m"
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: precision
+    desc: destination precision factor, -1 for no precision change. cannot be 0
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Math
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _distString = [500, 0, 5, 1, -1] call BIS_fnc_convertUnits;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_convertUnits

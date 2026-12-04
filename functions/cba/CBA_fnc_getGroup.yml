@@ -1,0 +1,22 @@
+name: CBA_fnc_getGroup
+desc: A function used to find out the group of an object.
+syntax:
+- call: !Unary
+  - entity
+  ret:
+    type: Anything
+    desc: Group
+  right: !Array
+  - !Item
+    name: entity
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+examples:
+- _group = player call CBA_fnc_getGroup
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getGroup.sqf

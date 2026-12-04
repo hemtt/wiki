@@ -1,0 +1,19 @@
+name: ace_cargo_fnc_handleDestroyed
+desc: |-
+  Handles an object being destroyed/deleted.
+  If object contained loaded cargo, the cargo is deleted.
+  If object was loaded cargo, it's removed from loaded cargo list.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- cursorObject call ace_cargo_fnc_handleDestroyed
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_handleDestroyed.sqf

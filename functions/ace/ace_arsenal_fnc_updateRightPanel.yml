@@ -1,0 +1,24 @@
+name: ace_arsenal_fnc_updateRightPanel
+desc: Update the right panel (listnbox).
+syntax:
+- call: !Unary
+  - control
+  - container
+  - hasItems
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: control
+    desc: Right panel control
+    type: Control
+  - !Item
+    name: container
+    desc: Container
+    type: Object
+  - !Item
+    name: hasItems
+    desc: If container has items
+    type: Boolean
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_updateRightPanel.sqf

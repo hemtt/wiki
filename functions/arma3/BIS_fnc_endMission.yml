@@ -1,0 +1,69 @@
+name: BIS_fnc_endMission
+desc: |-
+  Ends mission with a signature shot or a fade effect, marks it finished for Steam and activates a key in format <sqf inline>activateKey format ["BIS_%1.%2_done", missionName, worldName];</sqf>.
+
+  {{Feature|important|This function should always be used instead of the simple [[endMission]]/[[failMission]] commands or trigger endings; otherwise, singleplayer scenarios will not properly be marked as played/finished in the game and on Steam!}}
+syntax:
+- call: !Unary
+  - endName
+  - isVictory
+  - fadeType
+  - playMusic
+  - cancelTasks
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: endName
+    desc: |-
+      (Optional, default "end1")
+      * [[String]] - end type from <sqf inline>configFile >> "CfgDebriefing"</sqf>. Same as with [[endMission]] and [[failMission]]
+      * [[Array]] - in format [endName, ID], will be composed to "endName_ID" string
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: isVictory
+    desc: '[[true]] for successful end, false for failed end'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: fadeType
+    desc: true for signature [[Debriefing|closing shot]]. When number, simple fade to black of given duration is used
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: 'true'
+  - !Item
+    name: playMusic
+    desc: '[[false]] to disable automatic music during [[Debriefing|closing shot]]'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: cancelTasks
+    desc: '[[true]] to cancel all pending tasks'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Missions
+effect_loc: Local
+since:
+  arma3: '0.50'
+examples:
+- <sqf>"end1" call BIS_fnc_endMission;</sqf>
+- <sqf>["epicFail", false, 2] call BIS_fnc_endMission;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_endMission

@@ -1,0 +1,24 @@
+name: acre_api_fnc_setRadioSpeaker
+desc: Sets the audio source to speaker or back to default on the provided radio ID.
+syntax:
+- call: !Unary
+  - radioId
+  - speaker
+  ret:
+    type: Boolean
+    desc: Success
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: speaker
+    desc: Speaker
+    type: Boolean
+examples:
+- |-
+  _success = ["ACRE_PRC148_ID_123", true] call acre_api_fnc_setRadioSpeaker
+  _success = ["ACRE_PRC148_ID_123", false] call acre_api_fnc_setRadioSpeaker
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setRadioSpeaker.sqf

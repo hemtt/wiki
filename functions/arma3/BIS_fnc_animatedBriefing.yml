@@ -1,0 +1,62 @@
+name: BIS_fnc_animatedBriefing
+desc: Plays the Animated Briefings. Basically, it is a wrap function for the [[BIS_fnc_eventTimeline]] function.
+syntax:
+- call: !Unary
+  - timeline
+  - indexEvent
+  - music
+  - markersHide
+  - markersShow
+  - endPosition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: |-
+      array in format [time, code]:
+      * time: [[Number]] - time the code is executed
+      * code: [[Code]] - code executed when ''time'' is reached
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: indexEvent
+    desc: index of the event to play
+    type: Number
+  - !Item
+    name: music
+    desc: CfgMusic class
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: markersHide
+    desc: array of markers which should be hidden when briefing starts
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '{{hl|[]}}'
+  - !Item
+    name: markersShow
+    desc: array of markers which should be shown when the briefing is done
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '{{hl|[]}}'
+  - !Item
+    name: endPosition
+    desc: marker to focus when the briefing is done
+    type: String
+    optional: true
+    default: '""'
+groups:
+- Systems
+- Briefing
+effect_loc: Local
+since:
+  arma3: '1.78'
+examples:
+- "<sqf>\n// timeline of events\n_timeline = [\n\t[0.0, { hint \"Start of the Timeline\" }],\n\t[1.0, { hint \"Event 1\" }],\n\t[3.0, { hint \"End of the timeline\" }]\n];\n\n// get markers to be shown at end by using the layer's name\nprivate _showMarkers = (getMissionLayerEntities \"showAtEnd\") select 1;\n\n// start the Animated Briefing at index 0\n// hide all markers and show the markers from the \"showAtEnd\" layer after the briefing is done\n// zoom on marker_rect_1 at the end of the briefing\n[_timeline, 0, \"\", nil, allMapMarkers, _showMarkers, \"marker_rect_1\"] spawn BIS_fnc_animatedBriefing;\n\n// Wait until timeline is over\nwaitUntil { !(missionNamespace getVariable \"BIS_fnc_eventTimeline_playing\"); };\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_animatedBriefing

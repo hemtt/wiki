@@ -1,0 +1,34 @@
+name: ace_arsenal_fnc_onKeyDown
+desc: Handles keyboard inputs in arsenal.
+syntax:
+- call: !Unary
+  - ''
+  - args
+  - shiftState
+  - ctrlState
+  - altState
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Arsenal display
+    type: Display
+  - !Item
+    name: args
+    desc: Key being pressed
+    type: Number
+  - !Item
+    name: shiftState
+    desc: Shift state
+    type: Boolean
+  - !Item
+    name: ctrlState
+    desc: Ctrl state
+    type: Boolean
+  - !Item
+    name: altState
+    desc: Alt state
+    type: Boolean
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_onKeyDown.sqf

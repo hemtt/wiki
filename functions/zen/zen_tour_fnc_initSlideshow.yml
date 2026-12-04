@@ -1,0 +1,24 @@
+name: zen_tour_fnc_initSlideshow
+desc: |-
+  Initializes a slideshow from the given config, showing its pictures one at a time with a caption and dots below them.
+  The slideshow's height is extended to fit the caption.
+syntax:
+- call: !Unary
+  - ctrlSlideshow
+  - config
+  ret:
+    type: Boolean
+    desc: Animated
+  right: !Array
+  - !Item
+    name: ctrlSlideshow
+    desc: Slideshow
+    type: Control
+  - !Item
+    name: config
+    desc: Config
+    type: Config
+examples:
+- '[CONTROL, _config] call zen_tour_fnc_initSlideshow'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_initSlideshow.sqf

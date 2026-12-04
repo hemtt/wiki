@@ -1,0 +1,20 @@
+name: acre_main_fnc_fastHashCopy
+desc: Copies one hash to another or creates an ACRE2 hash with the object variables if the input is an object.
+syntax:
+- call: !Unary
+  - acre2Hash
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: ACRE 2 Hash
+  right: !Array
+  - !Item
+    name: acre2Hash
+    desc: ACRE 2 Hash <HASH>/
+    type: Object
+examples:
+- |-
+  new_acreHash = [acreHash] call acre_main_fnc_fastHashCopy
+  new_acreHash = [player] call acre_main_fnc_fastHashCopy
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/main/fnc_fastHashCopy.sqf

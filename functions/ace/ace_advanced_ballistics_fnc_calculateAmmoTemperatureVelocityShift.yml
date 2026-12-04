@@ -1,0 +1,23 @@
+name: ace_advanced_ballistics_fnc_calculateAmmoTemperatureVelocityShift
+desc: Calculates the ammo temperature induced muzzle velocity shift.
+syntax:
+- call: !Unary
+  - muzzleVelocityShiftTable
+  - temperature
+  ret:
+    type: Number
+    desc: Muzzle velocity shift - m/s
+  right: !Array
+  - !Item
+    name: muzzleVelocityShiftTable
+    desc: Muzzle velocity shift lookup table - m/s
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: temperature
+    desc: Temperature - °C
+    type: Number
+examples:
+- '[[-27.20, -26.44, -23.76, -21.00, -17.54, -13.10, -7.95, -1.62, 6.24, 15.48, 27.75], 5] call ace_advanced_ballistics_fnc_calculateAmmoTemperatureVelocityShift'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_ballistics/functions/fnc_calculateAmmoTemperatureVelocityShift.sqf

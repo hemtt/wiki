@@ -1,0 +1,80 @@
+name: BIS_fnc_setHeight
+desc: Set an object's altitude.
+syntax:
+- call: !Unary
+  - target
+  - height
+  - position
+  - mode
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: target
+    desc: affected object
+    type: Object
+  - !Item
+    name: height
+    desc: height to set
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: position
+    desc: position to place the target with calculated height
+    type: Position
+    optional: true
+    default: <sqf inline>position target</sqf>
+  - !Item
+    name: mode
+    desc: |-
+      can be:
+      * "ROADWAY": uses [[setPos]]
+      * "ASL": uses [[setPosASL]]
+      * "ATL": uses [[setPosATL]]
+    type: String
+    optional: true
+    default: '"ROADWAY"'
+- call: !Unary
+  - height
+  - mode
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: height
+    desc: height to set
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: mode
+    desc: |-
+      can be:
+      * "ROADWAY": uses [[setPos]]
+      * "ASL": uses [[setPosASL]]
+      * "ATL": uses [[setPosATL]]
+    type: String
+    optional: true
+    default: '"ROADWAY"'
+groups:
+- Object Manipulation
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  // will place player's vehicle on "myHeightMarker", 50m above terrain
+  [vehicle player, 50, getMarkerPos "myHeightMarker", "ATL"] call BIS_fnc_setHeight;
+  </sqf>
+- |-
+  <sqf>
+  // will set the "this" object 50m above sea level at its position
+  // use where "this" has a value like in an init field
+  [50, "ASL"] call BIS_fnc_setHeight;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setHeight

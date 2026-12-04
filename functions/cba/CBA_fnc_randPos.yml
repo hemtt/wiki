@@ -1,0 +1,54 @@
+name: CBA_fnc_randPos
+desc: A function used to randomize a position around a given center
+syntax:
+- call: !Unary
+  - position
+  - radius
+  - direction
+  - angle
+  ret:
+    type: Anything
+    desc: Position - [X,Y,Z]
+  right: !Array
+  - !Item
+    name: position
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Task
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: radius
+    desc: random Radius
+    type: Number
+  - !Item
+    name: direction
+    desc: randomization direction
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: angle
+    desc: the angle of the circular arc in which the random position will end up.
+    type: Number
+    optional: true
+    default: '360'
+examples:
+- _position =  [position, radius] call CBA_fnc_randPos
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_randPos.sqf

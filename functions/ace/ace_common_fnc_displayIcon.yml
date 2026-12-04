@@ -1,0 +1,39 @@
+name: ace_common_fnc_displayIcon
+desc: Displays an icon at a CBA settings-defined position and ensures multiple icons are shown after each other
+syntax:
+- call: !Unary
+  - iconId
+  - show
+  - icon
+  - color
+  - timeAlive
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: iconId
+    desc: icon ID
+    type: String
+  - !Item
+    name: show
+    desc: show
+    type: Boolean
+  - !Item
+    name: icon
+    desc: Icon Path
+    type: String
+  - !Item
+    name: color
+    desc: Icon color
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: timeAlive
+    desc: timeAlive. -1 = forever
+    type: Number
+    optional: true
+    default: '6'
+examples:
+- '["myID", true, QPATHTOF(data\icon_group.paa), [1,1,1,1], 0] call ace_common_fnc_displayIcon;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_displayIcon.sqf

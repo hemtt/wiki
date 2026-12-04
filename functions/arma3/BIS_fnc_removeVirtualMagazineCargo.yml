@@ -1,0 +1,45 @@
+name: BIS_fnc_removeVirtualMagazineCargo
+desc: Remove virtual magazines from an object (e.g., ammo box). Virtual items can be selected in the [[Arsenal]].
+syntax:
+- call: !Unary
+  - object
+  - magClasses
+  - removeGlobally
+  ret:
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    desc: of all virtual items in objects's space in format [items, weapons, magazines, backpacks]
+  right: !Array
+  - !Item
+    name: object
+    desc: object from which items will be removed
+    type: Object
+  - !Item
+    name: magClasses
+    desc: magazine classes
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+  - !Item
+    name: removeGlobally
+    desc: '[[true]] to remove items globally'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Inventory
+since:
+  arma3: '1.24'
+examples:
+- <sqf>[BIS_ammoBox, ["class_1", "class_2"], true] call BIS_fnc_removeVirtualMagazineCargo;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeVirtualMagazineCargo

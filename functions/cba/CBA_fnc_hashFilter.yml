@@ -1,0 +1,37 @@
+name: CBA_fnc_hashFilter
+desc: |-
+  Iterate through all keys and values in a Hash.
+  If function returns false, the key is removed from the hash (just like `[] select {}`)
+
+  Data passed to the function on each iteration,
+  * _key - Key from the Hash.
+  * _value - The value from the Hash corresponding to _key.
+
+  See <CBA_fnc_hashCreate>.
+syntax:
+- call: !Unary
+  - hash
+  - code
+  ret:
+    type: Number
+    desc: Number of removed entrys
+  right: !Array
+  - !Item
+    name: hash
+    desc: Hash to iterate (CBA HASH)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: code
+    desc: Function to call with each pair which returns a bool (false will remove key from hash)
+    type: Code
+examples:
+- |-
+  _hash = [[["A1", 1], ["A2", 1], ["B", 2], ["C", 3], ["D1", 4], ["D2", 4], ["E1", 5], ["E2", 5]]] call CBA_fnc_hashCreate;
+  _removeOddValues = {
+      diag_log format ["Key: %1, Value: %2", _key, _value];
+      ((_value % 2) == 0)
+  };
+  _removedCount = [_hash, _removeOddValues] call CBA_fnc_hashFilter;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_hashFilter.sqf

@@ -1,0 +1,19 @@
+name: ace_arsenal_fnc_buttonFavorites
+desc: Switches the arsenal between displaying all items and favorites
+syntax:
+- call: !Unary
+  - display
+  - control
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Arsenal display
+    type: Display
+  - !Item
+    name: control
+    desc: Button control
+    type: Control
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_buttonFavorites.sqf

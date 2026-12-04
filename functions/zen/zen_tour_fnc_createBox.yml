@@ -1,0 +1,31 @@
+name: zen_tour_fnc_createBox
+desc: |-
+  Creates a box of the given color within a controls group.
+  Used for shapes such as dividers and backgrounds.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - position
+  - color
+  ret:
+    type: Control
+    desc: Box
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: position
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: color
+    desc: Color
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[CONTROL, [0, 0, 1, 1], [1, 1, 1, 0.1]] call zen_tour_fnc_createBox'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_createBox.sqf

@@ -1,0 +1,21 @@
+name: ace_intelitems_fnc_onMouseButtonUp
+desc: Handles the mouse button up event for an intel control.
+syntax:
+- call: !Unary
+  - ctrlHeader
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlHeader
+    desc: Header control
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+examples:
+- '[CONTROL, 0] call ace_intelitems_fnc_onMouseButtonUp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/intelitems/functions/fnc_onMouseButtonUp.sqf

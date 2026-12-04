@@ -1,0 +1,17 @@
+name: zen_context_actions_fnc_canEditInventory
+desc: Checks if the inventory of the given entity can be edited.
+syntax:
+- call: !Unary
+  - entity
+  ret:
+    type: Boolean
+    desc: Can Edit Inventory
+  right: !Array
+  - !Item
+    name: entity
+    desc: Entity
+    type: Anything
+examples:
+- '[_entity] call zen_context_actions_fnc_canEditInventory'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_actions/functions/fnc_canEditInventory.sqf

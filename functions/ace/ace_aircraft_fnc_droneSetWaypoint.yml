@@ -1,0 +1,39 @@
+name: ace_aircraft_fnc_droneSetWaypoint
+desc: Set new waypoint of a drone
+syntax:
+- call: !Unary
+  - vehicle
+  - group
+  - pos
+  - type
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: pos
+    desc: Pos 2D
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: type
+    desc: Type
+    type: String
+  - !Item
+    name: target
+    desc: Target to follow
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[v, group v, [2000,5000], "LOITER"] call ace_aircraft_fnc_droneSetWaypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/aircraft/functions/fnc_droneSetWaypoint.sqf

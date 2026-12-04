@@ -1,0 +1,21 @@
+name: ace_spike_fnc_camera_handleKeyPress
+desc: Updates camera with inputs
+syntax:
+- call: !Unary
+  - key
+  - down
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: key
+    desc: Key Pressed
+    type: Number
+  - !Item
+    name: down
+    desc: Down
+    type: Boolean
+examples:
+- '[5, true] call ace_spike_fnc_camera_handleKeyPress'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_camera_handleKeyPress.sqf

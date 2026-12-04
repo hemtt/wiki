@@ -1,0 +1,17 @@
+name: ace_fastroping_fnc_canStowFRIES
+desc: Checks if the unit can stow the helicopters FRIES.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Able to stow FRIES
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The helicopter itself
+    type: Object
+examples:
+- '[_vehicle] call ace_fastroping_fnc_canStowFRIES'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_canStowFRIES.sqf

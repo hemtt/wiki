@@ -1,0 +1,19 @@
+name: acre_sys_core_fnc_getDescriptiveName
+desc: |-
+  Gets a descriptive name for a radio ID.
+  Includes current channel/frequency, PTT key, and owner (for external radios).
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: String
+    desc: Descriptive Radio Name
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_core_fnc_getDescriptiveName'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_getDescriptiveName.sqf

@@ -1,0 +1,24 @@
+name: ace_common_fnc_debug
+desc: Print logging messages through the ACE framework.
+syntax:
+- call: !Unary
+  - msg
+  - level
+  ret:
+    type: Boolean
+    desc: Message is Printed
+  right: !Array
+  - !Item
+    name: msg
+    desc: Message
+    type: Anything
+  - !Item
+    name: level
+    desc: Level
+    type: Number
+    optional: true
+    default: '2'
+examples:
+- '[bob, 2] call ace_common_fnc_debug'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_debug.sqf

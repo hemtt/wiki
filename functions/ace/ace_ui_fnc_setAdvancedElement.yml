@@ -1,0 +1,36 @@
+name: ace_ui_fnc_setAdvancedElement
+desc: Sets advanced visible element of the UI using displays and controls.
+syntax:
+- call: !Unary
+  - element
+  - show
+  - showHint
+  - force
+  ret:
+    type: Boolean
+    desc: Successfully Set
+  right: !Array
+  - !Item
+    name: element
+    desc: Element Name
+    type: String
+  - !Item
+    name: show
+    desc: Show/Hide Element
+    type: Boolean
+  - !Item
+    name: showHint
+    desc: Show Hint
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: force
+    desc: Force change even when disallowed
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _successfullySet = ["ammoCount", true, false] call ace_ui_fnc_setAdvancedElement
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/ui/functions/fnc_setAdvancedElement.sqf

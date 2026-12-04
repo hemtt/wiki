@@ -1,0 +1,42 @@
+name: ace_medical_treatment_fnc_surgicalKitProgress
+desc: Handles the surgical kit treatment by periodically closing bandaged wounds.
+syntax:
+- call: !Unary
+  - args
+  - elapsedTime
+  - totalTime
+  ret:
+    type: Boolean
+    desc: Continue Treatment
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Medic
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Patient
+      since: null
+    - name: element2
+      type: String
+      default: null
+      desc: Body Part
+      since: null
+  - !Item
+    name: elapsedTime
+    desc: Elapsed Time
+    type: Number
+  - !Item
+    name: totalTime
+    desc: Total Time
+    type: Number
+examples:
+- '[[objNull, player], 5, 10] call ace_medical_treatment_fnc_surgicalKitProgress'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_surgicalKitProgress.sqf

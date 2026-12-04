@@ -1,0 +1,21 @@
+name: ace_medical_gui_fnc_displayPatientInformation
+desc: Opens the patient information display for given target.
+syntax:
+- call: !Unary
+  - target
+  - selectionN
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: selectionN
+    desc: Body part
+    type: Number
+examples:
+- '[_target, 0] call ace_medical_gui_fnc_displayPatientInformation'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_displayPatientInformation.sqf

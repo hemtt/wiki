@@ -1,0 +1,34 @@
+name: BIS_fnc_camera_setVisionMode
+desc: Sets camera vision mode.
+syntax:
+- call: !Unary
+  - camera
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+  - !Item
+    name: mode
+    desc: (Optional, default 0)
+    type: !NumberEnum
+    - value: 0
+      desc: no vision mode
+      since: null
+    - value: 1
+      desc: Night vision
+      since: null
+    - value: 2
+      desc: Ti
+      since: null
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera,1] call BIS_fnc_camera_setVisionMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_setVisionMode

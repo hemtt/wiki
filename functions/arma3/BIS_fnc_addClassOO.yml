@@ -1,0 +1,18 @@
+name: BIS_fnc_addClassOO
+desc: Registering a class for the OO scripting shell.
+syntax:
+- call: !Unary class
+  ret:
+    type: Nothing
+  right: !Item
+    name: class
+    desc: class for the OO scripting shell {{Feature|important|Class has to exist in CfgOO}}
+    type: String
+groups:
+- OO
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"someOOClass" call BIS_fnc_addClassOO;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addClassOO

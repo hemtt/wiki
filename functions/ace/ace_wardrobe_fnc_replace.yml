@@ -1,0 +1,27 @@
+name: ace_wardrobe_fnc_replace
+desc: Removes the modifiable item and replaces it with the target item.
+syntax:
+- call: !Unary
+  - ''
+  - player
+  - actionParams
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Target (not used)
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: actionParams
+    desc: 'Action params - 0: Current variant <CONFIG> - 1: Desired variant <CONFIG>'
+    type: !ArrayUnsized
+      value: Config
+examples:
+- '[nil, player, [configFile >> "CfgWeapons" >> "U_B_CTRG_1", configFile >> "CfgWeapons" >> "U_B_CTRG_3"]] call ace_wardrobe_fnc_replace'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_replace.sqf

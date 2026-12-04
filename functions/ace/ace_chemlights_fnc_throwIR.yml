@@ -1,0 +1,28 @@
+name: ace_chemlights_fnc_throwIR
+desc: Create and throw IR chemlight.
+syntax:
+- call: !Unary
+  - projectile
+  - ammo
+  - replaceAdvThrowable
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Original throw projectile
+    type: Object
+  - !Item
+    name: ammo
+    desc: Class of projectile
+    type: String
+  - !Item
+    name: replaceAdvThrowable
+    desc: Adv throw
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[_projectile, _ammoType] call ace_chemlights_fnc_throwIR'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/chemlights/functions/fnc_throwIR.sqf

@@ -1,0 +1,47 @@
+name: BIS_fnc_getTurrets
+desc: Returns vehicle turrets.
+syntax:
+- call: !Unary
+  - input
+  - outputType
+  ret:
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Config
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
+    desc: vehicle turrets
+  right: !Array
+  - !Item
+    name: input
+    desc: object or object's class name
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: outputType
+    desc: output type (array of config paths or IDs)
+    type: !OneOf
+    - type: Config
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[vehicle player]  call BIS_fnc_getTurrets;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getTurrets

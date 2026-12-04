@@ -1,0 +1,18 @@
+name: CBA_fnc_getArrayElements
+desc: A function used to return the element counts in an array.
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array element counts flat pairs of [elementX, countX, elementY, countY, ...]
+  right: !Array
+  - !Item
+    name: input
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- _types = [0, 0, 1, 1, 1, 1] call CBA_fnc_getArrayElements // return would be [0, 2, 1, 4])
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_getArrayElements.sqf

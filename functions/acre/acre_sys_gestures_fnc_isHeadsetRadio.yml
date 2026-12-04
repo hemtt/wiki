@@ -1,0 +1,17 @@
+name: acre_sys_gestures_fnc_isHeadsetRadio
+desc: Checks if radio is for headset use.
+syntax:
+- call: !Unary
+  - radio
+  ret:
+    type: Boolean
+    desc: True if headset, false if vest
+  right: !Array
+  - !Item
+    name: radio
+    desc: Base radio classname
+    type: String
+examples:
+- '["ACRE_PRC343"] call acre_sys_gesture_fnc_isHeadsetRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gestures/fnc_isHeadsetRadio.sqf

@@ -1,0 +1,26 @@
+name: acre_api_fnc_unmountRackRadio
+desc: Removes a mounted radio. Must be executed on the server.
+syntax:
+- call: !Unary
+  - rackId
+  - radioId
+  ret:
+    type: Boolean
+    desc: Setup successful
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Rack ID
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: radioId
+    desc: Radio to unmount
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '["ACRE_VRC103_ID_1", "ACRE_PRC117F_ID_1"] call acre_api_fnc_unmountRackRadio'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_unmountRackRadio.sqf

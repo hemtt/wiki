@@ -1,0 +1,51 @@
+name: BIS_fnc_cancelMarker
+desc: Cancels a marker by a red 'X' marker. Also sets its variable to "Canceled" to [[true]].
+syntax:
+- call: !Unary
+  - marker
+  - duration
+  - fadeTime
+  - sizeMultiplier
+  - angleOffset
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: marker
+    type: String
+  - !Item
+    name: duration
+    desc: duration of canceling in seconds
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: fadeTime
+    desc: time in seconds after which cancel marker fades. If value is <0 then marker won't fade out and will be deleted after duration
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: sizeMultiplier
+    desc: multiplier for a size of the 'cancel' marker compared to the original
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: angleOffset
+    desc: angle offset from the original marker
+    type: Number
+    optional: true
+    default: '45'
+groups:
+- Map and Markers
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>["BIS_marker",2,1.5,75] spawn BIS_fnc_cancelMarker;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_cancelMarker

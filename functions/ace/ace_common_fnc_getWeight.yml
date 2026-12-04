@@ -1,0 +1,28 @@
+name: ace_common_fnc_getWeight
+desc: Returns the weight (from the loadAbs command) in lbs/kg (based on user option)
+syntax:
+- call: !Unary
+  - unit
+  - useImperial
+  ret:
+    type: String
+    desc: Weight string
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit (usually the player)
+    type: Object
+  - !Item
+    name: useImperial
+    desc: Return imperial units
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+examples:
+- '[player] call ace_common_fnc_getWeight'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getWeight.sqf

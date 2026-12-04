@@ -1,0 +1,27 @@
+name: BIS_fnc_timeline_setPause
+desc: Pauses or unpauses timeline.
+syntax:
+- call: !Unary
+  - timeline
+  - pause
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+  - !Item
+    name: pause
+    desc: '[[true]] to pause, [[false]] to unpause'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline] call BIS_fnc_timeline_setPause;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_setPause

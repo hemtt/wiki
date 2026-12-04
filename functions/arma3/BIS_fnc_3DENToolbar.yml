@@ -1,0 +1,33 @@
+name: BIS_fnc_3DENToolbar
+desc: Interacts with the [[:Category:Eden Editor|Eden Editor]] toolbar
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Boolean
+    desc: returns [[true]] if it was added successfully
+  right: !Array
+  - !Item
+    name: mode
+    desc: |-
+      can be:<br>
+      *"init"
+      *"VerticalToggle"
+      *"SurfaceSnapToggle"
+      *"MoveGridToggle"
+      *"RotateGridToggle"
+      *"ScaleGridToggle"
+      *"WidgetToggle"
+      *"ToggleMap"
+      *"ToggleVision"
+      *"ToggleFlashlight"
+      *"MissionSection"
+    type: String
+groups:
+- Eden Editor
+since:
+  arma3: '1.58'
+examples:
+- <sqf>"ToggleFlashlight" call BIS_fnc_3DENToolbar;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENToolbar

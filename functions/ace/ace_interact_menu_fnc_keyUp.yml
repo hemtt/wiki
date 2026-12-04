@@ -1,0 +1,22 @@
+name: ace_interact_menu_fnc_keyUp
+desc: Handle interactions key up
+syntax:
+- call: !Unary
+  - menuType
+  - calledByClicking
+  ret:
+    type: Boolean
+    desc: 'true'
+  right: !Array
+  - !Item
+    name: menuType
+    desc: 'Type of key: 0 interaction / 1 self interaction'
+    type: Number
+  - !Item
+    name: calledByClicking
+    desc: Called by clicking
+    type: Boolean
+examples:
+- '[1, false] call ACE_interact_menu_fnc_keyUp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_keyUp.sqf

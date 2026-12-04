@@ -1,0 +1,74 @@
+name: BIS_fnc_removeIndex
+desc: |-
+  Takes an array, and returns a new array with the specified index(es) removed.
+  This takes the array passed in the first parameter, and returns an array that has the index number in the second parameter removed.
+  If a third parameter is passed, then a range of indexes will be removed.
+  Alternatively, an array of indices to remove can be passed in the second parameter.
+
+  {{Feature|arma3|Use [[deleteAt]] or [[deleteRange]] instead.}}
+syntax:
+- call: !Unary
+  - array
+  - startIndex
+  - endIndex
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: new array with new values
+  right: !Array
+  - !Item
+    name: array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: startIndex
+    desc: start index to be removed, if {{Link|#Parameter 3}} is not provided, only this index is removed
+    type: Number
+  - !Item
+    name: endIndex
+    desc: end index, if provided the indexs from startIndex to endIndex will be removed
+    type: Number
+    optional: true
+    default: Nothing
+- call: !Unary
+  - array
+  - indices
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: new array with new values
+  right: !Array
+  - !Item
+    name: array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: indices
+    desc: indices to be removed
+    type: !ArrayUnsized
+      value: Number
+groups:
+- Arrays
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  private _array = [0,1,2,3,4];
+  [array, 0] call BIS_fnc_removeIndex; // returns [1,2,3,4]
+  </sqf>
+- |-
+  <sqf>
+  private _array = [0,1,2,3,4];
+  [_array, 0, 4] call BIS_fnc_removeIndex; // returns []
+  </sqf>
+- |-
+  <sqf>
+  private _array = [0,1,2,3,4];
+  [_array, [0,4]] call BIS_fnc_removeIndex; // returns [1,2,3]
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeIndex

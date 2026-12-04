@@ -1,0 +1,17 @@
+name: ace_common_fnc_getLightPropertiesWeapon
+desc: Read properties of given flashlight.
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: Number
+    desc: '0: Light intensity <NUMBER> 1: Light position <STRING> 2: Light direction <STRING> 3: Light inner angle <NUMBER> 4: Light outer angle'
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Flashlight
+    type: String
+examples:
+- '["flashlight"] call ace_common_fnc_getLightPropertiesWeapon'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getLightPropertiesWeapon.sqf

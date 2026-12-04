@@ -1,0 +1,21 @@
+name: ace_markers_fnc_onSliderMouseButtonUpAngle
+desc: Angle slider clicked handler. Resets slider pos to 0 on RMB button up.
+syntax:
+- call: !Unary
+  - aceAngleSlider
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aceAngleSlider
+    desc: Slider (idc 1210) is expected
+    type: Control
+  - !Item
+    name: button
+    desc: Button released (0 - Left mouse btn, 1 - Right mouse btn)
+    type: Number
+examples:
+- '[Slider, 1] call ace_markers_fnc_onSliderMouseButtonUpAngle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_onSliderMouseButtonUpAngle.sqf

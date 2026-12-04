@@ -1,0 +1,39 @@
+name: ace_common_fnc_displayTextStructured
+desc: Display a structured text.
+syntax:
+- call: !Unary
+  - text
+  - size
+  - target
+  - width
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: text
+    desc: Text
+    type: Anything
+  - !Item
+    name: size
+    desc: Size of the textbox
+    type: Number
+    optional: true
+    default: '1.5'
+  - !Item
+    name: target
+    desc: Target Unit. Will only display if target is the player controlled object
+    type: Object
+    optional: true
+    default: ACE_player
+  - !Item
+    name: width
+    desc: Custom Width
+    type: Number
+    optional: true
+    default: '10'
+examples:
+- |-
+  [["Test: %1", 123], 1.5] call ace_common_fnc_displayTextStructured
+  ["wow", 1, ace_player, 3] call ace_common_fnc_displayTextStructured
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_displayTextStructured.sqf

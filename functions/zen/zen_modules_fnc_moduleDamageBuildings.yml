@@ -1,0 +1,27 @@
+name: zen_modules_fnc_moduleDamageBuildings
+desc: Zeus module function to damage buildings.
+syntax:
+- call: !Unary
+  - buildings
+  - damageState
+  - useEffects
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: buildings
+    desc: Buildings
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: damageState
+    desc: Damage State - 0 = Undamaged - 1 = Damaged 1 - 2 = Damaged 2 - 3 = Damaged 1 & 2 - 4 = Destroyed
+    type: Number
+  - !Item
+    name: useEffects
+    desc: Use Effects
+    type: Boolean
+examples:
+- '[_buildings, 4, true] call zen_modules_fnc_moduleDamageBuildings'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleDamageBuildings.sqf

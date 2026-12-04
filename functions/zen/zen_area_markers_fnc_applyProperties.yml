@@ -1,0 +1,16 @@
+name: zen_area_markers_fnc_applyProperties
+desc: Applies properties from the configure menu to the area marker.
+syntax:
+- call: !Unary
+  - ctrlConfigure
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlConfigure
+    desc: Configure Menu
+    type: Control
+examples:
+- '[CONTROL] call zen_area_markers_fnc_applyProperties'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/area_markers/functions/fnc_applyProperties.sqf

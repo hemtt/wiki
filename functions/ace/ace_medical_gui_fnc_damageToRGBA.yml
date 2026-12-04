@@ -1,0 +1,18 @@
+name: ace_medical_gui_fnc_damageToRGBA
+desc: Converts a damage value into a representative RGBA colour.
+syntax:
+- call: !Unary
+  - damage
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Representative RGBA colour
+  right: !Array
+  - !Item
+    name: damage
+    desc: The damage value (range [0,1])
+    type: Number
+examples:
+- '[0.4] call ace_medical_gui_fnc_damageToRGBA'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_damageToRGBA.sqf

@@ -1,0 +1,22 @@
+name: BIS_fnc_initModules
+desc: 'Wait until all modules using the [[Modules|Arma 3: Module Framework]] are initialised.'
+syntax:
+- call: !Unary
+  - modules
+  ret:
+    type: Boolean
+    desc: always returns [[true]]
+  right: !Array
+  - !Item
+    name: modules
+    desc: modules to be activated
+    type: !ArrayUnsized
+      value: Object
+groups:
+- Systems
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[module_1,module_2] call BIS_fnc_initModules;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initModules

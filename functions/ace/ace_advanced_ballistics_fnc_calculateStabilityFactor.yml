@@ -1,0 +1,47 @@
+name: ace_advanced_ballistics_fnc_calculateStabilityFactor
+desc: Calculates the stability factor of a bullet.
+syntax:
+- call: !Unary
+  - caliber
+  - bulletLength
+  - bulletMass
+  - barrelTwist
+  - muzzleVelocity
+  - temperature
+  - barometricPressure
+  ret:
+    type: Number
+    desc: Stability factor
+  right: !Array
+  - !Item
+    name: caliber
+    desc: Caliber - mm
+    type: Number
+  - !Item
+    name: bulletLength
+    desc: Bullet length - mm
+    type: Number
+  - !Item
+    name: bulletMass
+    desc: Bullet mass - grams
+    type: Number
+  - !Item
+    name: barrelTwist
+    desc: Barrel twist - mm
+    type: Number
+  - !Item
+    name: muzzleVelocity
+    desc: Muzzle velocity shift - m/s
+    type: Number
+  - !Item
+    name: temperature
+    desc: Temperature - °C
+    type: Number
+  - !Item
+    name: barometricPressure
+    desc: Barometric pressure - hPA
+    type: Number
+examples:
+- '[6, 23, 4, 177.8, -23.76, 0, 1013.25] call ace_advanced_ballistics_fnc_calculateStabilityFactor'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_ballistics/functions/fnc_calculateStabilityFactor.sqf

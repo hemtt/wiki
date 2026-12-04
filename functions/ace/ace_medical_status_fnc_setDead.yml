@@ -1,0 +1,29 @@
+name: ace_medical_status_fnc_setDead
+desc: Kills a local unit.
+syntax:
+- call: !Unary
+  - unit
+  - reason
+  - source
+  - instigator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit
+    type: Object
+  - !Item
+    name: reason
+    desc: Reason for death
+    type: String
+  - !Item
+    name: source
+    desc: Killer
+    type: Object
+  - !Item
+    name: instigator
+    desc: Instigator
+    type: Object
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_setDead.sqf

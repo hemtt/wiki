@@ -1,0 +1,76 @@
+name: zen_common_fnc_drawHint
+desc: |-
+  Draws a hint that contains icon and line elements in 2D (Zeus display map)
+  and 3D (in world) for the given duration.
+
+  Will overwrite an existing hint when called using the same ID. Position
+  arguments can be given as OBJECTs, in which case the hint elements will
+  follow objects as they move and will be hidden if the object is deleted.
+
+  The visual properties for "ICON" elements are:
+  0: Position <ARRAY|OBJECT>
+  1: Icon Texture <STRING>
+  2: Color (RGBA) <ARRAY> (default: [1, 1, 1, 1])
+  3: Scale <NUMBER> (default: 1)
+  4: Angle <NUMBER> (default: 0)
+  5: Text <STRING> (default: "")
+  6: Shadow <NUMBER|BOOL> (default: 0)
+  7: Text Size <NUMBER> (default: 0.05)
+  8: Font <STRING> (default: "RobotoCondensed")
+  9: Align <STRING> (default: "center")
+
+  The visual properties for "LINE" elements are:
+  0: Start Position <ARRAY|OBJECT>
+  1: End Position <ARRAY|OBJECT>
+  2: Color (RGBA) <ARRAY> (default: [1, 1, 1, 1])
+syntax:
+- call: !Unary
+  - elements
+  - duration
+  - id
+  - fadeOut
+  ret:
+    type: String
+    desc: ID
+  right: !Array
+  - !Item
+    name: elements
+    desc: Elements
+    type: !ArraySized
+    - name: element0
+      type: String
+      default: null
+      desc: Type - either "ICON" or "LINE".
+      since: null
+    - name: element1
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Visual Properties - depends on element type (see above for details).
+      since: null
+  - !Item
+    name: duration
+    desc: Duration (in seconds)
+    type: Number
+  - !Item
+    name: id
+    desc: ID - an ID is generated when an empty string is given. - in the case of an OBJECT, the hash value is used.
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+  - !Item
+    name: fadeOut
+    desc: Fade Out Duration (in seconds) - will occur within show duration.
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[["ICON", [_unit, _texture]], 3] call zen_common_fnc_drawHint'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_drawHint.sqf

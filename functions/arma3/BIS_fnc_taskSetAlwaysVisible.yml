@@ -1,0 +1,28 @@
+name: BIS_fnc_taskSetAlwaysVisible
+desc: 'Flags task to be or not to be always visible. {{Feature|informative|See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - taskID
+  - alwaysVisible
+  ret:
+    type: String
+    desc: task ID.
+  right: !Array
+  - !Item
+    name: taskID
+    desc: task ID
+    type: String
+  - !Item
+    name: alwaysVisible
+    desc: '[[true]] for always visible [[false]] if not'
+    type: Boolean
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.58'
+examples:
+- <sqf>["BIS_Task_01", true] call BIS_fnc_taskSetAlwaysVisible;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskSetAlwaysVisible

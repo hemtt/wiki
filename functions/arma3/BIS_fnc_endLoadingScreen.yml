@@ -1,0 +1,24 @@
+name: BIS_fnc_endLoadingScreen
+desc: |-
+  Unregister a loading screen. When none other remains, end the loading.
+  {{Feature|arma3|The loading screen can be force-ended with the {{Link|Arma 3: Cheats#ENDLOAD|ENDLOAD cheat code}}.}}
+syntax:
+- call: !Unary screenId
+  ret:
+    type: Boolean
+    desc: true when unregistered
+  right: !Item
+    name: screenId
+    desc: screen ID, used in [[BIS_fnc_startLoadingScreen]]
+    type: String
+groups:
+- GUI
+since:
+  arma3: '0.58'
+examples:
+- |-
+  <sqf>["myLoadingScreen", "Loading… wait for my splendid™ mission!"] call BIS_fnc_startLoadingScreen;
+  uiSleep 3;
+  "myLoadingScreen" call BIS_fnc_endLoadingScreen;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_endLoadingScreen

@@ -1,0 +1,17 @@
+name: acre_sys_intercom_fnc_handlePttKeyPress
+desc: Used to handle a keypress for intercom PTT transmission.
+syntax:
+- call: !Unary
+  - action
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: action
+    desc: Action
+    type: Number
+examples:
+- '[] call acre_sys_intercom_fnc_handlePttKeyPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_handlePttKeyPress.sqf

@@ -1,0 +1,37 @@
+name: ace_arsenal_fnc_addVirtualItems
+desc: Add virtual items to the provided target.
+syntax:
+- call: !Unary
+  - object
+  - items
+  - global
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Target
+    type: Object
+  - !Item
+    name: items
+    desc: Items
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+  - !Item
+    name: global
+    desc: Add globally
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  [_box, ["item1", "item2", "itemN"]] call ace_arsenal_fnc_addVirtualItems
+  [_box, true, false] call ace_arsenal_fnc_addVirtualItems
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addVirtualItems.sqf

@@ -1,0 +1,69 @@
+name: BIS_fnc_timeline_getInterpMode
+desc: Returns the timeline interp mode index.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: !NumberEnum
+    - value: 0
+      desc: Linear
+      since: null
+    - value: 1
+      desc: Cubic
+      since: null
+    - value: 2
+      desc: EaseIn
+      since: null
+    - value: 3
+      desc: EaseOut
+      since: null
+    - value: 4
+      desc: EaseInOut
+      since: null
+    - value: 5
+      desc: Hermite
+      since: null
+    - value: 6
+      desc: Berp
+      since: null
+    - value: 7
+      desc: BounceIn
+      since: null
+    - value: 8
+      desc: BounceOut
+      since: null
+    - value: 9
+      desc: BounceInOut
+      since: null
+    - value: 10
+      desc: QuinticIn
+      since: null
+    - value: 11
+      desc: QuinticOut
+      since: null
+    - value: 12
+      desc: QuinticInOut
+      since: null
+    - value: 13
+      desc: ElasticIn
+      since: null
+    - value: 14
+      desc: ElasticOut
+      since: null
+    - value: 15
+      desc: ElasticInOut
+      since: null
+    desc: can return
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _interpolationMode = [timeline] call BIS_fnc_timeline_getInterpMode;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getInterpMode

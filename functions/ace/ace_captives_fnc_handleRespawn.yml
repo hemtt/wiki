@@ -1,0 +1,21 @@
+name: ace_captives_fnc_handleRespawn
+desc: Fix, because captiveNum doesn't reset properly on respawn
+syntax:
+- call: !Unary
+  - unit
+  - dead
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: dead
+    desc: Corpse
+    type: Object
+examples:
+- '[alive, body] call ACE_captives_fnc_handleRespawn;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_handleRespawn.sqf

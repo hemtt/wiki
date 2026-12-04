@@ -1,0 +1,36 @@
+name: BIS_fnc_EXP_camp_manager_onPlayerRegistered
+desc: |-
+  Registers a player as having finished a phase of the Apex campaign mission start (see [[BIS_fnc_EXP_camp_manager]]): the player is added (once) to the array stored in the server's [[missionNamespace]] variable ''listName''. The array is not broadcast. Nothing is added if ''player'' is [[objNull]].
+  Called on a client, the function shows an error and does nothing.
+
+  The function is meant for internal use. Clients call it on the server with [[remoteExecCall]] from the campaign's state scripts, with these lists:
+  * {{hl|"BIS_coop_campaign_ss_preloadPlayers"}} - the player has finished preloading; the manager waits for this list in the {{hl|"Waiting"}} state
+  * {{hl|"BIS_coop_campaign_ss_introPlayers"}} - the player has finished watching the intro videos
+  * {{hl|"BIS_coop_campaign_ss_loadoutPlayers"}} - the player has respawned during the loadout selection; the manager waits for this list in the {{hl|"Loadout"}} state
+syntax:
+- call: !Unary
+  - player
+  - listName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: the player to register
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: listName
+    desc: name of the [[missionNamespace]] variable holding the list of registered players
+    type: String
+    optional: true
+    default: '""'
+groups:
+- CampaignManager
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[player, "BIS_coop_campaign_ss_loadoutPlayers"] remoteExecCall ["BIS_fnc_EXP_camp_manager_onPlayerRegistered", 2];</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_manager_onPlayerRegistered

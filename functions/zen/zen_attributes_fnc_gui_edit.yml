@@ -1,0 +1,31 @@
+name: zen_attributes_fnc_gui_edit
+desc: Initializes the "edit" attribute control type.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - valueInfo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: String
+  - !Item
+    name: valueInfo
+    desc: Value Info
+    type: !ArraySized
+    - name: element0
+      type: Code
+      default: null
+      desc: Sanitizing Function
+      since: null
+examples:
+- '[_controlsGroup, _defaultValue, _valueInfo] call zen_attributes_fnc_gui_edit'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_gui_edit.sqf

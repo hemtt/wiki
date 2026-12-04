@@ -1,0 +1,27 @@
+name: BIS_fnc_crewCount
+desc: Function that counts amount of seats, both for crew and cargo seats.
+syntax:
+- call: !Unary
+  - vehicle
+  - includeCargo
+  ret:
+    type: Number
+    desc: amount of seats in vehicle.
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: classname of vehicle.
+    type: String
+  - !Item
+    name: includeCargo
+    desc: true if cargo seats should be included (see notes)
+    type: Boolean
+groups:
+- Object Manipulation
+since:
+  arma3: '1.08'
+examples:
+- <sqf>crewCount = ["B_Heli_Light_01_F", false] call BIS_fnc_crewCount; // Counts all available seats excluding cargo slots. Returns 6 (see notes).</sqf>
+- <sqf>crewCount = ["B_Heli_Transport_01_F", true] call BIS_fnc_crewCount; // Counts all available seats including cargo slots. Returns 12.</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_crewCount

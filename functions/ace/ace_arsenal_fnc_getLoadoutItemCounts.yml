@@ -1,0 +1,18 @@
+name: ace_arsenal_fnc_getLoadoutItemCounts
+desc: |-
+  Flattens GVAR(center)'s current loadout into a classname -> count HashMap - every
+  weapon, attachment, magazine, worn container's contents, and assigned/linked item.
+  Used by FUNC(fireItemsChangedEvent) to diff the arsenal's state before and after
+  a change.
+
+  Deliberately does not include cosmetic-only slots (face, voice, insignia) - they
+  don't pull from the virtual item pool the way everything else here does.
+syntax:
+- call: Nular
+  ret:
+    type: Number
+    desc: 'Item counts <HASHMAP> - key: Item classname <STRING> - value: Count'
+examples:
+- call ace_arsenal_fnc_getLoadoutItemCounts
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_getLoadoutItemCounts.sqf

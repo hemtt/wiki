@@ -1,0 +1,17 @@
+name: ace_arsenal_fnc_removeSort
+desc: Remove a sort from ACE Arsenal.
+syntax:
+- call: !Unary
+  - IDList
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: IDList
+    desc: Array of IDs
+    type: !ArrayUnsized
+      value: String
+examples:
+- '[["scopeSortL00", "scopeSortL01", "scopeSortL02", "scopeSortR07"]] call ace_arsenal_fnc_removeSort;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_removeSort.sqf

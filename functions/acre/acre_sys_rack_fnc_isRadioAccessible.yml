@@ -1,0 +1,22 @@
+name: acre_sys_rack_fnc_isRadioAccessible
+desc: Returns if an individual racked radio is accessible to a specific unit.
+syntax:
+- call: !Unary
+  - radioId
+  - unit
+  ret:
+    type: Boolean
+    desc: Accessible
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio ID
+    type: String
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '["ACRE_PRC152_ID_1", acre_player] call acre_sys_rack_fnc_isRadioAccessible;'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_isRadioAccessible.sqf

@@ -1,0 +1,25 @@
+name: ace_common_fnc_getWeaponModes
+desc: Get the available firing modes of a weapon. Will ignore the AI helper modes.
+syntax:
+- call: !Unary
+  - weapon
+  - muzzle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Firing Modes
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: Muzzle
+    type: String
+    optional: true
+    default: weapon
+examples:
+- '"arifle_AK12_F" call ace_common_fnc_getWeaponModes'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getWeaponModes.sqf

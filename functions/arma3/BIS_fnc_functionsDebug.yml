@@ -1,0 +1,28 @@
+name: BIS_fnc_functionsDebug
+desc: 'Changes debug mode used when compiling functions from the [[Arma 3: Functions Library]]. Also recompiles all functions. See [[Arma 3: Functions Library]] for more information.'
+syntax:
+- call: !Unary mode
+  ret:
+    type: Boolean
+  right: !Item
+    name: mode
+    desc: debug mode, can be
+    type: !NumberEnum
+    - value: 0
+      desc: no debugging
+      since: null
+    - value: 1
+      desc: script map will be saved
+      since: null
+    - value: 2
+      desc: script map will be saved and logged
+      since: null
+groups:
+- Diagnostic
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>2 call BIS_fnc_functionsDebug;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_functionsDebug

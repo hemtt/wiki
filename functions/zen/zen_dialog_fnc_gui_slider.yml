@@ -1,0 +1,52 @@
+name: zen_dialog_fnc_gui_slider
+desc: Initializes the SLIDER content control.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - settings
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: Number
+  - !Item
+    name: settings
+    desc: Settings
+    type: !ArraySized
+    - name: element0
+      type: Number
+      default: null
+      desc: Minimum Value
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Maximum Value
+      since: null
+    - name: element2
+      type: !OneOf
+      - type: Number
+        desc: null
+        since: null
+      - type: Code
+        desc: null
+        since: null
+      default: null
+      desc: Formatting
+      since: null
+    - name: element3
+      type: Boolean
+      default: null
+      desc: Is Percentage
+      since: null
+examples:
+- '[CONTROL, 5, [0, 10, 1, false]] call zen_dialog_fnc_gui_slider'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_gui_slider.sqf

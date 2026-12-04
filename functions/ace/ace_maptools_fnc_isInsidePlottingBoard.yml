@@ -1,0 +1,22 @@
+name: ace_maptools_fnc_isInsidePlottingBoard
+desc: Return if the position is inside the map marker (to allow dragging) or not.
+syntax:
+- call: !Unary
+  - xPosition
+  - yPosition
+  ret:
+    type: Number
+    desc: Where in the plotting board it is -1 - Nowhere, 0 - In the Board, 1 - In the Acrylic, 2 - In the Ruler
+  right: !Array
+  - !Item
+    name: xPosition
+    desc: x position (in meters)
+    type: Number
+  - !Item
+    name: yPosition
+    desc: y position (in meters)
+    type: Number
+examples:
+- '[0, 5] call ace_maptools_fnc_isInsidePlottingBoard'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/maptools/functions/fnc_isInsidePlottingBoard.sqf

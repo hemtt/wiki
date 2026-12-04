@@ -1,0 +1,23 @@
+name: BIS_fnc_taskExists
+desc: 'Return [[true]] if a task exists. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - taskName
+  ret:
+    type: Boolean
+    desc: '[[true]] if it exists'
+  right: !Array
+  - !Item
+    name: taskName
+    desc: task name
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _exists = ["MyTask"] call BIS_fnc_taskExists;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskExists

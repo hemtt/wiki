@@ -1,0 +1,17 @@
+name: ace_common_fnc_inTransitionAnim
+desc: Check if given unit is in a transitional animation
+syntax:
+- call: !Unary
+  - aSoldier
+  ret:
+    type: Boolean
+    desc: Boolean
+  right: !Array
+  - !Item
+    name: aSoldier
+    desc: A soldier
+    type: Object
+examples:
+- '[bob] call ace_common_fnc_inTransitionAnim'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_inTransitionAnim.sqf

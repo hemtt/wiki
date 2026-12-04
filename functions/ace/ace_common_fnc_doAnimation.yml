@@ -1,0 +1,28 @@
+name: ace_common_fnc_doAnimation
+desc: Execute an animation. This is used to not break things like the unconsciousness animation.
+syntax:
+- call: !Unary
+  - unit
+  - animation
+  - priority
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: animation
+    desc: Animation
+    type: String
+  - !Item
+    name: priority
+    desc: Priority of the animation. 0 = PlayMove 1 = PlayMoveNow 2 = SwitchMove (no transitional animation, doesn't overwrite priority 1)
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[player, "AmovPercMstpSnonWnonDnon_exerciseKata", 1] call ace_common_fnc_doAnimation'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_doAnimation.sqf

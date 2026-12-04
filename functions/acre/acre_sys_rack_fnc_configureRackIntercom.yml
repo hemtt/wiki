@@ -1,0 +1,16 @@
+name: acre_sys_rack_fnc_configureRackIntercom
+desc: Configures the interaction between racks and intercom systems.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[vehicle player] call acre_sys_rack_fnc_configureRackIntercom'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_configureRackIntercom.sqf

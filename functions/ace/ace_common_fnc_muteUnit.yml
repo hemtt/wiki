@@ -1,0 +1,21 @@
+name: ace_common_fnc_muteUnit
+desc: Mutes the unit. It won't trigger auto generated chat messages either.
+syntax:
+- call: !Unary
+  - unit
+  - reason
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: reason
+    desc: Reason to mute the unit
+    type: String
+examples:
+- '[bob, "because"] call ace_common_fnc_muteUnit'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_muteUnit.sqf

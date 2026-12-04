@@ -1,0 +1,31 @@
+name: ace_common_fnc_getName
+desc: Returns the name of the object. Used to prevent issues with the name command.
+syntax:
+- call: !Unary
+  - unit
+  - showEffective
+  - useRaw
+  ret:
+    type: String
+    desc: Object Name
+  right: !Array
+  - !Item
+    name: unit
+    desc: Object
+    type: Object
+  - !Item
+    name: showEffective
+    desc: Use effective commander name when used on vehicles
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: useRaw
+    desc: Get Raw Name (Don't sanitize HTML tags)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[player, false, true] call ace_common_fnc_getName;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getName.sqf

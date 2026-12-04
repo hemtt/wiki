@@ -1,0 +1,21 @@
+name: ace_markers_fnc_onSliderPosChangedAngle
+desc: Angle Slider Pos changed
+syntax:
+- call: !Unary
+  - ctrl
+  - data
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Slider (idc 1210)
+    type: Control
+  - !Item
+    name: data
+    desc: 'Slider Data (angle: -180..180)'
+    type: Number
+examples:
+- '[Slider, 2] call ace_markers_fnc_onSliderPosChangedAngle;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_onSliderPosChangedAngle.sqf

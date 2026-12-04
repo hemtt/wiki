@@ -1,0 +1,33 @@
+name: ace_csw_fnc_getSourceCompatibleMagazines
+desc: Gets compatible magazines to load a CSW from a magazine source.
+syntax:
+- call: !Unary
+  - source
+  - csw
+  - compatibleMagazines
+  ret:
+    type: Number
+    desc: Magazines, grouped by classname, fullest of each type first <ARRAY> Magazine classname <STRING> Magazine ammo
+  right: !Array
+  - !Item
+    name: source
+    desc: Magazine Source
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: csw
+    desc: CSW
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: compatibleMagazines
+    desc: Compatible carry magazines, if the caller already has them
+    type: HashMapUnknown
+    optional: true
+    default: read from the CSW
+examples:
+- '[backpackContainer player, cursorObject] call ace_csw_fnc_getSourceCompatibleMagazines'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_getSourceCompatibleMagazines.sqf

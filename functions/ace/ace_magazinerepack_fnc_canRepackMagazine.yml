@@ -1,0 +1,22 @@
+name: ace_magazinerepack_fnc_canRepackMagazine
+desc: Checks if the given unit can repack magazines of the given type.
+syntax:
+- call: !Unary
+  - unit
+  - magazine
+  ret:
+    type: Boolean
+    desc: Can Repack Magazine
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+examples:
+- '[_unit, _magazine] call ace_magazinerepack_fnc_canRepackMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/magazinerepack/functions/fnc_canRepackMagazine.sqf

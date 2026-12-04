@@ -1,0 +1,42 @@
+name: ace_refuel_fnc_disconnect
+desc: Disconnects a fuel nozzle and makes unit pick it up.
+syntax:
+- call: !Unary
+  - unit
+  - nozzle
+  - drop
+  - newNozzlePosition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: nozzle
+    desc: Nozzle
+    type: Object
+  - !Item
+    name: drop
+    desc: Drop nozzle on ground
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: newNozzlePosition
+    desc: Ground position to drop to
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Number
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    optional: true
+    default: nil
+examples:
+- '[player, cursorObject] call ace_refuel_fnc_disconnect'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_disconnect.sqf

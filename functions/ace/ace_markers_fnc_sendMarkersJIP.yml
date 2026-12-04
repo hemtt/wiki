@@ -1,0 +1,16 @@
+name: ace_markers_fnc_sendMarkersJIP
+desc: 'Server: Recives a dummy logic, sends marker data back to the owner.'
+syntax:
+- call: !Unary
+  - owner
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: owner
+    desc: Client ID
+    type: Number
+examples:
+- '[6] call ace_markers_fnc_sendMarkersJIP;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_sendMarkersJIP.sqf

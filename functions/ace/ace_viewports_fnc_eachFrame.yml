@@ -1,0 +1,47 @@
+name: ace_viewports_fnc_eachFrame
+desc: Runs each frame while inside of a vehicle with viewports
+syntax:
+- call: !Unary
+  - args
+  - pfID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: PFEH Args
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Player
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Vehicle
+      since: null
+    - name: element2
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Viewport configuration
+      since: null
+    - name: element3
+      type: Number
+      default: null
+      desc: Viewport index shown (-1 for none)
+      since: null
+    - name: element4
+      type: Number
+      default: null
+      desc: Last visionmode
+      since: null
+  - !Item
+    name: pfID
+    desc: PFEH ID
+    type: Number
+examples:
+- '[] call ace_viewports_fnc_eachFrame'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewports/functions/fnc_eachFrame.sqf

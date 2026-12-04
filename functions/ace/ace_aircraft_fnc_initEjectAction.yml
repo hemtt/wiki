@@ -1,0 +1,16 @@
+name: ace_aircraft_fnc_initEjectAction
+desc: Add Eject action to vehicle if needed.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[cursorObject] call ace_aircraft_fnc_initEjectAction'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/aircraft/functions/fnc_initEjectAction.sqf

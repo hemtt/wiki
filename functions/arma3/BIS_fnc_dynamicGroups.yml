@@ -1,0 +1,45 @@
+name: BIS_fnc_dynamicGroups
+desc: Function that adds dynamic groups to the mission as seen in End Game. Function needs to be initialized on server and client. Clients can then use action TeamSwitch ("U" by default) to access the Dynamic Groups interface.
+syntax:
+- call: !Unary
+  - mode
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: |-
+      mode, can be:
+      * "Initialize" - Initializes dynamic groups on the server
+      * "Terminate" - Terminates dynamic groups on the server
+      * "InitializePlayer" - Does client side initialization
+      * "TerminatePlayer" - Does client side termination
+      * "IsInitialized" - Checks whether dynamic groups was initialized
+      * "RegisterGroup" - Registers a group
+      * "UnregisterGroup" - Unregisters a group
+      * "IsGroupRegistered" - Whether a group was already registered or not
+      * "SetName" - Sets the name of the group, in future, will also update GroupId of the group
+      * "SetPrivateState" - Set the private state of a group
+      * "SwitchLeader" - Switches the leader of given group to the given player
+      * "AddGroupMember" - Add a group member to group
+      * "RemoveGroupMember" - Switches a player from one group to another
+      * "KickPlayer" - Kicks a player from group, player wont be able to join the group unless invited or is unkicked using UnKickPlayer
+      * "UnKickPlayer" - Unkicks a player from a group
+      * "WasPlayerKickedFrom" - Whether given player was kicked from given group
+      * "GetAllGroups" - Returns all registered and valid groups
+    type: String
+  - !Item
+    name: params
+    desc: parameter changes according to {{hl|mode}}. Check the function in the Functions Viewer for detailed information
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Systems
+since:
+  arma3: '1.42'
+examples:
+- <sqf>["Initialize"] call BIS_fnc_dynamicGroups; // exec on Server</sqf>
+- <sqf>["InitializePlayer", [player]] call BIS_fnc_dynamicGroups; // exec on client</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dynamicGroups

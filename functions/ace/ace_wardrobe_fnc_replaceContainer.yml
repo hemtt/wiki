@@ -1,0 +1,16 @@
+name: ace_wardrobe_fnc_replaceContainer
+desc: Function to replace a units wearable container while maintaining the content of the container.
+syntax:
+- call: !Unary
+  - replaceData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: replaceData
+    desc: Params Hash
+    type: HashMapUnknown
+examples:
+- '[_replaceData] call ace_wardrobe_fnc_replaceContainer'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_replaceContainer.sqf

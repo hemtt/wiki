@@ -1,0 +1,45 @@
+name: ace_common_fnc_defineVariable
+desc: Define a variable for the ACE variable framework
+syntax:
+- call: !Unary
+  - name
+  - value
+  - defaultGlobal
+  - category
+  - code
+  - persistent
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: Name
+    type: String
+  - !Item
+    name: value
+    desc: Default value
+    type: Anything
+  - !Item
+    name: defaultGlobal
+    desc: Public flag
+    type: Boolean
+  - !Item
+    name: category
+    desc: Category
+    type: String
+  - !Item
+    name: code
+    desc: Type
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: persistent
+    desc: Persistent flag
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["bob", 1, true, "category", 1, true] call ace_common_fnc_defineVariable'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_defineVariable.sqf

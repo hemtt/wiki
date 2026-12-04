@@ -1,0 +1,21 @@
+name: BIS_fnc_controlPoint_getOwnerKey
+desc: Returns the key owner of given control point.
+syntax:
+- call: !Unary
+  - controlPoint
+  ret:
+    type: Object
+    desc: the key
+  right: !Array
+  - !Item
+    name: controlPoint
+    desc: the control point
+    type: Object
+groups:
+- ControlPoint
+since:
+  arma3: '1.78'
+examples:
+- <sqf>private _key = [controlPoint] call BIS_fnc_controlPoint_getOwnerKey;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_controlPoint_getOwnerKey

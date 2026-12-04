@@ -1,0 +1,21 @@
+name: ace_kestrel4500_fnc_updateMemory
+desc: Update Memory of Kestrel
+syntax:
+- call: !Unary
+  - slot
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: slot
+    desc: Slot
+    type: Number
+  - !Item
+    name: value
+    desc: Value
+    type: Number
+examples:
+- '[1, "test"] call ace_kestrel4500_fnc_updateMemory'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/kestrel4500/functions/fnc_updateMemory.sqf

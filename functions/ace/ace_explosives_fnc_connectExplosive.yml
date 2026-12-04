@@ -1,0 +1,32 @@
+name: ace_explosives_fnc_connectExplosive
+desc: Adds preplaced explosives to a unit's detonator.
+syntax:
+- call: !Unary
+  - unit
+  - object
+  - detonator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: object
+    desc: Explosive object
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: detonator
+    desc: Detonator type
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[player, cursorObject, "ACE_Clacker"] call ace_explosives_fnc_connectExplosive'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_connectExplosive.sqf

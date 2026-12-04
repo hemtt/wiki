@@ -1,0 +1,17 @@
+name: acre_sys_radio_fnc_getRadioSpatial
+desc: Returns the spatial radio configuration.
+syntax:
+- call: !Unary
+  - radio
+  ret:
+    type: String
+    desc: Spatial radio configuration
+  right: !Array
+  - !Item
+    name: radio
+    desc: Unique Radio ID
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_radio_fnc_getRadioSpatial'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_getRadioSpatial.sqf

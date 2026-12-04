@@ -1,0 +1,46 @@
+name: zen_common_fnc_initOwnersControl
+desc: |-
+  Initializes the given owners control.
+  The sides, groups, and players arrays are modified by reference.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: !ArraySized
+    - name: element0
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Sides
+      since: null
+    - name: element1
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Groups
+      since: null
+    - name: element2
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Players
+      since: null
+    - name: element3
+      type: Number
+      default: null
+      desc: Tab
+      since: null
+examples:
+- '[CONTROL, [[], [], [], 0]] call zen_common_fnc_initOwnersControl'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_initOwnersControl.sqf

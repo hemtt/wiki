@@ -1,0 +1,34 @@
+name: CBA_fnc_addWeaponWithoutItems
+desc: |-
+  Adds weapon to unit without taking a magazine. Attachments will be removed by default, but can be kept by setting a parameter.
+
+  Does not work on vehicles.
+  Attempts to keep magazine ids for unrelated magazines.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - removeLinkedItems
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to add the weapon to
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon to add
+    type: String
+  - !Item
+    name: removeLinkedItems
+    desc: If linked items should be removed or not
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  [player, "arifle_mx_F"] call CBA_fnc_addWeaponWithoutItems;
+  [player, "arifle_AK12_lush_arco_snds_pointer_bipod_F", false] call CBA_fnc_addWeaponWithoutItems;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_addWeaponWithoutItems.sqf

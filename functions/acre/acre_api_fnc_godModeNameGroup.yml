@@ -1,0 +1,24 @@
+name: acre_api_fnc_godModeNameGroup
+desc: Sets a visible name for the given God Mode group.
+syntax:
+- call: !Unary
+  - name
+  - group
+  ret:
+    type: Boolean
+    desc: Group name set successfully
+  right: !Array
+  - !Item
+    name: name
+    desc: Name
+    type: String
+  - !Item
+    name: group
+    desc: Group to effect (0-based index)
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '["Admin", 0] call acre_api_fnc_godModeNameGroup'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_godModeNameGroup.sqf

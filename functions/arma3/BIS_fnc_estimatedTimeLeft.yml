@@ -1,0 +1,21 @@
+name: BIS_fnc_estimatedTimeLeft
+desc: Set mission countdown.
+syntax:
+- call: !Unary
+  - time
+  ret:
+    type: Number
+    desc: '[[estimatedEndServerTime]]'
+  right: !Array
+  - !Item
+    name: time
+    desc: mission countdown
+    type: Number
+groups:
+- Multiplayer
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[180] call BIS_fnc_estimatedTimeLeft;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_estimatedTimeLeft

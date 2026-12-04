@@ -1,0 +1,31 @@
+name: ace_microdagr_fnc_mapDoubleTapEH
+desc: Handles the double tapping either of the 2 mini-maps
+syntax:
+- call: !Unary
+  - theMap
+  - mouseButton
+  - xPos
+  - yPos
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: theMap
+    desc: The Map
+    type: Control
+  - !Item
+    name: mouseButton
+    desc: MouseButton
+    type: Number
+  - !Item
+    name: xPos
+    desc: MousePosX
+    type: Number
+  - !Item
+    name: yPos
+    desc: MousePosY
+    type: Number
+examples:
+- '[minimap,0,0.5,0.5] call ace_microdagr_fnc_mapDoubleTapEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/microdagr/functions/fnc_mapDoubleTapEH.sqf

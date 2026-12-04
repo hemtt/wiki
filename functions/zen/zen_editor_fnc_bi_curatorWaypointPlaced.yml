@@ -1,0 +1,29 @@
+name: zen_editor_fnc_bi_curatorWaypointPlaced
+desc: |-
+  Handles placement of a waypoint by Zeus.
+  Edited to allow control over radio messages
+  and fix cycle waypoint positioning.
+syntax:
+- call: !Unary
+  - ''
+  - group
+  - waypointID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Curator (not used)
+    type: Object
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+  - !Item
+    name: waypointID
+    desc: Waypoint ID
+    type: Number
+examples:
+- '[_curator, _group, _waypointID] call BIS_fnc_curatorWaypointPlaced'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_bi_curatorWaypointPlaced.sqf

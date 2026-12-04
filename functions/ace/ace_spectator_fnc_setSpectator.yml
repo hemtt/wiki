@@ -1,0 +1,36 @@
+name: ace_spectator_fnc_setSpectator
+desc: |-
+  Enter/exit spectator mode for the local player
+
+  Client will be able to communicate in ACRE/TFAR as appropriate
+  If "hide player" is true player will be hidden from group, invisible and invulnerable, but unmoved
+syntax:
+- call: !Unary
+  - set
+  - force
+  - hide
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: set
+    desc: Spectator state of local client
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: force
+    desc: Force interface
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: hide
+    desc: Hide player (if alive)
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[true] call ace_spectator_fnc_setSpectator'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_setSpectator.sqf

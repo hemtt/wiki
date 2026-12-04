@@ -1,0 +1,16 @@
+name: zen_inventory_fnc_reset
+desc: Resets the cargo to the object's default config defined one.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[DISPLAY] call zen_inventory_fnc_reset'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/inventory/functions/fnc_reset.sqf

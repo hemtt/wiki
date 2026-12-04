@@ -1,0 +1,52 @@
+name: ace_vehicle_damage_fnc_handleVehicleDamage
+desc: Process vehicle hit.
+syntax:
+- call: !Unary
+  - vehicle
+  - hitPoint
+  - hitIndex
+  - selection
+  - addedDamage
+  - projectile
+  - source
+  - instigator
+  ret:
+    type: Boolean
+    desc: Whether or not to continue handling last frame's damage
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Hit point
+    type: String
+  - !Item
+    name: hitIndex
+    desc: Hit index
+    type: Number
+  - !Item
+    name: selection
+    desc: Selection
+    type: String
+  - !Item
+    name: addedDamage
+    desc: Added damage to part
+    type: Number
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: String
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+examples:
+- '[ace_vehicle_damage_fnc_handleVehicleDamage, [cursorObject, "HitEngine", 12, "hit_engine_point", 0.25, projectile, player, player]] call CBA_fnc_execNextFrame'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_handleVehicleDamage.sqf

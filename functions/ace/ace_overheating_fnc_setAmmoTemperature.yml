@@ -1,0 +1,26 @@
+name: ace_overheating_fnc_setAmmoTemperature
+desc: Set weapon's ammo to specific temperature.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  - temp
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: temp
+    desc: Temperature
+    type: Number
+examples:
+- '[player, currentWeapon player, 123] call ace_overheating_fnc_setAmmoTemperature'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_setAmmoTemperature.sqf

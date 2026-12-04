@@ -1,0 +1,26 @@
+name: CBA_fnc_getFirer
+desc: |-
+  A function used to find out which unit exactly fired.
+
+  Replacement for gunner, on multi-turret vehicles.
+syntax:
+- call: !Unary
+  - vehicle
+  - weapon
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: <ARRAY> Firer of the weapon. objNull if the weapon does not exist on the vehicle <OBJECT> Turret path of the firer. [] if firer is not in a turret
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: a vehicle with turrets
+    type: Object
+  - !Item
+    name: weapon
+    desc: a weapon in the vehicles turret
+    type: String
+examples:
+- _turretPath = [cameraOn, "HMG_127_mbt"] call CBA_fnc_getFirer
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getFirer.sqf

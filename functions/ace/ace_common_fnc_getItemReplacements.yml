@@ -1,0 +1,37 @@
+name: ace_common_fnc_getItemReplacements
+desc: Returns item replacements for a given type and/or item.
+syntax:
+- call: !Unary
+  - item
+  - includeType
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: Item replacements (strings if replacements exist, nil if not)
+  right: !Array
+  - !Item
+    name: item
+    desc: Item or item type ID to check
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+  - !Item
+    name: includeType
+    desc: Include type replacements for items
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '["FirstAidKit", false] call ace_common_fnc_getItemReplacements'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getItemReplacements.sqf

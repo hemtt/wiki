@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_switchChannelFast
+desc: Handles the channel switching keybind.
+syntax:
+- call: !Unary
+  - dir
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: dir
+    desc: Channel change amount (expected -1 or 1)
+    type: Number
+examples:
+- '[1] call acre_sys_core_fnc_switchChannelFast'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_switchChannelFast.sqf

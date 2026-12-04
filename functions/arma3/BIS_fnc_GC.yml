@@ -1,0 +1,31 @@
+name: BIS_fnc_GC
+desc: Sends an entity to the garbage collection queue. Replaces [[Arma_2:_Garbage_Collector|Arma 2 Garbage Collector]].
+syntax:
+- call: !Unary entity
+  ret:
+    type: Boolean
+    desc: true if function was executed successfuly
+  right: !Item
+    name: entity
+    desc: (marker) or [[Array]] (array of entities)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+groups:
+- Diagnostic
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[dude1] spawn BIS_fnc_GC;</sqf>
+- <sqf>[dude1, group dude1, "marker1"] spawn BIS_fnc_GC;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_GC

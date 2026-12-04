@@ -1,0 +1,36 @@
+name: zen_common_fnc_getPosFromScreen
+desc: |-
+  Returns a world position based on the given screen position.
+  Can attempt to find a flat position on an intersecting surface if enabled.
+syntax:
+- call: !Unary
+  - screenPos
+  - checkIntersections
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Position ASL
+  right: !Array
+  - !Item
+    name: screenPos
+    desc: Screen Position
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: getMousePosition
+  - !Item
+    name: checkIntersections
+    desc: 'Check Intersections - 0, false: Do not check for intersections, return position on terrain. - 1, true:  Check for intersections with surfaces. - 2:        Check for intersections and attempt to find a flat surface.'
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: 'true'
+examples:
+- '[[0.5, 0.5], true] call zen_common_fnc_getPosFromScreen'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getPosFromScreen.sqf

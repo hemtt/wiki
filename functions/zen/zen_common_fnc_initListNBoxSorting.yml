@@ -1,0 +1,46 @@
+name: zen_common_fnc_initListNBoxSorting
+desc: |-
+  Initializes the given ListNBox sorting control with buttons to select between sort modes.
+
+  The items of the first row of the sorting list specify the different sort options.
+  A cell with non-empty data specifies that it sorts its respective column by value instead of by text.
+
+  Optionally, column sort indexes can be specified to, for example, make multiple sort options
+  sort using the same column of the content list.
+
+  The content list's sorting can be manually refreshed by changing the selection of the sorting
+  list using the lnbSetCurSelRow command.
+syntax:
+- call: !Unary
+  - ctrlSorting
+  - ctrlContent
+  - sortIndexes
+  - initialSort
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlSorting
+    desc: Sorting List
+    type: Control
+  - !Item
+    name: ctrlContent
+    desc: Content List
+    type: Control
+  - !Item
+    name: sortIndexes
+    desc: Sort Indexes
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: initialSort
+    desc: Perform Initial Sort
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[CONTROL, CONTROL, [0, 0, 1], true] call zen_common_fnc_initListNBoxSorting'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_initListNBoxSorting.sqf

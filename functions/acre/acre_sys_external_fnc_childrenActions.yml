@@ -1,0 +1,33 @@
+name: acre_sys_external_fnc_childrenActions
+desc: Generates a list of actions for using a radio externaly.
+syntax:
+- call: !Unary
+  - target
+  - ''
+  - params
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Unit with a shared radio
+    type: Object
+  - !Item
+    name: ''
+    desc: None
+    type: Anything
+  - !Item
+    name: params
+    desc: Array with additional parameters
+    type: !ArraySized
+    - name: element0
+      type: String
+      default: null
+      desc: Unique radio ID
+      since: null
+examples:
+- '[cursorTarget, "", ["ACRE_PRC343_ID_1"]] call acre_sys_external_fnc_childrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_childrenActions.sqf

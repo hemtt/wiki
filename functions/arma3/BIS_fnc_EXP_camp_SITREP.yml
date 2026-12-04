@@ -1,0 +1,33 @@
+name: BIS_fnc_EXP_camp_SITREP
+desc: |-
+  Displays multiple lines of text in given order.<br>
+  [[File:BIS_fnc_EXP camp SITREP.gif|400px]]
+syntax:
+- call: !Unary
+  - lineN
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Array
+  - !Infinite
+    - !Item
+      name: lineN
+      desc: |-
+        lines to be displayed, format [text, fadeInTime, waitTime, fadeOutTime]:
+        * 0: text: [[String]] - text to be displayed
+        * 1: fadeInTime: [[Number]] - (Optional, default 2) fade-in duration in seconds
+        * 2: waitTime: [[Number]] - (Optional, default 1) how many seconds to wait before showing the next line
+        * 3: fadeOutTime: [[String]] - (Optional, default 2) fade-out duration in seconds. It is only used by the last line. Fades all other lines as well
+      type: !ArrayUnsized
+        value: Anything
+groups:
+- Campaign
+- GUI
+effect_loc: Local
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[["line1", 4, 5], ["line2", 3, 5, 8]] spawn BIS_fnc_EXP_camp_SITREP;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_SITREP

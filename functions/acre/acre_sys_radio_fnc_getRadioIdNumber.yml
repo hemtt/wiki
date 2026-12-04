@@ -1,0 +1,19 @@
+name: acre_sys_radio_fnc_getRadioIdNumber
+desc: |-
+  Returns the given radio ID's unique radio number.
+  -1 is returned if the radio ID does not belong to a unique radio.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Number
+    desc: Radio ID Number
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+examples:
+- '[_radioId] call acre_sys_radio_fnc_getRadioIdNumber'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_getRadioIdNumber.sqf

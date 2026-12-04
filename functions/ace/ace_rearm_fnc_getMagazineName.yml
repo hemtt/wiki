@@ -1,0 +1,17 @@
+name: ace_rearm_fnc_getMagazineName
+desc: Gets a non-ambigious display name for a magazine using displayNameShort (AP/HE).
+syntax:
+- call: !Unary
+  - className
+  ret:
+    type: String
+    desc: Display Name
+  right: !Array
+  - !Item
+    name: className
+    desc: Magazine Classname
+    type: String
+examples:
+- '"60Rnd_20mm_AP_shells" call ace_rearm_fnc_getMagazineName'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_getMagazineName.sqf

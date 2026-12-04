@@ -1,0 +1,22 @@
+name: ace_dogtags_fnc_canCheckDogtag
+desc: Checks if the target's dog tag can be checked by the unit.
+syntax:
+- call: !Unary
+  - ''
+  - target
+  ret:
+    type: Boolean
+    desc: If dog tag can be checked
+  right: !Array
+  - !Item
+    name: ''
+    desc: Player (not used)
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[player, cursorObject] call ace_dogtags_fnc_canCheckDogtag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dogtags/functions/fnc_canCheckDogtag.sqf

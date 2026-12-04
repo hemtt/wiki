@@ -1,0 +1,21 @@
+name: zen_garage_fnc_onMouseButtonClick
+desc: Handles the MouseButtonClick event for the garage display.
+syntax:
+- call: !Unary
+  - ''
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Mouse Area (not used)
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+examples:
+- '[CONTROL, 1] call zen_garage_fnc_onMouseButtonClick'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_onMouseButtonClick.sqf

@@ -1,0 +1,23 @@
+name: CBA_fnc_getNearestBuilding
+desc: Find the nearest building and number of building positions available.
+syntax:
+- call: !Unary
+  - position
+  ret:
+    type: Anything
+    desc: Array with [building object, building positions (count)]
+  right: !Array
+  - !Item
+    name: position
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- _array = player call CBA_fnc_getNearestBuilding
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getNearestBuilding.sqf

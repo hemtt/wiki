@@ -1,0 +1,34 @@
+name: zen_attributes_fnc_check
+desc: Closes the display if the given entity is altered.
+syntax:
+- call: !Unary
+  - display
+  - entity
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Object
+  - !Item
+    name: entity
+    desc: Entity
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[DISPLAY, _entity] call zen_attributes_fnc_check'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_check.sqf

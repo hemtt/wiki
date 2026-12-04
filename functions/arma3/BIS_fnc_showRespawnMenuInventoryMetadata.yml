@@ -1,0 +1,34 @@
+name: BIS_fnc_showRespawnMenuInventoryMetadata
+desc: Gets or sets inventory menu loadout metadata for class CfgRespawnInventory
+syntax:
+- call: !Unary
+  - '"get"'
+  - '0'
+  ret:
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    desc: |-
+      * 0: [[Array]] - Array containing role data: <([[String]])DisplayName, ([[Config]])Config, ([[String]])Icon Path>
+      * 1: [[Array]] - Array containing loadout data: <([[String]])Classname, ([[String]])DisplayName, ([[Config]])Config>
+  right: !Array
+  - !Item
+    name: '"get"'
+    desc: |-
+      mode:
+      * "set"
+      * "get"
+      * "delete"
+    type: String
+  - !Item
+    name: '0'
+    desc: 'List box selection for: "BIS_RscRespawnControlsMap_ctrlRoleList"'
+    type: Number
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showRespawnMenuInventoryMetadata

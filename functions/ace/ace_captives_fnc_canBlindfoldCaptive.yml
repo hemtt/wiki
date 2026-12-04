@@ -1,0 +1,22 @@
+name: ace_captives_fnc_canBlindfoldCaptive
+desc: Checks if caller can blindfold the captive.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Boolean
+    desc: Can blindfold
+  right: !Array
+  - !Item
+    name: unit
+    desc: Caller (player)
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[player, cursorTarget] call ace_captives_fnc_canBlindfoldCaptive'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_canBlindfoldCaptive.sqf

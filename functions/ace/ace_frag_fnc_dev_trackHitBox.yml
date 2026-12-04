@@ -1,0 +1,25 @@
+name: ace_frag_fnc_dev_trackHitBox
+desc: Add a hit box outline to an object.
+syntax:
+- call: !Unary
+  - object
+  - addSphere
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object that should have it's hit box drawn
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: addSphere
+    desc: Add sphere at object origin
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- player call ace_frag_fnc_dev_trackHitBox
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_dev_trackHitBox.sqf

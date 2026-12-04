@@ -1,0 +1,16 @@
+name: ace_logistics_wirecutter_fnc_destroyFence
+desc: Destroys the given fence and replaces it with a destroyed fence if possible.
+syntax:
+- call: !Unary
+  - fence
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: fence
+    desc: Fence
+    type: Object
+examples:
+- '[fence] call ace_logistics_wirecutter_fnc_destroyFence'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/logistics_wirecutter/functions/fnc_destroyFence.sqf

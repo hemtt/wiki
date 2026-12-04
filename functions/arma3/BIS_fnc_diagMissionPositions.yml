@@ -1,0 +1,36 @@
+name: BIS_fnc_diagMissionPositions
+desc: Displays positions of units from all missions
+syntax:
+- call: !Unary
+  - configPath
+  - allUnits
+  - isCampaign
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: configPath
+    type: Config
+    optional: true
+    default: <sqf inline>configFile >> "CfgMissions"</sqf>
+  - !Item
+    name: allUnits
+    desc: '[[true]] to display all units, [[false]] to display only player positions'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: isCampaign
+    desc: '[[true]] for the scan to perceive the main folder as campaign (required when ''''configPath'''' is direct path to campaign)'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgMissions", true, false] call BIS_fnc_diagMissionPositions;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagMissionPositions

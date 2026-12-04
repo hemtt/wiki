@@ -1,0 +1,21 @@
+name: zen_garage_fnc_onAnimationSelect
+desc: Handles selecting an animation. Called from LBSelChanged event.
+syntax:
+- call: !Unary
+  - ctrlListAnimations
+  - selectedIndex
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlListAnimations
+    desc: Animations list
+    type: Control
+  - !Item
+    name: selectedIndex
+    desc: Selected index
+    type: Number
+examples:
+- '[CONTROL, 0] call zen_garage_fnc_onAnimationSelect'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_onAnimationSelect.sqf

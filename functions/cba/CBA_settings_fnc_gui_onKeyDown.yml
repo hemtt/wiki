@@ -1,0 +1,32 @@
+name: CBA_settings_fnc_gui_onKeyDown
+desc: Handles key presses in the Addon Options menu.
+syntax:
+- call: !Unary
+  - display
+  - key
+  - shift
+  - ctrl
+  ret:
+    type: Boolean
+    desc: Key was handled
+  right: !Array
+  - !Item
+    name: display
+    desc: Addon Options dialog
+    type: Display
+  - !Item
+    name: key
+    desc: DIK code of the pressed key
+    type: Number
+  - !Item
+    name: shift
+    desc: Shift held
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: Ctrl held
+    type: Boolean
+examples:
+- _display displayAddEventHandler ["KeyDown", {_this call CBA_settings_fnc_gui_onKeyDown}];
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_onKeyDown.sqf

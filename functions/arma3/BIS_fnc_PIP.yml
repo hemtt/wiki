@@ -1,0 +1,51 @@
+name: BIS_fnc_PIP
+desc: Displays Picture in Picture.
+syntax:
+- call: !Unary
+  - renderTarget
+  - cameraParams
+  - vehicle
+  - replace
+  ret:
+    type: Object
+    desc: camera
+  right: !Array
+  - !Item
+    name: renderTarget
+    desc: render target
+    type: String
+  - !Item
+    name: cameraParams
+    type: !OneOf
+    - type: Object
+      desc: existing camera
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: |-
+        camera params in format [position, target]:
+        * position: [[Array]] in format [[Position#Introduction|Position3D]] or [[attachTo]] [object, position]
+        * target: [[Object]] or [[Array]] in format [[Position#Introduction|Position3D]] (same as [[camPrepareTarget]])
+      since: null
+  - !Item
+    name: vehicle
+    desc: vehicle to which action is added (to memory point "action_screen1")
+    type: Object
+    optional: true
+  - !Item
+    name: replace
+    desc: true to replace existing PIP on same target
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["rendertarget0", [[heli1, heli1 selectionPosition "slingload0"], cargo1], heli1, false] call BIS_fnc_PIP;</sqf>
+- <sqf>["rendertarget0", _myCamera] call BIS_fnc_PIP;</sqf>
+- "<sqf>\n[\"rendertarget0\"] call BIS_fnc_PIP;\t// terminate\n[] call BIS_fnc_PIP;\t\t\t\t// terminate \"livefeedrendertarget0\"\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_PIP

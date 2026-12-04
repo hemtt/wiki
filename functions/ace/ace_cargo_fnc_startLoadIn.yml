@@ -1,0 +1,29 @@
+name: ace_cargo_fnc_startLoadIn
+desc: Starts loading item.
+syntax:
+- call: !Unary
+  - loader
+  - item
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Load ProgressBar Started
+  right: !Array
+  - !Item
+    name: loader
+    desc: Unit doing the loading
+    type: Object
+  - !Item
+    name: item
+    desc: Item to be loaded
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Holder object (vehicle)
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[player, cursorObject] call ace_cargo_fnc_startLoadIn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_startLoadIn.sqf

@@ -1,0 +1,26 @@
+name: ace_common_fnc_throttledPublicVariable
+desc: Schedules the publishment of an object variable to reduce network overhead
+syntax:
+- call: !Unary
+  - unit
+  - varName
+  - maxDelay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit .
+    type: Object
+  - !Item
+    name: varName
+    desc: Variable name
+    type: String
+  - !Item
+    name: maxDelay
+    desc: Maximum delay
+    type: Number
+examples:
+- None
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_throttledPublicVariable.sqf

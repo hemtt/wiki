@@ -1,0 +1,24 @@
+name: ace_fortify_fnc_canFortify
+desc: Checks whether the given player can fortify.
+syntax:
+- call: !Unary
+  - player
+  - cost
+  ret:
+    type: Boolean
+    desc: Can Fortify
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: cost
+    desc: Cost
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[player] call ace_fortify_fnc_canFortify'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_canFortify.sqf

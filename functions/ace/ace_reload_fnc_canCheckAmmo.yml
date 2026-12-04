@@ -1,0 +1,22 @@
+name: ace_reload_fnc_canCheckAmmo
+desc: Check if a unit can check the ammo of the target.
+syntax:
+- call: !Unary
+  - target
+  - player
+  ret:
+    type: Boolean
+    desc: Can check ammo
+  right: !Array
+  - !Item
+    name: target
+    desc: Unit equipped with the weapon/CSW to check
+    type: Object
+  - !Item
+    name: player
+    desc: Unit checking ammo
+    type: Object
+examples:
+- '[cursorObject, player] call ace_reload_fnc_canCheckAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reload/functions/fnc_canCheckAmmo.sqf

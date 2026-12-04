@@ -1,0 +1,20 @@
+name: BIS_fnc_taskParent
+desc: 'Return a sub-task''s parent task. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskName
+  ret:
+    type: String
+    desc: parent task
+  right: !Item
+    name: taskName
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"BIS_task_01" call BIS_fnc_taskParent;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskParent

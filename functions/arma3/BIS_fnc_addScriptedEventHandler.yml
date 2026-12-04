@@ -1,0 +1,59 @@
+name: BIS_fnc_addScriptedEventHandler
+desc: 'Adds a Scripted Event Handler and returns its ID. Additionally, the "ScriptedEventHandlerAdded" Scripted EH is called. For the full list of all available Scripted EHs see [[Arma 3: Scripted Event Handlers]].'
+syntax:
+- call: !Unary
+  - namespace
+  - name
+  - code
+  ret:
+    type: Number
+    desc: the ID of the new Event Handler
+  right: !Array
+  - !Item
+    name: namespace
+    desc: namespace in which the EH is stored
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
+    - type: Display
+      desc: null
+      since: null
+  - !Item
+    name: name
+    desc: event name
+    type: String
+  - !Item
+    name: code
+    desc: the code that is executed when the EH fires. The magic variable [[Magic_Variables#thisScriptedEventHandler|_thisScriptedEventHandler]] can be used to access the event handler ID within the code.
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+groups:
+- Event Handlers
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[missionNamespace, "event", { hint "Hello World" }] call BIS_fnc_addScriptedEventHandler;</sqf>
+- "<sqf>[true, \"event\", { hint \"Hello World\" }] call BIS_fnc_addScriptedEventHandler;</sqf> \nBoolean will default to [[missionNamespace]]."
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addScriptedEventHandler

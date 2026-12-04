@@ -1,0 +1,88 @@
+name: CBA_fnc_taskSearchArea
+desc: |-
+  Given group will indefinitely randomly search the given marker/trigger area.
+
+  Will also perform random building searches.
+syntax:
+- call: !Unary
+  - group
+  - area
+  - behaviour
+  - combat
+  - speed
+  - formation
+  - onComplete
+  - timeout
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: The group that will search
+    type: !OneOf
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: area
+    desc: 'The area to search [Marker, Trigger or Area Array] Optional:'
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+  - !Item
+    name: behaviour
+    desc: Waypoint behaviour
+    type: String
+    optional: true
+    default: s to "UNCHANGED"
+  - !Item
+    name: combat
+    desc: Waypoint combat mode
+    type: String
+    optional: true
+    default: s to "NO CHANGE"
+  - !Item
+    name: speed
+    desc: Waypoint speed
+    type: String
+    optional: true
+    default: s to "UNCHANGED"
+  - !Item
+    name: formation
+    desc: Waypoint formation
+    type: String
+    optional: true
+    default: s to "NO CHANGE"
+  - !Item
+    name: onComplete
+    desc: Waypoint completion code
+    type: String
+    optional: true
+    default: s to ""
+  - !Item
+    name: timeout
+    desc: Waypoint timeout
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: s to [0,0,0]
+examples:
+- |-
+  [this, "Mark1"] call CBA_fnc_taskSearchArea;
+  [(allGroups select 2), [getPos player, 200, 200, 0, false]] call CBA_fnc_taskSearchArea;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ai/fnc_taskSearchArea.sqf

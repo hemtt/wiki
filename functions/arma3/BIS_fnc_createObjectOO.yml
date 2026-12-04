@@ -1,0 +1,29 @@
+name: BIS_fnc_createObjectOO
+desc: Instantiates an object of a certain class.
+syntax:
+- call: !Unary
+  - class
+  - params
+  ret:
+    type: Object
+    desc: created logic object
+  right: !Array
+  - !Item
+    name: class
+    desc: class for the OO scripting shell {{Feature|important|Class has to exist in CfgOO}}
+    type: String
+  - !Item
+    name: params
+    desc: optional parameters for constructor
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- OO
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["someOOClass", [1,2,3]] call BIS_fnc_createObjectOO;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_createObjectOO

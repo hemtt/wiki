@@ -1,0 +1,25 @@
+name: ace_common_fnc_numberToDigits
+desc: Transforms a number to an array of the corresponding digits.
+syntax:
+- call: !Unary
+  - number
+  - minLength
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Digits. The maximum count is six digits.
+  right: !Array
+  - !Item
+    name: number
+    desc: Number to 'digitize'
+    type: Number
+  - !Item
+    name: minLength
+    desc: Set the minimal length of the returned array. Useful for getting left hand zeroes.
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[5, 5] call ace_common_fnc_numberToDigits'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_numberToDigits.sqf

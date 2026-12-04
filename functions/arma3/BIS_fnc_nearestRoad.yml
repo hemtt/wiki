@@ -1,0 +1,36 @@
+name: BIS_fnc_nearestRoad
+desc: Find the nearest road segment to certain position, within given radius.
+syntax:
+- call: !Unary
+  - centre
+  - radius
+  - blacklist
+  ret:
+    type: Object
+    desc: nearest road object, [[objNull]] if not found
+  right: !Array
+  - !Item
+    name: centre
+    type: Position
+  - !Item
+    name: radius
+    desc: search radius from ''centre''
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: blacklist
+    desc: blacklisted road objects
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Positions
+since:
+  arma3: '0.76'
+examples:
+- <sqf>private _nearestRoad = [getPosATL player, 500] call BIS_fnc_nearestRoad;</sqf>
+- <sqf>private _nearestRoad = [getPosATL vehicle player, 50, getPosATL vehicle player nearRoads 20] call BIS_fnc_nearestRoad;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_nearestRoad

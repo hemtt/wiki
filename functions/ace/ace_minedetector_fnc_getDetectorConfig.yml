@@ -1,0 +1,18 @@
+name: ace_minedetector_fnc_getDetectorConfig
+desc: Gets the mine detector configuration from the cache or config file.
+syntax:
+- call: !Unary
+  - detectorType
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Detector configuration or empty array if invalid
+  right: !Array
+  - !Item
+    name: detectorType
+    desc: Detector type
+    type: String
+examples:
+- (currentWeapon player) call ace_minedetector_fnc_getDetectorConfig
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/minedetector/functions/fnc_getDetectorConfig.sqf

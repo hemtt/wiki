@@ -1,0 +1,23 @@
+name: BIS_fnc_respawnConfirm
+desc: Shows a message box which the user needs to accept in order to respawn.
+syntax:
+- call: !Unary
+  - respawnDelay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: respawnDelay
+    desc: respawn delay
+    type: Number
+    optional: true
+    default: '3'
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[3] spawn BIS_fnc_respawnConfirm;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnConfirm

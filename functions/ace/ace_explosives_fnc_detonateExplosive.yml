@@ -1,0 +1,43 @@
+name: ace_explosives_fnc_detonateExplosive
+desc: Causes the unit to detonate the passed explosive.
+syntax:
+- call: !Unary
+  - unit
+  - range
+  - item
+  - triggerClassname
+  ret:
+    type: Boolean
+    desc: If explosive was successfully detonated
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: range
+    desc: Max range (-1 to ignore)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: item
+    desc: 'Item - 0: Explosive <OBJECT> (default: objNull) - 1: Fuse time <NUMBER> (default: 0)'
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: triggerClassname
+    desc: Trigger item classname
+    type: String
+    optional: true
+    default: '"#unknown"'
+examples:
+- |-
+  [player, 100, [cursorObject, 1], "ACE_Clacker"] call ace_explosives_fnc_detonateExplosive; // has to be within range
+  [player, -1, [cursorObject, 1], "ACE_Cellphone"] call ace_explosives_fnc_detonateExplosive; // range ignored
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_detonateExplosive.sqf

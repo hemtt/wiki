@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_getStopTime
+desc: The time at which timeline stopped playing
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Number
+    desc: returns the time at which timeline stopped playing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _timeStopped = [timeline] call BIS_fnc_timeline_getStopTime;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getStopTime

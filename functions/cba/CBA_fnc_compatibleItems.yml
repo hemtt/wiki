@@ -1,0 +1,33 @@
+name: CBA_fnc_compatibleItems
+desc: Return all compatible weapon attachments.
+syntax:
+- call: !Unary
+  - weapon
+  - typefilter
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Class names of attachments compatible with weapon
+  right: !Array
+  - !Item
+    name: weapon
+    desc: A weapons class name
+    type: String
+  - !Item
+    name: typefilter
+    desc: Optional filter. Can be "muzzle", "optic", "pointer" or "bipod".
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+examples:
+- |-
+  _acclist = ["LMG_Mk200_F"] call CBA_fnc_compatibleItems;
+  _muzzleacclist = ["LMG_Mk200_F", "muzzle"] call CBA_fnc_compatibleItems;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/jr/fnc_compatibleItems.sqf

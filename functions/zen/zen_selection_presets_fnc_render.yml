@@ -1,0 +1,21 @@
+name: zen_selection_presets_fnc_render
+desc: Renders the selection presets bar.
+syntax:
+- call: !Unary
+  - ctrlPresets
+  - pfhID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlPresets
+    desc: Preset Bar Control
+    type: Control
+  - !Item
+    name: pfhID
+    desc: PFH Handle
+    type: Number
+examples:
+- '[CONTROL, 1] call zen_selection_presets_fnc_render'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_render.sqf

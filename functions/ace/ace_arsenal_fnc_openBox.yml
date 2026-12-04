@@ -1,0 +1,28 @@
+name: ace_arsenal_fnc_openBox
+desc: Open arsenal.
+syntax:
+- call: !Unary
+  - object
+  - center
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Box
+    type: Object
+  - !Item
+    name: center
+    desc: Unit to open the arsenal on
+    type: Object
+  - !Item
+    name: mode
+    desc: Ignore virtual items and fill arsenal
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[_box, player] call ace_arsenal_fnc_openBox'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_openBox.sqf

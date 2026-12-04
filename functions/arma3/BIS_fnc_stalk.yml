@@ -1,0 +1,81 @@
+name: BIS_fnc_stalk
+desc: |-
+  Continuously set WP of one group to a different group to hunt it. It does not change the group's behaviour.<br>
+  Script terminates if one of the groups is eliminated or if the optional condition is activated.
+syntax:
+- call: !Unary
+  - stalker
+  - stalked
+  - refresh
+  - radius
+  - endCondition
+  - endDestination
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: stalker
+    desc: the group that will move towards the other
+    type: Group
+  - !Item
+    name: stalked
+    desc: the group that will be followed
+    type: Group
+  - !Item
+    name: refresh
+    desc: time between waypoint updates
+    type: Number
+    optional: true
+    default: 10, minimum 5
+  - !Item
+    name: radius
+    desc: waypoint "precision"
+    type: Number
+    optional: true
+    default: 0, minimum 0
+  - !Item
+    name: endCondition
+    desc: condition that if true stops ''stalker'' to follow ''stalked''
+    type: Code
+    optional: true
+    default: '{[[false]]}'
+  - !Item
+    name: endDestination
+    desc: |-
+      destination ''stalker'' will go after ''endCondition'' is met (or ''stalked'' is killed)
+      * [[String]] - destination marker name
+      * [[Position]] - destination
+      * [[Object]] - destination
+      * [[Number]]
+      ** 0: return to original group waypoints
+      ** 1: search around their current stalking position, in a 50m radius
+      ** 2: return to the original position before stalking
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+groups:
+- Object Manipulation
+- Combat
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _stalking = [BIS_grpStalkers, BIS_grpPlayer] spawn BIS_fnc_stalk;</sqf>
+- <sqf>private _stalking = [grp1, group player, nil, nil, { player distance BIS_Heli < 100 }, "BIS_mrkRetreatMarker"] spawn BIS_fnc_stalk;</sqf>
+- <sqf>private _stalking = [BIS_grpStalkers, BIS_grpPlayer, 20, 10, { BIS_Return }, 1] spawn BIS_fnc_stalk;</sqf>
+- <sqf>private _stalking = [BIS_grpStalkers, BIS_grpPlayer, 5, 0, { dayTime > 20 }, [3600,600,0]] spawn BIS_fnc_stalk;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_stalk

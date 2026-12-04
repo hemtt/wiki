@@ -1,0 +1,39 @@
+name: acre_sys_core_fnc_remoteStartSpeaking
+desc: Handles the event of other (remote) players starting to speaking.
+syntax:
+- call: !Unary
+  - speakingId
+  - languageId
+  - netId
+  - speakingType
+  - radioId
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: speakingId
+    desc: TeamSpeak ID of talking player
+    type: String
+  - !Item
+    name: languageId
+    desc: Language ID
+    type: String
+  - !Item
+    name: netId
+    desc: Net ID of player object
+    type: String
+  - !Item
+    name: speakingType
+    desc: Speaking Type
+    type: String
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+    optional: true
+    default: ''','''
+examples:
+- '[] call acre_sys_core_fnc_remoteStartSpeaking'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_remoteStartSpeaking.sqf

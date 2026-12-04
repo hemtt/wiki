@@ -1,0 +1,17 @@
+name: ace_rearm_fnc_getCaliber
+desc: Get the caliber of the ammo in a magazine and return its parameters.
+syntax:
+- call: !Unary
+  - magazineClass
+  ret:
+    type: Number
+    desc: '0: Caliber information <ARRAY> 0: Rounded caliber <NUMBER> 1: Caliber index'
+  right: !Array
+  - !Item
+    name: magazineClass
+    desc: Magazine Classname
+    type: String
+examples:
+- '["500Rnd_127x99_mag_Tracer_Red"] call ace_rearm_fnc_getCaliber'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_getCaliber.sqf

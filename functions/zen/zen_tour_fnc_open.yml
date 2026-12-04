@@ -1,0 +1,19 @@
+name: zen_tour_fnc_open
+desc: Opens the feature catalog, or the new features from the given releases.
+syntax:
+- call: !Unary
+  - releases
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: releases
+    desc: Releases - Shows "What's New" for these releases when given, otherwise all features.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[] call zen_tour_fnc_open'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_open.sqf

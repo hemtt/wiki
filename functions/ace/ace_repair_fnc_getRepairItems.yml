@@ -1,0 +1,18 @@
+name: ace_repair_fnc_getRepairItems
+desc: Returns the items required for repair.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Required items'
+  right: !Array
+  - !Item
+    name: config
+    desc: Repair config
+    type: Config
+examples:
+- '[_config] call ace_repair_fnc_getRepairItems'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_getRepairItems.sqf

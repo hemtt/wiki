@@ -1,0 +1,21 @@
+name: ace_nightvision_fnc_changeNVGBrightness
+desc: Change the brightness of the unit's NVG.
+syntax:
+- call: !Unary
+  - player
+  - changeInBrightness
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: The Unit
+    type: Object
+  - !Item
+    name: changeInBrightness
+    desc: Change in brightness (1 or -1)
+    type: Number
+examples:
+- '[player, 1] call ace_nightvision_fnc_changeNVGBrightness'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nightvision/functions/fnc_changeNVGBrightness.sqf

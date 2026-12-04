@@ -1,0 +1,46 @@
+name: BIS_fnc_easeIn
+desc: Wraps [[BIS_fnc_lerp]].
+syntax:
+- call: !Unary
+  - a
+  - b
+  - alpha
+  - exp
+  ret:
+    type: Number
+    desc: interpolated value
+  right: !Array
+  - !Item
+    name: a
+    desc: first point (start)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: b
+    desc: second point (end)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: alpha
+    desc: original interpolation speed
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: exp
+    desc: power applied to alpha
+    type: Number
+    optional: true
+    default: '2'
+groups:
+- Interpolation
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[] call BIS_fnc_easeIn; // returns 0</sqf>
+- <sqf>[0, 2, 0.5] call BIS_fnc_easeIn; // returns 0.5</sqf>
+- <sqf>([0, 2, 0.5] call BIS_fnc_lerp) == ([0, 2, 0.5, 1] call BIS_fnc_easeIn); // returns true</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_easeIn

@@ -1,0 +1,21 @@
+name: CBA_fnc_removeDisplayHandler
+desc: Removes an action from the main display.
+syntax:
+- call: !Unary
+  - type
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: type
+    desc: Display handler type to remove.
+    type: String
+  - !Item
+    name: id
+    desc: Display handler ID to remove.
+    type: Number
+examples:
+- '["KeyDown", _id] call CBA_fnc_removeDisplayHandler;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_removeDisplayHandler.sqf

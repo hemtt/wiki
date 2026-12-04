@@ -1,0 +1,19 @@
+name: acre_api_fnc_isRadio
+desc: |-
+  Returns true or false whether the provided classname is a ACRE radio or not.
+  This function returns false on Radio Base Classes.
+syntax:
+- call: !Unary
+  - radio
+  ret:
+    type: Boolean
+    desc: Whether the provided object class name is a radio or not
+  right: !Array
+  - !Item
+    name: radio
+    desc: Classname
+    type: String
+examples:
+- _isRadio = ["NVGoggles"] call acre_api_fnc_isRadio;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_isRadio.sqf

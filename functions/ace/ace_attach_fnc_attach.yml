@@ -1,0 +1,40 @@
+name: ace_attach_fnc_attach
+desc: Attach an item to the unit
+syntax:
+- call: !Unary
+  - attachToVehicle
+  - unit
+  - args
+  - silentScripted
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: attachToVehicle
+    desc: vehicle that it will be attached to (player or vehicle)
+    type: Object
+  - !Item
+    name: unit
+    desc: unit doing the attach (player)
+    type: Object
+  - !Item
+    name: args
+    desc: Classname of the attachable item (or array containing it)
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: silentScripted
+    desc: Silent scripted attach, skips checks and hint
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[bob, bob, ["light"]] call ace_attach_fnc_attach;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/attach/functions/fnc_attach.sqf

@@ -1,0 +1,21 @@
+name: ace_tripod_fnc_adjust
+desc: Adjust tripod height
+syntax:
+- call: !Unary
+  - unit
+  - tripod
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: tripod
+    desc: Tripod
+    type: Object
+examples:
+- '[ACE_player, tripod] call ace_tripod_fnc_adjust'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tripod/functions/fnc_adjust.sqf

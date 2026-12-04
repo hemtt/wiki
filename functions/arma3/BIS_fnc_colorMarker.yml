@@ -1,0 +1,35 @@
+name: BIS_fnc_colorMarker
+desc: Changes color of a marker with a little effect
+syntax:
+- call: !Unary
+  - marker
+  - color
+  - duration
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: marker
+    type: String
+  - !Item
+    name: color
+    desc: color from CfgMarkerColors
+    type: String
+  - !Item
+    name: duration
+    desc: duration of the transition
+    type: Number
+    optional: true
+    default: '1'
+groups:
+- Map and Markers
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>["BIS_marker","ColorRed",2] spawn BIS_fnc_colorMarker;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_colorMarker

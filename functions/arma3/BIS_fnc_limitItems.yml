@@ -1,0 +1,73 @@
+name: BIS_fnc_limitItems
+desc: Keeps or removes unit's items (including NVGs and binocular/designator) based on probability user sets.
+syntax:
+- call: !Unary
+  - unit
+  - chanceNVG
+  - chanceBino
+  - chanceGPS
+  - chanceMap
+  - chanceRadio
+  - chanceCompass
+  - chanceWatch
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: unit
+    type: Object
+  - !Item
+    name: chanceNVG
+    desc: |-
+      chance to keep NVGs in % (range 0..100)
+      * 0 = NVGs are always removed
+      * 100 = NVGs are always kept
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: chanceBino
+    desc: chance to keep binoculars in %
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: chanceGPS
+    desc: chance to keep GPS in %
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: chanceMap
+    desc: chance to keep Map in %
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: chanceRadio
+    desc: chance to keep radio in %
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: chanceCompass
+    desc: chance to keep compass in %
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: chanceWatch
+    desc: chance to keep watch in %
+    type: Number
+    optional: true
+    default: '50'
+groups:
+- Inventory
+since:
+  arma3: '1.00'
+examples:
+- <sqf>player call BIS_fnc_limitItems;</sqf>
+- <sqf>[player, 0, 15, 30, 45, 60, 75, 90] call BIS_fnc_limitItems;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_limitItems

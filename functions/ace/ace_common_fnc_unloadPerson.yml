@@ -1,0 +1,17 @@
+name: ace_common_fnc_unloadPerson
+desc: Unload a person from a vehicle
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Returns true if successfully unloaded person
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[hurtGuy] call ace_common_fnc_unloadPerson'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_unloadPerson.sqf

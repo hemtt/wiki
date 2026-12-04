@@ -1,0 +1,20 @@
+name: BIS_fnc_carrier01Init
+desc: |-
+  This is a main function designed to assemble a dynamic aircraft carrier.
+  A carrier consists of multiple sub-objects that are linked together based on precise memory point positions in 3D space.
+syntax:
+- call: !Unary carrier
+  ret:
+    type: ScriptHandle
+  right: !Item
+    name: carrier
+    desc: an object from which the script will wait to [[getVariable|get variable]] "BIS_carrierParts"
+    type: Object
+groups:
+- Aircraft Carrier
+since:
+  arma3: '1.00'
+examples:
+- <sqf>myCarrier call BIS_fnc_carrier01Init;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_carrier01Init

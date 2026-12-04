@@ -1,0 +1,17 @@
+name: CBA_diagnostic_fnc_projectileTracking_handleFired
+desc: Handles the "Fired" event for projectile tracking
+syntax:
+- call: !Unary
+  - eargs
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: eargs
+    desc: Fired Event Args
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- player addEventHandler ["Fired", CBA_diagnostic_fnc_projectileTracking_handleFired];
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/diagnostic/fnc_projectileTracking_handleFired.sqf

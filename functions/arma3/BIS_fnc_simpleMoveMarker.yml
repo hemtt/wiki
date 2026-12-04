@@ -1,0 +1,36 @@
+name: BIS_fnc_simpleMoveMarker
+desc: Move the provided marker to a new position. Simple version of [[BIS_fnc_moveMarker]].
+syntax:
+- call: !Unary
+  - marker
+  - newPosition
+  - duration
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: marker to move
+    type: String
+  - !Item
+    name: newPosition
+    desc: new position, [[Position#Position2D|2D]] or 3D
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: duration
+    desc: how long it takes to move the marker in seconds
+    type: Number
+    optional: true
+    default: '5'
+groups:
+- Map and Markers
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>["BIS_marker", [1111,2222, 0]] call BIS_fnc_moveMarker;</sqf>
+- <sqf>["BIS_marker", getMarkerPos "BIS_marker2", 2] call BIS_fnc_simpleMoveMarker;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_simpleMoveMarker

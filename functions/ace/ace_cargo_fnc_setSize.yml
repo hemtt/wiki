@@ -1,0 +1,28 @@
+name: ace_cargo_fnc_setSize
+desc: |-
+  Sets the cargo size of any object. Has global effect.
+  Adds the load action menu if necessary.
+  A negative size disables the object's cargo interactions.
+syntax:
+- call: !Unary
+  - object
+  - size
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: size
+    desc: Cargo size
+    type: Number
+    optional: true
+    default: nil
+examples:
+- '[cursorObject, 3] call ace_cargo_fnc_setSize'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_setSize.sqf

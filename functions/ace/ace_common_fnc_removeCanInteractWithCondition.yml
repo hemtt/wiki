@@ -1,0 +1,16 @@
+name: ace_common_fnc_removeCanInteractWithCondition
+desc: Remove a condition that gets checked by ace_common_fnc_canInteractWith.
+syntax:
+- call: !Unary
+  - conditionName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: conditionName
+    desc: The conditions id.
+    type: String
+examples:
+- '["ID"] call ace_common_fnc_removeCanInteractWithCondition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_removeCanInteractWithCondition.sqf

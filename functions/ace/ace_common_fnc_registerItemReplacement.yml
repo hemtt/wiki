@@ -1,0 +1,43 @@
+name: ace_common_fnc_registerItemReplacement
+desc: |-
+  Registers an event handler that replaces an item or item type with one or
+  more other items.
+syntax:
+- call: !Unary
+  - oldItem
+  - newItems
+  - replaceInherited
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: oldItem
+    desc: Item or item type ID to replace
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+  - !Item
+    name: newItems
+    desc: Item or list of items
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: replaceInherited
+    desc: Replace items that inherit from original item (only if 0 is STRING)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["FirstAidKit", "ACE_fieldDressing"] call ace_common_fnc_registerItemReplacement'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_registerItemReplacement.sqf

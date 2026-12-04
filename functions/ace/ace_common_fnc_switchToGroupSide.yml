@@ -1,0 +1,31 @@
+name: ace_common_fnc_switchToGroupSide
+desc: Stack group switches. Will always trace back to original group.
+syntax:
+- call: !Unary
+  - unit
+  - switch
+  - id
+  - side
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: switch
+    desc: switch
+    type: Boolean
+  - !Item
+    name: id
+    desc: id
+    type: String
+  - !Item
+    name: side
+    desc: side
+    type: Side
+examples:
+- '[bob, true, "id", SIDE] call ace_common_fnc_switchToGroupSide'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_switchToGroupSide.sqf

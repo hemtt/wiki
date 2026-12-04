@@ -1,0 +1,21 @@
+name: acre_sys_rpc_fnc_addProcedure
+desc: Adds a procedure for when a message is received from the teamspeak plugin. Note only one callback exists before procedure this will override any previously setup callbacks for the specified procedure name.
+syntax:
+- call: !Unary
+  - procedureName
+  - procedureCodeBlock
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: procedureName
+    desc: Procedure name
+    type: String
+  - !Item
+    name: procedureCodeBlock
+    desc: Callback code
+    type: Code
+examples:
+- '["localStopSpeaking", {systemChat "localStopSpeaking";}] call acre_sys_rpc_fnc_addProcedure'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rpc/fnc_addProcedure.sqf

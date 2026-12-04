@@ -1,0 +1,22 @@
+name: ace_captives_fnc_canUnloadCaptive
+desc: Check if the unit can unload a captive from the vehicle.
+syntax:
+- call: !Unary
+  - player
+  - unit
+  ret:
+    type: Boolean
+    desc: The return value
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit that wants to unload a captive (player)
+    type: Object
+  - !Item
+    name: unit
+    desc: A captive loaded in a vehicle
+    type: Object
+examples:
+- '[player, bob] call ACE_captives_fnc_canUnloadCaptive;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_canUnloadCaptive.sqf

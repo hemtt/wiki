@@ -1,0 +1,73 @@
+name: ace_tagging_fnc_createTag
+desc: Creates a tag and handle its destruction. Only execute on the server.
+syntax:
+- call: !Unary
+  - tagPosASL
+  - vectorDirAndUp
+  - texture
+  - object
+  - unit
+  - material
+  - tagModel
+  - isVehicleTag
+  - sound
+  ret:
+    type: Boolean
+    desc: Tag created
+  right: !Array
+  - !Item
+    name: tagPosASL
+    desc: Position ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: vectorDirAndUp
+    desc: Vector dir and up
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: texture
+    desc: Color of the tag (valid colors are black, red, green and blue or full path to custom texture)
+    type: String
+  - !Item
+    name: object
+    desc: Object it should be tied to
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit that created the tag
+    type: Object
+  - !Item
+    name: material
+    desc: Material of the tag
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: tagModel
+    desc: Model of the tag
+    type: String
+    optional: true
+    default: '"ace_tagging_texture1m"'
+  - !Item
+    name: isVehicleTag
+    desc: Vehicle Tag
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: sound
+    desc: Sound
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    optional: true
+    default: nil
+examples:
+- '[positionASL, vectorDirAndUp, "z\ace\addons\tagging\UI\tags\black\0.paa", object] call ace_tagging_fnc_createTag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_createTag.sqf

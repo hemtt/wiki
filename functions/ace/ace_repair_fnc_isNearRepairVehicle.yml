@@ -1,0 +1,17 @@
+name: ace_repair_fnc_isNearRepairVehicle
+desc: Checks if a unit is near an engineering vehicle.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is near engineering vehicle
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[unit] call ace_repair_fnc_isNearRepairVehicle'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_isNearRepairVehicle.sqf

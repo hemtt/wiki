@@ -1,0 +1,48 @@
+name: CBA_fnc_attachToBone
+desc: Attach the child object to the a bone in the parent object, maintaining the relative orientation or matching the bone orientation.
+syntax:
+- call: !Unary
+  - child
+  - parent
+  - bone
+  - matchOrientation
+  - lod
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: child
+    desc: Child object to be attached to parent
+    type: Object
+  - !Item
+    name: parent
+    desc: Parent object to which child will be attached
+    type: Object
+  - !Item
+    name: bone
+    desc: Bone name
+    type: String
+  - !Item
+    name: matchOrientation
+    desc: 'Orientation True: match bone orientation, False: maintain relative orientation'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: lod
+    desc: LOD in which to check for bone <NUMBER>
+    type: String
+    optional: true
+    default: 1e15 for Memory LOD
+examples:
+- |-
+  [_child, _vehicle, _bone, false] call cba_fnc_attachToBone
+  [drill, player, "RightForeArmRoll", false] call cba_fnc_attachToBone
+
+  private _pylon = "cba_pylons_pylon_single_fixed" createVehicle [0, 0, 0];
+  _pylon setPylonLoadout [1, "PylonRack_12Rnd_PG_missiles", true];
+  _pylon setPosASL eyePos player;
+  _pylon setDir getDir player;
+  [_pylon, player, "Launcher", false] call cba_fnc_attachToBone;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_attachToBone.sqf

@@ -1,0 +1,48 @@
+name: CBA_fnc_removeWeaponCargo
+desc: |-
+  Removes specific weapon(s) from cargo space.
+
+  Warning: All weapon attachments/magazines in container will become detached.
+  Warning: Preset weapons without non-preset parents will get their attachments re-added (engine limitation).
+syntax:
+- call: !Unary
+  - container
+  - item
+  - count
+  - keepAttachments
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: container
+    desc: Object with cargo
+    type: Object
+  - !Item
+    name: item
+    desc: Classname of weapon(s) to remove
+    type: String
+  - !Item
+    name: count
+    desc: Number of weapon(s) to remove
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: keepAttachments
+    desc: Keep attachments/magazines of the removed weapon
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  // Remove 1 Binocular from a box
+  _success = [myCoolWeaponBox, "Binocular"] call CBA_fnc_removeWeaponCargo;
+
+  // Remove 2 M16A2 from a box
+  _success = [myCoolWeaponBox, "M16A2", 2] call CBA_fnc_removeWeaponCargo;
+
+  // Remove 1 MX (with ACO and IR pointer) from a box and keep attachments
+  _success = [myCoolWeaponBox, "arifle_MX_ACO_pointer_F", 1, true] call CBA_fnc_removeWeaponCargo;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removeWeaponCargo.sqf

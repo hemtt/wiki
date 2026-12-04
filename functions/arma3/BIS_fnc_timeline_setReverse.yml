@@ -1,0 +1,27 @@
+name: BIS_fnc_timeline_setReverse
+desc: Change direction of timeline.
+syntax:
+- call: !Unary
+  - timeline
+  - reverse
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+  - !Item
+    name: reverse
+    desc: '[[true]] to reverse timeline, [[false]] to not reverse it'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline, false] call BIS_fnc_timeline_setReverse;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_setReverse

@@ -1,0 +1,52 @@
+name: ace_scopes_fnc_calculateZeroAngleCorrection
+desc: Calculates the zero angle correction for the new zero range based on current zero range and bore height (distance between bore- and sight axis).
+syntax:
+- call: !Unary
+  - oldZeroRange
+  - newZeroRange
+  - boreHeight
+  - weapon
+  - muzzle
+  - ammo
+  - magazine
+  - advancedBallistics
+  ret:
+    type: Number
+    desc: Zero angle correction
+  right: !Array
+  - !Item
+    name: oldZeroRange
+    desc: Old Zero range
+    type: Number
+  - !Item
+    name: newZeroRange
+    desc: New Zero range
+    type: Number
+  - !Item
+    name: boreHeight
+    desc: Bore height - cm
+    type: Number
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: Muzzle
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+  - !Item
+    name: advancedBallistics
+    desc: Advanced Ballistics enabled?
+    type: Boolean
+examples:
+- '[5, 6, 3.81, "arifle_MXM_F", "B_65x39_Caseless", "30Rnd_65x39_caseless_mag", true] call ace_scopes_fnc_calculateZeroAngleCorrection'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/scopes/functions/fnc_calculateZeroAngleCorrection.sqf

@@ -1,0 +1,36 @@
+name: BIS_fnc_garage
+desc: Splendid&trade; Virtual Arsenal Garage.
+syntax:
+- call: !Unary
+  - mode
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: case-sensitive. Can be "Open"; other cases are for internal use
+    type: String
+    optional: true
+    default: '"Open"'
+  - !Item
+    name: params
+    desc: |-
+      depending on ''mode'', can be:
+      * "Open": [fullGarage, garageCentre]
+      ** fullGarage: [[Boolean]] - (Optional, default [[false]])
+      ** garageCentre: [[Object]] - (Optional, default [[objNull]]) the garage centre as vehicle; will be deleted on opening
+    type: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Vehicles
+- Broken Functions
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[] call BIS_fnc_garage;</sqf>
+- "<sqf>\nplayer addAction [\"Open Garage\", {\n\n \t// create a position 30 meters infront of the player\n\t_pos = player getPos [30,getDir player];\n\n\t// create empty helipad at the position and save it in the global variable BIS_fnc_garage_center\n\tBIS_fnc_garage_center = createVehicle [\"Land_HelipadEmpty_F\", _pos, [], 0, \"CAN_COLLIDE\"];\n\n\t[\"Open\", true] call BIS_fnc_garage;\n}];\n</sqf>"
+- "<sqf>\nplayer addAction [\"Open Garage\", {\n\n \t// create a position 30 meters infront of the player\n\t_pos = player getPos [30, getDir player];\n\n\t// create empty helipad at the position\n\t_vehicle = createVehicle [\"Land_HelipadEmpty_F\", _pos, [], 0, \"CAN_COLLIDE\"];\n\n\t// pass created vehicle to function for use as position\n\t[\"Open\", [true, _vehicle]] call BIS_fnc_garage;\n}];\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_garage

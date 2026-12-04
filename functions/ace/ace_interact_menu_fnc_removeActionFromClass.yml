@@ -1,0 +1,34 @@
+name: ace_interact_menu_fnc_removeActionFromClass
+desc: Removes an action from a class.
+syntax:
+- call: !Unary
+  - objectType
+  - typeNum
+  - fullPath
+  - useInheritance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objectType
+    desc: TypeOf of the class
+    type: String
+  - !Item
+    name: typeNum
+    desc: Type of action, 0 for actions, 1 for self-actions
+    type: Number
+  - !Item
+    name: fullPath
+    desc: Full path of the new action
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: useInheritance
+    desc: Remove action from child classes
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[typeOf cursorTarget, 0, ["ACE_TapShoulderRight", "VulcanPinch"]] call ace_interact_menu_fnc_removeActionFromClass;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_removeActionFromClass.sqf

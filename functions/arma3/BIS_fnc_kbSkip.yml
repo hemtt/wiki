@@ -1,0 +1,54 @@
+name: BIS_fnc_kbSkip
+desc: Skip a conversation started with [[BIS_fnc_kbTell]]. Currently played sentence will be finished.
+syntax:
+- call: !Unary
+  - topicName
+  - mission
+  - wait
+  ret:
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: topicName
+    desc: either topic name or the person currently talking
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: mission
+    type: String
+    optional: true
+    default: missionName
+  - !Item
+    name: wait
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+groups:
+- Conversations
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["topic1", "currentMission"] call BIS_fnc_kbSkip;</sqf>
+- <sqf>[player] call BIS_fnc_kbSkip;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_kbSkip

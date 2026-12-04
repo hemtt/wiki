@@ -1,0 +1,23 @@
+name: acre_sys_rack_fnc_getHearableVehicleRacks
+desc: Returns the rack IDs for a specific vehicle that a player can hear.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Hearable racks
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Target Vehicle
+    type: Object
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+examples:
+- '[vehicle acre_player, acre_player] call acre_sys_rack_fnc_getHearableVehicleRacks'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_getHearableVehicleRacks.sqf

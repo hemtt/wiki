@@ -1,0 +1,24 @@
+name: ace_common_fnc_dumpArray
+desc: Dumps an array to the RPT, showing the depth of each element.
+syntax:
+- call: !Unary
+  - var
+  - depth
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: var
+    desc: Array to be dumped
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: depth
+    desc: Depth
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[[0, [1,2], [[3]]]] call ace_common_fnc_dumpArray'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_dumpArray.sqf

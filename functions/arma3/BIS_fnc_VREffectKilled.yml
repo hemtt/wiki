@@ -1,0 +1,37 @@
+name: BIS_fnc_VREffectKilled
+desc: Delete body of a virtual soldier after he's killed.
+syntax:
+- call: !Unary
+  - object
+  - instant
+  - delay
+  ret:
+    type: Boolean
+    desc: '[[true]] when the function is done'
+  right: !Array
+  - !Item
+    name: object
+    desc: object
+    type: Object
+  - !Item
+    name: instant
+    desc: '[[true]] to delete the body right away, [[false]] to add killed [[addEventHandler|EH]] which will delete it after death'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: delay
+    desc: time in seconds before the body disappears
+    type: Number
+    optional: true
+    default: '10'
+groups:
+- VR
+since:
+  arma3: '1.24'
+examples:
+- <sqf>[player] call BIS_fnc_VREffectKilled;</sqf>
+- <sqf>[player, true, 5] spawn BIS_fnc_VREffectKilled;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_VREffectKilled

@@ -1,0 +1,21 @@
+name: zen_editor_fnc_handleTreeButtons
+desc: Handles clicking the tree collapse and expand all buttons.
+syntax:
+- call: !Unary
+  - ''
+  - expand
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Display (not used)
+    type: Display
+  - !Item
+    name: expand
+    desc: Expand
+    type: Boolean
+examples:
+- '[DISPLAY, false] call zen_editor_fnc_handleTreeButtons'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_handleTreeButtons.sqf

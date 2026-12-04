@@ -1,0 +1,29 @@
+name: ace_overpressure_fnc_getOverPressureValues
+desc: |-
+  Cache the shot data for a given weapon/mag/ammo combination.
+  Will use the config that has the highest priority.
+syntax:
+- call: !Unary
+  - weapon
+  - ammo
+  - magazine
+  ret:
+    type: Number
+    desc: 'Shot Config <ARRAY>: 0: Angle <NUMBER> 1: Range <NUMBER> 2: Damage <NUMBER> 3: Offset'
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: ammo
+    desc: Magazine
+    type: String
+  - !Item
+    name: magazine
+    desc: Ammo
+    type: String
+examples:
+- '["cannon_125mm","Sh_125mm_APFSDS_T_Green","24Rnd_125mm_APFSDS_T_Green"] call ace_overpressure_fnc_getOverPressureValues'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overpressure/functions/fnc_getOverPressureValues.sqf

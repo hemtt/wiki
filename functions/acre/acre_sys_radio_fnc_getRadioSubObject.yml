@@ -1,0 +1,17 @@
+name: acre_sys_radio_fnc_getRadioSubObject
+desc: Gets the radio subobject
+syntax:
+- call: !Unary
+  - class
+  ret:
+    type: Object
+    desc: Radio subobject
+  right: !Array
+  - !Item
+    name: class
+    desc: Unique Radio ID
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_radio_fnc_getRadioSubObject'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_getRadioSubObject.sqf

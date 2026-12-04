@@ -1,0 +1,22 @@
+name: ace_dragging_fnc_canDrop
+desc: Checks if unit can drop the dragged object.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Boolean
+    desc: Can the unit drop the object?
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that is currently dragging an object
+    type: Object
+  - !Item
+    name: target
+    desc: Object being dragged
+    type: Object
+examples:
+- '[player, cursorTarget] call ace_dragging_fnc_canDrop;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_canDrop.sqf

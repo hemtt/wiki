@@ -1,0 +1,21 @@
+name: CBA_fnc_addAttachmentCondition
+desc: Adds condition to be able to switch to an attachment.
+syntax:
+- call: !Unary
+  - item
+  - condition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: item
+    desc: _item - Attachment classname
+    type: String
+  - !Item
+    name: condition
+    desc: _condition - Code (return false if not allowed)
+    type: Code
+examples:
+- '["ACE_acc_pointer_red", { false }] call CBA_fnc_addAttachmentCondition'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/accessory/fnc_addAttachmentCondition.sqf

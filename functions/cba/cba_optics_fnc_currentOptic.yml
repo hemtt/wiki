@@ -1,0 +1,17 @@
+name: cba_optics_fnc_currentOptic
+desc: Reports the currently selected optic classname of a person.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: The optic of the current weapon. If the weapon has no optic, it reports the current weapon instead. This never reports a muzzle, but the actual weapon. Will report the binocular if selected. If no weapon is equipped or selected, it reports the empty string "". Reports the empty string "" for vehicles and the null object.
+  right: !Array
+  - !Item
+    name: unit
+    desc: A unit with weapon
+    type: Object
+examples:
+- player call cba_optics_fnc_currentOptic
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/optics/fnc_currentOptic.sqf

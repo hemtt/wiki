@@ -1,0 +1,27 @@
+name: CBA_fnc_getWeaponModes
+desc: Gets the list of possible modes for a weapon.
+syntax:
+- call: !Unary
+  - weapon
+  - includeHidden
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: All weapon mode names
+  right: !Array
+  - !Item
+    name: weapon
+    desc: class name of the weapon to examine
+    type: String
+  - !Item
+    name: includeHidden
+    desc: true - report AI only modes, false - report player modes
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  _modes = "M4A1_RCO_GL" call CBA_fnc_getWeaponModes
+  -> ["M4_ACOG_Muzzle", "M203Muzzle"]
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getWeaponModes.sqf

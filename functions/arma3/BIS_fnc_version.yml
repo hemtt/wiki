@@ -1,0 +1,27 @@
+name: BIS_fnc_version
+desc: |-
+  Detects which '''{{arma2}}''' expansions and addons are available. Only works in {{arma2}}/{{arma2oa}}.
+  {{Feature|informative|{{Name|arma2acr}} is not detected by this function.}}
+syntax:
+- call: Nular
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: |-
+      can contain:
+      * 0: {{arma2}}
+      * 1: {{arma2oa}}
+      * 2: {{Name|arma2baf}}
+      * 4: {{Name|arma2pmc}}
+groups:
+- Diagnostic
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _availableExpansions = call BIS_fnc_version;</sqf>
+- <sqf>private _playerHasPMC = 4 in (call BIS_fnc_version);</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_version

@@ -1,0 +1,21 @@
+name: ace_captives_fnc_handlePlayerChanged
+desc: Handles playerChanged.  Resets "showHUD" based on handcuff status
+syntax:
+- call: !Unary
+  - newUnit
+  - oldUnit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newUnit
+    desc: _newUnit
+    type: Object
+  - !Item
+    name: oldUnit
+    desc: _oldUnit
+    type: Object
+examples:
+- '[bob1, bob2] call ACE_captives_fnc_handlePlayerChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_handlePlayerChanged.sqf

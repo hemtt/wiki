@@ -1,0 +1,26 @@
+name: ace_medical_engine_fnc_damageBodyPart
+desc: Damages a body part of a local unit. Does not kill the unit.
+syntax:
+- call: !Unary
+  - unit
+  - selection
+  - damage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: selection
+    desc: Selection, can be "Head", "Body", "Arms" or "Legs"
+    type: String
+  - !Item
+    name: damage
+    desc: Damaged
+    type: Boolean
+examples:
+- '[player, "HEAD", true] call ace_medical_engine_fnc_damageBodyPart'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_engine/functions/fnc_damageBodyPart.sqf

@@ -1,0 +1,47 @@
+name: BIS_fnc_cinemaBorder
+desc: Creates cinematic borders. Player cannot move during cutscene.
+syntax:
+- call: !Unary
+  - mode
+  - duration
+  - sound
+  - view
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: can be
+    type: !NumberEnum
+    - value: 0
+      desc: In
+      since: null
+    - value: 1
+      desc: Out
+      since: null
+  - !Item
+    name: duration
+    desc: duration in seconds
+    type: Number
+    optional: true
+    default: '1.5'
+  - !Item
+    name: sound
+    desc: play sound
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: view
+    desc: lock 1st-person-view
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[1, 2, true, true] call BIS_fnc_cinemaBorder;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_cinemaBorder

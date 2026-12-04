@@ -1,0 +1,30 @@
+name: CBA_fnc_addBinocularMagazine
+desc: Adds a magazine to the units rangefinder.
+syntax:
+- call: !Unary
+  - unit
+  - magazine
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: A unit
+    type: Object
+  - !Item
+    name: magazine
+    desc: The magazine to add
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo count of the magazine
+    type: Number
+    optional: true
+    default: full magazine
+examples:
+- |-
+  player addWeapon "Laserdesignator";
+  [player, "Laserbatteries"] call CBA_fnc_addBinocularMagazine;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_addBinocularMagazine.sqf

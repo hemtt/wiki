@@ -1,0 +1,24 @@
+name: zen_common_fnc_getDefaultInventory
+desc: Returns the default config defined inventory of the given object.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Default Inventory
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+examples:
+- '[_object] call zen_common_fnc_getDefaultInventory'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getDefaultInventory.sqf

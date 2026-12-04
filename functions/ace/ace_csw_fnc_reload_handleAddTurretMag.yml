@@ -1,0 +1,39 @@
+name: ace_csw_fnc_reload_handleAddTurretMag
+desc: |-
+  Handles adding ammo to a turret.
+  Called from a global event but only runs where turret is local.
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  - carryMag
+  - ammoReceived
+  - returnTo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+  - !Item
+    name: turret
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: carryMag
+    desc: Vehicle Magazine
+    type: String
+  - !Item
+    name: ammoReceived
+    desc: Ammo in magazine
+    type: Number
+  - !Item
+    name: returnTo
+    desc: Unit or object to return leftover ammo to
+    type: Object
+examples:
+- '[cursorTarget, [0], "200Rnd_127x99_mag_Tracer_Red", 70, player] call ace_csw_fnc_reload_handleAddTurretMag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_reload_handleAddTurretMag.sqf

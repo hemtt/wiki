@@ -1,0 +1,25 @@
+name: ace_common_fnc_uniqueItems
+desc: Returns list of unique items in the target's inventory.
+syntax:
+- call: !Unary
+  - target
+  - includeMagazines
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Items
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: includeMagazines
+    desc: Include magazines
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[player, 2] call ace_common_fnc_uniqueItems'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_uniqueItems.sqf

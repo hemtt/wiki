@@ -1,0 +1,26 @@
+name: ace_medical_blood_fnc_spurt
+desc: Spurts blood on the ground based on the direction and damage.
+syntax:
+- call: !Unary
+  - unit
+  - direction
+  - damage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: direction
+    desc: Direction
+    type: Number
+  - !Item
+    name: damage
+    desc: Damage
+    type: Number
+examples:
+- '[player, random 360, 1] call ace_medical_blood_fnc_spurt'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_blood/functions/fnc_spurt.sqf

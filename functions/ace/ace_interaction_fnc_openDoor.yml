@@ -1,0 +1,21 @@
+name: ace_interaction_fnc_openDoor
+desc: Open door.
+syntax:
+- call: !Unary
+  - house
+  - door
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: house
+    desc: House
+    type: Object
+  - !Item
+    name: door
+    desc: Door
+    type: String
+examples:
+- '[house, "door"] call ace_interaction_fnc_openDoor'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_openDoor.sqf

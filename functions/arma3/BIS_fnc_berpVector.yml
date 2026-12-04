@@ -1,0 +1,38 @@
+name: BIS_fnc_berpVector
+desc: Wrapper for [[BIS_fnc_berp]] applying to each respective element of current and target vectors.
+syntax:
+- call: !Unary
+  - a
+  - b
+  - delta
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: the interpolated vector
+  right: !Array
+  - !Item
+    name: a
+    desc: the current vector
+    type: Vector3d
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: b
+    desc: the target vector
+    type: Vector3d
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: delta
+    desc: the delta time in range 0..1
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Interpolation
+since:
+  arma3: '1.78'
+examples:
+- <sqf>private _vector = [[1,2,3], [11,12,13], 0.1] call BIS_fnc_berpVector;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_berpVector

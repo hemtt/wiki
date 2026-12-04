@@ -1,0 +1,41 @@
+name: ace_arsenal_fnc_itemInfo
+desc: Update arsenal's info box.
+syntax:
+- call: !Unary
+  - display
+  - control
+  - curSel
+  - itemCfg
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Arsenal display
+    type: Display
+  - !Item
+    name: control
+    desc: Current panel control (nil if item config is null)
+    type: !OneOf
+    - type: Control
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+  - !Item
+    name: curSel
+    desc: Current panel selection (nil if item config is null)
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+  - !Item
+    name: itemCfg
+    desc: Item config entry
+    type: Config
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_itemInfo.sqf

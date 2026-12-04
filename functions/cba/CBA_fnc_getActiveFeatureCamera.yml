@@ -1,0 +1,24 @@
+name: CBA_fnc_getActiveFeatureCamera
+desc: |-
+  Returns active feature camera.
+
+  Checks for the following feature cameras:
+  - Curator
+  - Arsenal camera (BIS_fnc_arsenal)
+  - Nexus Spectator (BIS_fnc_EGSpectator)
+  - Establishing shot (BIS_fnc_establishingShot)
+  - Splendid camera (BIS_fnc_camera)
+  - Animation viewer (BIS_fnc_animViewer)
+  - Classic camera (BIS_fnc_cameraOld)
+  - SOG Cinematic module camera
+
+  And cameras registered via CBA_fnc_registerFeatureCamera.
+syntax:
+- call: Nular
+  ret:
+    type: String
+    desc: Active feature camera ("" if none)
+examples:
+- _result = [] call CBA_fnc_getActiveFeatureCamera
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getActiveFeatureCamera.sqf

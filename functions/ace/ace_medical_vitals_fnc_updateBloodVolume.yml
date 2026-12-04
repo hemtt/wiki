@@ -1,0 +1,26 @@
+name: ace_medical_vitals_fnc_updateBloodVolume
+desc: Update unit blood volume
+syntax:
+- call: !Unary
+  - unit
+  - deltaT
+  - syncValues
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: deltaT
+    desc: Time since last update
+    type: Number
+  - !Item
+    name: syncValues
+    desc: Sync value?
+    type: Boolean
+examples:
+- '[player, 5, false] call ace_medical_vitals_fnc_updateBloodVolume'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_vitals/functions/fnc_updateBloodVolume.sqf

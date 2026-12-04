@@ -1,0 +1,25 @@
+name: ace_arsenal_fnc_sortStatement_protection
+desc: Statement to sort items by their protection (combination of ballistic and explosive).
+syntax:
+- call: !Unary
+  - itemInfo
+  - ballisticCo
+  - explosiveCo
+  ret:
+    type: Number
+    desc: Sorting Value
+  right: !Array
+  - !Item
+    name: itemInfo
+    desc: Item Config
+    type: Config
+  - !Item
+    name: ballisticCo
+    desc: Ballistic (passthrough) coefficent
+    type: Number
+  - !Item
+    name: explosiveCo
+    desc: Explosive (armor) coefficent
+    type: Number
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_sortStatement_protection.sqf

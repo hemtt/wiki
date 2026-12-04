@@ -1,0 +1,17 @@
+name: ace_hitreactions_fnc_getRandomAnimation
+desc: Get a random fall animation for the unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: Fall animation
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[bob] call ACE_hitreactions_fnc_getRandomAnimation'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hitreactions/functions/fnc_getRandomAnimation.sqf

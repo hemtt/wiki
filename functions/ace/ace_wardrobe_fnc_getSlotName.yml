@@ -1,0 +1,17 @@
+name: ace_wardrobe_fnc_getSlotName
+desc: Getter Function
+syntax:
+- call: !Unary
+  - typeNumber
+  ret:
+    type: String
+    desc: Localised Displayname
+  right: !Array
+  - !Item
+    name: typeNumber
+    desc: TYPENUMBER
+    type: Number
+examples:
+- TYPE_HMD call ace_wardrobe_fnc_getSlotName;
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/wardrobe/functions/fnc_getSlotName.sqf

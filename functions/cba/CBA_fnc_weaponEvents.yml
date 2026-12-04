@@ -1,0 +1,28 @@
+name: CBA_fnc_weaponEvents
+desc: |-
+  Execute weapon events framework.
+
+  class MyWeapon: MyWeapon_base {
+  class EventHandlers {
+  fired = "_this call CBA_fnc_weaponEvents";
+  };
+  };
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that fired the weapon
+    type: Object
+  - !Item
+    name: weapon
+    desc: The weapon fired by the unit
+    type: String
+examples:
+- fired = "_this call CBA_fnc_weaponEvents";
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_weaponEvents.sqf

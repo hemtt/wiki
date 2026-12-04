@@ -1,0 +1,21 @@
+name: ace_csw_fnc_getMagazineGroup
+desc: |-
+  The vehicle magazines a carry magazine can be loaded as, with how much each holds.
+
+  Pure config, so it is read once per carry magazine and kept for the session. Callers pick from the
+  result rather than walking the magazine groups themselves.
+syntax:
+- call: !Unary
+  - carryMag
+  ret:
+    type: Number
+    desc: 'Vehicle magazines <ARRAY> 0: Classname <STRING> 1: Ammo'
+  right: !Array
+  - !Item
+    name: carryMag
+    desc: Carry magazine
+    type: String
+examples:
+- '"ACE_csw_100Rnd_127x99_mag" call ace_csw_fnc_getMagazineGroup'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_getMagazineGroup.sqf

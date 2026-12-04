@@ -1,0 +1,22 @@
+name: ace_refuel_fnc_canTakeNozzle
+desc: Check if a unit can take a fuel nozzle
+syntax:
+- call: !Unary
+  - unit
+  - object
+  ret:
+    type: Boolean
+    desc: Can connect
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: object
+    desc: Fuel Source or Nozzle
+    type: Object
+examples:
+- '[player, cursorObject] call ace_refuel_fnc_canTakeNozzle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_canTakeNozzle.sqf

@@ -1,0 +1,73 @@
+name: BIS_fnc_setIdentity
+desc: |-
+  Sets the unit's identity.
+  {{Feature|informative|
+  * When executed on server, the identity will be [[Multiplayer Scripting#Join In Progress|JIP]] compatible.
+  * Before {{GVI|arma3|1.92}}, this function was {{Icon|serverExec|32}}.
+  }}
+syntax:
+- call: !Unary
+  - object
+  - face
+  - speaker
+  - pitch
+  - callsign
+  - name
+  - glasses
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: object
+    type: Object
+  - !Item
+    name: face
+    desc: 'face from {{Link|Arma 3: CfgIdentities#Faces|CfgFaces}}'
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: speaker
+    desc: 'speaker from {{Link|Arma 3: CfgIdentities#Speakers|CfgVoice}}'
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: pitch
+    desc: speaker pitch (1 is normal pitch, 2 = chipmunk, 0.5 = Darth Vader, etc)
+    type: String
+    optional: true
+    default: '-1'
+  - !Item
+    name: callsign
+    desc: callsign
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: name
+    desc: unit name
+    type: String
+    optional: true
+    default: '""'
+    since:
+      arma3: '1.92'
+  - !Item
+    name: glasses
+    desc: 'glasses from {{Link|Arma 3: CfgGlasses|CfgGlasses}} - use "" to remove glasses'
+    type: String
+    optional: true
+    default: nil
+    since:
+      arma3: '1.92'
+groups:
+- Object Manipulation
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, "Kerry", "Male01ENGB", 1.05, "Big Daddy"] call BIS_fnc_setIdentity;</sqf>
+- <sqf>[bob, nil, nil, 1.6, nil, "Miki Maus", "G_Shades_Black"] call BIS_fnc_setIdentity;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setIdentity

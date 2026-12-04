@@ -1,0 +1,41 @@
+name: BIS_fnc_helicopterSeatMove
+desc: Plays cockpit animation. '''{{tkoh}} only'''.
+syntax:
+- call: !Unary
+  - unit
+  - gesture
+  ret:
+    type: String
+    desc: animation full name - "" if animation not found
+  right: !Array
+  - !Item
+    name: unit
+    type: Object
+  - !Item
+    name: gesture
+    desc: ''
+    type: !StringEnum
+    - value: greet
+      desc: null
+      since: null
+    - value: look
+      desc: null
+      since: null
+    - value: point
+      desc: null
+      since: null
+    - value: thumbDown
+      desc: null
+      since: null
+    - value: thumbUp
+      desc: null
+      since: null
+groups:
+- Helicopters
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[instructor, "thumbUp"] call BIS_fnc_helicopterSeatMove;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_helicopterSeatMove

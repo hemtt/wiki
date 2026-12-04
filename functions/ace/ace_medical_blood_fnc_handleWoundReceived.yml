@@ -1,0 +1,32 @@
+name: ace_medical_blood_fnc_handleWoundReceived
+desc: Handles the wounds received event by triggering any needed blood creation.
+syntax:
+- call: !Unary
+  - unit
+  - allDamages
+  - shooter
+  - damageType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: allDamages
+    desc: Damage done to each body part
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: shooter
+    desc: Shooter
+    type: Object
+  - !Item
+    name: damageType
+    desc: Ammo classname or damage type
+    type: String
+examples:
+- '[player, "Body", 0.5, badGuy] call ace_medical_blood_fnc_handleWoundReceived'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_blood/functions/fnc_handleWoundReceived.sqf

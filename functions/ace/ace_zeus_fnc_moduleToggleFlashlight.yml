@@ -1,0 +1,31 @@
+name: ace_zeus_fnc_moduleToggleFlashlight
+desc: Zeus module function to toggle flashlights.
+syntax:
+- call: !Unary
+  - logic
+  - toggle
+  - addGear
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic object
+    type: Object
+  - !Item
+    name: toggle
+    desc: Toggle mode
+    type: Boolean
+  - !Item
+    name: addGear
+    desc: Add gear
+    type: Boolean
+  - !Item
+    name: target
+    desc: Target units (-1 - Selected group, 0 - BLUFOR, 1 - OPFOR, 2 - Independent, 3 - Civilian)
+    type: Number
+examples:
+- '[LOGIC, true, true, -1] call ace_zeus_fnc_moduleToggleFlashlight'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleToggleFlashlight.sqf

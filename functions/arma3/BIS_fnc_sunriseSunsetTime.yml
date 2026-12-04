@@ -1,0 +1,21 @@
+name: BIS_fnc_sunriseSunsetTime
+desc: Calculate sunrise and sunset time.
+syntax:
+- call: !Unary date
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: '[sunriseTime, sunsetTime]. Returns special values when the world position is behind the polar cicle: [0,-1] - polar summer (i.e., no sunset), [-1,0] - polar winter (i.e., no sunrise).'
+  right: !Item
+    name: date
+    desc: date in format [[Date]]
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Environment
+since:
+  arma3: '1.58'
+examples:
+- <sqf>private _sunriseSunsetTime = date call BIS_fnc_sunriseSunsetTime; // get sunrise/sunset time for the current date</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sunriseSunsetTime

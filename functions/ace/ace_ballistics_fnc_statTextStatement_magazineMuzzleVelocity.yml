@@ -1,0 +1,21 @@
+name: ace_ballistics_fnc_statTextStatement_magazineMuzzleVelocity
+desc: Text statement for the magazine ammo muzzle velocity stat.
+syntax:
+- call: !Unary
+  - stats
+  - configMagazine
+  ret:
+    type: String
+    desc: Display text
+  right: !Array
+  - !Item
+    name: stats
+    desc: Stats (unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: configMagazine
+    desc: Item config path
+    type: Config
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/ballistics/functions/fnc_statTextStatement_magazineMuzzleVelocity.sqf

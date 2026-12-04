@@ -1,0 +1,36 @@
+name: CBA_fnc_bitflagsSet
+desc: |-
+  Sets the flags' specified bits in the flagset. Has no effect if the bits are already set.
+
+  * Values above 2^24 suffer inaccuracy at the hands of the Virtual Reality Engine. Inputs exceeding this value will error.
+syntax:
+- call: !Unary
+  - flagset
+  - flags
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    desc: Sum of set bits on success, false otherwise.
+  right: !Array
+  - !Item
+    name: flagset
+    desc: flagset to set flags within
+    type: Number
+  - !Item
+    name: flags
+    desc: flags to set
+    type: Number
+examples:
+- |-
+  [55,12] call CBA_fnc_bitflagsSet; // returns 63
+  // 55's set bits = 110111 (32,16,4,2,1)
+  // 12's set bits = 001100 (8,4)
+  // all set bits  = 111111 (32,16,8,4,2,1)
+  // sum of all set bits = 63
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_bitflagsSet.sqf

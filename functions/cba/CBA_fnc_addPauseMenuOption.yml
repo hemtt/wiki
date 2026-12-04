@@ -1,0 +1,49 @@
+name: CBA_fnc_addPauseMenuOption
+desc: Adds a menu option to the ESC menu "Options" tab.
+syntax:
+- call: !Unary
+  - name
+  - dialogOrCode
+  - condition
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: name of the menu button or array of name and tooltip
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: dialogOrCode
+    desc: Dialog to open or code to execute when clicking the menu button
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+  - !Item
+    name: condition
+    desc: condition to check whether the menu button should be shown
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: params
+    desc: parameters passed to the condition and dialog code
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["Menu Name", "RscDebugConsole"] call CBA_fnc_addPauseMenuOption;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_addPauseMenuOption.sqf

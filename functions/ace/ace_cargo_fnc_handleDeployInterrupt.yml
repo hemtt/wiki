@@ -1,0 +1,23 @@
+name: ace_cargo_fnc_handleDeployInterrupt
+desc: Handle various interruption types.
+syntax:
+- call: !Unary
+  - newPlayer
+  - oldPlayer
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newPlayer
+    desc: (New) unit
+    type: Object
+  - !Item
+    name: oldPlayer
+    desc: Old unit (for player change)
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- player call ace_cargo_fnc_handleDeployInterrupt
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_handleDeployInterrupt.sqf

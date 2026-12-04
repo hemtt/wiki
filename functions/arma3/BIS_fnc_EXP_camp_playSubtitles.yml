@@ -1,0 +1,44 @@
+name: BIS_fnc_EXP_camp_playSubtitles
+desc: |-
+  Displays the given subtitles at the correctly defined moments. Each array added to the parameters represents one subtitle.
+  {{Feature|informative|Subtitles can be cancelled by setting {{hl|BIS_fnc_EXP_camp_playSubtitles_terminate}} to [[true]].}}
+syntax:
+- call: !Unary
+  - subtitleDetailN
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Array
+  - !Infinite
+    - !Item
+      name: subtitleDetailN
+      desc: |-
+        * speaker: [[String]] - speaker's name
+        * text: [[String]] - subtitle
+        * timing: [[Number]] - time at which the subtitle is played
+      type: !ArraySized
+      - name: speaker
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: text
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: timing
+        type: Anything
+        default: null
+        desc: null
+        since: null
+groups:
+- GUI
+since:
+  arma3: '1.62'
+examples:
+- "<sqf>\n[\n\t[\"CROSSROAD\", \"Mission is a go, I repeat, mission is a go! Crossroad, out.\", 0]\n] spawn BIS_fnc_EXP_camp_playSubtitles; // shows a subtitle immediately\n</sqf>"
+- "<sqf>\n[\n\t[\"Speaker1\", \"Subtitle1\", 0],\n\t[\"Speaker2\", \"Subtitle2\", 5],\n\t[\"Speaker3\", \"Subtitle3\", 10],\n\t[\"Speaker4\", \"Subtitle4\", 15]\n] spawn BIS_fnc_EXP_camp_playSubtitles; // displays 4 subtitles with 5 seconds between them\n\nsleep 7;\nBIS_fnc_EXP_camp_playSubtitles_terminate = true; // closes subtitles\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_playSubtitles

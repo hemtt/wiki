@@ -1,0 +1,38 @@
+name: CBA_fnc_addItem
+desc: |-
+  Add an item to a unit.
+
+  Function which verifies existence of _item and _unit, returns false in
+  case of trouble, or when able to add _item to _unit true in case of success.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - verify
+  - skipAnim
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit
+    type: Object
+  - !Item
+    name: item
+    desc: name of the weapon to add
+    type: String
+  - !Item
+    name: verify
+    desc: if true, then put item in vehicle or on the ground if it can't be added
+    type: Boolean
+  - !Item
+    name: skipAnim
+    desc: does not play the animation when true
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _result = [player, "Binocular"] call CBA_fnc_addItem
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_addItem.sqf

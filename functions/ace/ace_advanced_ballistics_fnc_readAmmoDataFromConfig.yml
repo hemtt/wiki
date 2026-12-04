@@ -1,0 +1,17 @@
+name: ace_advanced_ballistics_fnc_readAmmoDataFromConfig
+desc: Reads the ammo class config and caches it.
+syntax:
+- call: !Unary
+  - ammo
+  ret:
+    type: Number
+    desc: '0: Air friction coefficient <NUMBER> 1: Caliber <NUMBER> 2: Bullet length <NUMBER> 3: Bullet mass <NUMBER> 4: Transonic stability coefficient <NUMBER> 5: Drag model <NUMBER> 6: Ballistics coefficients <ARRAY of NUMBERs> 7: Velocity boundaries <ARRAY of NUMBERs> 8: Atmospheric model <NUMBER> 9: Ammo tempature muzzle velocity shifts <ARRAY of NUMBERs> 10: Muzzle velocity array <ARRAY of NUMBERs> 11: Barrel Length array <ARRAY of NUMBERs> 12: Muzzle velocity standard deviation'
+  right: !Array
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+examples:
+- '"B_556x45_Ball" call ace_advanced_ballistics_fnc_readAmmoDataFromConfig'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_ballistics/functions/fnc_readAmmoDataFromConfig.sqf

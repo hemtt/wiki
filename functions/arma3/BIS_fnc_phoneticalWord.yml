@@ -1,0 +1,29 @@
+name: BIS_fnc_phoneticalWord
+desc: Convert number to NATO phonetical alphabet word (e.g. 2 becomes "Bravo") or letter of alphabet.
+syntax:
+- call: !Unary
+  - integer
+  - short
+  ret:
+    type: String
+    desc: phonetical word or letter of alphabet. In case of full word the returned string [[isLocalized|is localised]].
+  right: !Array
+  - !Item
+    name: integer
+    desc: any integer from 1 to 26.
+    type: Number
+  - !Item
+    name: short
+    desc: '[[true]] for the short version, [[false]] for the long version.'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Strings
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[1] call BIS_fnc_phoneticalWord; // returns "Alpha"</sqf>
+- <sqf>[1, true] call BIS_fnc_phoneticalWord; // returns "A"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_phoneticalWord

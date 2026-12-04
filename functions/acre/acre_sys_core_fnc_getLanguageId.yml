@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_getLanguageId
+desc: Returns the language index from a language Id.
+syntax:
+- call: !Unary
+  - languageKey
+  ret:
+    type: Number
+    desc: Language index
+  right: !Array
+  - !Item
+    name: languageKey
+    desc: Language Key
+    type: String
+examples:
+- '["en"] call acre_sys_core_fnc_getLanguageId'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_getLanguageId.sqf

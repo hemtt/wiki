@@ -1,0 +1,21 @@
+name: ace_sandbag_fnc_pickup
+desc: Picks up a sandbag.
+syntax:
+- call: !Unary
+  - unit
+  - sandbag
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: sandbag
+    desc: Sandbag
+    type: Object
+examples:
+- '[player, cursorObject] call ace_sandbag_fnc_pickup'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/sandbag/functions/fnc_pickup.sqf

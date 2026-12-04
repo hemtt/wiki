@@ -1,0 +1,36 @@
+name: ace_common_fnc_syncedEvent
+desc: Call and propagate a synced event
+syntax:
+- call: !Unary
+  - name
+  - args
+  - ttl
+  ret:
+    type: Boolean
+    desc: Boolean of success
+  right: !Array
+  - !Item
+    name: name
+    desc: Name
+    type: String
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ttl
+    desc: TTL
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+examples:
+- '["bob", [args], 5] call ace_common_fnc_syncedEvent'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_syncedEvent.sqf

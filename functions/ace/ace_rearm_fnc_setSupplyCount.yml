@@ -1,0 +1,21 @@
+name: ace_rearm_fnc_setSupplyCount
+desc: Sets the supply count. [Global Effects]
+syntax:
+- call: !Unary
+  - truck
+  - supply
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: supply
+    desc: Supply Count
+    type: Number
+examples:
+- '[ammo_truck, 1000] call ace_rearm_fnc_setSupplyCount'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_setSupplyCount.sqf

@@ -1,0 +1,40 @@
+name: ace_arsenal_fnc_addListBoxItem
+desc: Add a listbox row.
+syntax:
+- call: !Unary
+  - configCategory
+  - className
+  - ctrlPanel
+  - pictureEntryName
+  - configRoot
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: configCategory
+    desc: Config category, must be "CfgWeapons", "CfgVehicles", "CfgMagazines", "CfgVoice" or "CfgUnitInsignia"
+    type: String
+  - !Item
+    name: className
+    desc: Classname (must be in config case)
+    type: String
+  - !Item
+    name: ctrlPanel
+    desc: Panel control
+    type: Control
+  - !Item
+    name: pictureEntryName
+    desc: Name of the picture entry in that Cfg class
+    type: String
+    optional: true
+    default: '"picture"'
+  - !Item
+    name: configRoot
+    desc: 'Config root (0: configFile, 1: campaignConfigFile, 2: missionConfigFile)'
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '["CfgWeapons", "launch_NLAW_F", _ctrl, "icon"] call ace_arsenal_fnc_addListBoxItem'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_addListBoxItem.sqf

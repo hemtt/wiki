@@ -1,0 +1,23 @@
+name: BIS_fnc_getParamValue
+desc: |-
+  Returns the value of the named {{Link|Mission Parameters|mission parameter}}.
+  This function is global and will return selected param value on any PC including JIP. For backward compatibility it also supports "param1" and "param2".
+syntax:
+- call: !Unary paramClass
+  ret:
+    type: Number
+    desc: param value
+  right: !Item
+    name: paramClass
+    desc: class name of one of [[Mission Parameters]]
+    type: String
+groups:
+- Mission Parameters
+since:
+  arma3: '1.00'
+examples:
+- <sqf>scoreToWin = "ScoreToWin" call BIS_fnc_getParamValue;</sqf>
+- <sqf>_viewDistance = ["TAG_viewDistance", 500] call BIS_fnc_getParamValue;</sqf>
+- "<sqf>\nif (param1 == (\"param1\" call BIS_fnc_getParamValue)) then\n{\n\thint \"Old timer\";\n};\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getParamValue

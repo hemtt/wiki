@@ -1,0 +1,40 @@
+name: BIS_fnc_rotateVector3D
+desc: Rotates the vector around the given axis by the given angle
+syntax:
+- call: !Unary
+  - vector
+  - angle
+  - axis
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: rotated vector in format [[Vector3D]]
+  right: !Array
+  - !Item
+    name: vector
+    type: Vector3d
+  - !Item
+    name: angle
+    desc: given angle (taken in the opposite direction to the one defined by the {{Link|https://en.wikipedia.org/wiki/Right-hand_rule|right hand rule}})
+    type: Number
+  - !Item
+    name: axis
+    desc: rotation axis
+    type: !NumberEnum
+    - value: 0
+      desc: X axis
+      since: null
+    - value: 1
+      desc: Y axis
+      since: null
+    - value: 2
+      desc: Z axis
+      since: null
+groups:
+- Vectors
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[vectorDir player, 90, 2] call BIS_fnc_rotateVector3D;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_rotateVector3D

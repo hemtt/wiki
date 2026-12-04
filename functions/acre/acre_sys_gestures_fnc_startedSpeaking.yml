@@ -1,0 +1,26 @@
+name: acre_sys_gestures_fnc_startedSpeaking
+desc: Handles the started speaking event and plays gesture if possible (without interrupting other actions).
+syntax:
+- call: !Unary
+  - unit
+  - onRadio
+  - radio
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that started speaking
+    type: Object
+  - !Item
+    name: onRadio
+    desc: Is unit on radio
+    type: Boolean
+  - !Item
+    name: radio
+    desc: Radio unit is currently using
+    type: Object
+examples:
+- '[acre_player, true, "acre_prc343_id_1"] call acre_sys_gesture_fnc_startedSpeaking'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gestures/fnc_startedSpeaking.sqf

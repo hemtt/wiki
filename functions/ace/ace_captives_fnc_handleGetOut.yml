@@ -1,0 +1,26 @@
+name: ace_captives_fnc_handleGetOut
+desc: Handles when a captive unit gets out of a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - ''
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: _vehicle
+    type: Object
+  - !Item
+    name: ''
+    desc: dunno
+    type: Object
+  - !Item
+    name: unit
+    desc: _unit
+    type: Object
+examples:
+- '[car2, x, player] call ACE_captives_fnc_handleGetOut'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_handleGetOut.sqf

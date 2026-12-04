@@ -1,0 +1,75 @@
+name: BIS_fnc_controlConfigs
+desc: Return config paths to all display controls.
+syntax:
+- call: !Unary
+  - display
+  - path
+  ret:
+    type: !ArraySized
+    - name: ''
+      type: !ArraySized
+      - name: control1
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: configpath1
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArraySized
+      - name: control2
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: configpath2
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: '...'
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArraySized
+      - name: controlN
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: configpathN
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: display
+    type: Display
+  - !Item
+    name: path
+    desc: root display config path
+    type: Config
+groups:
+- GUI
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[findDisplay 313, configFile >> "Display3DEN"] call BIS_fnc_controlConfigs;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_controlConfigs

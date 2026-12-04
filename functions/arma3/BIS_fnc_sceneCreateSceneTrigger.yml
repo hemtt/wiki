@@ -1,0 +1,44 @@
+name: BIS_fnc_sceneCreateSceneTrigger
+desc: Create trigger for scene which can interrupt scene with name passed during creating the trigger. Scene name is saved in format '''BIS_SceneIntDetector%1''' where %1 is sceneName.
+syntax:
+- call: !Unary
+  - sceneName
+  - side
+  - timeout
+  - triggerSize
+  - triggerPosition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: sceneName
+    desc: name of scene to associate with
+    type: String
+  - !Item
+    name: side
+    desc: for which side create trigger - which presence then interrupt the scene
+    type: Side
+  - !Item
+    name: timeout
+    desc: timeout of interrupt
+    type: Number
+  - !Item
+    name: triggerSize
+    desc: size of the trigger
+    type: Number
+  - !Item
+    name: triggerPosition
+    desc: where to create the trigger
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Scenes
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["BIS_scene", west, 5, 500, [1337,1337,0], false] call BIS_fnc_sceneCreateSceneTrigger;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sceneCreateSceneTrigger

@@ -1,0 +1,41 @@
+name: ace_frag_fnc_dev_debugAmmo
+desc: |-
+  This function will dump every ammo config that would generate ace_frag
+  fragments that could be fired from a weapon.
+syntax:
+- call: !Unary
+  - logAll
+  - printOnlyIncomplete
+  - onlyShotAmmoTypes
+  - csvFormat
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logAll
+    desc: Log ammo types that wouldn't normally frag
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: printOnlyIncomplete
+    desc: Only print ammo without ACE_frag entries, inherited or otherwise
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: onlyShotAmmoTypes
+    desc: Only export ammo classes of classes referenced in CfgMagazines and their submunitions
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: csvFormat
+    desc: Force a CSV format on debug print.
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- call ace_frag_fnc_dev_debugAmmo
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_dev_debugAmmo.sqf

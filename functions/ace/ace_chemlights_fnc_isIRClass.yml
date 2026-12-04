@@ -1,0 +1,23 @@
+name: ace_chemlights_fnc_isIRClass
+desc: Check if an ammo classname is an IR chemlight.
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: Boolean
+    desc: Is IR chemlight?
+  right: !Array
+  - !Item
+    name: input
+    desc: Projectile or ammo classname
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '["Chemlight_blue"] call ace_chemlights_fnc_isIRClass;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/chemlights/functions/fnc_isIRClass.sqf

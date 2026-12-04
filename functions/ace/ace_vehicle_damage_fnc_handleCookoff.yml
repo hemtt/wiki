@@ -1,0 +1,58 @@
+name: ace_vehicle_damage_fnc_handleCookoff
+desc: Checks hitpoint damage and determines if a vehicle should cook off.
+syntax:
+- call: !Unary
+  - vehicle
+  - chanceOfFire
+  - intensity
+  - source
+  - instigator
+  - hitPart
+  - canRing
+  - canJet
+  ret:
+    type: Boolean
+    desc: If vehicle started or already cooking off
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: chanceOfFire
+    desc: Chance of fire
+    type: Number
+  - !Item
+    name: intensity
+    desc: Intensity of cookoff
+    type: Number
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+  - !Item
+    name: hitPart
+    desc: Part of vehicle which got hit
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: canRing
+    desc: Whether or not the vehicle can spawn ring-fire effect
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: canJet
+    desc: Whether or not the vehicle can spawn jet-fire effect
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[cursorObject, 0.1, 5, player, player] call ace_vehicle_damage_fnc_handleCookoff'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_handleCookoff.sqf

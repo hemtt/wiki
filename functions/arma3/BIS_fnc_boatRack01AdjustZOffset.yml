@@ -1,0 +1,32 @@
+name: BIS_fnc_boatRack01AdjustZOffset
+desc: |-
+  Part of the boat recovery system: raises or lowers the boat rack's cargo bay to suit the loaded boat, so that different boats do not clip into the rack.
+  It reads two entries of the rack's {{hl|CfgVehicles >> ''class'' >> BoatRecoverySystem}} config class:
+  * {{hl|cargoBayAnimationSelection}} - name of the animation that moves the cargo bay, e.g. {{hl|"CargoBay_Move_Z"}}
+  * {{hl|supportedVehicleOffsetsZ[]}} - list of <syntaxhighlight lang="cpp" inline>{ "boatClass", offset }</syntaxhighlight> pairs, e.g. <syntaxhighlight lang="cpp" inline>{ { "C_Boat_Civil_01_F", 0.55 } }</syntaxhighlight>
+  It then instantly animates the cargo bay to the offset of the boat's exact class ([[typeOf]], inheritance is not checked), or to 0 if the class is not listed.
+
+  The function is called when the "Recover Boat" hold action of [[BIS_fnc_boatRack01ActionAdd]] has loaded a boat, and by [[BIS_fnc_boatRack01InitAdjustZOffsets]] for a boat loaded at mission start. It does nothing if either object is [[objNull]].
+syntax:
+- call: !Unary
+  - boatRack
+  - boat
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: boatRack
+    desc: the boat rack
+    type: Object
+  - !Item
+    name: boat
+    desc: the boat loaded on the rack
+    type: Object
+groups:
+- Boat Recovery
+since:
+  arma3: '1.84'
+examples:
+- "Load a boat onto a rack by script and adjust the rack to it, as the hold action does:\n<sqf>\nif (myBoatRack setVehicleCargo myBoat) then\n{\n\t[myBoatRack, myBoat] call BIS_fnc_boatRack01AdjustZOffset;\n};\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_boatRack01AdjustZOffset

@@ -1,0 +1,17 @@
+name: BIS_fnc_isCampaign
+desc: Checks to see if a mission is being run in a campaign.
+syntax:
+- call: !Unary []
+  ret:
+    type: Boolean
+    desc: '[[true]] if being run in a campaign, [[false]] if not'
+  right: !Array []
+groups:
+- Campaign
+- Missions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[] call BIS_fnc_isCampaign;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isCampaign

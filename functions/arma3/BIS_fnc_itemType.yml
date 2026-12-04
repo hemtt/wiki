@@ -1,0 +1,97 @@
+name: BIS_fnc_itemType
+desc: |-
+  {{Feature|important|Be very careful with this function as certain mods modify the categories making this function unreliable!}}
+  Returns item category and type.
+  {{{!}} class="wikitable"
+  ! Weapon / VehicleWeapon
+  ! VehicleWeapon
+  ! Item
+  ! Equipment
+  ! Magazine
+  ! Mine
+  {{!}}- style="vertical-align: top"
+  {{!}}
+  * AssaultRifle
+  * BombLauncher
+  * Cannon
+  * GrenadeLauncher
+  * Handgun
+  * Launcher
+  * MachineGun
+  * Magazine
+  * MissileLauncher
+  * Mortar
+  * RocketLauncher
+  * Shotgun
+  * Throw
+  * Rifle
+  * SubmachineGun
+  * SniperRifle
+  {{!}}
+  * Horn
+  * CounterMeasuresLauncher
+  * LaserDesignator
+  {{!}}
+  * AccessoryMuzzle
+  * AccessoryPointer
+  * AccessorySights
+  * AccessoryBipod
+  * Binocular
+  * Compass
+  * FirstAidKit
+  * GPS
+  * LaserDesignator
+  * Map
+  * Medikit
+  * MineDetector
+  * NVGoggles
+  * Radio
+  * Toolkit
+  * UAVTerminal
+  * VehicleWeapon
+  * Unknown
+  * UnknownEquipment
+  * UnknownWeapon
+  * Watch
+  {{!}}
+  * Glasses
+  * Headgear
+  * Vest
+  * Uniform
+  * Backpack
+  {{!}}
+  * Artillery
+  * Bullet
+  * CounterMeasures
+  * Flare
+  * Grenade
+  * Laser
+  * Missile
+  * Rocket
+  * Shell
+  * ShotgunShell
+  * SmokeShell
+  * UnknownMagazine
+  {{!}}
+  * Mine
+  * MineBounding
+  * MineDirectional
+  {{!}}}
+syntax:
+- call: !Unary weaponClass
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: format [category, type]
+  right: !Item
+    name: weaponClass
+    desc: weapon's class name
+    type: String
+groups:
+- Inventory
+since:
+  arma3: '1.08'
+examples:
+- <sqf>"arifle_MX_pointer_F" call BIS_fnc_itemType;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_itemType

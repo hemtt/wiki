@@ -1,0 +1,16 @@
+name: zen_editor_fnc_declutterEmptyTree
+desc: Declutters the empty unit tree by removing empty vehicles.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[DISPLAY] call zen_editor_fnc_declutterEmptyTree'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_declutterEmptyTree.sqf

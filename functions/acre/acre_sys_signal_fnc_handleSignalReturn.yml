@@ -1,0 +1,21 @@
+name: acre_sys_signal_fnc_handleSignalReturn
+desc: Return function for signal calculation. Will be called after signal has been calculated in the extension.
+syntax:
+- call: !Unary
+  - args
+  - result
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Radio IDs (TX and RX)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: result
+    desc: Antenna and Signal Strength
+    type: !ArrayUnsized
+      value: Anything
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_signal/fnc_handleSignalReturn.sqf

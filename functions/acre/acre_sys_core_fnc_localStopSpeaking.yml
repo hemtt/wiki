@@ -1,0 +1,22 @@
+name: acre_sys_core_fnc_localStopSpeaking
+desc: Handles the local player stop speaking event.
+syntax:
+- call: !Unary
+  - argumentOne
+  - argumentTwo
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: argumentOne
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: argumentTwo
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[] call acre_sys_core_fnc_localStopSpeaking'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_localStopSpeaking.sqf

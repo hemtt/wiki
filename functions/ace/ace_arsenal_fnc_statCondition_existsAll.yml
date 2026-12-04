@@ -1,0 +1,23 @@
+name: ace_arsenal_fnc_statCondition_existsAll
+desc: Stat condition to only show stats if all exist.
+syntax:
+- call: !Unary
+  - stats
+  - config
+  ret:
+    type: Boolean
+    desc: Show stat
+  right: !Array
+  - !Item
+    name: stats
+    desc: Stats
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+examples:
+- '["ACE_maxZeroing", _config] call ace_arsenal_fnc_statCondition_existsAll'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_statCondition_existsAll.sqf

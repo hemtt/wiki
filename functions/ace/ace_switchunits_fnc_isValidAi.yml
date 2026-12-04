@@ -1,0 +1,17 @@
+name: ace_switchunits_fnc_isValidAi
+desc: Checks if AI is a valid target for switching.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Valid AI
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[_unit] call ace_switchunits_fnc_isValidAi'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/switchunits/functions/fnc_isValidAi.sqf

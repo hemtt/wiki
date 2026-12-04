@@ -1,0 +1,43 @@
+name: zen_modules_fnc_moduleFireMission
+desc: Zeus module function to perform an artillery fire mission.
+syntax:
+- call: !Unary
+  - vehicles
+  - target
+  - spread
+  - magazine
+  - rounds
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicles
+    desc: Artillery Vehicles
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: target
+    desc: Target Grid or Logic
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: spread
+    desc: Spread
+    type: Number
+  - !Item
+    name: magazine
+    desc: Ammo Magazine
+    type: String
+  - !Item
+    name: rounds
+    desc: Number of Rounds
+    type: Number
+examples:
+- '[_vehicles, "015734", 50, "8Rnd_82mm_Mo_shells", 4] call zen_modules_fnc_moduleFireMission'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleFireMission.sqf

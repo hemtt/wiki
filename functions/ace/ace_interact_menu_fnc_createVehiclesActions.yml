@@ -1,0 +1,31 @@
+name: ace_interact_menu_fnc_createVehiclesActions
+desc: |-
+  Creates child actions for vehicle list.
+  Statement gets vehicle as action parameter.
+syntax:
+- call: !Unary
+  - vehicles
+  - statement
+  - target
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of actions
+  right: !Array
+  - !Item
+    name: vehicles
+    desc: Vehicle list
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: statement
+    desc: Statement
+    type: Code
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[nearestObjects [player, ["AllVehicles"], 10], {}, cursorObject] call ace_interact_menu_fnc_createVehiclesActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_createVehiclesActions.sqf

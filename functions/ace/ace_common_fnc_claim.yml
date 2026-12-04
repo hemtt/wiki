@@ -1,0 +1,28 @@
+name: ace_common_fnc_claim
+desc: Unit claims the ownership over an object. This is used to prevent multiple players from draging the same ammo box or using up the same wheel when repairing etc.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - lockTarget
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that claims another object. ObjNull to remove claim.
+    type: Object
+  - !Item
+    name: target
+    desc: The object that gets claimed.
+    type: Object
+  - !Item
+    name: lockTarget
+    desc: Lock the claimed object as well?
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[bob, flag, true] call ace_common_fnc_claim'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_claim.sqf

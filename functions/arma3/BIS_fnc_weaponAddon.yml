@@ -1,0 +1,21 @@
+name: BIS_fnc_weaponAddon
+desc: |-
+  Return addon from CfgPatches to which a given weapon class belongs to.
+  {{Feature | important | This function is quite performance heavy, use only when absolutely necessary!}}
+syntax:
+- call: !Unary classname
+  ret:
+    type: String
+    desc: addon's config name
+  right: !Item
+    name: classname
+    desc: weapon's classname
+    type: String
+groups:
+- Weapons
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"arifle_MX_F" call BIS_fnc_weaponAddon; // returns "A3_Weapons_F_Rifles_MX"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_weaponAddon

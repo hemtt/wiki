@@ -1,0 +1,21 @@
+name: ace_vehiclelock_fnc_setVehicleLockEH
+desc: Sets a vehicle lock state because of a "ace_vehiclelock_setVehicleLock" event
+syntax:
+- call: !Unary
+  - veh
+  - isLocked
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: veh
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: isLocked
+    desc: New lock state
+    type: Boolean
+examples:
+- '[tank1, false] call ACE_VehicleLock_fnc_setVehicleLockEH;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehiclelock/functions/fnc_setVehicleLockEH.sqf

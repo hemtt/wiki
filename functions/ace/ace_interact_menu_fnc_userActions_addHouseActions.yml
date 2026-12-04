@@ -1,0 +1,18 @@
+name: ace_interact_menu_fnc_userActions_addHouseActions
+desc: |-
+  Scans for nearby "Static" objects (buildings) and adds the UserActions to them.
+  Called when interact_menu starts rendering (from "interactMenuOpened" event)
+syntax:
+- call: !Unary
+  - interactionType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: interactionType
+    desc: Interact Menu Type (0 - world, 1 - self)
+    type: Number
+examples:
+- '[0] call ace_interact_menu_fnc_userActions_addHouseActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_userActions_addHouseActions.sqf

@@ -1,0 +1,40 @@
+name: BIS_fnc_ambientPostprocess
+desc: Initialize terrain-related postprocess effects.
+syntax:
+- call: !Unary
+  - terrain
+  - activation
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: of initialized effects with values
+  right: !Array
+  - !Item
+    name: terrain
+    desc: terrain from which to take post-process effets configuration
+    type: String
+    optional: true
+    default: worldName
+  - !Item
+    name: activation
+    desc: post-process type to get, or [[true]] to get all of them. Any effect but "filmGrain".
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    optional: true
+    default: 'true'
+groups:
+- Ambient
+effect_loc: Local
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[] call BIS_fnc_ambientPostprocess;</sqf>
+- <sqf>["Malden", "ColorCorrections"] call BIS_fnc_ambientPostprocess;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ambientPostprocess

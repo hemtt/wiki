@@ -1,0 +1,18 @@
+name: ace_markinglaser_fnc_findTurret
+desc: Finds the turret that has control over the marking laser.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Turret path and turret config, or empty array if none found
+  right: !Array
+  - !Item
+    name: config
+    desc: Aircraft config
+    type: Config
+examples:
+- '[configOf _plane] call ace_markinglaser_fnc_findTurret'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markinglaser/functions/fnc_findTurret.sqf

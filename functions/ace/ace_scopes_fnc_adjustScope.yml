@@ -1,0 +1,27 @@
+name: ace_scopes_fnc_adjustScope
+desc: Changes the adjustment for the current scope
+syntax:
+- call: !Unary
+  - unit
+  - turretAndDirection
+  - majorStep
+  ret:
+    type: Boolean
+    desc: Did we adjust anything?
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: turretAndDirection
+    desc: Turret and Direction
+    type: Number
+  - !Item
+    name: majorStep
+    desc: Major Step
+    type: Boolean
+examples:
+- '[player, ELEVATION_UP, false] call ace_scopes_fnc_adjustScope'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/scopes/functions/fnc_adjustScope.sqf

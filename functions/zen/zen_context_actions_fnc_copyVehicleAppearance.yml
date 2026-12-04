@@ -1,0 +1,16 @@
+name: zen_context_actions_fnc_copyVehicleAppearance
+desc: Copies and stores the given vehicle's appearance.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[_vehicle] call zen_context_actions_fnc_copyVehicleAppearance'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_actions/functions/fnc_copyVehicleAppearance.sqf

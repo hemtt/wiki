@@ -1,0 +1,30 @@
+name: ace_medical_fnc_fullHeal
+desc: Fully heals the patient.
+syntax:
+- call: !Unary
+  - patient
+  - medic
+  - logMessage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: logMessage
+    desc: Write message to patient log
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- player call ace_medical_fnc_fullHeal
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_fullHeal.sqf

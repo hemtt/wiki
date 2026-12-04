@@ -1,0 +1,25 @@
+name: BIS_fnc_curatorObjectPlaced
+desc: Code executed when curator object is placed.
+syntax:
+- call: !Unary
+  - module
+  - object
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: module
+    desc: '[[Arma 3: Curator]] module'
+    type: Object
+  - !Item
+    name: object
+    desc: object which was edited
+    type: Object
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[curatorModule, player] call BIS_fnc_curatorObjectPlaced;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_curatorObjectPlaced

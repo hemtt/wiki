@@ -1,0 +1,134 @@
+name: BIS_fnc_setTask
+desc: |-
+  Set task parameters.
+  <br>Create the task when it doesn't exist. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}
+syntax:
+- call: !Unary
+  - taskId
+  - target
+  - description
+  - (destination
+  - state
+  - priority
+  - showNotification
+  - isGlobal
+  - type
+  - visibleIn3D)
+  ret:
+    type: String
+    desc: task ID
+  right: !Array
+  - !Item
+    name: taskId
+    type: !OneOf
+    - type: String
+      desc: Task ID
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: In the format of [task ID, parent task ID]
+      since: null
+  - !Item
+    name: target
+    desc: |-
+      task owner(s)
+      * [[Boolean]] - true to set task of all playable units
+      * [[Object]] - set task of a specific object
+      * [[Group]] - set tasks of all objects in the group
+      * [[Side]] - set tasks of all objects of the given side
+      * [[Array]] - collection of above types
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: description
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: Task description in the format ["description", "title", "marker"]
+      since: null
+    - type: String
+      desc: '[[Description.ext#CfgTaskDescriptions|CfgTaskDescriptions]] class name, if empty string is used then [[Description.ext#CfgTaskDescriptions|CfgTaskDescriptions]] is searched for a class matching the tasks TaskID'
+      since: null
+  - !Item
+    name: destination
+    desc: |-
+      (Optional) task destination
+      * [[Object]]
+      * [[Array]] - either position in format [x,y,z], or [object,precision] as used by setSimpleTaskTarget command
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: state
+    desc: |-
+      (Optional) task state
+      * [[String]] - can be one of following:
+      ** "CREATED"
+      ** "ASSIGNED"
+      ** "AUTOASSIGNED" ("ASSIGNED" when no task is assigned yet, otherwise "CREATED")
+      ** "SUCCEEDED"
+      ** "FAILED"
+      ** "CANCELED"
+      * [[Boolean]] - true to set the task as current
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+  - !Item
+    name: '''priority'''
+    desc: priority. When a current task is completed, system select a next one with the larges priority >{{=}} 0
+    type: Number
+    optional: true
+  - !Item
+    name: '''showNotification'''
+    desc: true to show notification (default), false to disable it
+    type: Boolean
+    optional: true
+  - !Item
+    name: '''isGlobal'''
+    desc: true to set task globally (default), false to set it only locally
+    type: Boolean
+    optional: true
+  - !Item
+    name: '''type'''
+    desc: task type from CfgTaskTypes, if not defined, type "" is being used
+    type: String
+    optional: true
+  - !Item
+    name: '''visibleIn3D'''
+    desc: 'true to make task always visible in 3D (default: false)'
+    type: Boolean
+    optional: true
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["Task_01", true, ["Protect the respawn point.","Respawn Point West","respawn_west"], [MHQ,false], "ASSIGNED", 5, true, true, "Defend", true] call BIS_fnc_setTask;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setTask

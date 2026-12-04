@@ -1,0 +1,22 @@
+name: acre_api_fnc_babelAddLanguageType
+desc: Creates a new language to be used by the babel system.
+syntax:
+- call: !Unary
+  - languageKey
+  - languageName
+  ret:
+    type: Boolean
+    desc: Setup successful
+  right: !Array
+  - !Item
+    name: languageKey
+    desc: Language ID (used internally for identifying the language or specifying languages via other API methods)
+    type: String
+  - !Item
+    name: languageName
+    desc: Language display name
+    type: String
+examples:
+- '["en", "English"] call acre_api_fnc_babelAddLanguageType;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_babelAddLanguageType.sqf

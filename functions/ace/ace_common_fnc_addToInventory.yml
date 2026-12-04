@@ -1,0 +1,36 @@
+name: ace_common_fnc_addToInventory
+desc: Adds an item, weapon, or magazine to the unit's inventory or places it in a weapon holder if no space.
+syntax:
+- call: !Unary
+  - unit
+  - classname
+  - container
+  - ammoCount
+  ret:
+    type: Object
+    desc: '0: Added to player <BOOL> 1: Weapon holder item was placed in'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: classname
+    desc: Classname
+    type: String
+  - !Item
+    name: container
+    desc: Container (uniform, vest, backpack)
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: ammoCount
+    desc: Magazine Ammo Count
+    type: Number
+    optional: true
+    default: '-1'
+examples:
+- '[player, "30Rnd_65x39_caseless_mag", "", 5] call ace_common_fnc_addToInventory'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addToInventory.sqf

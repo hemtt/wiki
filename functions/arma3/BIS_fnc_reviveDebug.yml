@@ -1,0 +1,26 @@
+name: BIS_fnc_reviveDebug
+desc: Debug script for revive system.
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: mode, can be
+    type: !NumberEnum
+    - value: 0
+      desc: Stop
+      since: null
+    - value: 1
+      desc: Start
+      since: null
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[1] call BIS_fnc_reviveDebug;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveDebug

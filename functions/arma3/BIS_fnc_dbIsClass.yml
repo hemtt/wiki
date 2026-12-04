@@ -1,0 +1,24 @@
+name: BIS_fnc_dbIsClass
+desc: Checks if string is class definition.
+syntax:
+- call: !Unary text
+  ret:
+    type: Boolean
+    desc: true when the argument starts with "#" (class symbol returned with [[BIS_fnc_dbSymbolClass]])
+  right: !Item
+    name: text
+    desc: Check if text is in class format
+    type: String
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>"#MYCLASS" call BIS_fnc_dbIsClass; // true
+  "#myclass" call BIS_fnc_dbIsClass; // true
+  "MYCLASS" call BIS_fnc_dbIsClass; // false
+  1234 call BIS_fnc_dbIsClass; // false</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbIsClass

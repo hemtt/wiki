@@ -1,0 +1,51 @@
+name: BIS_fnc_nearestHelipad
+desc: Finds the nearest helipad of given type.
+syntax:
+- call: !Unary
+  - position
+  - radius
+  - random
+  - types
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: |-
+      in format:
+      * 0: [[Position]] - Position of the selected location
+      * 1: [[Object]] - Helipad
+      * 2: [[Position]] - Position of the helipad
+  right: !Array
+  - !Item
+    name: position
+    desc: center position
+    type: Position
+    optional: true
+    default: position]] [[vehicle]] [[player
+  - !Item
+    name: radius
+    desc: radius of the area to search in meters
+    type: Number
+    optional: true
+    default: '999999'
+  - !Item
+    name: random
+    desc: if [[true]] a random helipad will be selected if multiple are found
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: types
+    desc: location types to be searched for. See [[nearestLocations]] for more information {{Feature|arma3|Default value won't work in {{arma3}}. Only types listed in CfgLocationTypes are supported}}
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '["Heliport"]'
+groups:
+- Map and Markers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_nearestHelipad

@@ -1,0 +1,31 @@
+name: BIS_fnc_inverseLerp
+desc: Inverse of [[BIS_fnc_lerp]].
+syntax:
+- call: !Unary
+  - currentValue
+  - targetValue
+  - alpha
+  ret:
+    type: Number
+    desc: interpolated value
+  right: !Array
+  - !Item
+    name: currentValue
+    desc: start
+    type: Number
+  - !Item
+    name: targetValue
+    desc: end
+    type: Number
+  - !Item
+    name: alpha
+    desc: alpha
+    type: Number
+groups:
+- Interpolation
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[10,20,0.5] call BIS_fnc_inverseLerp;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_inverseLerp

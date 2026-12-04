@@ -1,0 +1,17 @@
+name: ace_microdagr_fnc_canShow
+desc: Tests if the dagr can be shown in a mode
+syntax:
+- call: !Unary
+  - showType
+  ret:
+    type: Boolean
+    desc: Can show
+  right: !Array
+  - !Item
+    name: showType
+    desc: The display mode to test showing
+    type: Number
+examples:
+- '[1] call ace_microdagr_fnc_canShow'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/microdagr/functions/fnc_canShow.sqf

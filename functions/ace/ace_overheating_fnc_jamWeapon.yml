@@ -1,0 +1,30 @@
+name: ace_overheating_fnc_jamWeapon
+desc: Jam the weapon
+syntax:
+- call: !Unary
+  - unit
+  - ''
+  - jamType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: ''
+    desc: Weapon
+    type: String
+    optional: true
+    default: primaryWeapon _unit
+  - !Item
+    name: jamType
+    desc: Jam Type , must be an allowed jam type for the weapon, if default or invalid selects randomly from allowed types
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[player, primaryWeapon player, "Feed"] call ace_overheating_fnc_jamWeapon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_jamWeapon.sqf

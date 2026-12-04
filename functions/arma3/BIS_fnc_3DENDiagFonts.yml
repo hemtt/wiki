@@ -1,0 +1,36 @@
+name: BIS_fnc_3DENDiagFonts
+desc: |-
+  [[File:BIS_fnc_3DENDiagFonts example.jpg|thumb|This display is opened when the function is called in Eden.]]
+  Displays given font in various different sizes. The fontID is the index of the font in <sqf inline>configFile >> "CfgFontFamilies"</sqf>.<br>
+  Fonts for {{GVI|arma3|2.00}}:
+  <ol start="0" style="column-count: 3">
+  <li>LucidaConsoleB
+  <li>TahomaB
+  <li>EtelkaMonospacePro
+  <li>LCD14
+  <li>EtelkaMonospaceProBold
+  <li>EtelkaNarrowMediumPro
+  <li>PuristaBold
+  <li>PuristaLight
+  <li>PuristaMedium
+  <li>PuristaSemibold
+  <li>RobotoCondensed
+  <li>RobotoCondensedBold
+  <li>RobotoCondensedLight
+  <li>Caveat
+  </ol>
+syntax:
+- call: !Unary fontID
+  ret:
+    type: Nothing
+  right: !Item
+    name: fontID
+    type: Number
+groups:
+- Eden Editor
+since:
+  arma3: '1.56'
+examples:
+- <sqf>2 call BIS_fnc_3DENDiagFonts;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENDiagFonts

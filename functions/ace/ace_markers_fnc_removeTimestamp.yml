@@ -1,0 +1,22 @@
+name: ace_markers_fnc_removeTimestamp
+desc: Removes timestamp from end of a string.
+syntax:
+- call: !Unary
+  - original
+  ret:
+    type: String
+    desc: Input with timestamp removed
+  right: !Array
+  - !Item
+    name: original
+    desc: Marker text string
+    type: String
+examples:
+- |-
+  "abc [12:00 am]" call ace_markers_fnc_removeTimestamp // "abc"
+  "[13:37]" call ace_markers_fnc_removeTimestamp // ""
+  "xyz [123]" call ace_markers_fnc_removeTimestamp // "xyz [123]"
+  "xyz [12]" call ace_markers_fnc_removeTimestamp // "xyz"
+  "xyz [12 pm]" call ace_markers_fnc_removeTimestamp // "xyz"
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_removeTimestamp.sqf

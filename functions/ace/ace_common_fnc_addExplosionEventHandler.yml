@@ -1,0 +1,20 @@
+name: ace_common_fnc_addExplosionEventHandler
+desc: |-
+  Adds event hander for explosions (for local projectiles)
+  Warning: For shots that are tracers and explosive the event will trigger on all machines in range
+  This function may be changed after 2.18!
+syntax:
+- call: !Unary
+  - code
+  ret:
+    type: Number
+    desc: The CBA Event Handler Index
+  right: !Array
+  - !Item
+    name: code
+    desc: Code to execute
+    type: Code
+examples:
+- '[{systemChat "boom"}] call ace_common_fnc_addExplosionEventHandler'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addExplosionEventHandler.sqf

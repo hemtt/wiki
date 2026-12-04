@@ -1,0 +1,98 @@
+name: ace_interact_menu_fnc_createAction
+desc: Creates an isolated ACE action
+syntax:
+- call: !Unary
+  - actionName
+  - displayName
+  - icon
+  - statement
+  - condition
+  - insertChildren
+  - customParams
+  - position
+  - distance
+  - params
+  - modifierFunction
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Action
+  right: !Array
+  - !Item
+    name: actionName
+    desc: Action name
+    type: String
+  - !Item
+    name: displayName
+    desc: Name of the action shown in the menu
+    type: String
+  - !Item
+    name: icon
+    desc: Icon file path or Array of icon file path and hex color ("" for default icon)
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: statement
+    desc: Statement
+    type: Code
+  - !Item
+    name: condition
+    desc: Condition
+    type: Code
+  - !Item
+    name: insertChildren
+    desc: Insert children code
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: customParams
+    desc: Action parameters
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: position
+    desc: Position (Position array, Position code or Selection Name)
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: '{[0, 0, 0]}'
+  - !Item
+    name: distance
+    desc: Distance
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: params
+    desc: Other parameters [showDisabled,enableInside,canCollapse,runOnHover,doNotCheckLOS]
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: all false
+  - !Item
+    name: modifierFunction
+    desc: Modifier function
+    type: Code
+    optional: true
+    default: '{}'
+examples:
+- '["VulcanPinch", "Vulcan Pinch", "", {_target setDamage 1;}, {true}, {}, [parameters], [0, 0, 0], 100] call ace_interact_menu_fnc_createAction;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_createAction.sqf

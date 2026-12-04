@@ -1,0 +1,17 @@
+name: ace_csw_fnc_compatibleMagazines
+desc: Gets all carry magazines that can be loaded into a CSW, includes weapons added by script.
+syntax:
+- call: !Unary
+  - csw
+  ret:
+    type: Boolean
+    desc: Compatible Carry Magazines <HASHMAP> Magazine classname <STRING> true
+  right: !Array
+  - !Item
+    name: csw
+    desc: CSW
+    type: Object
+examples:
+- '[cursorObject] call ace_csw_fnc_compatibleMagazines'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_compatibleMagazines.sqf

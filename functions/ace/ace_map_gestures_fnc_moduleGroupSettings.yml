@@ -1,0 +1,27 @@
+name: ace_map_gestures_fnc_moduleGroupSettings
+desc: Initializes Settings for the groups modules and transcodes settings to a useable format.
+syntax:
+- call: !Unary
+  - logic
+  - units
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+  - !Item
+    name: units
+    desc: Units
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: activated
+    desc: Activated
+    type: Boolean
+examples:
+- '[module, [player], true] call ace_map_gestures_fnc_moduleGroupSettings'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map_gestures/functions/fnc_moduleGroupSettings.sqf

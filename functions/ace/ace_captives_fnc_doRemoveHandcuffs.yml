@@ -1,0 +1,21 @@
+name: ace_captives_fnc_doRemoveHandcuffs
+desc: Remove handcuffs from a target
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Caller
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[bob, bill] call ACE_captives_fnc_doRemoveHandcuffs'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_doRemoveHandcuffs.sqf

@@ -1,0 +1,26 @@
+name: acre_api_fnc_godModeSendText
+desc: Sends a text message to the specified God Mode group.
+syntax:
+- call: !Unary
+  - text
+  - group
+  ret:
+    type: Boolean
+    desc: Text message sent successfully
+  right: !Array
+  - !Item
+    name: text
+    desc: Text
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: group
+    desc: Group ID (0-based index)
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '["sample text", 2] call acre_api_fnc_godModeSendText'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_godModeSendText.sqf

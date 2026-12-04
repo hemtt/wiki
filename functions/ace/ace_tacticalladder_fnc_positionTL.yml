@@ -1,0 +1,21 @@
+name: ace_tacticalladder_fnc_positionTL
+desc: Position tactical ladder
+syntax:
+- call: !Unary
+  - unit
+  - ladder
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: ladder
+    desc: ladder
+    type: Object
+examples:
+- '[_unit, _ladder] call ace_tacticalladder_fnc_positionTL'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tacticalladder/functions/fnc_positionTL.sqf

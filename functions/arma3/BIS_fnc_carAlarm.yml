@@ -1,0 +1,31 @@
+name: BIS_fnc_carAlarm
+desc: Play car alarm effect.
+syntax:
+- call: !Unary
+  - mode
+  - car
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: ''
+    type: !StringEnum
+    - value: init
+      desc: null
+      since: null
+    - value: play
+      desc: null
+      since: null
+  - !Item
+    name: car
+    desc: vehicle protected by alarm
+    type: Object
+groups:
+- Object Manipulation
+since:
+  arma3: '1.76'
+examples:
+- <sqf>["init", myCar] call BIS_fnc_carAlarm;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_carAlarm

@@ -1,0 +1,40 @@
+name: BIS_fnc_moduleDamage
+desc: |-
+  Damage given vehicles.
+  {{Feature|informative|Regarding locality: if a hitpoint is defined,<br>{{Icon|localArgument|32}} [[setHitPointDamage]] is used. Else,<br>
+  {{Icon|globalArgument|32}} [[setDamage]] is used.}}
+syntax:
+- call: !Unary
+  - logic
+  - vehicles
+  - isActivated
+  ret:
+    type: Boolean
+    desc: '[[true]] when done, even if ''''isActivated'''' equals [[false]]'
+  right: !Array
+  - !Item
+    name: logic
+    desc: |-
+      the logic. Possible [[setVariable]] parameter:
+      * "value": [[Number]] - (Optional, default 0) wanted damage, in range 0..1
+      * "bodypart": [[String]] - (Optional, default "0") [[setHitPointDamage]] hitpoint name
+    type: Object
+  - !Item
+    name: vehicles
+    desc: list of vehicles
+    type: !ArrayUnsized
+      value: Object
+  - !Item
+    name: isActivated
+    desc: if [[true]], the fuel is set
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[myLogic, vehicle player, true] call BIS_fnc_moduleDamage;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleDamage

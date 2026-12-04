@@ -1,0 +1,22 @@
+name: CBA_fnc_capitalize
+desc: Upper case the first letter of the string, lower case the rest.
+syntax:
+- call: !Unary
+  - string
+  ret:
+    type: String
+    desc: Capitalized string
+  right: !Array
+  - !Item
+    name: string
+    desc: String to capitalize
+    type: String
+examples:
+- |-
+  _result = ["FISH"] call CBA_fnc_capitalize;
+  // _result => "Fish"
+
+  _result = ["frog-headed fish"] call CBA_fnc_capitalize;
+  // _result => "Frog-headed fish"
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_capitalize.sqf

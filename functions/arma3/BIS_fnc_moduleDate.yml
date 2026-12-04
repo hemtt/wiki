@@ -1,0 +1,33 @@
+name: BIS_fnc_moduleDate
+desc: Used by the Date module.
+syntax:
+- call: !Unary
+  - logic
+  - 'null'
+  - activated
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: logic
+    desc: date module
+    type: Object
+  - !Item
+    name: 'null'
+    desc: not used
+    type: Anything
+  - !Item
+    name: activated
+    desc: if [[false]] nothing will happen
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[logic, nil, true] call BIS_fnc_moduleDate;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleDate

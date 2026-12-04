@@ -1,0 +1,22 @@
+name: CBA_statusEffects_fnc_resetVariables
+desc: Resets all effect numbers to 0 when an object respawns (but does not apply the effect event).
+syntax:
+- call: !Unary
+  - object
+  - setObjectRef
+  ret:
+    type: Anything
+    desc: None  Examples (begin example) [player, true] call CBA_statusEffects_fnc_resetVariables (end)
+  right: !Array
+  - !Item
+    name: object
+    desc: Vehicle that it will be attached to (player or vehicle)
+    type: Object
+  - !Item
+    name: setObjectRef
+    desc: Explicitly set object reference
+    type: Boolean
+    optional: true
+    default: 'false'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statuseffects/fnc_resetVariables.sqf

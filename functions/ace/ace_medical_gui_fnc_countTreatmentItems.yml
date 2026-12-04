@@ -1,0 +1,21 @@
+name: ace_medical_gui_fnc_countTreatmentItems
+desc: |-
+  Counts how many of the given items are present between the medic and patient.
+  If medic or patient are in a vehicle then vehicle's inventory will also be checked.
+syntax:
+- call: !Unary
+  - items
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Counts (can be nil)
+  right: !Array
+  - !Item
+    name: items
+    desc: Items
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[items] call ace_medical_gui_fnc_countTreatmentItems'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_countTreatmentItems.sqf

@@ -1,0 +1,22 @@
+name: BIS_fnc_timeline_getSimulatedCurves
+desc: Returns the simulated curves of a timeline.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: returns a list of vurves that are simulated by this timeline
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _curves = [timeline] call BIS_fnc_timeline_getSimulatedCurves;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getSimulatedCurves

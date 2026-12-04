@@ -1,0 +1,16 @@
+name: CBA_fnc_progressBar
+desc: Opens a progress bar. Closes the currently active progress bar.
+syntax:
+- call: !Unary
+  - this
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: this
+    desc: '#0 - same as _arguments <ANY> #1 - true: success, false: failure <BOOLEAN> #2 - elapsed time, not more than _totalTime <NUMBER> #3 - total time, same as _totalTime <NUMBER> #4 - failure code <NUMBER>'
+    type: Anything
+examples:
+- '["progress bar", 5, {true}, {hint "done"}, {hint "aborted"}] call CBA_fnc_progressBar;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_progressBar.sqf

@@ -1,0 +1,26 @@
+name: ace_weaponselect_fnc_selectWeaponVehicle
+desc: Select weapon for unit in vehicle.
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  - index
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: index
+    desc: Weapon index
+    type: Number
+examples:
+- '[player, vehicle player, 1] call ace_weaponselect_fnc_selectWeaponVehicle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weaponselect/functions/fnc_selectWeaponVehicle.sqf

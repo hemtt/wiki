@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_getAlive
+desc: Determines whether the unit can be heard by the local player or not.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: 0 for false, 1 for true
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[player] call acre_sys_core_fnc_getAlive'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_getAlive.sqf

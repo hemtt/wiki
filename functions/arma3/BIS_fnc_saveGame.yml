@@ -1,0 +1,23 @@
+name: BIS_fnc_saveGame
+desc: Evaluates the current battlefield situation and saves the game when appropriate.
+syntax:
+- call: !Unary
+  - objects
+  ret:
+    type: Boolean
+    desc: '[[true]] if saved'
+  right: !Array
+  - !Item
+    name: objects
+    desc: units to check
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Missions
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[unit_1, unit_2] call BIS_fnc_saveGame;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_saveGame

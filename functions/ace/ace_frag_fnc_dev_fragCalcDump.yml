@@ -1,0 +1,20 @@
+name: ace_frag_fnc_dev_fragCalcDump
+desc: |-
+  Dumps all ammo types to see if there's any reason to spawn fragments given hit power and distance.
+  Good for grasping the values used in shouldFrag to cull non-fragmenting rounds.
+syntax:
+- call: !Unary
+  - logAll
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logAll
+    desc: Display rounds that will never frag
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- false call ace_frag_fnc_dev_fragCalcDump
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_dev_fragCalcDump.sqf

@@ -1,0 +1,21 @@
+name: ace_markers_fnc_placeMarker
+desc: MarkerPlacement closed
+syntax:
+- call: !Unary
+  - display
+  - closeNum
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: RscDisplayInsertMarker
+    type: Display
+  - !Item
+    name: closeNum
+    desc: CloseNumber (1 = ButtonOk)
+    type: Number
+examples:
+- '[onUnloadEvent] call ace_markers_fnc_placeMarker;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_placeMarker.sqf

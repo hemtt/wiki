@@ -1,0 +1,34 @@
+name: CBA_settings_fnc_gui_retargetRow
+desc: |-
+  Points a settings menu row at a setting and a source, and puts the parts of
+  it that depend on either into the right state.
+
+  Every control of a row reads the setting and the source back off the row when
+  it is used, so this is all that has to happen for a row to start showing
+  something else. It does not set the value or the priority, the caller does
+  that through the row's updateUI and updateUI_priority.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - setting
+  - source
+  ret:
+    type: Boolean
+    desc: Whether the setting can be edited from this source
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Setting controls group
+    type: Control
+  - !Item
+    name: setting
+    desc: Variable name of the setting to show
+    type: String
+  - !Item
+    name: source
+    desc: Source to show it for, "client", "mission" or "server"
+    type: String
+examples:
+- '[_ctrlSettingGroup, "cba_disposable_replaceDisposableLauncher", "server"] call CBA_settings_fnc_gui_retargetRow;'
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_gui_retargetRow.sqf

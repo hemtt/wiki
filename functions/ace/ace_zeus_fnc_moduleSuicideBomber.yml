@@ -1,0 +1,44 @@
+name: ace_zeus_fnc_moduleSuicideBomber
+desc: Zeus module function to make unit a suicide bomber.
+syntax:
+- call: !Unary
+  - unit
+  - ''
+  - ''
+  - ''
+  - autoSeek
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that is suicide bomber
+    type: Object
+  - !Item
+    name: ''
+    desc: Activation side
+    type: Side
+    optional: true
+    default: west
+  - !Item
+    name: ''
+    desc: Activation radius
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: ''
+    desc: Explosion size (0 - Small, 1 - Medium, 2 - Large)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: autoSeek
+    desc: Auto seek
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[unit, west, 10, 0, true] call ace_zeus_fnc_moduleSuicideBomber'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_moduleSuicideBomber.sqf

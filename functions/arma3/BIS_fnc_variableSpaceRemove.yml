@@ -1,0 +1,48 @@
+name: BIS_fnc_variableSpaceRemove
+desc: Remove element from variable from someone's variable space.
+syntax:
+- call: !Unary
+  - object
+  - varName
+  - element
+  - global
+  - inArray
+  ret:
+    type: Anything
+    desc: updated variable
+  right: !Array
+  - !Item
+    name: object
+    desc: owner of variable space
+    type: Object
+  - !Item
+    name: varName
+    desc: name of variable
+    type: String
+  - !Item
+    name: element
+    desc: element which will be removed (must be of same type as variable)
+    type: Anything
+  - !Item
+    name: global
+    desc: '[[true]] to save modified variable globally'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: inArray
+    desc: whether the variable is an array that the element is removed from
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Variables
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player, "someVar", 1337, true] call BIS_fnc_variableSpaceRemove;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_variableSpaceRemove

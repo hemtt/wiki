@@ -1,0 +1,26 @@
+name: CBA_fnc_turretPathWeapon
+desc: |-
+  Get the turret path belonging to a weapon of given vehicle.
+
+  Reverse version of the weaponsTurret scripting command.
+syntax:
+- call: !Unary
+  - vehicle
+  - weapon
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Weapons turret path. [-1] for driver weapon. [] when weapon not found.
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: a vehicle with turrets
+    type: Object
+  - !Item
+    name: weapon
+    desc: a weapon in the vehicles turret
+    type: String
+examples:
+- _turretPath = [cameraOn, "HMG_127_mbt"] call CBA_fnc_turretPathWeapon
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_turretPathWeapon.sqf

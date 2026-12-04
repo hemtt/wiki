@@ -1,0 +1,40 @@
+name: BIS_fnc_sideName
+desc: |-
+  Returns localized side name.
+  {{Columns|2|
+  * 0 / [[opfor]] ([[east]]) {{=}} "OPFOR"
+  * 1 / [[blufor]] ([[west]]) {{=}} "BLUFOR"
+  * 2 / [[independent]] ([[resistance]]) {{=}} "Independent"
+  * 3 / [[civilian]] {{=}} "Civilian"
+  * 4 / [[sideUnknown]] {{=}} "Unknown"
+  * 5 / [[sideEnemy]] {{=}} "Enemy"
+  * 6 / [[sideFriendly]] {{=}} "Friendly"
+  * 7 / [[sideLogic]] {{=}} "Game Logic"
+  * 8 / [[sideEmpty]] {{=}} "Empty"
+  * 9 / [[sideAmbientLife]] {{=}} "Ambient life"
+  }}
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: input
+    desc: either side or side ID
+    type: !OneOf
+    - type: Side
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[2] call BIS_fnc_sideName;</sqf>
+- <sqf>[independent] call BIS_fnc_sideName;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sideName

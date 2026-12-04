@@ -1,0 +1,31 @@
+name: ace_common_fnc_setPitchBankYaw
+desc: Sets the value of an ACE_Parameter and makes it public.
+syntax:
+- call: !Unary
+  - object
+  - aroundX
+  - aroundY
+  - aroundZ
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Unit/Vehicle
+    type: Object
+  - !Item
+    name: aroundX
+    desc: Pitch
+    type: Number
+  - !Item
+    name: aroundY
+    desc: Yaw
+    type: Number
+  - !Item
+    name: aroundZ
+    desc: Bank
+    type: Number
+examples:
+- '[bob, 1, 2, 3] call ace_common_fnc_setPitchBankYaw'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setPitchBankYaw.sqf

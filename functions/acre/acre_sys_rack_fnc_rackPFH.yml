@@ -1,0 +1,31 @@
+name: acre_sys_rack_fnc_rackPFH
+desc: Per frame execution. Sets if player is inside a vehicle and manages the access to rack radios.
+syntax:
+- call: !Unary
+  - param
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: param
+    desc: Array of arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Player unit
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Vehicle with intercom
+      since: null
+  - !Item
+    name: ''
+    desc: PFH unique identifier (unused)
+    type: Number
+examples:
+- '[[player, vehicle player], 12] call acre_sys_rack_fnc_rackPFH'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_rackPFH.sqf

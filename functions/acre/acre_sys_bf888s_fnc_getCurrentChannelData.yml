@@ -1,0 +1,40 @@
+name: acre_sys_bf888s_fnc_getCurrentChannelData
+desc: Gets the channel data. It consists of mode, transmitting and receiving frequencies and power
+syntax:
+- call: !Unary
+  - radioId
+  - event
+  - eventData
+  - radioData
+  - remote
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Hash with mode, transmitting and receiving frequencies and power
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: event
+    desc: 'Event: "getCurrentChannelData" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: remote
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_BF888S_ID_1", "getCurrentChannelData", [], _radioData, false] call acre_sys_bf888s_fnc_getCurrentChannelData'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_bf888s/radio/fnc_getCurrentChannelData.sqf

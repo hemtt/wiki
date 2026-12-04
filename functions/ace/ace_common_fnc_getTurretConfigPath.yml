@@ -1,0 +1,23 @@
+name: ace_common_fnc_getTurretConfigPath
+desc: Get the config path of a vehicles turret.
+syntax:
+- call: !Unary
+  - vehicleConfig
+  - turretIndices
+  ret:
+    type: Config
+    desc: Turret config
+  right: !Array
+  - !Item
+    name: vehicleConfig
+    desc: Vehicle Config
+    type: Config
+  - !Item
+    name: turretIndices
+    desc: Turret indices
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[CfgVehicle, [Array]] call ace_common_fnc_getTurretConfigPath'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getTurretConfigPath.sqf

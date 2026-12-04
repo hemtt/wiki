@@ -1,0 +1,23 @@
+name: ace_repair_fnc_hasItems
+desc: Check if the engineer has all items.
+syntax:
+- call: !Unary
+  - unit
+  - items
+  ret:
+    type: Boolean
+    desc: Has Items
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that does the repairing
+    type: Object
+  - !Item
+    name: items
+    desc: Items required
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[engineer, [items]] call ace_repair_fnc_hasItems'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_hasItems.sqf

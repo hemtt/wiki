@@ -1,0 +1,50 @@
+name: BIS_fnc_selectRespawnTemplate
+desc: Select respawn template from CfgRespawnTemplates and execute its script / function. Internal use.
+syntax:
+- call: !Unary
+  - mode
+  - arguments
+  ret:
+    type: !ArrayUnsized
+      value: ScriptHandle
+  right: !Array
+  - !Item
+    name: mode
+    desc: case-sensitive
+    type: !StringEnum
+    - value: playerKilledScript
+      desc: null
+      since: null
+    - value: playerRespawnScript
+      desc: null
+      since: null
+    - value: playerRespawnSeagullScript
+      desc: null
+      since: null
+    - value: playerResurrectScript
+      desc: null
+      since: null
+    - value: playerRespawnOtherUnitScript
+      desc: null
+      since: null
+    - value: initRespawn
+      desc: null
+      since: null
+    - value: initRespawnStart
+      desc: null
+      since: null
+    - value: initRespawnEnd
+      desc: null
+      since: null
+  - !Item
+    name: arguments
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["playerKilledScript", []] call BIS_fnc_selectRespawnTemplate;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_selectRespawnTemplate

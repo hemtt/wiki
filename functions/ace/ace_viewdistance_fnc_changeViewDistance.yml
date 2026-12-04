@@ -1,0 +1,21 @@
+name: ace_viewdistance_fnc_changeViewDistance
+desc: Sets the player's current view distance according to allowed values.
+syntax:
+- call: !Unary
+  - viewDistance
+  - showPrompt
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: viewDistance
+    desc: View Distance setting
+    type: Number
+  - !Item
+    name: showPrompt
+    desc: Show Prompt
+    type: Boolean
+examples:
+- '[] call ace_viewdistance_fnc_changeViewDistance'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewdistance/functions/fnc_changeViewDistance.sqf

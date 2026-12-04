@@ -1,0 +1,58 @@
+name: ace_tagging_fnc_applyCustomTag
+desc: Applies custom tag to the cache.
+syntax:
+- call: !Unary
+  - identifier
+  - displayName
+  - requiredItem
+  - texturesPaths
+  - iconPath
+  - materialPaths
+  - tagModel
+  - condition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: identifier
+    desc: Unique Identifier
+    type: String
+  - !Item
+    name: displayName
+    desc: Display Name
+    type: String
+  - !Item
+    name: requiredItem
+    desc: Required Item
+    type: String
+  - !Item
+    name: texturesPaths
+    desc: Textures Paths
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: iconPath
+    desc: Icon Path
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: materialPaths
+    desc: Material Paths
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: tagModel
+    desc: Tag Model
+    type: String
+    optional: true
+  - !Item
+    name: condition
+    desc: Condition
+    type: Code
+    optional: true
+    default: '{true}'
+examples:
+- '["ace_victoryRed", "Victory Red", "ACE_SpraypaintRed", ["path\to\texture1.paa", "path\to\texture2.paa"], "path\to\icon.paa"] call ace_tagging_fnc_applyCustomTag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_applyCustomTag.sqf

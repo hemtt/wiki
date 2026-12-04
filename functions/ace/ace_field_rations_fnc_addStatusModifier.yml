@@ -1,0 +1,23 @@
+name: ace_field_rations_fnc_addStatusModifier
+desc: |-
+  Adds a status modifier. Should be called on all machines.
+  Code must return a NUMBER which will be applied additively with other status changes.
+syntax:
+- call: !Unary
+  - type
+  - code
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: type
+    desc: Status to modify (0 - Thirst, 1 - Hunger, 2 - Both)
+    type: Number
+  - !Item
+    name: code
+    desc: Code (is passed the unit <OBJECT>)
+    type: Code
+examples:
+- '[0, {}] call ace_field_rations_fnc_addStatusModifier'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_addStatusModifier.sqf

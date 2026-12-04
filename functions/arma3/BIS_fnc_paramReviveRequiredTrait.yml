@@ -1,0 +1,21 @@
+name: BIS_fnc_paramReviveRequiredTrait
+desc: Stores the provided value in the global {{hl|BIS_reviveParam_requiredTrait}} mission variable.
+syntax:
+- call: !Unary
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: value
+    type: Number
+    optional: true
+    default: '-100'
+groups:
+- Mission Parameters
+since:
+  arma3: '1.62'
+examples:
+- "<sqf>\n[42] call BIS_fnc_paramReviveRequiredTrait;\t// BIS_reviveParam_requiredTrait is now 42\n\"hi\" call BIS_fnc_paramReviveRequiredTrait;\t// BIS_reviveParam_requiredTrait is now -100\n42 call BIS_fnc_paramReviveRequiredTrait;\t// BIS_reviveParam_requiredTrait is now 42\ncall BIS_fnc_paramReviveRequiredTrait;\t\t// BIS_reviveParam_requiredTrait is now -100\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_paramReviveRequiredTrait

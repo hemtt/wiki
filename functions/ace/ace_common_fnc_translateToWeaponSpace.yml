@@ -1,0 +1,47 @@
+name: ace_common_fnc_translateToWeaponSpace
+desc: Translates a world position (ASL) into coordinates relative to an object in the given basis.
+syntax:
+- call: !Unary
+  - object
+  - matrix
+  - offset
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Coordinates in the basis [x, y, z]
+  right: !Array
+  - !Item
+    name: object
+    desc: Object, its position is used as origin
+    type: Object
+  - !Item
+    name: matrix
+    desc: Basis vectors
+    type: !ArraySized
+    - name: element0
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: X axis vector
+      since: null
+    - name: element1
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Y axis vector
+      since: null
+    - name: element2
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Z axis vector
+      since: null
+  - !Item
+    name: offset
+    desc: Position ASL
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, [[1,0,0], [0,1,0], [0,0,1]], getPosASL car] call ace_common_fnc_translateToWeaponSpace'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_translateToWeaponSpace.sqf

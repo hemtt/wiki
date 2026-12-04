@@ -1,0 +1,19 @@
+name: ace_arsenal_fnc_handleSearchInputChanged
+desc: Handles user input in the search text boxes
+syntax:
+- call: !Unary
+  - ctrl
+  - newText
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Search text input (left or right)
+    type: Control
+  - !Item
+    name: newText
+    desc: Text
+    type: String
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_handleSearchInputChanged.sqf

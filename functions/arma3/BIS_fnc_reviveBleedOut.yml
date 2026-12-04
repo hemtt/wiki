@@ -1,0 +1,21 @@
+name: BIS_fnc_reviveBleedOut
+desc: Make a unit bleed out over time while incapacitated.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Boolean
+    desc: returns [[true]] if successful, [[false]] is not
+  right: !Array
+  - !Item
+    name: player
+    desc: unit that is bleeding out
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>[BIS_unit] call BIS_fnc_reviveBleedOut;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveBleedOut

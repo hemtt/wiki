@@ -1,0 +1,30 @@
+name: CBA_fnc_renameInventoryItem
+desc: Renames inventory item locally
+syntax:
+- call: !Unary
+  - class
+  - name
+  - picture
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: class
+    desc: Item classname.
+    type: String
+  - !Item
+    name: name
+    desc: New item name.
+    type: String
+  - !Item
+    name: picture
+    desc: New item picture.
+    type: String
+    optional: true
+    default: '""'
+examples:
+- |-
+  ["DocumentsSecret", "Brett's secret documents"] call CBA_fnc_renameInventoryItem;
+  ["DocumentsSecret", "Brett's secret documents", "\a3\Missions_F_Oldman\Props\data\FilesSecret_ca.paa"] call CBA_fnc_renameInventoryItem;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/ui/fnc_renameInventoryItem.sqf

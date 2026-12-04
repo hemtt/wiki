@@ -1,0 +1,16 @@
+name: ace_grenades_fnc_flashbangThrownFuze
+desc: Waits for the flashbang grenade fuze to trigger and 'explode'
+syntax:
+- call: !Unary
+  - projectile
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Flashbang grenade
+    type: Object
+examples:
+- '[theFlashbang] call ace_grenades_fnc_flashbangThrownFuze'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/grenades/functions/fnc_flashbangThrownFuze.sqf

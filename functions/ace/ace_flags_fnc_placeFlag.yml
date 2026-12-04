@@ -1,0 +1,23 @@
+name: ace_flags_fnc_placeFlag
+desc: |-
+  Starts the placing process of the flag for the player.
+  Flags can be placed with the special flag items.
+syntax:
+- call: !Unary
+  - player
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: item
+    desc: Flag item
+    type: String
+examples:
+- '[player, "ace_flags_white"] call ace_flags_fnc_placeFlag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/flags/functions/fnc_placeFlag.sqf

@@ -1,0 +1,17 @@
+name: ace_rearm_fnc_getSupplyCount
+desc: Get the supply count.
+syntax:
+- call: !Unary
+  - truck
+  ret:
+    type: Number
+    desc: Supply count
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+examples:
+- '[ammo_truck] call ace_rearm_fnc_getSupplyCount'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_getSupplyCount.sqf

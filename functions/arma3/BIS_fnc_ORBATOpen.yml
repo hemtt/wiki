@@ -1,0 +1,51 @@
+name: BIS_fnc_ORBATOpen
+desc: Opens the [[ORBAT Viewer]].
+syntax:
+- call: !Unary
+  - path
+  - display
+  - tags
+  - numTiers
+  - parameters
+  ret:
+    type: Display
+  right: !Array
+  - !Item
+    name: path
+    desc: config path to displayed structure
+    type: Config
+  - !Item
+    name: display
+    desc: parent display
+    type: Display
+    optional: true
+    default: <sqf inline>[] call BIS_fnc_displayMission</sqf>
+  - !Item
+    name: tags
+    desc: list of tags. Searching will stop on groups which do not contain at least one of the tags
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: numTiers
+    desc: Number of tiers displayed
+    type: Number
+    optional: true
+    default: -1 (all)
+  - !Item
+    name: parameters
+    desc: 'sub-arrays in format [config, code] where:'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgORBAT" >> "BIS" >> "O_Brigade", findDisplay 46, [], 4, ["ConfigClass_1", { systemChat "ConfigClass_1" }]] call BIS_fnc_ORBATOpen;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATOpen

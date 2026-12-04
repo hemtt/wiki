@@ -1,0 +1,22 @@
+name: ace_dragon_fnc_sightCanDetach
+desc: Determines if you can attach the sighting unit to the Dragon missile.
+syntax:
+- call: !Unary
+  - target
+  - unit
+  ret:
+    type: Boolean
+    desc: Can Attach Sighting Unit
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit Performing Action
+    type: Object
+examples:
+- '[cursorObject, player] call ace_dragon_fnc_sightCanDetach'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragon/functions/fnc_sightCanDetach.sqf

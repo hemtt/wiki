@@ -1,0 +1,41 @@
+name: BIS_fnc_3DENExportAttributes
+desc: Copies all available attributes to the clipboard.
+syntax:
+- call: !Unary mode
+  ret:
+    type: Nothing
+  right: !Item
+    name: mode
+    desc: |-
+      type of attributes to be exported (case-insensitive). Classes from <sqf inline>configFile >> "Cfg3DEN"</sqf>:
+      * {{hl|"Attributes"}}
+      * {{hl|"Camera"}}
+      * {{hl|"Comment"}}
+      * {{hl|"Connections"}}
+      * {{hl|"Default"}}
+      * {{hl|"EventHandlers"}}
+      * {{hl|"Favorites"}}
+      * {{hl|"Group"}}
+      * {{hl|"History"}}
+      * {{hl|"Layer"}}
+      * {{hl|"Logic"}}
+      * {{hl|"Marker"}}
+      * {{hl|"Messages"}}
+      * {{hl|"Mission"}}
+      * {{hl|"Notifications"}}
+      * {{hl|"Object"}}
+      * {{hl|"Trigger"}}
+      * {{hl|"Tutorials"}}
+      * {{hl|"Updates"}}
+      * {{hl|"Waypoint"}}
+    type: String
+    optional: true
+    default: '"Object"'
+groups:
+- Eden Editor
+since:
+  arma3: '1.56'
+examples:
+- <sqf>"Trigger" call BIS_fnc_3DENExportAttributes;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENExportAttributes

@@ -1,0 +1,24 @@
+name: ace_common_fnc_isEngineer
+desc: Checks if a unit is an engineer.
+syntax:
+- call: !Unary
+  - unit
+  - engineerN
+  ret:
+    type: Boolean
+    desc: is the unit an engineer
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to be checked
+    type: Object
+  - !Item
+    name: engineerN
+    desc: Engineer level - Only relevant if ace_repair is loaded
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[player] call ace_common_fnc_isEngineer'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_isEngineer.sqf

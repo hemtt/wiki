@@ -1,0 +1,29 @@
+name: BIS_fnc_showSubtitle
+desc: |-
+  Displays a subtitle at the bottom of the screen.
+  {{Feature|informative|If you want to play more subtitles, or want them to be played at a certain time, it might be easier to use [[BIS_fnc_EXP_camp_playSubtitles]].}}
+syntax:
+- call: !Unary
+  - name
+  - subtitle
+  ret:
+    type: ScriptHandle
+    desc: script controlling the displayed subtitle.
+  right: !Array
+  - !Item
+    name: name
+    desc: name of the speaker
+    type: String
+  - !Item
+    name: subtitle
+    desc: subtitle to display
+    type: String
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["CROSSROAD", "Mission is a go, I repeat, mission is a go, Crossroad, out."] spawn BIS_fnc_showSubtitle;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showSubtitle

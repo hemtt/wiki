@@ -1,0 +1,39 @@
+name: acre_sys_prc77_fnc_getChannelDescription
+desc: Returns the description of the currently selected channel. Used in the transmission hint.
+syntax:
+- call: !Unary
+  - radioId
+  - ''
+  - ''
+  - ''
+  - ''
+  ret:
+    type: String
+    desc: 'Description of the channel in the form "Frequency: x.y MHz"'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "getChannelDescription" (Unused)'
+    type: String
+  - !Item
+    name: ''
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Radio data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC77_ID_1", "getChannelDescription", [], [], false] call acre_sys_prc77_fnc_getChannelDescription'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/radio/fnc_getChannelDescription.sqf

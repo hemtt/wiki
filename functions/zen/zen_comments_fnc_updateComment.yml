@@ -1,0 +1,60 @@
+name: zen_comments_fnc_updateComment
+desc: Updates a comment. Only non-nil fields are changed.
+syntax:
+- call: !Unary
+  - id
+  - position
+  - title
+  - tooltip
+  - color
+  - creator
+  - lockPosition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Comment ID
+    type: String
+  - !Item
+    name: position
+    desc: Position ASL
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: nil
+  - !Item
+    name: title
+    desc: Title
+    type: String
+    optional: true
+    default: nil
+  - !Item
+    name: tooltip
+    desc: Tooltip
+    type: String
+    optional: true
+    default: nil
+  - !Item
+    name: color
+    desc: Color (RGB)
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: nil
+  - !Item
+    name: creator
+    desc: Creator
+    type: String
+    optional: true
+    default: nil
+  - !Item
+    name: lockPosition
+    desc: Lock Position
+    type: Boolean
+    optional: true
+    default: nil
+examples:
+- '["zeus:0", [0, 0, 0], "My Updated Comment"] call zen_comments_fnc_updateComment'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_updateComment.sqf

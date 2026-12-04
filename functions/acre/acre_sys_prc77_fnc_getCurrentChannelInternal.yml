@@ -1,0 +1,39 @@
+name: acre_sys_prc77_fnc_getCurrentChannelInternal
+desc: Returns the unique identity of the current channel.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - ''
+  - radioData
+  - ''
+  ret:
+    type: Number
+    desc: Identity of the current channel
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "getCurrentChannelInternal" (Unused)'
+    type: String
+  - !Item
+    name: ''
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC77_ID_1"] call acre_sys_prc77_fnc_getCurrentChannelInternal'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc77/radio/fnc_getCurrentChannelInternal.sqf

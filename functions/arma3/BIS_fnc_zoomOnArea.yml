@@ -1,0 +1,53 @@
+name: BIS_fnc_zoomOnArea
+desc: Map will zoom on the given area. Function always takes the longer side of the area to zoom on.
+syntax:
+- call: !Unary
+  - area
+  - center
+  - time
+  - handler
+  - forceCam
+  ret:
+    type: Number
+    desc: zoom level
+  right: !Array
+  - !Item
+    name: area
+    desc: area to zoom on
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: center
+    desc: coordinates of the center
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: time
+    desc: time of the zoom operation
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: handler
+    desc: handler to the map display control (you can pass one if already exists, if not, handler is created)
+    type: Control
+    optional: true
+    default: nil
+  - !Item
+    name: forceCam
+    desc: whether to force the camera in position after the zoom.
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Map and Markers
+since:
+  arma3: '1.78'
+examples:
+- |-
+  <sqf>
+  openMap true;
+  [markerSize "BIS_areaMarker", markerPos "BIS_areaMarker", 5] call BIS_fnc_zoomOnArea;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_zoomOnArea

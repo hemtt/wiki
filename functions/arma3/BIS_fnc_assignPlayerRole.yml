@@ -1,0 +1,55 @@
+name: BIS_fnc_assignPlayerRole
+desc: Ensures the player can only get in the specific vehicle role.
+syntax:
+- call: !Unary
+  - vehicle
+  - role
+  - path
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: targeted vehicle
+    type: Object
+  - !Item
+    name: role
+    desc: ''
+    type: !StringEnum
+    - value: driver
+      desc: null
+      since: null
+    - value: gunner
+      desc: null
+      since: null
+    - value: commander
+      desc: null
+      since: null
+    - value: cargo
+      desc: null
+      since: null
+    - value: turret
+      desc: null
+      since: null
+  - !Item
+    name: path
+    desc: the turret path
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+groups:
+- Object Manipulation
+effect_loc: Local
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[myVehicle, "turret", [0, 1]] call BIS_fnc_assignPlayerRole;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_assignPlayerRole

@@ -1,0 +1,41 @@
+name: ace_javelin_fnc_onOpticDraw
+desc: Main loop, handles scaning for targets and drawing the javelin optic
+syntax:
+- call: !Unary
+  - lastRunFrame
+  - currentTarget
+  - lockStartTime
+  - soundNextPlayTime
+  - fireDisabledEH
+  - nextTargetScan
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: lastRunFrame
+    desc: Last run frame
+    type: Number
+  - !Item
+    name: currentTarget
+    desc: Current target (what we locked last run)
+    type: Object
+  - !Item
+    name: lockStartTime
+    desc: Lock start time (cba mission time)
+    type: Number
+  - !Item
+    name: soundNextPlayTime
+    desc: Next sound play time (ticktime)
+    type: Number
+  - !Item
+    name: fireDisabledEH
+    desc: Fire disabled event handler ID
+    type: Number
+  - !Item
+    name: nextTargetScan
+    desc: Next target scan (ticktime)
+    type: Number
+examples:
+- '[] call ace_javelin_fnc_onOpticDraw'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/javelin/functions/fnc_onOpticDraw.sqf

@@ -1,0 +1,17 @@
+name: ace_refuel_fnc_canConnectNozzle
+desc: Checks if an object can have a nozzle connected to it.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Boolean
+    desc: Can nozzle be connected
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- cursorObject call ace_refuel_fnc_canConnectNozzle
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_canConnectNozzle.sqf

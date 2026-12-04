@@ -1,0 +1,31 @@
+name: CBA_fnc_localizeKey
+desc: Translate DIK code and modifier keys to readable keybind.
+syntax:
+- call: !Unary
+  - key
+  - modifier
+  ret:
+    type: String
+    desc: Translated key
+  right: !Array
+  - !Item
+    name: key
+    desc: DIK code
+    type: Number
+  - !Item
+    name: modifier
+    desc: Modifier keys _shift   - Shift pressed? <BOOL> _control - Control pressed? <BOOL> _alt     - Alt pressed? <BOOL>
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    optional: true
+    default: '[]'
+examples:
+- '[0x12, [false, false, false]] call CBA_fnc_localizeKey;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/keybinding/fnc_localizeKey.sqf

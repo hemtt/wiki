@@ -1,0 +1,18 @@
+name: ace_common_fnc_getSelectionsWithoutHitPoints
+desc: Returns all damageable selections without hitpoints of any vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: The selections without hitpoints, i.e. reflectors.
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: A vehicle, not the classname
+    type: Object
+examples:
+- '[car] call ace_common_fnc_getSelectionsWithoutHitPoints'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getSelectionsWithoutHitPoints.sqf

@@ -1,0 +1,20 @@
+name: zen_comments_fnc_stopDragging
+desc: |-
+  Stops dragging the comment being dragged, if any.
+  The dragged position is either applied by updating the comment or reverted.
+syntax:
+- call: !Unary
+  - applyPosition
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: applyPosition
+    desc: Apply Position
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[true] call zen_comments_fnc_stopDragging'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_stopDragging.sqf

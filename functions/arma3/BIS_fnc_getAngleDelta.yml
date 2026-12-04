@@ -1,0 +1,26 @@
+name: BIS_fnc_getAngleDelta
+desc: Returns the smallest difference between two angles in degrees.
+syntax:
+- call: !Unary
+  - angleA
+  - angleB
+  ret:
+    type: Number
+    desc: angle delta
+  right: !Array
+  - !Item
+    name: angleA
+    desc: first angle
+    type: Number
+  - !Item
+    name: angleB
+    desc: second angle
+    type: Number
+groups:
+- Geometry
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _delta = [90,193] call BIS_fnc_getAngleDelta;//-103</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getAngleDelta

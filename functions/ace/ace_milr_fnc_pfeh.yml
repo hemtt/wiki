@@ -1,0 +1,17 @@
+name: ace_milr_fnc_pfeh
+desc: Updates the displaced laser when needed
+syntax:
+- call: !Unary
+  - pfData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: pfData
+    desc: PFEH Data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call ace_milr_fnc_pfeh'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/milr/functions/fnc_pfeh.sqf

@@ -1,0 +1,22 @@
+name: ace_trenches_fnc_canRemoveTrench
+desc: Checks if a unit can remove a trench
+syntax:
+- call: !Unary
+  - trench
+  - unit
+  ret:
+    type: Boolean
+    desc: Can remove
+  right: !Array
+  - !Item
+    name: trench
+    desc: trench
+    type: Object
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[TrenchObj, ACE_player] call ace_trenches_fnc_canRemoveTrench'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/trenches/functions/fnc_canRemoveTrench.sqf

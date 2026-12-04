@@ -1,0 +1,22 @@
+name: ace_sitting_fnc_addSitActions
+desc: Adds sit actions.
+syntax:
+- call: !Unary
+  - seat
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: seat
+    desc: Seat
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '[cursorObject] call ace_sitting_fnc_addSitActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/sitting/functions/fnc_addSitActions.sqf

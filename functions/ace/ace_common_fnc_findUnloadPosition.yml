@@ -1,0 +1,52 @@
+name: ace_common_fnc_findUnloadPosition
+desc: |-
+  Find a safe place near a vehicle to unload something.
+  Handles normal terrain, water or on buildings (Pier, StaticShip).
+syntax:
+- call: !Unary
+  - vehicle
+  - item
+  - unloader
+  - maxDistance
+  - checkVehicleIsStable
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Unload PositionAGL ([] if no valid pos found)
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Holder object (vehicle)
+    type: Object
+  - !Item
+    name: item
+    desc: Item to be unloaded
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: unloader
+    desc: Unit doing the unloading
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: maxDistance
+    desc: Max distance (meters)
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: checkVehicleIsStable
+    desc: Check if holder object is stable
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[cursorObject, "CAManBase", player, 10, true] call ace_common_fnc_findUnloadPosition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_findUnloadPosition.sqf

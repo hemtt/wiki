@@ -1,0 +1,35 @@
+name: ace_mk6mortar_fnc_csw_getProxyWeapon
+desc: |-
+  Compatibility With ACE_CSW (will be called by ace_csw, no dependency)
+  Setting Init has finished, and this runs before csw attempts to unload weapon, should replicate functionality of mk6_fnc_mortarInit
+syntax:
+- call: !Unary
+  - mortar
+  - turret
+  - currentWeapon
+  - proxyWeaponNeeded
+  ret:
+    type: String
+    desc: Proxy Weapon
+  right: !Array
+  - !Item
+    name: mortar
+    desc: static
+    type: Object
+  - !Item
+    name: turret
+    desc: Turret
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: currentWeapon
+    desc: current weapon
+    type: String
+  - !Item
+    name: proxyWeaponNeeded
+    desc: need proxy weapon (either assembly mode is true, or weapon has been emptied and is being reloaded)
+    type: Boolean
+examples:
+- '[mortar, "mortar_82mm", true] call ace_mk6mortar_fnc_csw_getProxyWeapon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/mk6mortar/functions/fnc_csw_getProxyWeapon.sqf

@@ -1,0 +1,20 @@
+name: CBA_fnc_getMuzzles
+desc: Gets the list of possible muzzles for a weapon.
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: All muzzle names
+  right: !Array
+  - !Item
+    name: weapon
+    desc: class name of the weapon to examine
+    type: String
+examples:
+- |-
+  _muzzles = "arifle_AK12_GL_F" call CBA_fnc_getMuzzles
+  -> ["arifle_AK12_GL_F","EGLM"]
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getMuzzles.sqf

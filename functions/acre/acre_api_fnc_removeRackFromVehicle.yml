@@ -1,0 +1,24 @@
+name: acre_api_fnc_removeRackFromVehicle
+desc: Removes a specific Rack from a vehicle. Must be executed on the server.
+syntax:
+- call: !Unary
+  - vehicle
+  - rackId
+  ret:
+    type: Boolean
+    desc: Rack removed successfully
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: rackId
+    desc: Unique rack ID
+    type: String
+examples:
+- '[cursorTarget, "ACRE_VRC103_ID_1"] call acre_api_fnc_removeRackFromVehicle'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_removeRackFromVehicle.sqf

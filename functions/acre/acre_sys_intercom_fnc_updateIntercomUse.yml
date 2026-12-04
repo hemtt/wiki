@@ -1,0 +1,23 @@
+name: acre_sys_intercom_fnc_updateIntercomUse
+desc: Checks if intercoms are in use. Used by intercom accent.
+syntax:
+- call: !Unary
+  - intercoms
+  - intercomNames
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: intercoms
+    desc: Units connected to intercom
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: intercomNames
+    desc: Intercom identifiers
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[johm, joe, toe], ["intercom_1"]] call acre_sys_intercom_fnc_updateIntercomUse'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_updateIntercomUse.sqf

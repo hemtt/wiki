@@ -1,0 +1,29 @@
+name: acre_ace_interact_fnc_generateSpatialChildrenActions
+desc: Generates actions for controlling the spatial set-up of a radio
+syntax:
+- call: !Unary
+  - target
+  - ''
+  - params
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Unit with a radio
+    type: Object
+  - !Item
+    name: ''
+    desc: None
+    type: Anything
+  - !Item
+    name: params
+    desc: 'Array with additional parameters: unused, unused, unused, current spatial configuration'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[acre_player, "", ["", "", "", "LEFT"]] call acre_ace_interact_fnc_generateSpatialChildrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/ace_interact/fnc_generateSpatialChildrenActions.sqf

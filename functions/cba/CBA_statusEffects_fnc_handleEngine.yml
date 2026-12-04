@@ -1,0 +1,20 @@
+name: CBA_statusEffects_fnc_handleEngine
+desc: Blocks turning on the vehicles engine if set by the status effect handler.
+syntax:
+- call: !Unary
+  - vehicle
+  - engineState
+  ret:
+    type: Anything
+    desc: None  Examples (begin example) [player, true] call CBA_statusEffects_fnc_handleEngine (end)
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: engineState
+    desc: Engine state
+    type: Boolean
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statuseffects/fnc_handleEngine.sqf

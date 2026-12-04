@@ -1,0 +1,37 @@
+name: BIS_fnc_inString
+desc: |-
+  {{Feature|obsolete|See [[find]] and [[in]] commands's alternative syntaxes that replace this function.}}
+  Find a string within a string.
+syntax:
+- call: !Unary
+  - searchTerm
+  - searchText
+  - caseSensitive
+  ret:
+    type: Boolean
+    desc: true if search term is found, false if not
+  right: !Array
+  - !Item
+    name: searchTerm
+    desc: string to find
+    type: String
+  - !Item
+    name: searchText
+    desc: string to search in
+    type: String
+  - !Item
+    name: caseSensitive
+    desc: defines whether the search is case-sensitive (true) or not (false)
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Strings
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["rabbit", "I ate a rabbit today"] call BIS_fnc_inString // will return true</sqf>
+- <sqf>["RaBbiT", "I ate a rabbit today"] call BIS_fnc_inString // will return true</sqf>
+- <sqf>["RaBbiT", "I ate a rabbit today", true] call BIS_fnc_inString // will return false because of case sensitivity</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_inString

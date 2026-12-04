@@ -1,0 +1,40 @@
+name: zen_common_fnc_getPosFromScreenAtHeight
+desc: |-
+  Returns the position along the ray from the Zeus camera through the given screen position that is at
+  the given height above the surface (terrain or sea), objects are ignored and positions behind the terrain
+  are not considered. When the ray is at the height at several distances, the one nearest to the given
+  current position along the ray is used, otherwise the first one from the camera.
+syntax:
+- call: !Unary
+  - screenPos
+  - height
+  - currentPos
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Position ASL - Empty array if the ray is never at the height (e.g., when aimed at the sky).
+  right: !Array
+  - !Item
+    name: screenPos
+    desc: Screen Position
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: getMousePosition
+  - !Item
+    name: height
+    desc: Height Above Surface
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: currentPos
+    desc: Current Position ASL - Empty array for no preference, the first position from the camera is used.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[[0.5, 0.5], 10, [0, 0, 10]] call zen_common_fnc_getPosFromScreenAtHeight'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getPosFromScreenAtHeight.sqf

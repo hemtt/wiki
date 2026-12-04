@@ -1,0 +1,32 @@
+name: CBA_fnc_createNamespace
+desc: |-
+  Creates a namespace. Used to store and read variables via setVariable and getVariable.
+
+  The Namespace is destroyed after the mission ends.
+syntax:
+- call: !Unary
+  - isGlobal
+  ret:
+    type: !OneOf
+    - type: Location
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    desc: a namespace
+  right: !Array
+  - !Item
+    name: isGlobal
+    desc: create a global namespace
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  _namespace = call CBA_fnc_createNamespace;
+
+  My_GlobalNamespace = true call CBA_fnc_createNamespace;
+  publicVariable "My_GlobalNamespace";
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_createNamespace.sqf

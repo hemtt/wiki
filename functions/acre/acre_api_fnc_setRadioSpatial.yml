@@ -1,0 +1,22 @@
+name: acre_api_fnc_setRadioSpatial
+desc: Sets what spatialization zone the specified radio ID should be in. “LEFT”, “RIGHT” or “CENTER”.
+syntax:
+- call: !Unary
+  - radio
+  - side
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: radio
+    desc: Radio ID
+    type: String
+  - !Item
+    name: side
+    desc: Spatial “LEFT”, “RIGHT” or “CENTER"
+    type: String
+examples:
+- _success = ["ACRE_PRC148_ID_3", "LEFT" ] call acre_api_fnc_setRadioSpatial;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setRadioSpatial.sqf

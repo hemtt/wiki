@@ -1,0 +1,26 @@
+name: ace_vehiclelock_fnc_addKeyForVehicle
+desc: Adds a key to a unit that will open a vehicle
+syntax:
+- call: !Unary
+  - unit
+  - veh
+  - useCustom
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: veh
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: useCustom
+    desc: 'custom key (true: custom key (magazine)  -  false: side key (item))'
+    type: Boolean
+examples:
+- '[ACE_player, car, true] call ACE_VehicleLock_fnc_addKeyForVehicle'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehiclelock/functions/fnc_addKeyForVehicle.sqf

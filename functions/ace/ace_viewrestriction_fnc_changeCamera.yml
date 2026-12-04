@@ -1,0 +1,21 @@
+name: ace_viewrestriction_fnc_changeCamera
+desc: Change camera based on setting.
+syntax:
+- call: !Unary
+  - newCameraView
+  - cameraOn
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newCameraView
+    desc: New Camera View
+    type: String
+  - !Item
+    name: cameraOn
+    desc: Vehicle
+    type: Object
+examples:
+- '["INTERNAL", vehicle] call ace_viewrestriction_fnc_changeCamera'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewrestriction/functions/fnc_changeCamera.sqf

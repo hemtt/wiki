@@ -1,0 +1,19 @@
+name: ace_explosives_fnc_canDetonate
+desc: Whether the unit is able to detonate explosives.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Able to detonate
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- player call ace_explosives_fnc_canDetonate
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_canDetonate.sqf

@@ -1,0 +1,30 @@
+name: acre_sys_server_fnc_stopRadioGarbageCollect
+desc: Handles the reciept of a stop garbage collect message.
+syntax:
+- call: !Unary
+  - player
+  - radioId
+  - noDesyncAssured
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: noDesyncAssured
+    desc: No desync assured
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  [acre_player,"acre_prc152_id_1"] call acre_sys_server_fnc_stopRadioGarbageCollect
+  [acre_player,"acre_prc152_id_1", arsenalOpen] call acre_sys_server_fnc_stopRadioGarbageCollect
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_stopRadioGarbageCollect.sqf

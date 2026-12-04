@@ -1,0 +1,21 @@
+name: cba_optics_fnc_loadScriptedOptic
+desc: Sets up the CBA_ScriptedOptic weapon info display and adds the draw script.
+syntax:
+- call: !Unary
+  - display
+  - init
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: CBA weapon info display
+    type: Display
+  - !Item
+    name: init
+    desc: Begin draw script, true when called from onLoad event
+    type: Boolean
+examples:
+- _weaponInfoDisplay call cba_optics_fnc_loadScriptedOptic;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/optics/fnc_loadScriptedOptic.sqf

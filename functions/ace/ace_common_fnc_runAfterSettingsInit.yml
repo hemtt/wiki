@@ -1,0 +1,21 @@
+name: ace_common_fnc_runAfterSettingsInit
+desc: Executes code after setting are initilized.
+syntax:
+- call: !Unary
+  - func
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: func
+    desc: Code to execute
+    type: Code
+  - !Item
+    name: params
+    desc: Parameters to run the code with
+    type: Anything
+examples:
+- '[{if (GVAR(setting) then {x} else {y};}, []] call ace_common_fnc_runAfterSettingsInit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_runAfterSettingsInit.sqf

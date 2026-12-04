@@ -1,0 +1,23 @@
+name: zen_common_fnc_getVehicleIcon
+desc: Returns the file path of the given object's vehicle icon.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: String
+    desc: Icon File Path
+  right: !Array
+  - !Item
+    name: object
+    desc: Object or Object Type
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '["B_MRAP_01_F"] call zen_common_fnc_getVehicleIcon'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getVehicleIcon.sqf

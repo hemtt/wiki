@@ -1,0 +1,17 @@
+name: zen_inventory_fnc_getItemMass
+desc: Returns the mass of the given item.
+syntax:
+- call: !Unary
+  - item
+  ret:
+    type: Number
+    desc: Mass
+  right: !Array
+  - !Item
+    name: item
+    desc: Item
+    type: String
+examples:
+- '["FirstAidKit"] call zen_inventory_fnc_getItemMass'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/inventory/functions/fnc_getItemMass.sqf

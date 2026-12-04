@@ -1,0 +1,32 @@
+name: acre_sys_core_fnc_localStartSpeaking
+desc: Handles the local player start speaking event.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - speakingType
+  - radioId
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: ''
+    desc: Speaking ID (unused)
+    type: String
+  - !Item
+    name: ''
+    desc: Net id of local player object (unused)
+    type: String
+  - !Item
+    name: speakingType
+    desc: Speaking Type
+    type: String
+  - !Item
+    name: radioId
+    desc: Radio ID if talking on radio
+    type: String
+examples:
+- '[0,"0:2","1","ACRE_PRC343_ID_2"] call acre_sys_core_fnc_localStartSpeaking'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_localStartSpeaking.sqf

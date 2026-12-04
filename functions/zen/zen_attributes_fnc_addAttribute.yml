@@ -1,0 +1,69 @@
+name: zen_attributes_fnc_addAttribute
+desc: Adds an attribute to the given attribute display type.
+syntax:
+- call: !Unary
+  - displayType
+  - name
+  - control
+  - valueInfo
+  - statement
+  - defaultValue
+  - condition
+  - priority
+  ret:
+    type: Boolean
+    desc: Successfully Added
+  right: !Array
+  - !Item
+    name: displayType
+    desc: Display Type
+    type: String
+  - !Item
+    name: name
+    desc: Label and Tooltip
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: control
+    desc: Control Type
+    type: String
+  - !Item
+    name: valueInfo
+    desc: Value Info
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: statement
+    desc: Statement
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: condition
+    desc: Condition
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: priority
+    desc: Priority
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[] call zen_attributes_fnc_addAttribute'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_addAttribute.sqf

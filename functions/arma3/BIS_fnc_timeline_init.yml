@@ -1,0 +1,48 @@
+name: BIS_fnc_timeline_init
+desc: Initialized a timeline.
+syntax:
+- call: !Unary
+  - timeline
+  - initPosition
+  - length
+  - playRate
+  - loop
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+  - !Item
+    name: initPosition
+    desc: initial position
+    type: Number
+    optional: true
+    default: <sqf inline>_timeline getVariable ["Pos", 0.0]</sqf>
+  - !Item
+    name: length
+    desc: length
+    type: Number
+    optional: true
+    default: <sqf inline>_timeline getVariable ["Length", 10.0]</sqf>
+  - !Item
+    name: playRate
+    desc: play rate
+    type: Number
+    optional: true
+    default: <sqf inline>_timeline getVariable ["PlayRate", 1.0]</sqf>
+  - !Item
+    name: loop
+    desc: '[[true]] - loop enabled, [[false]] - loop disabled'
+    type: Boolean
+    optional: true
+    default: <sqf inline>_timeline getVariable ["Loop", false]</sqf>
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline] call BIS_fnc_timeline_init;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_init

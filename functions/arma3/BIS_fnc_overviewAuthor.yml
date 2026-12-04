@@ -1,0 +1,31 @@
+name: BIS_fnc_overviewAuthor
+desc: Returns the mission author's name preceded by "by", e.g "by Username". See {{Link|Description.ext#author}}.
+syntax:
+- call: !Unary
+  - config
+  - control
+  ret:
+    type: String
+  right: !Array
+  - !Item
+    name: config
+    desc: where the function will look for author entry
+    type: Config
+    optional: true
+    default: configFile
+  - !Item
+    name: control
+    desc: if provided, will be filled with author's name
+    type: Control
+    optional: true
+    default: controlNull
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>hint format ["%1, %2", briefingName, call BIS_fnc_overviewAuthor];</sqf>
+- <sqf>hint format ["%1, %2", briefingName, [missionConfigFile] call BIS_fnc_overviewAuthor];</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_overviewAuthor

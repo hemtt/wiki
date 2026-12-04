@@ -1,0 +1,27 @@
+name: BIS_fnc_findInPairs
+desc: Searches the associative array for the first occurance of the key string and returns its index. Seach is not case-sensitive.
+syntax:
+- call: !Unary
+  - array
+  - key
+  ret:
+    type: Number
+    desc: index of first occurence
+  right: !Array
+  - !Item
+    name: array
+    desc: array to search through
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: key
+    desc: key to search for
+    type: String
+groups:
+- Arrays
+since:
+  arma3: '0.76'
+examples:
+- <sqf>[[["apple",3],["pear",2]],"apple"] call BIS_fnc_findInPairs; // Returns 0</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_findInPairs

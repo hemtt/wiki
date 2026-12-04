@@ -1,0 +1,26 @@
+name: ace_reload_fnc_onTake
+desc: Called from "Take" EH.
+syntax:
+- call: !Unary
+  - unit
+  - container
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: container
+    desc: Container
+    type: Object
+  - !Item
+    name: item
+    desc: Item
+    type: String
+examples:
+- '[player, backpackContainer player, "ACE_Banana"] call ace_reload_fnc_onTake'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reload/functions/fnc_onTake.sqf

@@ -1,0 +1,77 @@
+name: BIS_fnc_adjustSimpleObject
+desc: |-
+  Adjust simple object vertical position, animations and selection according to provided data.<br>
+  In case both adjustment data and class are being used, data has higher priority and only undefined parts are filled from config.
+
+  {{Feature|important|This function is automatically called by [[BIS_fnc_createSimpleObject]].}}
+syntax:
+- call: !Unary
+  - object
+  - - class
+    - model
+    - reversed
+    - verticalOffset
+    - animationAdjustments
+    - selectionsToHide
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: simple object that will be adjusted
+    type: Object
+  - !Array
+    - !Item
+      name: class
+      desc: asset {{hl|CfgVehicles}} config class (at least either ''model'' or ''class'' must be provided, ideally both)
+      type: String
+      optional: true
+      default: '""'
+    - !Item
+      name: model
+      desc: path to the vehicle p3d model; needs to start without backslash and must end with the proper file extension ".p3d"
+      type: String
+      optional: true
+      default: '""'
+    - !Item
+      name: reversed
+      desc: |-
+        some objects, usually vehicles, are reveresed in p3d; valid values are:
+        * &nbsp;0: no change
+        * &nbsp;1: reverse
+        * -1: unknown (behaves as 0)
+      type: Number
+      optional: true
+      default: '0'
+    - !Item
+      name: verticalOffset
+      desc: fix for non-existant physX; usually needed only for vehicles
+      type: !ArrayUnsized
+        value: Anything
+      optional: true
+      default: '0'
+    - !Item
+      name: animationAdjustments
+      desc: |-
+        animation that need to be animated to given state, in format [animationName, animationState]:
+        * animationName: [[String]] - animation name
+        * animationState: [[Number]] - animation state
+      type: !ArrayUnsized
+        value: Anything
+      optional: true
+      default: <sqf inline>[]</sqf>
+    - !Item
+      name: selectionsToHide
+      desc: all listed selections will be hidden
+      type: !ArrayUnsized
+        value: Anything
+      optional: true
+      default: <sqf inline>[]</sqf>
+groups:
+- Object Manipulation
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[myCar, ["B_MyCar_F", "path\to\file.p3d"]] call BIS_fnc_adjustSimpleObject;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_adjustSimpleObject

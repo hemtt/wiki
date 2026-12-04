@@ -1,0 +1,16 @@
+name: acre_sys_gsa_fnc_externalAntennaPFH
+desc: |-
+  Event handler to monitor if external radios can be still used by a specific player.
+
+  - Disabled uses of external radios are:
+  - Antenna is destroyed.
+  - Distance between the antenna and the object holding the radio is greater than 10m.
+  - Antenna is picked up.
+syntax:
+- call: Nular
+  ret:
+    type: Nothing
+examples:
+- '[[cursorTarget, "acre_prc152_id_1"]] call acre_sys_gsa_externalAntennaPFH'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gsa/fnc_externalAntennaPFH.sqf

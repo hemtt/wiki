@@ -1,0 +1,23 @@
+name: ace_field_rations_fnc_getRefillChildren
+desc: Returns children actions for refillable items in player's inventory for given water source.
+syntax:
+- call: !Unary
+  - source
+  - player
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Actions
+  right: !Array
+  - !Item
+    name: source
+    desc: Water source
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[_source, _player] call ace_field_rations_fnc_getRefillChildren'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_getRefillChildren.sqf

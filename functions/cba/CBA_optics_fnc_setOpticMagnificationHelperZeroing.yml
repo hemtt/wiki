@@ -1,0 +1,16 @@
+name: CBA_optics_fnc_setOpticMagnificationHelperZeroing
+desc: Helper function used in config to remember the zeroing of a zooming optic.
+syntax:
+- call: !Unary
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: value
+    desc: '"discreteDistanceInitIndex"'
+    type: Number
+examples:
+- 2 call (uiNamespace getVariable 'cba_optics_fnc_setOpticMagnificationHelperZeroing')
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/optics/fnc_setOpticMagnificationHelperZeroing.sqf

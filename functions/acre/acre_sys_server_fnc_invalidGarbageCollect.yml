@@ -1,0 +1,21 @@
+name: acre_sys_server_fnc_invalidGarbageCollect
+desc: An invalid garbage collect event occurs when a radio is being collected when it shouldn't.
+syntax:
+- call: !Unary
+  - playerName
+  - radioId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: playerName
+    desc: player
+    type: Object
+  - !Item
+    name: radioId
+    desc: Radio classname
+    type: String
+examples:
+- '[acre_player,"acre_prc343_id_1"] call acre_sys_server_fnc_invalidGarbageCollect'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_server/fnc_invalidGarbageCollect.sqf

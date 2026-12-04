@@ -1,0 +1,17 @@
+name: acre_sys_godmode_fnc_addDisplayPassthroughKeys
+desc: Adds God Mode key handling support to a custom display, which otherwise does not pass through CBA keybinds.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Boolean
+    desc: Successfully added passthrough key handling
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+examples:
+- '[display] call acre_sys_godmode_fnc_addDisplayPassthroughKeys'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_godmode/fnc_addDisplayPassthroughKeys.sqf

@@ -1,0 +1,21 @@
+name: ace_movement_fnc_handleClimb
+desc: Handles the climb animation finishing.  Called from "AnimDone" event handler.
+syntax:
+- call: !Unary
+  - unit
+  - anim
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit (usually the player)
+    type: Object
+  - !Item
+    name: anim
+    desc: The finisehd animation
+    type: String
+examples:
+- '[player, "ACE_climb"] call ace_movement_fnc_handleClimb'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/movement/functions/fnc_handleClimb.sqf

@@ -1,0 +1,16 @@
+name: ace_common_fnc_cbaSettings_loadFromConfig
+desc: Converts a ace_setting config into a cba setting
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: config
+    desc: Setting config
+    type: Config
+examples:
+- '[] call ace_common_fnc_cbaSettings_loadFromConfig;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_cbaSettings_loadFromConfig.sqf

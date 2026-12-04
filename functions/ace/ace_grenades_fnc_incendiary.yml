@@ -1,0 +1,26 @@
+name: ace_grenades_fnc_incendiary
+desc: Makes an incendiary grenade burn.
+syntax:
+- call: !Unary
+  - projectile
+  - timeToLive
+  - center
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Incendiary grenade
+    type: Object
+  - !Item
+    name: timeToLive
+    desc: Incendiary lifetime
+    type: Number
+  - !Item
+    name: center
+    desc: Instigator's side
+    type: Side
+examples:
+- '[_nade, 60] call ace_grenades_fnc_incendiary'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/grenades/functions/fnc_incendiary.sqf

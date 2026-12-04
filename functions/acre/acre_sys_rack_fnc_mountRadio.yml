@@ -1,0 +1,28 @@
+name: acre_sys_rack_fnc_mountRadio
+desc: Mount radio to a specified rack
+syntax:
+- call: !Unary
+  - rackId
+  - radioId
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Unique rack ID
+    type: String
+  - !Item
+    name: radioId
+    desc: Unique radio ID
+    type: String
+  - !Item
+    name: unit
+    desc: Unit <OBJECT>
+    type: Anything
+    optional: true
+    default: objNull
+examples:
+- '["ACRE_VRC103_ID_1","ACRE_PRC117F_ID_1"] call acre_sys_rack_fnc_mountRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_mountRadio.sqf

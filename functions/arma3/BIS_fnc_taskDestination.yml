@@ -1,0 +1,27 @@
+name: BIS_fnc_taskDestination
+desc: 'Return a task''s destination. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskName
+  ret:
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    desc: either position in format [x,y,z], or [object,precision] as used by [[setSimpleTaskTarget]] command. Returns just [[objNull]] if task was not found
+  right: !Item
+    name: taskName
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"BIS_task_01" call BIS_fnc_taskDestination;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskDestination

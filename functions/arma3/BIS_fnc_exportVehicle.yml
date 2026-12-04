@@ -1,0 +1,26 @@
+name: BIS_fnc_exportVehicle
+desc: Export vehicle settings
+syntax:
+- call: !Unary
+  - vehicle
+  - vehicleClass
+  ret:
+    type: String
+    desc: '[[SQF Syntax|SQF]] code'
+  right: !Array
+  - !Item
+    name: vehicle
+    type: Object
+  - !Item
+    name: vehicleClass
+    desc: use "" to skip createVehicle part and set components / textures only
+    type: String
+groups:
+- Vehicles
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>[BIS_tank,\"\"] call BIS_fnc_exportVehicle;\n\n//Returns \n\"[\n  _this,\n  [\"\"Hex\"\",1], \n  [\"\"showCamonetHull\"\",1,\"\"showCamonetTurret\"\",1]\n] call BIS_fnc_initVehicle;\"</sqf>"
+- "<sqf>[BIS_tank] call BIS_fnc_exportVehicle;\n\n//Returns \n\"_veh = createVehicle [\"\"O_MBT_04_cannon_F\"\",position player,[],0,\"\"NONE\"\"];\n[\n  _veh,\n  [\"\"Hex\"\",1], \n  [\"\"showCamonetHull\"\",1,\"\"showCamonetTurret\"\",1]\n] call BIS_fnc_initVehicle;\"\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportVehicle

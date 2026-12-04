@@ -1,0 +1,39 @@
+name: BIS_fnc_kbTellLocal
+desc: "Play given sentence, disable radio and/or lower sounds. Will use [[BIS_fnc_showSubtitle]] for better effects if channel is DIRECT or VEHICLE. The function calls \"BIS_fnc_kbTellLocal_played\" scripted Event Handler, if it returns [true], the radio item check in inventory will be overridden. \n{{Feature | important | This function is intended to be used by [[BIS_fnc_kbTell]] only.}}"
+syntax:
+- call: !Unary
+  - mode
+  - parameters
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: can be either "sentence", "conversationStart" or "conversationEnd"
+    type: String
+  - !Item
+    name: parameters
+    desc: |-
+      depends on the mode:
+      * "sentence": same parameters as [[kbTell]] (receiver, topicName etc.)
+      * "conversationStart": [volumeCoef, disableRadio]
+      ** volumeCoef: [[Number]] - a volume multiplier to reduce other sounds but the chat (0.1 = environment volume set to 10%)
+      ** disableRadio: [[Boolean]] - should the radio chat be disabled
+      * "conversationEnd": [volumeCoefUsedInStart, disableRadioUsedInStart]
+      ** volumeCoefUsedInStart: [[Number]] - a volume multiplier, shouldn't be used - if < 0 or >= 1, the volume won't be restored
+      ** disableRadioUsedInStart: [[Boolean]] - has the radio chat been disabled and should be restored
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Conversations
+argument_loc: Global
+effect_loc: Local
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["sentence", [player, [BIS_HQ, "myTopic", "playerSentence1"]]] call BIS_fnc_kbTellLocal;</sqf>
+- <sqf>["conversationStart", [0.5, true]] call BIS_fnc_kbTellLocal;</sqf>
+- <sqf>["conversationEnd", [0.5, true]] call BIS_fnc_kbTellLocal;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_kbTellLocal

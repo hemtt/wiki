@@ -1,0 +1,36 @@
+name: ace_spectator_fnc_ui_handleKeyUp
+desc: Function used to handle key up event
+syntax:
+- call: !Unary
+  - ''
+  - key
+  - shift
+  - ctrl
+  - alt
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Spectator display
+    type: Display
+  - !Item
+    name: key
+    desc: Key DIK code
+    type: Number
+  - !Item
+    name: shift
+    desc: State of shift
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: State of ctrl
+    type: Boolean
+  - !Item
+    name: alt
+    desc: State of alt
+    type: Boolean
+examples:
+- _this call ace_spectator_fnc_ui_handleKeyUp
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_ui_handleKeyUp.sqf

@@ -1,0 +1,33 @@
+name: ace_magazinerepack_fnc_simulateRepackEvents
+desc: |-
+  Simulates repacking a set of magazines.
+  Returns the timing and magazines counts at every stage.
+syntax:
+- call: !Unary
+  - fullMagazineCount
+  - arrayOfAmmoCounts
+  - isBelt
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array in format [time, isBullet, array of ammo counts]
+  right: !Array
+  - !Item
+    name: fullMagazineCount
+    desc: How many rounds in a full magazine
+    type: Number
+  - !Item
+    name: arrayOfAmmoCounts
+    desc: Array of rounds in magazines
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: isBelt
+    desc: Magazine is a belt
+    type: Boolean
+examples:
+- |-
+  [10, [1,2,3,8], false] call ace_magazinerepack_fnc_simulateRepackEvents =
+  [[1.5,true,[0,2,3,9]],[3.5,false,[0,2,3,9]],[5,true,[0,1,3,10]],[7,false,[0,1,3,10]],[8.5,true,[0,0,4,10]],[10.5,false,[0,0,4,10]]]
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/magazinerepack/functions/fnc_simulateRepackEvents.sqf

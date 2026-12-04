@@ -1,0 +1,29 @@
+name: ace_viewrestriction_fnc_canChangeCamera
+desc: Checks if camera can be changed.
+syntax:
+- call: !Unary
+  - newCameraView
+  - cameraOn
+  - checkGunnerView
+  ret:
+    type: Boolean
+    desc: Can Change Camera
+  right: !Array
+  - !Item
+    name: newCameraView
+    desc: New Camera View
+    type: String
+  - !Item
+    name: cameraOn
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: checkGunnerView
+    desc: Check gunner view
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '["INTERNAL", vehicle] call ace_viewrestriction_fnc_canChangeCamera'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewrestriction/functions/fnc_canChangeCamera.sqf

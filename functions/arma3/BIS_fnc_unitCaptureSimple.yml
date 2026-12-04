@@ -1,0 +1,52 @@
+name: BIS_fnc_unitCaptureSimple
+desc: |-
+  Records movement data of input unit over a specified period of time. Simplified.
+  Pressing the {{Controls|Esc}} key, the duration ending, or the unit dying ends the recording.
+syntax:
+- call: !Unary
+  - unit
+  - duration
+  - FPS
+  - firing
+  - startTime
+  ret:
+    type: ScriptHandle
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to capture movement data from
+    type: Object
+  - !Item
+    name: duration
+    desc: duration to capture for
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: FPS
+    desc: frames recorded per second (default 20). Limit is 1 - 100
+    type: Number
+    optional: true
+    default: '20'
+  - !Item
+    name: firing
+    desc: if [[true]], will record the input unit's weapon fire data as well
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: startTime
+    desc: starting time offset for the frame time
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Scenes
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[BIS_Vehicle, 50, 30, true, 10] spawn BIS_fnc_unitCaptureSimple;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_unitCaptureSimple

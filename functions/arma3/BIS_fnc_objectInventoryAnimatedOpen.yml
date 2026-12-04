@@ -1,0 +1,26 @@
+name: BIS_fnc_objectInventoryAnimatedOpen
+desc: Animates an object being opened, for example a drawer. It also sets a counter which prevents animation to be played multiple time if more than one player accesses that drawer.
+syntax:
+- call: !Unary
+  - object
+  - animationArray
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: object
+    type: Object
+  - !Item
+    name: animationArray
+    desc: an Array in form of:<br>
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Scripts
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_objectInventoryAnimatedOpen

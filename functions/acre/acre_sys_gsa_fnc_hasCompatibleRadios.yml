@@ -1,0 +1,22 @@
+name: acre_sys_gsa_fnc_hasCompatibleRadios
+desc: Checks if a unit has compatible radios with a GSA.
+syntax:
+- call: !Unary
+  - unit
+  - gsa
+  ret:
+    type: Boolean
+    desc: True if a unit has compatible radios with a GSA, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: gsa
+    desc: Ground Spike Antenna
+    type: Object
+examples:
+- '[acre_player, cursorTarget] call acre_sys_gsa_fnc_hasCompatibleRadios'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gsa/fnc_hasCompatibleRadios.sqf

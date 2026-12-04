@@ -1,0 +1,19 @@
+name: BIS_fnc_sideType
+desc: Returns side type based on side ID. See [[BIS_fnc_sideID]] for more information.
+syntax:
+- call: !Unary sideID
+  ret:
+    type: Side
+    desc: side based on side ID
+  right: !Item
+    name: sideID
+    desc: Side ID.
+    type: Number
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>0 call BIS_fnc_sideType; // returns EAST</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sideType

@@ -1,0 +1,26 @@
+name: ace_refuel_fnc_handleRopeBreak
+desc: Handle rope (fuel hose) breaking, due to overstretching.
+syntax:
+- call: !Unary
+  - object
+  - rope
+  - attachedObject
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object that rope is attached from (parent)
+    type: Object
+  - !Item
+    name: rope
+    desc: Rope
+    type: Object
+  - !Item
+    name: attachedObject
+    desc: Object that rope is attached to (child)
+    type: Object
+examples:
+- '[cursorObject, _rope, _child] call ace_refuel_fnc_handleRopeBreak'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_handleRopeBreak.sqf

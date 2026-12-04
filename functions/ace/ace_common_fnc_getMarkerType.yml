@@ -1,0 +1,17 @@
+name: ace_common_fnc_getMarkerType
+desc: Get the apropriate marker for a group.
+syntax:
+- call: !Unary
+  - group
+  ret:
+    type: String
+    desc: Marker Type
+  right: !Array
+  - !Item
+    name: group
+    desc: Group
+    type: Group
+examples:
+- '["GROUP"] call ace_common_fnc_getMarkerType'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getMarkerType.sqf

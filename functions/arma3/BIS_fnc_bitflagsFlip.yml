@@ -1,0 +1,30 @@
+name: BIS_fnc_bitflagsFlip
+desc: "Flips one or more flags (set gets unset and vice versa) in the given flagset, represented with decimal or hexadecimal number<br>\n(Hexadecimal number representation is simply auto-converted into decimal by the engine)<br>\nTo check which flags are present in given flagset use [[BIS_fnc_bitflagsToArray]]<br><br>\n'''Limitations''':<br>\nDue to various limitations of the Real Virtuality engine this function is \nintended to work with unsigned 24 bit integers only. This means that the \nsupported range is 2^0...2^24 (1...16777216)"
+syntax:
+- call: !Unary
+  - flagset
+  - flag
+  ret:
+    type: Number
+    desc: new flagset with given flag or flags flipped
+  right: !Array
+  - !Item
+    name: flagset
+    desc: flagset
+    type: Number
+  - !Item
+    name: flag
+    desc: one or more flags to flip
+    type: Number
+groups:
+- Bitwise
+since:
+  arma3: '1.66'
+examples:
+- |-
+  <sqf>[1 + 16, 8] call BIS_fnc_bitflagsFlip; // 25 (which is 1 + 8 + 16)
+  [25, 8] call BIS_fnc_bitflagsFlip; // 17 (which is 1 + 16)
+  [2 + 4 + 8, 2 + 8] call BIS_fnc_bitflagsFlip; // 4
+  [4, 2 + 8] call BIS_fnc_bitflagsFlip; // 14 (which is 2 + 4 + 8)</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_bitflagsFlip

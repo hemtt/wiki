@@ -1,0 +1,46 @@
+name: ace_mk6mortar_fnc_handleFired
+desc: Called when the mortar is fired.
+syntax:
+- call: !Unary
+  - vehicle
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - projectile
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: mortar - Object the event handler is assigned to
+    type: Object
+  - !Item
+    name: ''
+    desc: weapon - Fired weapon
+    type: String
+  - !Item
+    name: ''
+    desc: muzzle - Muzzle that was used
+    type: String
+  - !Item
+    name: ''
+    desc: mode - Current mode of the fired weapon
+    type: String
+  - !Item
+    name: ''
+    desc: ammo - Ammo used
+    type: String
+  - !Item
+    name: ''
+    desc: magazine - magazine name which was used
+    type: String
+  - !Item
+    name: projectile
+    desc: projectile - Object of the projectile that was shot
+    type: Object
+examples:
+- '[clientFiredBIS-XEH] call ace_mk6mortar_fnc_handleFired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/mk6mortar/functions/fnc_handleFired.sqf

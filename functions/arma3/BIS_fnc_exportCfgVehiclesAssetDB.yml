@@ -1,0 +1,48 @@
+name: BIS_fnc_exportCfgVehiclesAssetDB
+desc: Copies [[:Category:CfgVehicles|CfgVehicles]] information to clipboard in wiki format.
+syntax:
+- call: !Unary
+  - side
+  - category
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: side
+    desc: (Optional, default <sqf inline>[4,5,6,7,8,9]</sqf>) [[side]] selection, can be
+    type: !OneOf
+    - type: !StringEnum
+      - value: CSAT
+        desc: null
+        since: null
+      - value: NATO
+        desc: null
+        since: null
+      - value: Guerrilla
+        desc: null
+        since: null
+      desc: null
+      since: null
+  - !Item
+    name: category
+    desc: |-
+      only used when ''side'' is set to 3.<br>
+      * 0: civilian units
+      * 1: structures
+      * 2: ruins and wrecks
+      * 3: equipment
+      * 4: objects
+      * 5: VR
+      * 6: animals
+    type: Number
+    optional: true
+    default: 0 if ''side'' is a number, always reverts to 1 if ''side'' an array
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n[0]   spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles EAST}}\n[1]   spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles WEST}}\n[2]   spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles GUER}}\n[3,0] spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles CIV}}\n[3,1] spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles Structures}}\n[3,2] spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles Ruins & Wrecks}}\n[3,3] spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles Equipment}}\n[3,4] spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles EMPTY}}\n[3,5] spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles VR Objects}}\n[3,6] spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles Animals}}\n[]    spawn BIS_fnc_exportCfgVehiclesAssetDB;\t// exports {{Link|Arma 3: CfgVehicles Other}}\n\t\t\t\t\t\t\t\t\t\t\t\t// Unknown, Enemy, Friendly, Modules, Empty, Ambient Life\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportCfgVehiclesAssetDB

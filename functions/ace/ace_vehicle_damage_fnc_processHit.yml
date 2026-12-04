@@ -1,0 +1,47 @@
+name: ace_vehicle_damage_fnc_processHit
+desc: Process hit by projectile against vehicle and apply appropiate damage to part.
+syntax:
+- call: !Unary
+  - vehicle
+  - hitPoint
+  - hitIndex
+  - addedDamage
+  - projectile
+  - source
+  - instigator
+  ret:
+    type: Boolean
+    desc: Whether or not to continue handling last frame's damage
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Hit point
+    type: String
+  - !Item
+    name: hitIndex
+    desc: Hit index
+    type: Number
+  - !Item
+    name: addedDamage
+    desc: Added damage to part
+    type: Number
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: String
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+examples:
+- '[cursorObject, "HitEngine", 1, 0.25, projectile, player, player] call ace_vehicle_damage_fnc_processHit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_processHit.sqf

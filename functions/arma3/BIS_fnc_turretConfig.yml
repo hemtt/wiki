@@ -1,0 +1,32 @@
+name: BIS_fnc_turretConfig
+desc: Returns vehicle turret config for the turret given by the turret path.
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  ret:
+    type: Config
+    desc: turret config or [[configNull]]. Using {{hl|[-1]}} for turret path returns vehicle config
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: vehicle or vehicle type
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: turret
+    type: TurretPath
+groups:
+- Object Manipulation
+since:
+  arma3: '1.94'
+examples:
+- <sqf>getNumber (["B_APC_Wheeled_01_cannon_F", [0,0]] call BIS_fnc_turretConfig >> "hasGunner") > 0;</sqf>
+- <sqf>getNumber ([car1, [-1]] call BIS_fnc_turretConfig >> "hasDriver") > 0;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_turretConfig

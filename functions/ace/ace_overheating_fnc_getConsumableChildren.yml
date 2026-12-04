@@ -1,0 +1,23 @@
+name: ace_overheating_fnc_getConsumableChildren
+desc: Returns children actions for consumable items in player's inventory.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Actions
+  right: !Array
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[player, cursorObject] call ace_overheating_fnc_getConsumableChildren'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_getConsumableChildren.sqf

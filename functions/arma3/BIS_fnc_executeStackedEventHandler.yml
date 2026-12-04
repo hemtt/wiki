@@ -1,0 +1,23 @@
+name: BIS_fnc_executeStackedEventHandler
+desc: |-
+  This function executes the stacked items.
+  {{Feature|important|This function should not be called independently.}}
+syntax:
+- call: !Unary
+  - eventHandlerType
+  ret:
+    type: Boolean
+    desc: always [[true]]
+  right: !Array
+  - !Item
+    name: eventHandlerType
+    desc: the onXXX event handler
+    type: String
+groups:
+- Event Handlers
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["onEachFrame"] call BIS_fnc_executeStackedEventHandler;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_executeStackedEventHandler

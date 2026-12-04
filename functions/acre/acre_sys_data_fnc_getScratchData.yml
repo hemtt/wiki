@@ -1,0 +1,22 @@
+name: acre_sys_data_fnc_getScratchData
+desc: SHORT DESCRIPTION
+syntax:
+- call: !Unary
+  - radioId
+  - id
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: radioId
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: id
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_data_fnc_getScratchData'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_data/fnc_getScratchData.sqf

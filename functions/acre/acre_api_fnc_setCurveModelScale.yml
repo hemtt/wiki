@@ -1,0 +1,16 @@
+name: acre_api_fnc_setCurveModelScale
+desc: Sets the curve scale for all clients. This can be used as a modifier for all voice curves.
+syntax:
+- call: !Unary
+  - curveScale
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: curveScale
+    desc: Curve scale
+    type: Number
+examples:
+- '[1.0] call acre_api_fnc_setCurveModelScale;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setCurveModelScale.sqf

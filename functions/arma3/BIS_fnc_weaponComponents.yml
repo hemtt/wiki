@@ -1,0 +1,25 @@
+name: BIS_fnc_weaponComponents
+desc: |-
+  Returns array with classname of the parent weapon (without attachments), followed by classnames of all its attachments.<br>
+  {{Feature | important | The returned classnames are all converted to lower cases.}}
+syntax:
+- call: !Unary
+  - classname
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+  right: !Array
+  - !Item
+    name: classname
+    desc: classname of the parent weapon
+    type: String
+groups:
+- Weapons
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"arifle_mx_aco_pointer_f" call BIS_fnc_weaponComponents; // ["arifle_mx_f","optic_aco","acc_pointer_ir"]</sqf>
+- <sqf>"arifle_mx_gl_black_hamr_pointer_f" call BIS_fnc_weaponComponents; // ["arifle_mx_gl_black_f","optic_hamr","acc_pointer_ir"]</sqf>
+- <sqf>"arifle_mx_black_f" call BIS_fnc_weaponComponents; // ["arifle_mx_f"]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_weaponComponents

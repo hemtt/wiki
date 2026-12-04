@@ -1,0 +1,35 @@
+name: ace_cargo_fnc_canLoadItemIn
+desc: Checks if the item can be loaded into another object.
+syntax:
+- call: !Unary
+  - item
+  - vehicle
+  - ignoreInteraction
+  ret:
+    type: Boolean
+    desc: Can be loaded
+  right: !Array
+  - !Item
+    name: item
+    desc: Item to be loaded
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: vehicle
+    desc: Holder object (vehicle)
+    type: Object
+  - !Item
+    name: ignoreInteraction
+    desc: Ignore interaction distance, stability and vehicle lock checks
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["ACE_Wheel", cursorObject] call ace_cargo_fnc_canLoadItemIn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_canLoadItemIn.sqf

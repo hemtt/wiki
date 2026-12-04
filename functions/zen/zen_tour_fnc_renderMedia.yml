@@ -1,0 +1,30 @@
+name: zen_tour_fnc_renderMedia
+desc: |-
+  Renders the picture, comparison, or slideshow of a feature or section.
+  Media keeps the aspect ratio of its picture, or the first picture of comparisons and slideshows.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - position
+  - config
+  ret:
+    type: Control
+    desc: Media
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: position
+    desc: Position - The height is determined by the aspect ratio.
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: config
+    desc: Feature or Section
+    type: Config
+examples:
+- '[CONTROL, [0, 0, 1], _config] call zen_tour_fnc_renderMedia'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_renderMedia.sqf

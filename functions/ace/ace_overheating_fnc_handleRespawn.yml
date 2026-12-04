@@ -1,0 +1,24 @@
+name: ace_overheating_fnc_handleRespawn
+desc: |-
+  Handle respawn events and clears list of jammed weapons.
+  DefaultAction that blocks firing is removed by the game (remains on corpse?),
+  but variables need to be cleared manually.
+syntax:
+- call: !Unary
+  - unit
+  - dead
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: dead
+    desc: Corpse
+    type: Object
+examples:
+- '[alive, body] call ace_overheating_fnc_handleRespawn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_handleRespawn.sqf

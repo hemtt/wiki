@@ -1,0 +1,16 @@
+name: ace_laser_fnc_onLaserDesignatorDraw
+desc: Update distance when rangefinder laser is on
+syntax:
+- call: !Unary
+  - ctrl
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Lasercode helper control
+    type: Control
+examples:
+- '[_ctrl] call ace_laser_fnc_onLaserDesignatorDraw'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_onLaserDesignatorDraw.sqf

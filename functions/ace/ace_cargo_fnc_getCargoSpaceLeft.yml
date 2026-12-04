@@ -1,0 +1,17 @@
+name: ace_cargo_fnc_getCargoSpaceLeft
+desc: Gets the object's remaining cargo space.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Number
+    desc: Cargo space left
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Holder object (vehicle)
+    type: Object
+examples:
+- cursorObject call ace_cargo_fnc_getCargoSpaceLeft
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_getCargoSpaceLeft.sqf

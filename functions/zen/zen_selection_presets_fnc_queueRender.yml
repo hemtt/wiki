@@ -1,0 +1,27 @@
+name: zen_selection_presets_fnc_queueRender
+desc: |-
+  Queues preset slots for rendering and optionally
+  requests a layout update.
+syntax:
+- call: !Unary
+  - key
+  - updateLayout
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: key
+    desc: Preset Key
+    type: Number
+    optional: true
+    default: nil
+  - !Item
+    name: updateLayout
+    desc: Update Layout
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[1] call zen_selection_presets_fnc_queueRender'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_queueRender.sqf

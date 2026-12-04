@@ -1,0 +1,24 @@
+name: BIS_fnc_encodeFlags2
+desc: |-
+  Encodes array of unique binary flags (zeroes or ones) into a single scalar.
+  {{Feature | important | Note that the input array is in {{Link|https://en.wikipedia.org/wiki/Endianness#Definition|Big Endian}}, meaning that the smallest value is '''to the left'''.}}
+syntax:
+- call: !Unary arrayOfNumbers
+  ret:
+    type: Number
+    desc: the calculated number
+  right: !Item
+    name: arrayOfNumbers
+    desc: '"boolean" flags where 0 = false and 1 = true'
+    type: !ArrayUnsized
+      value: Number
+groups:
+- Bitwise
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>private _result = [1,0,1,1] call BIS_fnc_encodeFlags2;
+  hint str _result; // Displays 13</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_encodeFlags2

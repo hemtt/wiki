@@ -1,0 +1,49 @@
+name: ace_medical_treatment_fnc_treatmentSuccess
+desc: Handles treatment process success.
+syntax:
+- call: !Unary
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Medic
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Patient
+      since: null
+    - name: element2
+      type: String
+      default: null
+      desc: Body Part
+      since: null
+    - name: element3
+      type: String
+      default: null
+      desc: Treatment
+      since: null
+    - name: element4
+      type: Object
+      default: null
+      desc: Item User
+      since: null
+    - name: element5
+      type: String
+      default: null
+      desc: Used Item
+      since: null
+    - name: element6
+      type: Boolean
+      default: null
+      desc: Create Litter
+      since: null
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_treatmentSuccess.sqf

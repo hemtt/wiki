@@ -1,0 +1,69 @@
+name: BIS_fnc_fire
+desc: Makes a unit or a vehicle fire given muzzle. Make sure that there is some ammo to fire, and, in case of a unit, the weapon with given muzzle is already selected. It can be used to fire pretty much any muzzle on unit or vehicle from anywhere. Available weapons could usually be found with [[weapons]], [[weaponsTurret]] and [[allTurrets]] commands.
+syntax:
+- call: !Unary
+  - entity
+  - muzzle
+  - turret
+  ret:
+    type: Boolean
+    desc: |-
+      in SP and on hosted server in MP or [[Nothing]] on client in MP. When boolean, [[true]] if all checks have passed and muzzle should have fired, [[false]] if there was a problem, like:
+      * no ammo
+      * non-existing muzzle
+      * the muzzle is on a weapon that is not selected
+      * the weapon has no unit operating it
+  right: !Array
+  - !Item
+    name: entity
+    desc: unit or vehicle
+    type: Object
+  - !Item
+    name: muzzle
+    desc: muzzle name of the muzzle to fire
+    type: String
+  - !Item
+    name: turret
+    desc: turret path of the turret with given muzzle (vehicles only)
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+groups:
+- Weapons
+- Object Manipulation
+- Combat
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.74'
+examples:
+- |-
+  <sqf>
+  marshall = "B_APC_Wheeled_01_cannon_F" createVehicle position player;
+  createVehicleCrew marshall;
+
+  [marshall, "HE"] call BIS_fnc_fire; // fires HE muzzle of the main cannon
+  [marshall, "AP"] call BIS_fnc_fire; // fires AP muzzle of the main cannon
+  [marshall, "autocannon_40mm_CTWS"] call BIS_fnc_fire; // fires HE muzzle, because it is default
+  [marshall, "LMG_M200_body"] call BIS_fnc_fire; // fires machine gun
+  [marshall, "SmokeLauncher"] call BIS_fnc_fire; // fires smoke launcher
+  [marshall, "TruckHorn"] call BIS_fnc_fire; // beeps the horn
+  </sqf>
+- |-
+  <sqf>
+  [bob, "SmokeShellMuzzle"] call BIS_fnc_fire;  // bob throws smoke grenade, if he has one
+  [bob, "HandGrenadeMuzzle"] call BIS_fnc_fire; // bob throws hand grenade, if he has one
+  </sqf>
+- |-
+  <sqf>
+  blackfoot = "B_Heli_Attack_01_dynamicLoadout_F" createVehicle position player;
+  createVehicleCrew blackfoot;
+
+  [blackfoot, "missiles_DAGR"]   call BIS_fnc_fire; // fires missiles
+  [blackfoot, "missiles_ASRAAM"] call BIS_fnc_fire; // fires missiles
+  [blackfoot, "gatling_20mm"]    call BIS_fnc_fire; // fires machine gun
+  [blackfoot, "CMFlareLauncher"] call BIS_fnc_fire; // fires chaff
+  </sqf>
+- <sqf>[vehicle mortargunner, "mortar_82mm"] call BIS_fnc_fire; // mortargunner fires mortar</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_fire

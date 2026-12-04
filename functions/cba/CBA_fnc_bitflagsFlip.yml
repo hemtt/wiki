@@ -1,0 +1,37 @@
+name: CBA_fnc_bitflagsFlip
+desc: |-
+  Flips the flags' specified bits in the flagset.
+
+  * Values above 2^24 suffer inaccuracy at the hands of the Virtual Reality Engine. Inputs exceeding this value will error.
+syntax:
+- call: !Unary
+  - flagset
+  - flags
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    desc: Sum of set bits on success, -1 otherwise.
+  right: !Array
+  - !Item
+    name: flagset
+    desc: flagset to flip flags within
+    type: Number
+  - !Item
+    name: flags
+    desc: flags to flip
+    type: Number
+examples:
+- |-
+  [62,23] call CBA_fnc_bitflagsFlip; // returns 41
+  // 62's set bits     = 111110 (32,16,8,4,2)
+  // 23's set bits     = 010111 (16,4,2,1)
+  // common set bits   = 010110 (16,4,2,1)
+  // unique set bits   = 101001 (32,8,1)
+  // sum of unique bits = 41
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_bitflagsFlip.sqf

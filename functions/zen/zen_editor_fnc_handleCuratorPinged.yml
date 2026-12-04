@@ -1,0 +1,21 @@
+name: zen_editor_fnc_handleCuratorPinged
+desc: Handles receiving a player ping as Zeus.
+syntax:
+- call: !Unary
+  - curator
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: curator
+    desc: Curator (not used)
+    type: Object
+  - !Item
+    name: player
+    desc: Player (not used)
+    type: Object
+examples:
+- '[_curator, _player] call zen_editor_fnc_handleCuratorPinged'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_handleCuratorPinged.sqf

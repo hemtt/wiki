@@ -1,0 +1,27 @@
+name: BIS_fnc_timeline_setLength
+desc: Set's the length of this timeline in seconds.
+syntax:
+- call: !Unary
+  - timeline
+  - length
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+  - !Item
+    name: length
+    desc: new length
+    type: Number
+    optional: true
+    default: '10'
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[timeline,5.5] call BIS_fnc_timeline_setLength;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_setLength

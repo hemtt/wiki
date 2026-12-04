@@ -1,0 +1,27 @@
+name: BIS_fnc_camera_setFOV
+desc: Sets the FOV of given camera.
+syntax:
+- call: !Unary
+  - camera
+  - FOV
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+  - !Item
+    name: FOV
+    desc: wanted FOV
+    type: Number
+    optional: true
+    default: 0,75
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera,0.5] call BIS_fnc_camera_setFOV;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_setFOV

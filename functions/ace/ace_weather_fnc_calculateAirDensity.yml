@@ -1,0 +1,27 @@
+name: ace_weather_fnc_calculateAirDensity
+desc: Calculates the air density
+syntax:
+- call: !Unary
+  - temperature
+  - pressure
+  - relativeHumidity
+  ret:
+    type: Number
+    desc: density of air - kg * m^(-3)
+  right: !Array
+  - !Item
+    name: temperature
+    desc: temperature - degrees celsius
+    type: Number
+  - !Item
+    name: pressure
+    desc: pressure - hPa
+    type: Number
+  - !Item
+    name: relativeHumidity
+    desc: relativeHumidity - value between 0.0 and 1.0
+    type: Number
+examples:
+- '[0, 1020, 0.5] call ace_weather_fnc_calculateAirDensity'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_calculateAirDensity.sqf

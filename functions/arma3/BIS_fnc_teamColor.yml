@@ -1,0 +1,39 @@
+name: BIS_fnc_teamColor
+desc: Convert number to color team name or color.
+syntax:
+- call: !Unary
+  - teamId
+  - getColour
+  ret:
+    type: !OneOf
+    - type: ArrayColorRgba
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    desc: color format [r, g, b, a] or localised team name
+  right: !Array
+  - !Item
+    name: teamId
+    desc: in range 1..5
+    type: Number
+  - !Item
+    name: getColour
+    desc: '[[true]] to get [[Color|Color (RGBA)]], [[false]] to get the ''''localised'''' team name'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>_colour = [2, true] call BIS_fnc_teamColor;</sqf>
+- |-
+  <sqf>
+  _teamName = [2] call BIS_fnc_teamColor;
+  hint format ["%1 is %2", 2, _teamName];
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_teamColor

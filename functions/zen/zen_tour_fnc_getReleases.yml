@@ -1,0 +1,22 @@
+name: zen_tour_fnc_getReleases
+desc: |-
+  Returns releases sorted from newest to oldest by their version.
+  Can be limited to releases newer than the given version.
+syntax:
+- call: !Unary
+  - newerThan
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Releases
+  right: !Array
+  - !Item
+    name: newerThan
+    desc: Newer Than - Version in the MAJOR.MINOR.PATCH format, or an empty string for all releases.
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '["1.15.0"] call zen_tour_fnc_getReleases'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_getReleases.sqf

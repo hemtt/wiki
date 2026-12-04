@@ -1,0 +1,25 @@
+name: BIS_fnc_removeSupportLink
+desc: Removes support types during a mission.
+syntax:
+- call: !Unary
+  - requester
+  - provider
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: requester
+    desc: requester module
+    type: Object
+  - !Item
+    name: provider
+    desc: provider module
+    type: Object
+groups:
+- Supports
+since:
+  arma3: '0.76'
+examples:
+- <sqf>[requesterMod, providerMod] call BIS_fnc_removeSupportLink;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeSupportLink

@@ -1,0 +1,37 @@
+name: CBA_fnc_hashCreate
+desc: Creates a new Hash
+syntax:
+- call: !Unary
+  - array
+  - defaultValue
+  ret:
+    type: Anything
+    desc: Newly created Hash [Hash]
+  right: !Array
+  - !Item
+    name: array
+    desc: Array of key-value pairs to create Hash from
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: defaultValue
+    desc: Default value. Used when key doesn't exist. A key is also removed from the hash if the value is set to this default
+    type: Anything
+    optional: true
+    default: nil
+examples:
+- |-
+  (begin code)
+      _emptyHash = [] call CBA_fnc_hashCreate;
+      [_emptyHash, "frog"] call CBA_fnc_hashGet; // => nil
+
+      _pairs = [["frog", 12], ["fish", 9]];
+      _animalCounts = [_pairs, 0] call CBA_fnc_hashCreate;
+      [_animalCounts, "frog"] call CBA_fnc_hashGet; // => 12
+      [_animalCounts, "monkey"] call CBA_fnc_hashGet; // => 0
+      [_animalCounts, "monkey", 25] call CBA_fnc_hashGet; // => 25
+  (end code)
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_hashCreate.sqf

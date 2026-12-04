@@ -1,0 +1,16 @@
+name: ace_rearm_fnc_isSource
+desc: Returns if vehicle or object is a rearm source.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[cursorObject] call ace_rearm_fnc_isSource'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_isSource.sqf

@@ -1,0 +1,22 @@
+name: BIS_fnc_initParams
+desc: |-
+  Initialize [[Mission Parameters|mission params]] and create log in the diary.<br/>
+
+  Since {{GVI|arma3|2.18}} it is possible to deactivate automatic parameter initialization in '''singleplayer''' by setting {{hl|BIS_fnc_initParams_skip}} to [[true]] in [[Arma 3: Functions Library|preInit]].
+syntax:
+- call: !Unary
+  - modules
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: modules
+    type: Anything
+groups:
+- Mission Parameters
+since:
+  arma3: '1.00'
+examples:
+- <sqf>call BIS_fnc_initParams;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initParams

@@ -1,0 +1,49 @@
+name: BIS_fnc_moveToRespawnPosition
+desc: Move given unit to given respawn position. Units moved to height >= 30m will start on parachute. Position [0,0,0] is blacklisted. This function must be executed where unit to be moved is [[Multiplayer Scripting#Locality|local]].
+syntax:
+- call: !Unary
+  - unit
+  - position
+  - canBeDead
+  ret:
+    type: Boolean
+    desc: '[[true]]: move succeeded, [[false]]: move failed'
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to move
+    type: Object
+  - !Item
+    name: position
+    type: !OneOf
+    - type: Object
+      desc: Object or Group to move unit to. Move to the object position or inside an object if the object is a vehicle, or if group or unit is in vehicle and there is an empty seat
+      since: null
+    - type: Group
+      desc: Object or Group to move unit to. Move to the object position or inside an object if the object is a vehicle, or if group or unit is in vehicle and there is an empty seat
+      since: null
+    - type: String
+      desc: Marker to move unit to. Marker size will be used for random placement area and marker direction for unit direction
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: Precise [[Position#PositionAGL|PositionAGL]] to move unit to. [x,y] array will be converted to [x,y,0]
+      since: null
+  - !Item
+    name: canBeDead
+    desc: |-
+      whether or not dead are allowed:
+      * [[true]] - moved unit and/or object to which unit is moved can be dead
+      * [[false]] - both moved unit and vehicle or unit at position (if any) must be alive
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Respawn
+argument_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, "SpawnMarker1"] call BIS_fnc_moveToRespawnPosition;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moveToRespawnPosition

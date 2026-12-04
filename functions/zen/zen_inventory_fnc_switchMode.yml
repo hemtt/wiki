@@ -1,0 +1,21 @@
+name: zen_inventory_fnc_switchMode
+desc: Switches the mode of the inventory display between all items and weapon specific items.
+syntax:
+- call: !Unary
+  - display
+  - weaponMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: weaponMode
+    desc: Weapon Specific Mode
+    type: Boolean
+examples:
+- '[DISPLAY, true] call zen_inventory_fnc_switchMode'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/inventory/functions/fnc_switchMode.sqf

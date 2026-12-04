@@ -1,0 +1,32 @@
+name: ace_arsenal_fnc_refresh
+desc: Refreshes the arsenal to show external changes.
+syntax:
+- call: !Unary
+  - updateItems
+  - updateVirtualItems
+  - animate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: updateItems
+    desc: Update current and unique items lists
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: updateVirtualItems
+    desc: Update virtual items list
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: animate
+    desc: Use panel refresh animation
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- call ace_arsenal_fnc_refresh
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_refresh.sqf

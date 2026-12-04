@@ -1,0 +1,51 @@
+name: ace_artillerytables_fnc_firedEH
+desc: Called when the mortar is fired.
+syntax:
+- call: !Unary
+  - vehicle
+  - ''
+  - ''
+  - ''
+  - ''
+  - magazine
+  - projectile
+  - gunner
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: mortar - Object the event handler is assigned to
+    type: Object
+  - !Item
+    name: ''
+    desc: weapon - Fired weapon
+    type: String
+  - !Item
+    name: ''
+    desc: muzzle - Muzzle that was used
+    type: String
+  - !Item
+    name: ''
+    desc: mode - Current mode of the fired weapon
+    type: String
+  - !Item
+    name: ''
+    desc: ammo - Ammo used
+    type: String
+  - !Item
+    name: magazine
+    desc: magazine - magazine name which was used
+    type: String
+  - !Item
+    name: projectile
+    desc: projectile - Object of the projectile that was shot
+    type: Object
+  - !Item
+    name: gunner
+    desc: gunner - Gunner
+    type: Object
+examples:
+- '[bisFiredEH] call ace_artillerytables_fnc_firedEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_firedEH.sqf

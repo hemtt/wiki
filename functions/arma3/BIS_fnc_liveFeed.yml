@@ -1,0 +1,58 @@
+name: BIS_fnc_liveFeed
+desc: Display a live feed.
+syntax:
+- call: !Unary
+  - source
+  - target
+  - receiver
+  - effect
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Array
+  - !Item
+    name: source
+    desc: live feed source
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+  - !Item
+    name: target
+    desc: live feed target
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+  - !Item
+    name: receiver
+    desc: player that will see the feed - if not [[Multiplayer Scripting#Locality|local]], function will do nothing
+    type: Object
+  - !Item
+    name: effect
+    desc: |-
+      live feed effect. Can be one of:
+      * -1: reset
+      * &nbsp;0: normal
+      * &nbsp;1: night vision
+      * &nbsp;2: thermal imaging
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Live Feed
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[myUAV, player, player, 2] call BIS_fnc_liveFeed;</sqf>
+- |-
+  live feed display:
+  <sqf>private _UAVFeedDisplay = uiNamespace getVariable "BIS_fnc_PIP_RscPIP";</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_liveFeed

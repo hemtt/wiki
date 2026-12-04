@@ -1,0 +1,22 @@
+name: ace_rearm_fnc_canReadSupplyCounter
+desc: Checks if unit can read supply counter. [Only for GVAR(supply) > 0]
+syntax:
+- call: !Unary
+  - truck
+  - unit
+  ret:
+    type: Boolean
+    desc: Can read supply counter
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[ammo_truck, player] call ace_rearm_fnc_canReadSupplyCounter'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_canReadSupplyCounter.sqf

@@ -1,0 +1,23 @@
+name: ace_quickmount_fnc_addFreeSeatsActions
+desc: Creates actions for vehicle free seats.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Child actions
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[cursorObject, player] call ace_quickmount_fnc_addFreeSeatsActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/quickmount/functions/fnc_addFreeSeatsActions.sqf

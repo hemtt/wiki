@@ -1,0 +1,18 @@
+name: ace_medical_feedback_fnc_handleEffects
+desc: Handles any visual effects of medical.
+syntax:
+- call: !Unary
+  - manualUpdate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: manualUpdate
+    desc: Manual, instant update
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[] call ace_medical_feedback_fnc_handleEffects'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_feedback/functions/fnc_handleEffects.sqf

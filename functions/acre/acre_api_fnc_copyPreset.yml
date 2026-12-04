@@ -1,0 +1,27 @@
+name: acre_api_fnc_copyPreset
+desc: Copies all parameters of the source preset to a new destination preset name.
+syntax:
+- call: !Unary
+  - radioClass
+  - srcPresetName
+  - dstPresetName
+  ret:
+    type: Boolean
+    desc: Copy preset successful
+  right: !Array
+  - !Item
+    name: radioClass
+    desc: Radio base type
+    type: String
+  - !Item
+    name: srcPresetName
+    desc: Preset name to copy
+    type: String
+  - !Item
+    name: dstPresetName
+    desc: Destination preset name
+    type: String
+examples:
+- '["ACRE_PRC152", "default2", "balls"] call acre_api_fnc_copyPreset'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_copyPreset.sqf

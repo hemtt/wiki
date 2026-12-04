@@ -1,0 +1,27 @@
+name: ace_fortify_fnc_deployObject
+desc: Deploys the object to the player for them to move it around.
+syntax:
+- call: !Unary
+  - ''
+  - player
+  - params
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Target
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: params
+    desc: Object params (side, classname, rotations)
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, player, [west, "Land_BagBunker_Small_F"]] call ace_fortify_fnc_deployObject'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_deployObject.sqf

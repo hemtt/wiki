@@ -1,0 +1,16 @@
+name: ace_vector_fnc_showFallOfShot
+desc: Shows fall of shot data on the Vector display.
+syntax:
+- call: !Unary
+  - showApplicate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: showApplicate
+    desc: Show applicate (height) instead of ordinate/abscissa
+    type: Boolean
+examples:
+- '[false] call ace_vector_fnc_showFallOfShot'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vector/functions/fnc_showFallOfShot.sqf

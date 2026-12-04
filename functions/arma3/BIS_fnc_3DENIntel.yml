@@ -1,0 +1,25 @@
+name: BIS_fnc_3DENIntel
+desc: Is used to set the weather settings in [[:Category:Eden Editor|Eden Editor]]. Internal use only.
+syntax:
+- call: !Unary
+  - controlGroup
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlGroup
+    desc: control group used in [[:Category:Eden Editor|Eden Editor]] to manipulate the weather settings
+    type: Control
+  - !Item
+    name: value
+    desc: value used for weather settings like [[setFog]]
+    type: Number
+groups:
+- Eden Editor
+since:
+  arma3: '1.58'
+examples:
+- '-'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENIntel

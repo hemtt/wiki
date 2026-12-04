@@ -1,0 +1,52 @@
+name: CBA_fnc_addMagazineCargo
+desc: |-
+  Add magazine(s) to a vehicle's cargo.
+
+  Function which verifies existence of _item and _container, returns false in case
+  of trouble, or when able to add _item to _container true in case of success.
+syntax:
+- call: !Unary
+  - container
+  - item
+  - count
+  - verify
+  - ammo
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: container
+    desc: the vehicle
+    type: Object
+  - !Item
+    name: item
+    desc: name of magazine to
+    type: String
+  - !Item
+    name: count
+    desc: number of magazines to add
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: verify
+    desc: if true, then put item on the ground if it can't be added
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: ammo
+    desc: ammo count
+    type: Number
+    optional: true
+    default: '1E6'
+examples:
+- |-
+  // Add one mine to the cargo of SomeTruck
+  _result = [SomeTruck, "ATMine"] call CBA_fnc_addMagazineCargo
+
+  // Add three smoke cans to MyCar. If the inventory is full, then put the rest on the ground
+  _result = [MyCar, "SmokeShell", 3, true] call CBA_fnc_addMagazineCargo
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_addMagazineCargo.sqf

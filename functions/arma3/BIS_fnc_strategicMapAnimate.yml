@@ -1,0 +1,33 @@
+name: BIS_fnc_strategicMapAnimate
+desc: Animates a Strategic Map.
+syntax:
+- call: !Unary
+  - target
+  - time
+  ret:
+    type: Boolean
+    desc: '[[true]] when animation is applied'
+  right: !Array
+  - !Item
+    name: target
+    desc: either config path to target group, or absolute position in format [x,y,z] or [x,y]
+    type: !OneOf
+    - type: Config
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+  - !Item
+    name: time
+    desc: commit time in seconds
+    type: Number
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgORBAT" >> "BIS" >> "B_1_A_1_2", 5] spawn BIS_fnc_strategicMapAnimate;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_strategicMapAnimate

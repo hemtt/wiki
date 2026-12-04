@@ -1,0 +1,22 @@
+name: ace_aircraft_fnc_canShowEject
+desc: Check if Eject action can be shown.
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  ret:
+    type: Boolean
+    desc: Can show
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit who calls action
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle which action is attached to
+    type: Object
+examples:
+- '[player, vehicle player] call ace_aircraft_fnc_canShowEject'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/aircraft/functions/fnc_canShowEject.sqf

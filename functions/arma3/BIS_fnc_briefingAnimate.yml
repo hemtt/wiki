@@ -1,0 +1,30 @@
+name: BIS_fnc_briefingAnimate
+desc: Animate briefing markers.
+syntax:
+- call: !Unary
+  - markerName
+  - stepId
+  - delay
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: markerName
+    desc: marker to animate
+    type: String
+  - !Item
+    name: stepId
+    desc: step ID (steps are invisible markers named {{hl|&lt;''markerName''&gt;_&lt;''stepId''&gt;}})
+    type: Number
+  - !Item
+    name: delay
+    desc: commit time (transition duration)
+    type: String
+groups:
+- Briefing
+since:
+  arma3: '1.78'
+examples:
+- "<sqf>\n// given you have 6 markers:\n// - \"myMarker\"\n// - \"myMarker_0\"\n// - \"myMarker_1\"\n// - \"myMarker_2\"\n// - \"myMarker_3\"\n// - \"myMarker_4\"\nfor \"_i\" from 0 to 4 do {\n\tprivate _commit = 1;\n\t[\"myMarker\", 5, _commit] call BIS_fnc_briefingAnimate;\n\tsleep _commit;\n};\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_briefingAnimate

@@ -1,0 +1,16 @@
+name: acre_sys_rack_fnc_vrc103MountRadio
+desc: Mount radio classname
+syntax:
+- call: !Unary
+  - rackId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Target Vehicle
+    type: Object
+examples:
+- '[cursorTarget] call acre_sys_rack_fnc_vrc103MountRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/vrc103/fnc_vrc103MountRadio.sqf

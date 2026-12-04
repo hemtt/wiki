@@ -1,0 +1,23 @@
+name: BIS_fnc_3DENListLocations
+desc: Used in the locations display in [[:Category:Eden Editor|Eden Editor]]. Internal use only.
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: |-
+      can be:<br>
+      * "init"
+      * "select"
+    type: String
+groups:
+- Eden Editor
+since:
+  arma3: '1.58'
+examples:
+- <sqf>["init"] call BIS_fnc_3DENListLocations;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENListLocations

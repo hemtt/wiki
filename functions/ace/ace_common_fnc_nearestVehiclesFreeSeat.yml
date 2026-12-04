@@ -1,0 +1,32 @@
+name: ace_common_fnc_nearestVehiclesFreeSeat
+desc: Returns a list of vehicles near given unit that the unit can be a passenger in.
+syntax:
+- call: !Unary
+  - unit
+  - distance
+  - cargoOnly
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Nearest vehicles with a free seat
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: distance
+    desc: Distance
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: cargoOnly
+    desc: Restricted to cargo only
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorObject] call ace_common_fnc_nearestVehiclesFreeSeat'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_nearestVehiclesFreeSeat.sqf

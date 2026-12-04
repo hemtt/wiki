@@ -1,0 +1,26 @@
+name: ace_missile_clgp_fnc_submunition_applyDrag
+desc: Applies drag to a missile (based on ace_artillerytables_fnc_firedEH)
+syntax:
+- call: !Unary
+  - projectile
+  - kFactor
+  - time
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+  - !Item
+    name: kFactor
+    desc: Drag
+    type: Number
+  - !Item
+    name: time
+    desc: Last time ran (modified via _this array)
+    type: Number
+examples:
+- '[x, 2, 2] call ace_missile_clgp_fnc_submunition_applyDrag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_clgp/functions/fnc_submunition_applyDrag.sqf

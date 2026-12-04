@@ -1,0 +1,50 @@
+name: BIS_fnc_rotateMarker
+desc: Rotating a marker to new azimuth, using shortest turn, clockwise or anticlockwise movement.
+syntax:
+- call: !Unary
+  - marker
+  - newAzimuth
+  - absoluteOrRelativ
+  - shortestTurn
+  - duraton
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: marker to rotate
+    type: String
+  - !Item
+    name: newAzimuth
+    desc: new azimuth
+    type: Number
+  - !Item
+    name: absoluteOrRelativ
+    desc: defines if the azimuth is absolute [[true]] or relative [[false]]
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: shortestTurn
+    desc: 0 - shortest turn (default, if used with relative dir, counter clockwise is used)<br>1 - force clockwise<br>2 - force counter clockwise
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: duraton
+    desc: duration for the complete rotation in seconds
+    type: Number
+    optional: true
+    default: '2'
+groups:
+- Map and Markers
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.78'
+examples:
+- <sqf>["BIS_marker",90] spawn BIS_fnc_rotateMarker;</sqf>
+- <sqf>["BIS_marker",90,false,2,5] spawn BIS_fnc_rotateMarker;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_rotateMarker

@@ -1,0 +1,46 @@
+name: ace_frag_fnc_doSpallPenetrate
+desc: |-
+  This function creates spalling if a projectile penetrated a surface and was slowed down enough proportional to the caliber.
+  It is dissimilar in function from fnc_doSpallHitPart, but leveraging the "Penetrated" projectile EH to process faster.
+syntax:
+- call: !Unary
+  - projectile
+  - hitObject
+  - surfaceType
+  - ''
+  - spallPosASL
+  - newVelocity
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+  - !Item
+    name: hitObject
+    desc: Hit object
+    type: Object
+  - !Item
+    name: surfaceType
+    desc: Surface type
+    type: String
+  - !Item
+    name: ''
+    desc: Entry point ASL (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: spallPosASL
+    desc: Exit point ASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: newVelocity
+    desc: Exit velocity vector
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[BIS_PENETRATED_EH_ARGS] call ace_frag_fnc_doSpallPenetrate;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_doSpallPenetrate.sqf

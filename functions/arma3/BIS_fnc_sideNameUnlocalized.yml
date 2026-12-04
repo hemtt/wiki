@@ -1,0 +1,26 @@
+name: BIS_fnc_sideNameUnlocalized
+desc: Returns unlocalized side name.
+syntax:
+- call: !Unary input
+  ret:
+    type: String
+    desc: unlocalized name
+  right: !Item
+    name: input
+    desc: side ID or [[side]]
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>west call BIS_fnc_sideNameUnlocalized;//Returns "WEST"</sqf>
+- <sqf>0 call BIS_fnc_sideNameUnlocalized;//Returns "EAST"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sideNameUnlocalized

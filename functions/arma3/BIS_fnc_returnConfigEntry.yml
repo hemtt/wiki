@@ -1,0 +1,46 @@
+name: BIS_fnc_returnConfigEntry
+desc: Explores parent classes in the run-time config for the value of a config entry.
+syntax:
+- call: !Unary
+  - config
+  - attribute
+  - defaultValue
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    desc: attribute value
+  right: !Array
+  - !Item
+    name: config
+    desc: starting config
+    type: Config
+  - !Item
+    name: attribute
+    desc: config attribute to be returned
+    type: String
+  - !Item
+    name: defaultValue
+    desc: value to be returned if attribute is not existent
+    type: Anything
+    optional: true
+    default: Nothing
+groups:
+- Configs
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[configfile >> "Cfg3DEN" >> "Attributes" >> "ActivationType","idc"] call BIS_fnc_returnConfigEntry;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_returnConfigEntry

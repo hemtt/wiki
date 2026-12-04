@@ -1,0 +1,16 @@
+name: zen_modules_fnc_addTeleporterAction
+desc: Adds a teleporter action to the given object.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Teleporter
+    type: Object
+examples:
+- '[_object] call zen_modules_fnc_addTeleporterAction'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_addTeleporterAction.sqf

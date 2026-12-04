@@ -1,0 +1,26 @@
+name: BIS_fnc_replaceWithSimpleObject
+desc: |-
+  Replaces a normal object with a [[Arma 3: Simple Objects|Simple Object]].
+  Object must not contain any crew and must be placed on the ground.
+  {{Feature|informative|
+  * Useful if you do not have access to simple object adjustment data - e.g. in case of unsupported/discontinued asset.
+  * All official assets have the adjustment data defined in config.}}
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Object
+    desc: 'the created [[Arma 3: Simple Objects|Simple Object]]'
+  right: !Array
+  - !Item
+    name: object
+    desc: the object that will be replaced by a simple object
+    type: Object
+groups:
+- Object Manipulation
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[tank] call BIS_fnc_replaceWithSimpleObject;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_replaceWithSimpleObject

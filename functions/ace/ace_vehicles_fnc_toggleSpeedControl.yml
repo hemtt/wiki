@@ -1,0 +1,28 @@
+name: ace_vehicles_fnc_toggleSpeedControl
+desc: |-
+  Checks if player can toggle speed control and runs proper speed control mode.
+  Should run as key handler.
+syntax:
+- call: !Unary
+  - cruiseControl
+  - preserveSpeedLimit
+  ret:
+    type: Boolean
+    desc: Key handled
+  right: !Array
+  - !Item
+    name: cruiseControl
+    desc: Cruise Control
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: preserveSpeedLimit
+    desc: Preserve Speed Limit
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- true call ace_vehicles_fnc_toggleSpeedControl
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicles/functions/fnc_toggleSpeedControl.sqf

@@ -1,0 +1,33 @@
+name: acre_sys_rack_fnc_getState
+desc: Function for retrieving data from the data interface events
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - rackData
+  ret:
+    type: Anything
+    desc: Any
+  right: !Array
+  - !Item
+    name: ''
+    desc: Rack ID
+    type: String
+  - !Item
+    name: ''
+    desc: Event
+    type: String
+  - !Item
+    name: eventData
+    desc: Event Data
+    type: Anything
+  - !Item
+    name: rackData
+    desc: Rack Data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["ACRE_VRC110_ID_1","getState","mountedRadio",(acre_sys_data_radioData getVariable "ACRE_VRC110_ID_1")] call acre_sys_rack_fnc_getState'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_getState.sqf

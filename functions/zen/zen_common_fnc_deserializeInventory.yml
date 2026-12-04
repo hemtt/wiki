@@ -1,0 +1,22 @@
+name: zen_common_fnc_deserializeInventory
+desc: Applies the serialized inventory data to the given object.
+syntax:
+- call: !Unary
+  - object
+  - inventory
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: inventory
+    desc: Serialized Inventory
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_object, _inventory] call zen_common_fnc_deserializeInventory'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_deserializeInventory.sqf

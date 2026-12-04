@@ -1,0 +1,43 @@
+name: BIS_fnc_displayColorSet
+desc: |-
+  Applies custom [[User Interface Colors|color settings]] to given [[Display]].
+
+  Display must be already using color macros, function will just refresh the values according to current color settings.
+syntax:
+- call: !Unary
+  - displayClass
+  - display
+  - commitTime
+  - code
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: displayClass
+    desc: display config class
+    type: Config
+  - !Item
+    name: display
+    type: Display
+  - !Item
+    name: commitTime
+    desc: commit time
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: code
+    desc: code executed for every control element (which is passed as _this)
+    type: Code
+    optional: true
+    default: <sqf inline>{}</sqf>
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[configFile >> (GUI_classes select _forEachIndex), _x] call BIS_fnc_displayColorSet;</sqf>
+- "<sqf>\n[\n\tconfigFile >> _class,\n\t_display,\n\t0,\n\t{\n\t\t_this ctrlSetFade 0;\n\t\t_this ctrlCommit 0.5;\n\t}\n] call BIS_fnc_displayColorSet;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_displayColorSet

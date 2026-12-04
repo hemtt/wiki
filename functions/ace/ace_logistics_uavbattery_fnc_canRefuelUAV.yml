@@ -1,0 +1,22 @@
+name: ace_logistics_uavbattery_fnc_canRefuelUAV
+desc: Tests if unit can refuel the target UAV
+syntax:
+- call: !Unary
+  - caller
+  - target
+  ret:
+    type: Boolean
+    desc: Can the player rechange the UAV
+  right: !Array
+  - !Item
+    name: caller
+    desc: Player
+    type: Object
+  - !Item
+    name: target
+    desc: UAV
+    type: Object
+examples:
+- '[player, theUAV] call ace_logistics_uavbattery_fnc_canRefuelUAV'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/logistics_uavbattery/functions/fnc_canRefuelUAV.sqf

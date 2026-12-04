@@ -1,0 +1,21 @@
+name: ace_parachute_fnc_handleInfoDisplayChanged
+desc: Hides the height and velocity display while freefalling or parachuting on higher difficulties.
+syntax:
+- call: !Unary
+  - dialog
+  - type
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: dialog
+    desc: Info display
+    type: Display
+  - !Item
+    name: type
+    desc: Info display type
+    type: String
+examples:
+- '[_display, "Soldier"] call ace_parachute_fnc_handleInfoDisplayChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/parachute/functions/fnc_handleInfoDisplayChanged.sqf

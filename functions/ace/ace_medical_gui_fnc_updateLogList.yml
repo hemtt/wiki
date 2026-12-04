@@ -1,0 +1,22 @@
+name: ace_medical_gui_fnc_updateLogList
+desc: Updates list control with given logs.
+syntax:
+- call: !Unary
+  - ctrl
+  - logs
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Log list
+    type: Control
+  - !Item
+    name: logs
+    desc: Log to add
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_ctrlActivityLog, _activityLog] call ace_medical_gui_fnc_updateLogList'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_updateLogList.sqf

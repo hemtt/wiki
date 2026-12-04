@@ -1,0 +1,26 @@
+name: ace_atragmx_fnc_sord
+desc: Handles incoming data packets from the Vectronix Vector LRF
+syntax:
+- call: !Unary
+  - slopeDistance
+  - azimuth
+  - inclination
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: slopeDistance
+    desc: Slope distance (Meters)
+    type: Number
+  - !Item
+    name: azimuth
+    desc: Azimuth (Degrees)
+    type: Number
+  - !Item
+    name: inclination
+    desc: Inclination (Degrees)
+    type: Number
+examples:
+- '[1000, 45, 1] call ace_atragmx_fnc_sord'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/atragmx/functions/fnc_sord.sqf

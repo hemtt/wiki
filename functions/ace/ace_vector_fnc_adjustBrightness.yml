@@ -1,0 +1,16 @@
+name: ace_vector_fnc_adjustBrightness
+desc: Sets the brightness of the Vector display readout and updates the illumination.
+syntax:
+- call: !Unary
+  - illuminate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: illuminate
+    desc: Illuminate
+    type: Boolean
+examples:
+- '[true] call ace_vector_fnc_adjustBrightness'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vector/functions/fnc_adjustBrightness.sqf

@@ -1,0 +1,41 @@
+name: ace_field_rations_fnc_consumeItem
+desc: Consumes an item. Creates a progress bar and handles relevant thirst/hunger values.
+syntax:
+- call: !Unary
+  - ''
+  - player
+  - consumeData
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Target (not used)
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: consumeData
+    desc: Item data
+    type: !ArraySized
+    - name: element0
+      type: String
+      default: null
+      desc: Item classname
+      since: null
+    - name: element1
+      type: Config
+      default: null
+      desc: Item config
+      since: null
+    - name: element2
+      type: Boolean
+      default: null
+      desc: Is item magazine
+      since: null
+examples:
+- '[objNull, ACE_player, "["ACE_WaterBottle_Empty", configFile >> "CfgWeapons" >> "ACE_WaterBottle_Empty", false]] call ace_field_rations_fnc_consumeItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_consumeItem.sqf

@@ -1,0 +1,34 @@
+name: ace_rearm_fnc_getTurretMagazineAmmo
+desc: |-
+  Returns the current ammo counts in all magazines of given class in turret.
+
+  BIS command "magazineTurretAmmo" is broken at the time of writing (2017-06-24)
+  (https://feedback.bistudio.com/T79689). This function is intended as a workaround for it,
+  extracting the data from the array returned by "magazinesAllTurrets".
+syntax:
+- call: !Unary
+  - vehicle
+  - turretPath
+  - magazineClass
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: Current ammo counts in magazines.
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret Path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: magazineClass
+    desc: Magazine Classname
+    type: String
+examples:
+- '[vehicle, [0], "200Rnd_127x99_mag_Tracer_Red"] call ace_rearm_fnc_getTurretMagazineAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_getTurretMagazineAmmo.sqf

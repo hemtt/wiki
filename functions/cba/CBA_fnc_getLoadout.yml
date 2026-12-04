@@ -1,0 +1,18 @@
+name: CBA_fnc_getLoadout
+desc: Get a unit's extended loadout
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Extended Loadout
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit to set the loadout on.
+    type: Object
+examples:
+- '[player] call CBA_fnc_getLoadout'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/loadout/fnc_getLoadout.sqf

@@ -1,0 +1,19 @@
+name: zen_common_fnc_getVehicleAmmo
+desc: |-
+  Returns the current ammo level (0..1) of a vehicle.
+  -1 is returned if the vehicle has no magazines.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Number
+    desc: Ammo Level
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[vehicle player] call zen_common_fnc_getVehicleAmmo'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getVehicleAmmo.sqf

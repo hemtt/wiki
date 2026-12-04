@@ -1,0 +1,23 @@
+name: ace_missileguidance_fnc_MCLOS_buttonPressed
+desc: Handles MCLOS guidance via keyboard keys
+syntax:
+- call: !Unary
+  - accelerationDirection
+  - player
+  ret:
+    type: Boolean
+    desc: Input handled (MCLOS missiles are being controlled)
+  right: !Array
+  - !Item
+    name: accelerationDirection
+    desc: Acceleration vector
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: player
+    desc: Unit
+    type: Object
+examples:
+- '[[0, 0, 1], player] call ace_missileguidance_fnc_MCLOS_buttonPressed'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_MCLOS_buttonPressed.sqf

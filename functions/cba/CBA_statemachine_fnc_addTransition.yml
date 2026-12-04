@@ -1,0 +1,48 @@
+name: CBA_statemachine_fnc_addTransition
+desc: Creates a transition between two states.
+syntax:
+- call: !Unary
+  - stateMachine
+  - originalState
+  - targetState
+  - condition
+  - onTransition
+  - name
+  ret:
+    type: Boolean
+    desc: check if the transition was created
+  right: !Array
+  - !Item
+    name: stateMachine
+    desc: a state machine
+    type: Location
+  - !Item
+    name: originalState
+    desc: state the transition origins from
+    type: String
+  - !Item
+    name: targetState
+    desc: state the transition goes to
+    type: String
+  - !Item
+    name: condition
+    desc: condition under which the transition will happen
+    type: Code
+  - !Item
+    name: onTransition
+    desc: 'code that gets executed once transition happens (Default: {})'
+    type: Code
+  - !Item
+    name: name
+    desc: 'name for this specific transition (Default: "NONAME")'
+    type: String
+examples:
+- |-
+  [_stateMachine, "initial", "end", {true}, {
+      systemChat format [
+          "%1 transitioned from %2 to %3 via %4.",
+          _this, _thisOrigin, _thisTarget, _thisTransition
+      ];
+  }, "dummyTransition"] call CBA_statemachine_fnc_addTransition;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statemachine/fnc_addTransition.sqf

@@ -1,0 +1,35 @@
+name: BIS_fnc_setToPairs
+desc: Works similar to the [[BIS_fnc_addToPairs]] but it doesn't try to add values. It just overwrites the volue if the key already exists.
+syntax:
+- call: !Unary
+  - array
+  - key
+  - newValue
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: resulting modified array
+  right: !Array
+  - !Item
+    name: array
+    desc: array to search through
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: key
+    desc: key to search for
+    type: String
+  - !Item
+    name: newValue
+    desc: new value set if match was found
+    type: Anything
+    optional: true
+    default: '1'
+groups:
+- Arrays
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[[["apple",3],["pear",2]],"pear",10] call BIS_fnc_setToPairs; // Returns [["apple",3],["pear",10]]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setToPairs

@@ -1,0 +1,32 @@
+name: ace_frag_fnc_dev_trackObj
+desc: This function adds an object to have its course tracked (every frame).
+syntax:
+- call: !Unary
+  - object
+  - color
+  - isProj
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object to draw track
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: color
+    desc: Color of trace
+    type: String
+    optional: true
+    default: '"blue"'
+  - !Item
+    name: isProj
+    desc: Whether the object is a projectile or whether to add projectile EHs
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- player call ace_frag_fnc_dev_trackObj
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_dev_trackObj.sqf

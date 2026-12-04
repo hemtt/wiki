@@ -1,0 +1,21 @@
+name: ace_captives_fnc_vehicleCaptiveMoveIn
+desc: Loads a captive into a vehicle
+syntax:
+- call: !Unary
+  - target
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: The Captive
+    type: Object
+  - !Item
+    name: vehicle
+    desc: The Vehicle
+    type: Object
+examples:
+- '[bob, car1] call ACE_captives_fnc_vehicleCaptiveMoveIn;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_vehicleCaptiveMoveIn.sqf

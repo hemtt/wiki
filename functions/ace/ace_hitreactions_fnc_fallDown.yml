@@ -1,0 +1,26 @@
+name: ace_hitreactions_fnc_fallDown
+desc: Adds reactions to a unit that was hit. EH only runs where to unit is local. Adds screams, falling down, falling from ladders, ejecting from static weapons and camshake for players
+syntax:
+- call: !Unary
+  - unit
+  - firer
+  - damage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: firer
+    desc: firer
+    type: Object
+  - !Item
+    name: damage
+    desc: damage taken
+    type: Number
+examples:
+- '[player, kevin, 5] call ACE_hitreactions_fnc_fallDown'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hitreactions/functions/fnc_fallDown.sqf

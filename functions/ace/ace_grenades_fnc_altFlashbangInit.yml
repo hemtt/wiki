@@ -1,0 +1,16 @@
+name: ace_grenades_fnc_altFlashbangInit
+desc: Create flashbang effect on ammo explode, should be called from ammo init EH
+syntax:
+- call: !Unary
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ammo
+    desc: Flashbang grenade
+    type: Object
+examples:
+- '[cursorObject] call ace_grenades_fnc_altFlashbangInit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/grenades/functions/fnc_altFlashbangInit.sqf

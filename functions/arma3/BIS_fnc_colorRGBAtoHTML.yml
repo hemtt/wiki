@@ -1,0 +1,20 @@
+name: BIS_fnc_colorRGBAtoHTML
+desc: 'Converts RGBA color format to #AARRGGBB HTML color format.'
+syntax:
+- call: !Unary colorArray
+  ret:
+    type: String
+    desc: 'format #{{Color|grey|AA}}{{Color|red|RR}}{{Color|green|GG}}{{Color|blue|BB}}'
+  right: !Item
+    name: colorArray
+    desc: in [r, g, b, a] format
+    type: ArrayColorRgba
+groups:
+- Arrays
+since:
+  arma3: '1.00'
+examples:
+- '<sqf>[0,0,0,1] call BIS_fnc_colorRGBAtoHTML; // will return #FF000000</sqf>'
+- '<sqf>[2,93,0,1] call BIS_fnc_colorRGBAtoHTML; // will return #FF025D00</sqf>'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_colorRGBAtoHTML

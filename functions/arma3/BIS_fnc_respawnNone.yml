@@ -1,0 +1,26 @@
+name: BIS_fnc_respawnNone
+desc: Create a death screen.
+syntax:
+- call: !Unary
+  - killed
+  - killer
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: killed
+    desc: killed unit ([[player]])
+    type: Object
+  - !Item
+    name: killer
+    desc: any unit
+    type: Object
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, someUnit] spawn BIS_fnc_respawnNone;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnNone

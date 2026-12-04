@@ -1,0 +1,16 @@
+name: zen_tour_fnc_handleViewAllClick
+desc: Handles clicking the button to browse all features while showing what's new.
+syntax:
+- call: !Unary
+  - ctrlButton
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlButton
+    desc: Button
+    type: Control
+examples:
+- '[CONTROL] call zen_tour_fnc_handleViewAllClick'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_handleViewAllClick.sqf

@@ -1,0 +1,30 @@
+name: BIS_fnc_sceneCheckWeapons
+desc: |-
+  Checks if participants have not missing weapon or have not it selected before scene<br>Function works as a toggle:
+  * 1st run of script: running in SETUP mode - sets correct weapons for scene
+  * 2nd run of script: running in RESTORE mode - restore origin weapons(delete weapons after scene if character hadn't any)
+syntax:
+- call: !Unary
+  - participants
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: participants
+    desc: an array of arrays in format:<br>
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
+    optional: true
+    default: <sqf inline>[[BIS_Cooper, "primary"],[BIS_Ohara, "primary"],[BIS_Rodriguez, "primary"],[BIS_Sykes, "primary"],[BIS_Miles, "primary"]]</sqf>
+groups:
+- Scenes
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- "<sqf>\n[\n\t[BIS_Cooper, \"primary\"],\n\t[BIS_Ohara, \"primary\"],\n\t[BIS_Rodriguez, \"primary\"],\n\t[BIS_Sykes, \"primary\"],\n\t[BIS_Miles, \"primary\"]\n] call BIS_fnc_sceneCheckWeapons;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sceneCheckWeapons

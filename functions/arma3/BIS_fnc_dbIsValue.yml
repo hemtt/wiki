@@ -1,0 +1,24 @@
+name: BIS_fnc_dbIsValue
+desc: Checks if string is value definition.
+syntax:
+- call: !Unary text
+  ret:
+    type: Boolean
+    desc: '[[true]] when the argument starts with "&amp;" (value symbol returned with [[BIS_fnc_dbSymbolValue]])'
+  right: !Item
+    name: text
+    desc: Check if text is in value format
+    type: String
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>"&MYVALUE" call BIS_fnc_dbIsValue; // true
+  "&myvalue" call BIS_fnc_dbIsValue; // true
+  "MYVALUE" call BIS_fnc_dbIsValue; // false
+  1234 call BIS_fnc_dbIsValue; // false</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbIsValue

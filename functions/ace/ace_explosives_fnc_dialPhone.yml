@@ -1,0 +1,25 @@
+name: ace_explosives_fnc_dialPhone
+desc: Dials the number passed and detonates the explosive.
+syntax:
+- call: !Unary
+  - unit
+  - code
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to do dialing
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: code
+    desc: Code to dial
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[player, "2131"] call ace_explosives_fnc_dialPhone'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_dialPhone.sqf

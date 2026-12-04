@@ -1,0 +1,18 @@
+name: ace_switchunits_fnc_markAiOnMap
+desc: |-
+  Creates markers for AI units for given sides.
+  Marks players in a different colour.
+syntax:
+- call: !Unary
+  - sidesToShow
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: sidesToShow
+    desc: side
+    type: Object
+examples:
+- '[[west, east]] call ace_switchunits_fnc_markAiOnMap'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/switchunits/functions/fnc_markAiOnMap.sqf

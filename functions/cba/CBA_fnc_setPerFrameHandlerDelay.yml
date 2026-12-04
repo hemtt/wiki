@@ -1,0 +1,27 @@
+name: CBA_fnc_setPerFrameHandlerDelay
+desc: |-
+  Updates the delay of an existing perFrameHandler.
+
+  If the new delay is shorter then the previous delay and the next iteration would have happend in the past, it will execute now and the following iteration will be executed based on current time + new delay.
+syntax:
+- call: !Unary
+  - handle
+  - delay
+  ret:
+    type: Boolean
+    desc: true if successful, false otherwise
+  right: !Array
+  - !Item
+    name: handle
+    desc: The existing perFrameHandler's handle.
+    type: Number
+  - !Item
+    name: delay
+    desc: The amount of time in seconds between executions, 0 for every frame.
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- _wasSuccessful = [_handle, _newDelay] call cba_fnc_setPerFrameHandlerDelay ;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_setPerFrameHandlerDelay.sqf

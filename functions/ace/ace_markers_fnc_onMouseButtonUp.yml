@@ -1,0 +1,46 @@
+name: ace_markers_fnc_onMouseButtonUp
+desc: Triggered when a mouse button is released on the map.
+syntax:
+- call: !Unary
+  - ctrlMap
+  - button
+  - x
+  - y
+  - shift
+  - ctrl
+  - alt
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMap
+    desc: Map Control the evh was assigned to
+    type: Control
+  - !Item
+    name: button
+    desc: Button code
+    type: Number
+  - !Item
+    name: x
+    desc: Position of x
+    type: Number
+  - !Item
+    name: y
+    desc: Position of y
+    type: Number
+  - !Item
+    name: shift
+    desc: State of Shift
+    type: Boolean
+  - !Item
+    name: ctrl
+    desc: State of Ctrl
+    type: Boolean
+  - !Item
+    name: alt
+    desc: State of Alt
+    type: Boolean
+examples:
+- '[CONTROL, 2] call ace_markers_fnc_onMouseButtonUp'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_onMouseButtonUp.sqf

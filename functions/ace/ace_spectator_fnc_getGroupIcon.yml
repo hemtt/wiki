@@ -1,0 +1,24 @@
+name: ace_spectator_fnc_getGroupIcon
+desc: Function used to get an appropriate icon for provided group. Approximate.
+syntax:
+- call: !Unary
+  - group
+  - forDraw
+  ret:
+    type: String
+    desc: Icon of group
+  right: !Array
+  - !Item
+    name: group
+    desc: Group to get the icon of
+    type: Group
+  - !Item
+    name: forDraw
+    desc: Return icons for draw3D use
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[group player] call ace_spectator_fnc_getGroupIcon'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_getGroupIcon.sqf

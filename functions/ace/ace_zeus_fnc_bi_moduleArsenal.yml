@@ -1,0 +1,28 @@
+name: ace_zeus_fnc_bi_moduleArsenal
+desc: |-
+  Module function to open a full arsenal on a unit
+  Edited to use ACE arsenal when present, moved isPlayer check
+syntax:
+- call: !Unary
+  - logic
+  - ''
+  - activated
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: The module logic
+    type: Object
+  - !Item
+    name: ''
+    desc: Not used
+    type: Anything
+  - !Item
+    name: activated
+    desc: activated
+    type: Boolean
+examples:
+- '[LOGIC, nil, true] call ace_zeus_fnc_bi_moduleArsenal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/zeus/functions/fnc_bi_moduleArsenal.sqf

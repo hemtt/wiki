@@ -1,0 +1,27 @@
+name: acre_sys_intercom_fnc_isIntercomAvailable
+desc: Checks if the seat the unit is in has intercom access.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  - intercomNetwork
+  ret:
+    type: Boolean
+    desc: Intercom is available
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle with intercom
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: intercomNetwork
+    desc: Intercom network
+    type: Number
+examples:
+- '[vehicle player, player, 0] call acre_sys_intercom_fnc_isIntercomAvailable'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_isIntercomAvailable.sqf

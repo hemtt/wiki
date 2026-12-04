@@ -1,0 +1,17 @@
+name: ace_common_fnc_getAwakeAnim
+desc: Report awake animation of unit inside vehicle.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: The animtaion
+  right: !Array
+  - !Item
+    name: unit
+    desc: The unit
+    type: Object
+examples:
+- player call ace_common_fnc_getAwakeAnim
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getAwakeAnim.sqf

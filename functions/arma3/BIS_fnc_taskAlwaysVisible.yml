@@ -1,0 +1,20 @@
+name: BIS_fnc_taskAlwaysVisible
+desc: 'Returns [[true]] if task is forced to be always visible (default: [[false]]). {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskID
+  ret:
+    type: Boolean
+    desc: returns [[true]] if forced visible, otherwise [[false]]
+  right: !Item
+    name: taskID
+    desc: ID of the task
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _isForcedVisible = "task_1" call BIS_fnc_taskAlwaysVisible;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskAlwaysVisible

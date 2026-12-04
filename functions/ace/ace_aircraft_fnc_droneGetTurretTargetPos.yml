@@ -1,0 +1,17 @@
+name: ace_aircraft_fnc_droneGetTurretTargetPos
+desc: Get drone's target location, if aimed at infinity it will return a virtual point
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Boolean
+    desc: '[PosASL <ARRAY>, Real ]'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: vehicle
+    type: Object
+examples:
+- '[v] call ace_aircraft_fnc_droneGetTurretTargetPos'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/aircraft/functions/fnc_droneGetTurretTargetPos.sqf

@@ -1,0 +1,18 @@
+name: acre_ace_interact_fnc_radioListChildrenActions
+desc: Adds child actions for self-interaction.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: ACE Child Actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Interaction Target (player)
+    type: Object
+examples:
+- '[player] call acre_ace_interact_fnc_radioListChildrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/ace_interact/fnc_radioListChildrenActions.sqf

@@ -1,0 +1,29 @@
+name: BIS_fnc_trackMissionTime
+desc: Tracks mission time by storing time in [[profileNamespace]].
+syntax:
+- call: !Unary
+  - save
+  - delete
+  ret:
+    type: Number
+    desc: time result
+  right: !Array
+  - !Item
+    name: save
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: delete
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Missions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[true, true] call BIS_fnc_trackMissionTime; // Delete saved mission time</sqf>
+- <sqf>[true] call BIS_fnc_trackMissionTime; // Save mission time</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_trackMissionTime

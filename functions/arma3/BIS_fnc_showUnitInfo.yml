@@ -1,0 +1,20 @@
+name: BIS_fnc_showUnitInfo
+desc: Hides or shows '''weapon''' information. Also hides ''grenades'' information.
+syntax:
+- call: !Unary
+  - showUnitInfo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: showUnitInfo
+    desc: '[[true]] to show weapon information, [[false]] to hide it'
+    type: Boolean
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>false call BIS_fnc_showUnitInfo; // hides weapon information</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showUnitInfo

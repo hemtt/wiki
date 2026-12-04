@@ -1,0 +1,54 @@
+name: CBA_fnc_firedDisposable
+desc: Handles firing a disposable weapon.
+syntax:
+- call: !Unary
+  - unit
+  - launcher
+  - muzzle
+  - mode
+  - ammo
+  - magazine
+  - projectile
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit that fired the disposable weapon
+    type: Object
+  - !Item
+    name: launcher
+    desc: Disposable weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: Muzzle fired by the disposable weapon
+    type: String
+  - !Item
+    name: mode
+    desc: Current weapon mode of the disposable weapon
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo fired by the disposable weapon
+    type: String
+  - !Item
+    name: magazine
+    desc: Current magazine of the disposable weapon
+    type: String
+  - !Item
+    name: projectile
+    desc: Fired projectile
+    type: Object
+  - !Item
+    name: unit
+    desc: Always same as element 0
+    type: Object
+examples:
+- |-
+  class EventHandlers {
+      fired = "_this call CBA_fnc_firedDisposable";
+  };
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/disposable/fnc_firedDisposable.sqf

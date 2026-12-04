@@ -1,0 +1,21 @@
+name: BIS_fnc_taskCompleted
+desc: 'Checks if task is completed. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary taskID
+  ret:
+    type: Boolean
+    desc: returns [[true]] if task state is either "SUCCEEDED", "FAILED" or "CANCELED". Returns [[false]] for all other states and if task does not exist
+  right: !Item
+    name: taskID
+    desc: ID or name of the task
+    type: String
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _completed = "task_1" call BIS_fnc_taskCompleted;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskCompleted

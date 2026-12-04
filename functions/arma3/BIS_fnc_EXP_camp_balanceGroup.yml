@@ -1,0 +1,42 @@
+name: BIS_fnc_EXP_camp_balanceGroup
+desc: |-
+  Reduces the size of a [[group]] depending on the number of connected players, assuming the Apex campaign's maximum of 4 players.
+  The wanted unit count is <sqf inline>ceil (unitCount * playerCount / 4)</sqf> (players counted with [[BIS_fnc_listPlayers]]). The last {{hl|minCount max (unitCount - wantedCount)}} units of the group are selected for deletion, skipping the group leader and, if ''excludeVehicleRoles'' is [[true]], units that are the driver, gunner or commander of their vehicle; skipped units are not replaced by others. The selected units are deleted with [[deleteVehicle]] (units in a vehicle are first moved to [-100, -100, 0] ASL), stopping as soon as the group has ''minCount'' units or fewer.
+
+  The function shows an error and does nothing if the group is null, has no living, non-fleeing unit, or has fewer than ''minCount'' units.
+
+  The Apex campaign missions call it from {{hl|initServer.sqf}} and their mission flow FSMs, always as <sqf inline>[_group, 2, true]</sqf>.
+
+  {{Feature|informative|Because ''minCount'' is also the smallest number of units selected for deletion, a group with more than ''minCount'' units loses units even when 4 players are connected (unless the selected units are all skipped).}}
+syntax:
+- call: !Unary
+  - group
+  - minCount
+  - excludeVehicleRoles
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: group
+    desc: the group to balance
+    type: Group
+  - !Item
+    name: minCount
+    desc: the number of units the group must keep
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: excludeVehicleRoles
+    desc: '[[true]] to never delete units that are the driver, gunner or commander of a vehicle'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Campaign
+since:
+  arma3: '1.62'
+examples:
+- "<sqf>\n// on the server, as in the Apex campaign\n{\n\t[_x, 2, true] call BIS_fnc_EXP_camp_balanceGroup;\n} forEach [BIS_grp_AA_1, BIS_grp_AA_2, BIS_grp_AA_3];\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_balanceGroup

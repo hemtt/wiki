@@ -1,0 +1,18 @@
+name: BIS_fnc_objectFromNetId
+desc: Extends MP-only [[objectFromNetId]] functionality to SP
+syntax:
+- call: !Unary netId
+  ret:
+    type: Object
+    desc: existing object or [[objNull]]
+  right: !Item
+    name: netId
+    type: String
+groups:
+- Multiplayer
+since:
+  arma3: '1.58'
+examples:
+- <sqf>private _obj = "0:2" call BIS_fnc_objectFromNetId;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_objectFromNetId

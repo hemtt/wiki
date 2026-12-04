@@ -1,0 +1,46 @@
+name: BIS_fnc_addCuratorAreaFromTrigger
+desc: Add curator editing / camera area based on triggers.
+syntax:
+- call: !Unary
+  - curatorLogic
+  - triggers
+  - checkedPosition
+  - triggerType
+  - editingArea
+  - cameraArea
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: curatorLogic
+    desc: curator logic
+    type: Object
+  - !Item
+    name: triggers
+    desc: list of triggers
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: checkedPosition
+    desc: checked position. Check [[BIS_fnc_position]] for supported data types
+    type: Anything
+  - !Item
+    name: triggerType
+    desc: '[[true]] to use a trigger nearest to the ''''checkedPosition'''', [[false]] to use all triggers which the position is in'
+    type: Boolean
+  - !Item
+    name: editingArea
+    desc: '[[true]] to add editing area'
+    type: Boolean
+  - !Item
+    name: cameraArea
+    desc: '[[true]] to add camera area'
+    type: Boolean
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[BIS_curator, [trigger_1,trigger_2], [0,0,0], true, true, true] call BIS_fnc_addCuratorAreaFromTrigger;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addCuratorAreaFromTrigger

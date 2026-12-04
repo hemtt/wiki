@@ -1,0 +1,31 @@
+name: BIS_fnc_dbPrint
+desc: |-
+  Copy Scripted Database content into clipboard for evaluation. Text will be formatted as config.
+  {{Feature|important|{{GVI|arma3|1.92}} The function does not insert semicolons at the end of values (not intentional?). You have to manually add them to make the config functional.}}
+syntax:
+- call: !Unary
+  - database
+  - tabs
+  ret:
+    type: String
+    desc: Printed text
+  right: !Array
+  - !Item
+    name: database
+    desc: Database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: tabs
+    desc: Number of tabs
+    type: Number
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[["#MILLER", ["&KILLS", 1000, "&RANK", "CAPTAIN"], "#TERRA", ["&WEAPON", "MX 6.5mm"]]] call BIS_fnc_dbPrint;</sqf>
+- <sqf>[["#MILLER", ["&KILLS", 1000, "&RANK", "CAPTAIN"], "#TERRA", ["&WEAPON", "MX 6.5mm"]], 1] call BIS_fnc_dbPrint;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbPrint

@@ -1,0 +1,22 @@
+name: ace_medical_gui_fnc_onKeyDown
+desc: Handles keyboard inputs in medical menu.
+syntax:
+- call: !Unary
+  - ''
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Event name (not used)
+    type: String
+  - !Item
+    name: args
+    desc: 'Args - 0: Menu display <DISPLAY> - 1: Key being pressed <NUMBER> - 2: Shift state <BOOL> - 3: Ctrl state <BOOL> - 4: Alt state <BOOL>'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '["", [displayNull, 5, false, false, false]] call ace_medical_gui_fnc_onKeyDown'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_onKeyDown.sqf

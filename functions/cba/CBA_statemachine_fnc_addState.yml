@@ -1,0 +1,45 @@
+name: CBA_statemachine_fnc_addState
+desc: Adds a state to a state machine.
+syntax:
+- call: !Unary
+  - stateMachine
+  - onState
+  - onStateEntered
+  - onStateLeaving
+  - name
+  ret:
+    type: String
+    desc: unique state name or empty string on error
+  right: !Array
+  - !Item
+    name: stateMachine
+    desc: a state machine
+    type: Location
+  - !Item
+    name: onState
+    desc: code that is executed when state is active (frequency depends on amount of objects active in state machine)
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: onStateEntered
+    desc: code that is executed once when state was entered after onTransition (also once for the intial state)
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: onStateLeaving
+    desc: code that is executed once when exiting state before onTransition
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: name
+    desc: unique state name
+    type: String
+    optional: true
+    default: '"stateX" with X being a unique number'
+examples:
+- _name = [_stateMachine, {}] call CBA_statemachine_fnc_addState;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statemachine/fnc_addState.sqf

@@ -1,0 +1,26 @@
+name: BIS_fnc_removeDestroyedCuratorEditableObjects
+desc: Make destroyed curator objects non-editable.
+syntax:
+- call: !Unary
+  - object
+  - parentClasses
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: object
+    desc: curator module or objects to be removed after death
+    type: Object
+  - !Item
+    name: parentClasses
+    desc: parent classes of objects to be removed (e.g., "Man")
+    type: !ArrayUnsized
+      value: String
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[curatorModule, ["Man"]] call BIS_fnc_removeDestroyedCuratorEditableObjects;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_removeDestroyedCuratorEditableObjects

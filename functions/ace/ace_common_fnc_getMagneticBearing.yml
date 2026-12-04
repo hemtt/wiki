@@ -1,0 +1,25 @@
+name: ace_common_fnc_getMagneticBearing
+desc: Returns magnetic heading (0..360)
+syntax:
+- call: !Unary
+  - source
+  ret:
+    type: Number
+    desc: Compass Bearing
+  right: !Array
+  - !Item
+    name: source
+    desc: Object or Bearing
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: ACE_player
+examples:
+- '[player] call ace_common_fnc_getMagneticBearing'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getMagneticBearing.sqf

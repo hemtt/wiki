@@ -1,0 +1,31 @@
+name: ace_nightvision_fnc_onSlotItemChanged
+desc: Refreshes nvg effect if switching NVG goggles.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - slot
+  - assign
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: item
+    desc: Slot item
+    type: String
+  - !Item
+    name: slot
+    desc: Slot number
+    type: Number
+  - !Item
+    name: assign
+    desc: Item assigned
+    type: Boolean
+examples:
+- '[player, "ACE_NVG_Wide", 616, true] call ace_nightvision_fnc_onSlotItemChanged'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nightvision/functions/fnc_onSlotItemChanged.sqf

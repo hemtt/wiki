@@ -1,0 +1,33 @@
+name: acre_sys_intercom_fnc_intercomPFH
+desc: |-
+  Per frame execution. Sets if player is inside a vehicle and qualifies as vehicle crew or passenger.
+  Additionally it checks if a unit is using the vehicle's infantry phone.
+syntax:
+- call: !Unary
+  - param
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: param
+    desc: Array of arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Player unit
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Vehicle with intercom
+      since: null
+  - !Item
+    name: ''
+    desc: PFH unique identifier (unused)
+    type: Number
+examples:
+- '[[player, vehicle player], 12] call acre_sys_intercom_fnc_intercomPFH'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_intercomPFH.sqf

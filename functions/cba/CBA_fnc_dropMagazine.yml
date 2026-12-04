@@ -1,0 +1,40 @@
+name: CBA_fnc_dropMagazine
+desc: |-
+  Drops a magazine.
+
+  Function which verifies existence of _item and _unit, returns false in case
+  of trouble, or when able to remove _item from _unit true in case of success.
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - ammo
+  - skipAnim
+  ret:
+    type: Boolean
+    desc: true if successful, false otherwise
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit that should drop a magazine
+    type: Object
+  - !Item
+    name: item
+    desc: class name of the magazine to drop
+    type: String
+  - !Item
+    name: ammo
+    desc: ammo count . If not specified a random magazine is chosen
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: skipAnim
+    desc: does not play the animation when true
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _result = [player, "SmokeShell"] call CBA_fnc_dropMagazine
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_dropMagazine.sqf

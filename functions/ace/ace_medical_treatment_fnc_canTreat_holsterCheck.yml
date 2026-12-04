@@ -1,0 +1,27 @@
+name: ace_medical_treatment_fnc_canTreat_holsterCheck
+desc: Handle holster settings [disabled, lowered, loweredExam, holster, holsterExam]
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - config
+  ret:
+    type: Boolean
+    desc: Can Treat
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: config
+    desc: Treatment Config
+    type: Config
+examples:
+- '[player, cursorObject, cfg] call ace_medical_treatment_fnc_canTreat_holsterCheck'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_canTreat_holsterCheck.sqf

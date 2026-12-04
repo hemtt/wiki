@@ -1,0 +1,46 @@
+name: BIS_fnc_moduleChat
+desc: Make a list of units use any *chat command ([[groupChat]], [[vehicleChat]], [[sideChat]], [[commandChat]], [[globalChat]]).
+syntax:
+- call: !Unary
+  - logic
+  - units
+  - isActivated
+  ret:
+    type: Boolean
+    desc: '[[true]] when done, even if ''''isActivated'''' equals [[false]]'
+  right: !Array
+  - !Item
+    name: logic
+    desc: |-
+      the logic. Possible [[setVariable]] parameters:
+      * "Text": [[String]] - the text to be sent
+      * "Channel": [[String]] - (Optional, default "0") a number as a string:
+      ** "0": [[groupChat]]
+      ** "1": [[vehicleChat]]
+      ** "2": [[sideChat]]
+      ** "3": [[commandChat]]
+      ** "4": [[globalChat]]
+    type: Object
+  - !Item
+    name: units
+    desc: list of chatting units
+    type: !ArrayUnsized
+      value: Object
+  - !Item
+    name: isActivated
+    desc: if [[true]], the module is activated and chat is send. [[false]] disables the module
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Modules
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>myLogic setVariable ["Channel", "2"];
+  myLogic setVariable ["Text", "Hello everyone, this is side chat!"];
+  [myLogic, [player], true] call BIS_fnc_moduleChat;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleChat

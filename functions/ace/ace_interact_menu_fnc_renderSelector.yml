@@ -1,0 +1,22 @@
+name: ace_interact_menu_fnc_renderSelector
+desc: Render a single interaction icon
+syntax:
+- call: !Unary
+  - sPos
+  - icon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: sPos
+    desc: 2d position
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: icon
+    desc: Icon
+    type: String
+examples:
+- '[[2, 5], "icon"] call ACE_interact_menu_fnc_renderSelector'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_renderSelector.sqf

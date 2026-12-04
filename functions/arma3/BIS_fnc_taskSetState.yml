@@ -1,0 +1,39 @@
+name: BIS_fnc_taskSetState
+desc: 'Set a task''s state. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary
+  - taskName
+  - taskState
+  - showHint
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: taskName
+    type: String
+  - !Item
+    name: taskState
+    desc: |-
+      can be:
+      *"CREATED"
+      *"ASSIGNED"
+      *"SUCCEEDED"
+      *"FAILED"
+      *"CANCELED"
+    type: String
+  - !Item
+    name: showHint
+    desc: '[[true]] to show a hint'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["BIS_task_01","CANCELED"] call BIS_fnc_taskSetState;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskSetState

@@ -1,0 +1,26 @@
+name: BIS_fnc_showMarkers
+desc: Show or hide given markers using fade effect.
+syntax:
+- call: !Unary
+  - action
+  - markers
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: action
+    desc: can be "show" or "hide". Any other value will be ignored.
+    type: String
+  - !Item
+    name: markers
+    desc: markers to show/hide
+    type: !ArrayUnsized
+      value: String
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["hide", ["respawn_west", "respawn_east"]] call BIS_fnc_showMarkers;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showMarkers

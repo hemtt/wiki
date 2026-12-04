@@ -1,0 +1,22 @@
+name: BIS_fnc_getCloudletParams
+desc: Return particle params of CfgCloudlets class.
+syntax:
+- call: !Unary
+  - cfgCloudletClass
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: format [[[setParticleParams]], [[setParticleRandom]], [[setDropInterval]]]<br>
+  right: !Array
+  - !Item
+    name: cfgCloudletClass
+    desc: wanted class in cfgCloudlets
+    type: String
+groups:
+- Systems
+since:
+  arma3: '1.76'
+examples:
+- <sqf>["AmmoLightSmokeParticles"] call BIS_fnc_getCloudletParams;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getCloudletParams

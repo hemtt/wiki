@@ -1,0 +1,16 @@
+name: ace_safemode_fnc_setSafeModeVisual
+desc: Shows firemode indicator, representing safety lock.
+syntax:
+- call: !Unary
+  - show
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: show
+    desc: Show firemode
+    type: Boolean
+examples:
+- true call ace_safemode_fnc_setSafeModeVisual
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/safemode/functions/fnc_setSafeModeVisual.sqf

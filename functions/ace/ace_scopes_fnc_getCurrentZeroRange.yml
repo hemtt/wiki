@@ -1,0 +1,17 @@
+name: ace_scopes_fnc_getCurrentZeroRange
+desc: Gets the zero range of the currently used optic
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: current zero range
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_scopes_fnc_getCurrentZeroRange'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/scopes/functions/fnc_getCurrentZeroRange.sqf

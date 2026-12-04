@@ -1,0 +1,16 @@
+name: ace_fastroping_fnc_cutRopes
+desc: Cut deployed ropes.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: A helicopter with deployed ropes
+    type: Object
+examples:
+- '[_vehicle] call ace_fastroping_fnc_cutRopes'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_cutRopes.sqf

@@ -1,0 +1,25 @@
+name: ace_explosives_fnc_startDefuse
+desc: Starts defusing an explosive.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: target
+    desc: Interaction object or target explosive
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[player, cursorObject] call ace_explosives_fnc_startDefuse'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_startDefuse.sqf

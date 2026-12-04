@@ -1,0 +1,24 @@
+name: CBA_settings_fnc_get
+desc: Returns the value of a setting.
+syntax:
+- call: !Unary
+  - setting
+  - source
+  ret:
+    type: Anything
+    desc: Value of the setting
+  right: !Array
+  - !Item
+    name: setting
+    desc: Name of the setting
+    type: String
+  - !Item
+    name: source
+    desc: Can be "client", "mission", "server", "priority" or "default"
+    type: String
+    optional: true
+    default: '"priority"'
+examples:
+- _result = "CBA_TestSetting" call CBA_settings_fnc_get
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/settings/fnc_get.sqf

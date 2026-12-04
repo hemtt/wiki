@@ -1,0 +1,20 @@
+name: zen_placement_fnc_setupPreview
+desc: |-
+  Sets up the placement preview for the given object type.
+  Will delete current preview object if "" is provided.
+syntax:
+- call: !Unary
+  - objectType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objectType
+    desc: Object Type
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '["B_Soldier_F"] call zen_placement_fnc_setupPreview'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/placement/functions/fnc_setupPreview.sqf

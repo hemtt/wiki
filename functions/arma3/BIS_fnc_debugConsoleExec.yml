@@ -1,0 +1,28 @@
+name: BIS_fnc_debugConsoleExec
+desc: Executes Debug Console code.
+syntax:
+- call: !Unary
+  - target
+  - code
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: |-
+      *0 - local
+      *1 - global
+      *2 - server
+    type: Number
+  - !Item
+    name: code
+    desc: code to be executed
+    type: Code
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[1,{hint "Hello Players!"}] call BIS_fnc_debugConsoleExec;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_debugConsoleExec

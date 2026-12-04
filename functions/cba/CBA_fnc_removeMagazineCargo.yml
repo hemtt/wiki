@@ -1,0 +1,44 @@
+name: CBA_fnc_removeMagazineCargo
+desc: Removes specific magazine(s) from cargo space.
+syntax:
+- call: !Unary
+  - container
+  - item
+  - count
+  - ammo
+  ret:
+    type: Boolean
+    desc: true on success, false otherwise
+  right: !Array
+  - !Item
+    name: container
+    desc: Object with cargo
+    type: Object
+  - !Item
+    name: item
+    desc: Classname of magazine(s) to remove
+    type: String
+  - !Item
+    name: count
+    desc: Number of magazine(s) to remove
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: ammo
+    desc: Ammo of magazine(s) to remove (-1 for magazine(s) with any ammo)
+    type: Number
+    optional: true
+    default: '-1'
+examples:
+- |-
+  // Remove 1 Smokegrenade from a box
+  _success = [myCoolMagazineBox, "SmokeShell"] call CBA_fnc_removeMagazineCargo;
+
+  // Remove 2 Handgrenades from a box
+  _success = [myCoolMagazineBox, "HandGrenade_West", 2] call CBA_fnc_removeMagazineCargo;
+
+  // Remove 2 magazines which each have 5 bullets in them from a box
+  _success = [myCoolMagazineBox, "30Rnd_65x39_caseless_mag", 2, 5] call CBA_fnc_removeMagazineCargo;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removeMagazineCargo.sqf

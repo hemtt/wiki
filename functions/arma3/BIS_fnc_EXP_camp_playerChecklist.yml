@@ -1,0 +1,37 @@
+name: BIS_fnc_EXP_camp_playerChecklist
+desc: Display a checklist of players that don't meet the given condition, thus preventing mission progress.
+syntax:
+- call: !Unary
+  - conditionProceed
+  - conditionPlayer
+  - code
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Array
+  - !Item
+    name: conditionProceed
+    desc: general condition that must be met to proceed. Will not list player names.
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: conditionPlayer
+    desc: condition that must be met by each player. Use _player to reference the player unit.
+    type: Code
+    optional: true
+    default: '{true}'
+  - !Item
+    name: code
+    desc: code to be executed when all players meet the defined condition.
+    type: Code
+    optional: true
+    default: '{}'
+groups:
+- Campaign
+since:
+  arma3: '1.62'
+examples:
+- <sqf>[{count allPlayers == 4}] call BIS_fnc_EXP_camp_playerChecklist;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_playerChecklist

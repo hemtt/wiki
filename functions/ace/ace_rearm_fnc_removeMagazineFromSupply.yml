@@ -1,0 +1,29 @@
+name: ace_rearm_fnc_removeMagazineFromSupply
+desc: Removes a magazine from the supply.
+syntax:
+- call: !Unary
+  - truck
+  - magazineClass
+  - numRounds
+  ret:
+    type: Boolean
+    desc: Magazine was removed
+  right: !Array
+  - !Item
+    name: truck
+    desc: Ammo Truck
+    type: Object
+  - !Item
+    name: magazineClass
+    desc: Magazine Classname
+    type: String
+  - !Item
+    name: numRounds
+    desc: Number of Rounds to withdraw
+    type: Number
+    optional: true
+    default: '-1'
+examples:
+- '[ammo_truck, "500Rnd_127x99_mag_Tracer_Red"] call ace_rearm_fnc_removeMagazineFromSupply'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_removeMagazineFromSupply.sqf

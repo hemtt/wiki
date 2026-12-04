@@ -1,0 +1,23 @@
+name: ace_medical_statemachine_fnc_localityChangedEH
+desc: |-
+  Handles locality switch. Will also be called at unit init.
+  Because state machine state is local only, when a unit transfers locality we need to manually transition to it's current state
+syntax:
+- call: !Unary
+  - unit
+  - isLocal
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: isLocal
+    desc: isLocal
+    type: Boolean
+examples:
+- '[player, true] call ace_medical_statemachine_fnc_localityChangedEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_statemachine/functions/fnc_localityChangedEH.sqf

@@ -1,0 +1,27 @@
+name: CBA_fnc_mapGridToPos
+desc: Converts a 2, 4, 6, 8, or 10 digit grid reference into a Position.
+syntax:
+- call: !Unary
+  - pos
+  - doOffSet
+  ret:
+    type: Anything
+    desc: Position in internal gridspace.
+  right: !Array
+  - !Item
+    name: pos
+    desc: Position in 10 digit grid format [Easting, Northing] <ARRAY> "EEEEENNNNN" or ["EEEEE", "NNNNN"] or [12345, 67890]
+    type: String
+  - !Item
+    name: doOffSet
+    desc: If true, return the center of the gridsquare, if false return upper left.
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  _pos = ["024","015"] call CBA_fnc_mapGridToPos;
+  _pos = [["024","015"], true] call CBA_fnc_mapGridToPos;
+  _pos = "024015" call CBA_fnc_mapGridToPos;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_mapGridToPos.sqf

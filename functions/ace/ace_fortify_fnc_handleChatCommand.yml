@@ -1,0 +1,16 @@
+name: ace_fortify_fnc_handleChatCommand
+desc: Handles the chat command usage by admin.
+syntax:
+- call: !Unary
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Chat Text
+    type: String
+examples:
+- '[""] call ace_fortify_fnc_handleChatCommand'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_handleChatCommand.sqf

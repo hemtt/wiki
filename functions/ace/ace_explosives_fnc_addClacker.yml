@@ -1,0 +1,40 @@
+name: ace_explosives_fnc_addClacker
+desc: Adds an explosive as a clacker item to the passed unit if the unit has the required item.
+syntax:
+- call: !Unary
+  - unit
+  - explosive
+  - magazineClass
+  - extra
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: magazineClass
+    desc: Magazine classname
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: extra
+    desc: Extra variables
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[player, cursorObject, "SatchelCharge_Remote_Mag", [configFile >> "ACE_Triggers" >> "Command"]] call ace_explosives_fnc_addClacker'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_addClacker.sqf

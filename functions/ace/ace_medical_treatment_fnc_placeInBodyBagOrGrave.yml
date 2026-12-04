@@ -1,0 +1,44 @@
+name: ace_medical_treatment_fnc_placeInBodyBagOrGrave
+desc: Places a dead body inside a body bag or grave.
+syntax:
+- call: !Unary
+  - args
+  - restingPlaceClass
+  - offset
+  - rotation
+  - isGrave
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: 'Arguments - 0: Medic <OBJECT> - 1: Patient <OBJECT>'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: restingPlaceClass
+    desc: Resting Place Classname
+    type: String
+  - !Item
+    name: offset
+    desc: Offset
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: rotation
+    desc: Rotation
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: isGrave
+    desc: Is Grave
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[[player, cursorObject], "ACE_bodyBagObject_blue"] call ace_medical_treatment_fnc_placeInBodyBagOrGrave'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_placeInBodyBagOrGrave.sqf

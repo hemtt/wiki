@@ -1,0 +1,33 @@
+name: BIS_fnc_moveAction
+desc: Return current move action (used in [[playAction]], [[playActionNow]] and [[switchAction]])
+syntax:
+- call: !Unary
+  - unit
+  - returnConfig
+  ret:
+    type: !OneOf
+    - type: Config
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    desc: depends on ''returnConfig''
+  right: !Array
+  - !Item
+    name: unit
+    type: Object
+  - !Item
+    name: returnConfig
+    desc: '[[true]] to return action config path, [[false]] to return the action name'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n_actionName\t\t= [player, false] call BIS_fnc_moveAction;\n_actionConfig\t= [player,  true] call BIS_fnc_moveAction;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moveAction

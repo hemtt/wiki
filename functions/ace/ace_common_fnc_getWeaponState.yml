@@ -1,0 +1,25 @@
+name: ace_common_fnc_getWeaponState
+desc: Return current state of the weapon. Attachments and magazines with ammo.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Attachments <ARRAY> 1: Muzzles <ARRAY> 2: Magazines <ARRAY> 3: Ammo'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+    optional: true
+    default: Unit's current weapon
+examples:
+- '[bob, "gun"] call ace_common_fnc_getWeaponState'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getWeaponState.sqf

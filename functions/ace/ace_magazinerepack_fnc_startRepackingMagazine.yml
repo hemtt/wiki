@@ -1,0 +1,29 @@
+name: ace_magazinerepack_fnc_startRepackingMagazine
+desc: |-
+  Starts repacking a specific magazine classname.
+  If room in inventory, unload magazine from weapon to be repacked.
+  Precalcs all the event timings and starts the progressBar.
+syntax:
+- call: !Unary
+  - target
+  - player
+  - magazineClassname
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+  - !Item
+    name: magazineClassname
+    desc: Magazine Classname
+    type: String
+examples:
+- '[player, player, "30Rnd_65x39_caseless_mag"] call ace_magazinerepack_fnc_startRepackingMagazine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/magazinerepack/functions/fnc_startRepackingMagazine.sqf

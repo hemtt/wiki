@@ -1,0 +1,57 @@
+name: BIS_fnc_ORBATAddGroupOverlay
+desc: Register texture(s) to be displayed over CfgORBAT group.
+syntax:
+- call: !Unary
+  - target
+  - texture
+  - colour
+  - widthMulti
+  - heightMulti
+  - angle
+  - text
+  - shadow
+  ret:
+    type: Number
+    desc: overlay ID, used by [[BIS_fnc_ORBATRemoveGroupOverlay]]
+  right: !Array
+  - !Item
+    name: target
+    desc: path to group in CfgORBAT
+    type: Config
+  - !Item
+    name: texture
+    desc: texture
+    type: String
+  - !Item
+    name: colour
+    desc: colour in format [R,G,B,A]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: widthMulti
+    desc: original icon width multiplier
+    type: Number
+  - !Item
+    name: heightMulti
+    desc: original icon height multiplier
+    type: Number
+  - !Item
+    name: angle
+    desc: angle
+    type: Number
+  - !Item
+    name: text
+    desc: text
+    type: String
+  - !Item
+    name: shadow
+    desc: shadow outlining the texture
+    type: Boolean
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgORBAT" >> "BIS" >> "B_1_A_1", "\A3\weapons_f\data\UI\icon_MG_CA.paa", [0,0,01], 3, 3, 0, "Some Text", true] call BIS_fnc_ORBATAddGroupOverlay;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATAddGroupOverlay

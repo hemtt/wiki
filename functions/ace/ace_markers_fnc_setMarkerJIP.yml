@@ -1,0 +1,23 @@
+name: ace_markers_fnc_setMarkerJIP
+desc: 'Client: Recives a marker data from server.'
+syntax:
+- call: !Unary
+  - allMapMarkers
+  - allMapMarkersProperties
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: allMapMarkers
+    desc: Array of map marker names
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: allMapMarkersProperties
+    desc: Array of map marker data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[], []] call ace_markers_fnc_setMarkerJIP;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_setMarkerJIP.sqf

@@ -1,0 +1,29 @@
+name: acre_sys_rack_fnc_rackChildrenActions
+desc: Generates a list of actions for using a vehicle rack radio
+syntax:
+- call: !Unary
+  - target
+  - unit
+  - params
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of actions
+  right: !Array
+  - !Item
+    name: target
+    desc: Vehicle with racks
+    type: Object
+  - !Item
+    name: unit
+    desc: None
+    type: Anything
+  - !Item
+    name: params
+    desc: 'Array with additional parameters: unique rack ID'
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[vehicle acre_player, "", ["acre_vrc103_id_1"]] call acre_sys_rack_fnc_rackChildrenActions'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_rackChildrenActions.sqf

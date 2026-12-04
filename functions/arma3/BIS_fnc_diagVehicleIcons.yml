@@ -1,0 +1,37 @@
+name: BIS_fnc_diagVehicleIcons
+desc: |-
+  Previews all vehicle icons on map.
+  {{Feature|warning|This function is broken as it uses bad arguments for [[BIS_fnc_returnParents]] ('''line 35''', {{hl|""}} instead of {{hl|true}})}}
+syntax:
+- call: !Unary
+  - parentClass
+  - position
+  - map
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: parentClass
+    type: String
+    optional: true
+    default: '"all"'
+  - !Item
+    name: position
+    desc: position of the first icon on the ''map'', others will be layered on top of it
+    type: Position
+    optional: true
+    default: '[100,100]'
+  - !Item
+    name: map
+    type: Control
+    optional: true
+    default: <sqf inline>findDisplay 12 displayCtrl 51</sqf> a.k.a main map
+groups:
+- Diagnostic
+- Broken Functions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["all", getPos player] call BIS_fnc_diagVehicleIcons;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagVehicleIcons

@@ -1,0 +1,26 @@
+name: acre_sys_rack_fnc_getMountableRadios
+desc: Returns the radios that can be mounted into the radio.
+syntax:
+- call: !Unary
+  - rackId
+  - radioList
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Connectors
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Component ID
+    type: String
+  - !Item
+    name: radioList
+    desc: Radio list
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '["ACRE_VRC110_ID_1",["ACRE_PRC152_ID_1"]] call acre_sys_rack_fnc_getMountableRadios'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_getMountableRadios.sqf

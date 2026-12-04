@@ -1,0 +1,35 @@
+name: CBA_fnc_encodeJSON
+desc: |-
+  Serializes input to a JSON string. Can handle
+  - ARRAY
+  - BOOL
+  - CONTROL
+  - GROUP
+  - LOCATION
+  - NAMESPACE
+  - NIL (ANY)
+  - NUMBER
+  - OBJECT
+  - STRING
+  - TASK
+  - TEAM_MEMBER
+  - HASHMAP
+  - Everything else will simply be stringified.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Anything
+    desc: JSON string containing serialized object.
+  right: !Array
+  - !Item
+    name: object
+    desc: Object to serialize.
+    type: Anything
+examples:
+- |-
+  private _settings = call CBA_fnc_createNamespace;
+  _settings setVariable ["enabled", true];
+  private _json = [_settings] call CBA_fnc_encodeJSON;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/hashes/fnc_encodeJSON.sqf

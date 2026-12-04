@@ -1,0 +1,26 @@
+name: BIS_fnc_areFriendly
+desc: Function that takes two [[Side]]s and compares them, returning whether they are friendly or not.
+syntax:
+- call: !Unary
+  - side1
+  - side2
+  ret:
+    type: Boolean
+    desc: true if sides are friendly to each other, false if not.
+  right: !Array
+  - !Item
+    name: side1
+    desc: first side, will be compared to second side.
+    type: Side
+  - !Item
+    name: side2
+    desc: second side, will be compared to first side.
+    type: Side
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _areFriendly = [west, east] call BIS_fnc_areFriendly;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_areFriendly

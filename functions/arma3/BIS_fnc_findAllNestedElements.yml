@@ -1,0 +1,33 @@
+name: BIS_fnc_findAllNestedElements
+desc: Returns array of paths to all matching elements in deeply nested array, similar to [[BIS_fnc_findNestedElement]] but with all occurences.
+syntax:
+- call: !Unary
+  - array
+  - query
+  ret:
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Number
+    desc: path to the first occurence of ''query''
+  right: !Array
+  - !Item
+    name: array
+    desc: array to explore
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: query
+    desc: wanted item
+    type: Anything
+groups:
+- Arrays
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  private _array = [[1, 2, 3], [[1, 2, 3], 1, 2, 3]];
+  _result = [_array, 2] call BIS_fnc_findAllNestedElements; // returns [[0, 1], [1, 0, 1], [1, 2]]
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_findAllNestedElements

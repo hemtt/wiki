@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_isPlaying
+desc: Whether given timeline is playing (can be paused at same time!)
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Boolean
+    desc: returns [[true]] if playing, otherwise [[false]]
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _isPlaying = [timeline] call BIS_fnc_timeline_isPlaying;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_isPlaying

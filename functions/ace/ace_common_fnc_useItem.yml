@@ -1,0 +1,29 @@
+name: ace_common_fnc_useItem
+desc: Use item
+syntax:
+- call: !Unary
+  - unit
+  - item
+  - vehicleUsage
+  ret:
+    type: Boolean
+    desc: if item has been used.
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+  - !Item
+    name: item
+    desc: item
+    type: String
+  - !Item
+    name: vehicleUsage
+    desc: Vehicle usage (not implemented, returns false)
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[bob, "gun"] call ace_common_fnc_useItem'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_useItem.sqf

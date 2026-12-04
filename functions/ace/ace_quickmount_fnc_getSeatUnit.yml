@@ -1,0 +1,31 @@
+name: ace_quickmount_fnc_getSeatUnit
+desc: |-
+  Returns unit occupying specified vehicle seat.
+  Unit list is cached for 1 second.
+syntax:
+- call: !Unary
+  - vehicle
+  - seat
+  ret:
+    type: Object
+    desc: Unit or objNull if seat is empty
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: seat
+    desc: Seat (Cargo Index or Turret Path)
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[cursorObject, []] call ace_quickmount_fnc_getSeatUnit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/quickmount/functions/fnc_getSeatUnit.sqf

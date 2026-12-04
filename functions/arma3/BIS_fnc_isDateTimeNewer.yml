@@ -1,0 +1,23 @@
+name: BIS_fnc_isDateTimeNewer
+desc: Returns true if the first passed datetime is newer than the second one.
+syntax:
+- call: !Unary
+  - date1
+  - date2
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: date1
+    type: ArrayDate
+  - !Item
+    name: date2
+    type: ArrayDate
+groups:
+- Environment
+since:
+  arma3: '1.86'
+examples:
+- <sqf>private _isNewer = [[2035,5,28,13,37], [2032,5,28,13,37]] call BIS_fnc_isDateTimeNewer;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isDateTimeNewer

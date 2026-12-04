@@ -1,0 +1,17 @@
+name: acre_api_fnc_setSpectator
+desc: Pass true or false to set the unit as a “spectator” or not. This will override current alive status, and join the player to dead channel regardless.
+syntax:
+- call: !Unary
+  - spectVariable
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: spectVariable
+    desc: true or false on whether the unit should locally be considered a spectator
+    type: Boolean
+examples:
+- _ret = [true] call acre_api_fnc_setSpectator;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setSpectator.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_prc343_fnc_getCurrentChannelInternal
+desc: Returns the unique identity of the current channel since the PRC343 has multiple blocks.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Number
+    desc: Identity of the current channel
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID (Unused)
+    type: String
+examples:
+- '["ACRE_PRC343_ID_1"] call acre_sys_prc343_fnc_getCurrentChannelInternal'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_getCurrentChannelInternal.sqf

@@ -1,0 +1,27 @@
+name: BIS_fnc_getIDC
+desc: Returns IDD of given display.
+syntax:
+- call: !Unary
+  - config
+  - ctrlName
+  ret:
+    type: Number
+    desc: IDC, returns -1 if control was not found
+  right: !Array
+  - !Item
+    name: config
+    desc: config path to display
+    type: Config
+  - !Item
+    name: ctrlName
+    desc: config name of [[Control|control]]
+    type: String
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _IDC = [configFile >> "Display3DENPlace", "ButtonCancel"] call BIS_fnc_getIDC;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getIDC

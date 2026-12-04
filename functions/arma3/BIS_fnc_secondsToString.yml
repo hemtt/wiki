@@ -1,0 +1,64 @@
+name: BIS_fnc_secondsToString
+desc: Convert seconds to formatted string.
+syntax:
+- call: !Unary
+  - totalSeconds
+  - format
+  - returnArray
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+    desc: if ''returnArray'' is set to [[true]]
+  right: !Array
+  - !Item
+    name: totalSeconds
+    desc: time in seconds (see [[time]])
+    type: Number
+  - !Item
+    name: format
+    desc: (Optional, default "HH:MM:SS")
+    type: !StringEnum
+    - value: HH
+      desc: null
+      since: null
+    - value: HH:MM
+      desc: null
+      since: null
+    - value: HH:MM:SS
+      desc: null
+      since: null
+    - value: HH:MM:SS.MS
+      desc: null
+      since: null
+    - value: MM
+      desc: null
+      since: null
+    - value: MM:SS
+      desc: null
+      since: null
+    - value: MM:SS.MS
+      desc: null
+      since: null
+    - value: SS.MS
+      desc: null
+      since: null
+  - !Item
+    name: returnArray
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Strings
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>hint format ["Hi, it is currently %1.", [time, "HH:MM"] call BIS_fnc_secondsToString];</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_secondsToString

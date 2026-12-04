@@ -1,0 +1,31 @@
+name: ace_common_fnc__handleRequestSyncedEvent
+desc: Receives either requests for synchronization from clients, or the synchronization data from the server.
+syntax:
+- call: !Unary
+  - eventName
+  - client
+  ret:
+    type: Boolean
+    desc: Event is successed
+  right: !Array
+  - !Item
+    name: eventName
+    desc: eventName
+    type: String
+  - !Item
+    name: client
+    desc: client (on server) or eventLog (on client)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- |-
+  ["name", [LOG]] call ace_common_fnc__handleRequestSyncedEvent //Client
+  ["name", bob] call ace_common_fnc__handleRequestSyncedEvent//Server
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc__handleRequestSyncedEvent.sqf

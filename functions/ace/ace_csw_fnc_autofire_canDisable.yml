@@ -1,0 +1,17 @@
+name: ace_csw_fnc_autofire_canDisable
+desc: Returns whether or not autofire can be disabled on the gun.
+syntax:
+- call: !Unary
+  - csw
+  ret:
+    type: Boolean
+    desc: If autofire can be disabled
+  right: !Array
+  - !Item
+    name: csw
+    desc: CSW
+    type: Object
+examples:
+- '[cursorObject] call ace_csw_fnc_autofire_canDisable'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_autofire_canDisable.sqf

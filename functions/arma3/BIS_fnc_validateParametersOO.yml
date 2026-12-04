@@ -1,0 +1,32 @@
+name: BIS_fnc_validateParametersOO
+desc: Validating the parameters of a certain method in a class.
+syntax:
+- call: !Unary
+  - class
+  - method
+  - params
+  ret:
+    type: Boolean
+    desc: validating flag
+  right: !Array
+  - !Item
+    name: class
+    desc: class name
+    type: String
+  - !Item
+    name: method
+    desc: method used for validating (Taken from class >> "Methods")
+    type: String
+  - !Item
+    name: params
+    desc: to be validated parameters
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- OO
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["someClass","someMethod",[5,47,"test"]] call BIS_fnc_validateParametersOO;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_validateParametersOO

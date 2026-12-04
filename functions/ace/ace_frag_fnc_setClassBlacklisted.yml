@@ -1,0 +1,36 @@
+name: ace_frag_fnc_setClassBlacklisted
+desc: |-
+  Blacklist an ammo class preventing it from producing fragments and/or spall.
+  This function will not allow you to force a projectile to produce fragments or spall.
+  Once an ammo class has been blacklisted, it can be removed from the blacklist using this function without restarting the mission.
+syntax:
+- call: !Unary
+  - ammo
+  - blacklistFrag
+  - blacklistSpall
+  ret:
+    type: Boolean
+    desc: Were the changes properly applied
+  right: !Array
+  - !Item
+    name: ammo
+    desc: Class name of the ammo to be blacklisted
+    type: String
+  - !Item
+    name: blacklistFrag
+    desc: Should a projectile be blacklisted from producing fragments
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: blacklistSpall
+    desc: Should a projectile be blacklisted from producing spall
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  // Stop "ACE_20mm_HE" from producing spall
+  ["ACE_20mm_HE", false, true] call ace_frag_fnc_setClassBlacklisted;
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_setClassBlacklisted.sqf

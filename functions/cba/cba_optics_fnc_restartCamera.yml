@@ -1,0 +1,23 @@
+name: cba_optics_fnc_restartCamera
+desc: Restarts the PIP camera for scripted optics.
+syntax:
+- call: !Unary
+  - unit
+  - reset
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The avatar
+    type: Object
+  - !Item
+    name: reset
+    desc: Restart PIP camera if true
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- player call cba_optics_fnc_restartCamera;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/optics/fnc_restartCamera.sqf

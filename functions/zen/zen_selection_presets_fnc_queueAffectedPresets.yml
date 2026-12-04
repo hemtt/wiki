@@ -1,0 +1,37 @@
+name: zen_selection_presets_fnc_queueAffectedPresets
+desc: |-
+  Queues rendering of presets that may be affected by changes
+  to the given objects or groups.
+syntax:
+- call: !Unary
+  - objects
+  - groups
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objects
+    desc: Object(s)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: groups
+    desc: Group(s)
+    type: !OneOf
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+examples:
+- '[_objects, _groups] call zen_selection_presets_fnc_queueAffectedPresets'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_queueAffectedPresets.sqf

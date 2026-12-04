@@ -1,0 +1,27 @@
+name: BIS_fnc_titlecard
+desc: Display a mission-specific titlecard before the mission begins. Only works the first time it is called.
+syntax:
+- call: !Unary
+  - path
+  - subtitle
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: path
+    desc: path to video
+    type: String
+  - !Item
+    name: subtitle
+    desc: subtitle displayed
+    type: String
+    optional: true
+    default: '""'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["\a3\missions_f_epb\video\b_out2_quotation.ogv", "your translation"] call BIS_fnc_titlecard;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_titlecard

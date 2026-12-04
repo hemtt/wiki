@@ -1,0 +1,20 @@
+name: ace_markers_fnc_getEnabledChannels
+desc: Return enabled channels.
+syntax:
+- call: !Unary
+  - localize
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Enabled Channels
+  right: !Array
+  - !Item
+    name: localize
+    desc: false - use channel id, true - use localized channel names
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[false] call ACE_markers_fnc_getEnabledChannels'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_getEnabledChannels.sqf

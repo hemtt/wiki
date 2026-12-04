@@ -1,0 +1,123 @@
+name: ace_atragmx_fnc_calculate_solution
+desc: Calculates the fireing solution
+syntax:
+- call: !Unary
+  - scopeBaseAngle
+  - bulletMass
+  - boreHeight
+  - airFriction
+  - muzzleVelocity
+  - temperature
+  - barometricPressure
+  - relativeHumidity
+  - simSteps
+  - windSpeed
+  - windDirection
+  - inclinationAngle
+  - targetSpeed
+  - targetRange
+  - bc
+  - dragModel
+  - atmosphereModel
+  - storeRangeCardData
+  - stabilityFactor
+  - twistDirection
+  - latitude
+  - directionOfFire
+  ret:
+    type: Number
+    desc: '0: Elevation (MOA) <NUMBER> 1: Windage (MOA) <ARRAY> 2: Lead (MOA) <NUMBER> 3: Time of fligth (SECONDS) <NUMBER> 4: Remaining velocity (m/s) <NUMBER> 5: Remaining kinetic energy (ft·lb) <NUMBER> 6: Vertical coriolis drift (MOA) <NUMBER> 7: Horizontal coriolis drift (MOA) <NUMBER> 8: Spin drift (MOA)'
+  right: !Array
+  - !Item
+    name: scopeBaseAngle
+    desc: Scope base angle
+    type: Number
+  - !Item
+    name: bulletMass
+    desc: Bullet mass
+    type: Number
+  - !Item
+    name: boreHeight
+    desc: Bore height
+    type: Number
+  - !Item
+    name: airFriction
+    desc: air friction
+    type: Number
+  - !Item
+    name: muzzleVelocity
+    desc: muzzle velocity
+    type: Number
+  - !Item
+    name: temperature
+    desc: temperature
+    type: Number
+  - !Item
+    name: barometricPressure
+    desc: barometric pressure
+    type: Number
+  - !Item
+    name: relativeHumidity
+    desc: relative humidity
+    type: Number
+  - !Item
+    name: simSteps
+    desc: simulation steps
+    type: Number
+  - !Item
+    name: windSpeed
+    desc: wind speed
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: windDirection
+    desc: wind direction
+    type: Number
+  - !Item
+    name: inclinationAngle
+    desc: inclination angle
+    type: Number
+  - !Item
+    name: targetSpeed
+    desc: target speed
+    type: Number
+  - !Item
+    name: targetRange
+    desc: target range
+    type: Number
+  - !Item
+    name: bc
+    desc: ballistic coefficient
+    type: Number
+  - !Item
+    name: dragModel
+    desc: drag model
+    type: Number
+  - !Item
+    name: atmosphereModel
+    desc: atmosphere model
+    type: String
+  - !Item
+    name: storeRangeCardData
+    desc: Store range card data?
+    type: Boolean
+  - !Item
+    name: stabilityFactor
+    desc: Stability factor
+    type: Number
+  - !Item
+    name: twistDirection
+    desc: Twist Direction
+    type: Number
+  - !Item
+    name: latitude
+    desc: Latitude
+    type: Number
+  - !Item
+    name: directionOfFire
+    desc: Direction of fire (degrees)
+    type: Number
+examples:
+- call ace_atragmx_fnc_calculate_solution
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/atragmx/functions/fnc_calculate_solution.sqf

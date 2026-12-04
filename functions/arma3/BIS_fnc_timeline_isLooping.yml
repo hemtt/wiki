@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_isLooping
+desc: Returns whether given timeline is in loop mode.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Boolean
+    desc: returns [[true]] if looping, otherwise [[false]]
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _isLooping = [timeline] call BIS_fnc_timeline_isLooping;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_isLooping

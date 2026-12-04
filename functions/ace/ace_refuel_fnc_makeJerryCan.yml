@@ -1,0 +1,23 @@
+name: ace_refuel_fnc_makeJerryCan
+desc: Makes an object into a jerry can.
+syntax:
+- call: !Unary
+  - target
+  - fuelAmount
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: fuelAmount
+    desc: Fuel amount (in liters)
+    type: Number
+    optional: true
+    default: '20'
+examples:
+- cursorObject call ace_refuel_fnc_makeJerryCan
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_makeJerryCan.sqf

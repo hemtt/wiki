@@ -1,0 +1,72 @@
+name: BIS_fnc_ambientAnimCombat
+desc: |-
+  Play set of ambient animations on given unit AND allows the unit to leave the ambient state and engage enemy or move away.
+  {{Feature|informative|Animations can be cancelled using <sqf inline>_unit call BIS_fnc_ambientAnim__terminate</sqf>.}}
+syntax:
+- call: !Unary
+  - unit
+  - animationSet
+  - equipmentLevel
+  - condition
+  - behaviour
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit where the animations will be played
+    type: Object
+  - !Item
+    name: animationSet
+    desc: |-
+      the animation set to play. Possible values are:
+      * "STAND"
+      * "STAND_IA"
+      * "SIT_LOW"
+      * "KNEEL"
+      * "LEAN"
+      * "WATCH"
+      * "WATCH1"
+      * "WATCH2"
+    type: String
+    optional: true
+    default: '"STAND"'
+  - !Item
+    name: equipmentLevel
+    desc: |-
+      the equipment level of the unit. Possible values are:
+      * "NONE"
+      * "LIGHT"
+      * "MEDIUM"
+      * "FULL"
+      * "ASIS"
+      * "RANDOM"
+    type: String
+    optional: true
+    default: '"RANDOM"'
+  - !Item
+    name: condition
+    desc: condition that if true frees the unit from the animation loop
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: <sqf inline>{ false }</sqf>
+  - !Item
+    name: behaviour
+    desc: behaviour the unit should go to, when freed. Default "COMBAT"
+    type: String
+    optional: true
+    default: '"COMBAT"'
+groups:
+- Ambient
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_unit, "STAND", "FULL", { (player distance _this) < 5 }] call BIS_fnc_ambientAnimCombat;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ambientAnimCombat

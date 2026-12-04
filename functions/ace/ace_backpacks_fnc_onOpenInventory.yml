@@ -1,0 +1,22 @@
+name: ace_backpacks_fnc_onOpenInventory
+desc: Handle the open inventory event. Camshake and sound on target client.
+syntax:
+- call: !Unary
+  - unit
+  - backpack
+  ret:
+    type: Boolean
+    desc: false. Always open the inventory dialog.
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: backpack
+    desc: Backpack
+    type: Object
+examples:
+- '[bob, backpack] call ace_backpacks_fnc_onOpenInventory'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/backpacks/functions/fnc_onOpenInventory.sqf

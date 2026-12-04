@@ -1,0 +1,26 @@
+name: BIS_fnc_liveFeedEffects
+desc: Add effect to the current live feed.
+syntax:
+- call: !Unary effect
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Item
+    name: effect
+    desc: |-
+      live feed effect. Can be one of:
+      * -1: reset
+      * &nbsp;0: normal
+      * &nbsp;1: night vision
+      * &nbsp;2: thermal imaging
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Live Feed
+since:
+  arma3: '1.00'
+examples:
+- <sqf>1 call BIS_fnc_liveFeedEffects;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_liveFeedEffects

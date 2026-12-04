@@ -1,0 +1,21 @@
+name: zen_comments_fnc_handleSettingChanged
+desc: Handles changing a CBA setting.
+syntax:
+- call: !Unary
+  - setting
+  - value
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: setting
+    desc: Setting
+    type: String
+  - !Item
+    name: value
+    desc: Value
+    type: Anything
+examples:
+- '[_setting, _value] call zen_comments_fnc_handleSettingChanged'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_handleSettingChanged.sqf

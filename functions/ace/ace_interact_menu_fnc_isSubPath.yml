@@ -1,0 +1,24 @@
+name: ace_interact_menu_fnc_isSubPath
+desc: Check if the first path is a subpath of the other
+syntax:
+- call: !Unary
+  - longPath
+  - shortPath
+  ret:
+    type: Boolean
+    desc: Bool
+  right: !Array
+  - !Item
+    name: longPath
+    desc: Long path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: shortPath
+    desc: Short path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[["ACE_SelfActions", player], ["ace_gestures", player]], [["ACE_SelfActions", player]]] call ace_interact_menu_fnc_isSubPath'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_isSubPath.sqf

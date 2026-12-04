@@ -1,0 +1,21 @@
+name: BIS_fnc_cameraOld
+desc: Classic camera script, replaced by the Splendid™ [[BIS_fnc_camera]].
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: ScriptHandle
+  right: !Array
+  - !Item
+    name: target
+    type: Object
+    optional: true
+    default: cameraOn
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player] call BIS_fnc_cameraOld; // starts the camera on the player</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_cameraOld

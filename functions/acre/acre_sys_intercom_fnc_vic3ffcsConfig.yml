@@ -1,0 +1,49 @@
+name: acre_sys_intercom_fnc_vic3ffcsConfig
+desc: Configures the VIC-3 FFCS station.
+syntax:
+- call: !Unary
+  - intercomStatus
+  - configOptions
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Intercom status Hash
+  right: !Array
+  - !Item
+    name: intercomStatus
+    desc: Intercom Hash
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: configOptions
+    desc: Intercom configuration
+    type: !ArraySized
+    - name: element0
+      type: Number
+      default: null
+      desc: Intercom volume
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Monitoring rack
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Actively used rack
+      since: null
+    - name: element3
+      type: Boolean
+      default: null
+      desc: Voice activation
+      since: null
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[[] call CBA_fnc_hashCreate, [0.9, 1, 0, true], vehicle acre_player] call acre_sys_intercom_fnc_vic3ffcsConfig'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/vic3/fnc_vic3ffcsConfig.sqf

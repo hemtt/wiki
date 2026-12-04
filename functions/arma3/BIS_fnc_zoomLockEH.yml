@@ -1,0 +1,20 @@
+name: BIS_fnc_zoomLockEH
+desc: Event handler function for locking the camera.
+syntax:
+- call: !Unary position
+  ret:
+    type: Anything
+  right: !Item
+    name: position
+    desc: position that the camera should focus
+    type: Position
+groups:
+- Map and Markers
+- Event Handlers
+effect_loc: Local
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[position player] call BIS_fnc_zoomLockEH;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_zoomLockEH

@@ -1,0 +1,31 @@
+name: ace_dragon_fnc_attackProfile_DRAGON
+desc: 'Attack profile: Dragon Guidance'
+syntax:
+- call: !Unary
+  - seekerTargetPos
+  - args
+  - attackProfileStateParams
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL - Unused
+  right: !Array
+  - !Item
+    name: seekerTargetPos
+    desc: Seeker Target PosASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: attackProfileStateParams
+    desc: Attack Profile State
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[1,2,3], [], []] call ace_dragon_fnc_attackProfile_DRAGON;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragon/functions/fnc_attackProfile_DRAGON.sqf

@@ -1,0 +1,19 @@
+name: ace_sitting_fnc_getRandomAnimation
+desc: Gets a random animations from the list.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: String
+    desc: Random Animation
+  right: !Array
+  - !Item
+    name: object
+    desc: Object to get animation pool from
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- _animation = call ace_sitting_fnc_getRandomAnimation
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/sitting/functions/fnc_getRandomAnimation.sqf

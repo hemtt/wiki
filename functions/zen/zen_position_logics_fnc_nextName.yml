@@ -1,0 +1,30 @@
+name: zen_position_logics_fnc_nextName
+desc: Returns the next unique name for position logics of the given type.
+syntax:
+- call: !Unary
+  - type
+  - format
+  ret:
+    type: String
+    desc: Name
+  right: !Array
+  - !Item
+    name: type
+    desc: Type
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: format
+    desc: Format
+    type: String
+    optional: true
+    default: '"%1"'
+examples:
+- '[_logicType] call zen_position_logics_fnc_nextName'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/position_logics/functions/fnc_nextName.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_canUnderstand
+desc: Returns whether the local player's unit can understand the target unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Can understand
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[unit] call acre_sys_core_fnc_canUnderstand'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_canUnderstand.sqf

@@ -1,0 +1,22 @@
+name: ace_captives_fnc_canApplyHandcuffs
+desc: Checks the conditions for being able to apply handcuffs
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Boolean
+    desc: The return value
+  right: !Array
+  - !Item
+    name: unit
+    desc: caller (player)
+    type: Object
+  - !Item
+    name: target
+    desc: target
+    type: Object
+examples:
+- '[player, bob] call ACE_captives_fnc_canApplyHandcuffs'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/captives/functions/fnc_canApplyHandcuffs.sqf

@@ -1,0 +1,28 @@
+name: BIS_fnc_EXP_camp_dynamicAISkill
+desc: Changes AI skill based on player count, responding to player connected / player disconnected events. This function does exactly the same as [[BIS_fnc_EXP_camp_setSkill]] execept that it automatically executes when a player joins or disconnects.
+syntax:
+- call: !Unary
+  - mode
+  - affectedSides
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: '[[true]] to enable, [[false]] to disable'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: affectedSides
+    desc: array of affected sides and their skill sets. For details see [[BIS_fnc_EXP_camp_setSkill]]
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Campaign
+since:
+  arma3: '1.62'
+examples:
+- "<sqf>\n[\n\ttrue,\n\t[\n\t\t[WEST, 0.1, 0.2, 0.7, 0.6],\n\t\t[EAST, 0.1, 0.2, 0.7, 0.6]\n\t]\n] call BIS_fnc_EXP_camp_dynamicAISkill;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_dynamicAISkill

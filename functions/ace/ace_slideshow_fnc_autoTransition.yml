@@ -1,0 +1,43 @@
+name: ace_slideshow_fnc_autoTransition
+desc: Handles automatic slide transitions using waitAndExecute in a PFH-like manner resulting in no performance loss.
+syntax:
+- call: !Unary
+  - objects
+  - images
+  - varString
+  - currentSlideshow
+  - duration
+  - selection
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: images
+    desc: Image Paths
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: varString
+    desc: State Variable Name
+    type: String
+  - !Item
+    name: currentSlideshow
+    desc: Current Slideshow
+    type: Number
+  - !Item
+    name: duration
+    desc: Duration (0 disables automatic transitions)
+    type: Number
+  - !Item
+    name: selection
+    desc: Texture Selection
+    type: Number
+examples:
+- '[objects, images, "ace_slideshow_slideshow1", duration, selection] call ace_slideshow_fnc_autoTransition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/slideshow/functions/fnc_autoTransition.sqf

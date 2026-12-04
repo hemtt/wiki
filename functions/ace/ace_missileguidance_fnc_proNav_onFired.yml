@@ -1,0 +1,19 @@
+name: ace_missileguidance_fnc_proNav_onFired
+desc: Sets up proportional navigation state arrays (called from missileGuidance's onFired).
+syntax:
+- call: !Unary
+  - firedEH
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Navigation Parameters
+  right: !Array
+  - !Item
+    name: firedEH
+    desc: Fired EH arguments
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call ace_missileguidance_fnc_proNav_onFired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_proNav_onFired.sqf

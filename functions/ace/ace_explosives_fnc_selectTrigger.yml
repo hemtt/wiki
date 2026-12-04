@@ -1,0 +1,26 @@
+name: ace_explosives_fnc_selectTrigger
+desc: Selects a trigger for an explosive.
+syntax:
+- call: !Unary
+  - explosive
+  - magazine
+  - trigger
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+  - !Item
+    name: trigger
+    desc: Trigger mode
+    type: String
+examples:
+- '[cursorObject, "SatchelCharge_Remote_Mag", "Timer"] call ace_explosives_fnc_selectTrigger'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_selectTrigger.sqf

@@ -1,0 +1,27 @@
+name: acre_sys_list_fnc_showHintBox
+desc: Handles the ACRE notification system.
+syntax:
+- call: !Unary
+  - display
+  - bufferPointer
+  - config
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Notification display
+    type: Display
+  - !Item
+    name: bufferPointer
+    desc: Buffer pointer (defines at which position the notification is shown)
+    type: Number
+  - !Item
+    name: config
+    desc: Hint Configuration (see acre_sys_list_fnc_displayHint)
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_display, 0, ["Title", "L1", "L2", [1, 1, 1, 1]]] call acre_sys_list_fnc_showHintBox'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_list/fnc_showHintBox.sqf

@@ -1,0 +1,16 @@
+name: ace_medical_gui_fnc_updateActions
+desc: Updates the action buttons based currently available treatments.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Medical Menu display
+    type: Display
+examples:
+- '[_display] call ace_medical_gui_fnc_updateActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_updateActions.sqf

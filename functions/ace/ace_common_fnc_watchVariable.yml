@@ -1,0 +1,38 @@
+name: ace_common_fnc_watchVariable
+desc: Shows multiple watched variables on the main display (for easy debugging).
+syntax:
+- call: !Unary
+  - name
+  - code
+  - mods
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: Title (var name)
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: code
+    desc: Code to generate result (passed nothing, can return any)
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: mods
+    desc: 'Array containing modifiers For Numbers: - 0: Show Delta change <BOOL> (default: true) - 1: Slider Min Value <NUMBER> (default: 0) - 2: Slider Max Value <NUMBER> (default: 0) For Anything else: + 0: Number of structured text lines <NUMBER> (default: 1)'
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- |-
+  ["CBA_missionTime"] call ace_common_fnc_watchVariable // Uses title as code
+  ["diag_frameNo", {diag_frameNo}, [false]] call ace_common_fnc_watchVariable // Won't show delta
+  ["blood", {player getVariable "ace_medical_bloodVolume"}, [true, 0, 6]] call ace_common_fnc_watchVariable // Shows slider
+  ["multiLine text", {"Line 1 <br/>Line 2"}, [2]] call ace_common_fnc_watchVariable
+  ["player names", {allPlayers apply {name _x}}, [5]] call ace_common_fnc_watchVariable // handles any data types
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_watchVariable.sqf

@@ -1,0 +1,16 @@
+name: ace_vehicle_damage_fnc_addEventHandler
+desc: Adds the event handler to a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- cursorObject call ace_vehicle_damage_fnc_addEventHandler
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vehicle_damage/functions/fnc_addEventHandler.sqf

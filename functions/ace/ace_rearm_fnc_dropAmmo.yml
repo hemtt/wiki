@@ -1,0 +1,30 @@
+name: ace_rearm_fnc_dropAmmo
+desc: Drops a magazine, optionally deletes it and optionally unholsters the weapon.
+syntax:
+- call: !Unary
+  - unit
+  - delete
+  - unholster
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: delete
+    desc: Delete dummy object
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: unholster
+    desc: Unholster Weapon
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[player, true, true] call ace_rearm_fnc_dropAmmo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_dropAmmo.sqf

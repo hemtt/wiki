@@ -1,0 +1,59 @@
+name: ace_artillerytables_fnc_calculateSolution
+desc: Provides fire angle and deflection solutions on a target of set distance and height, including accounting for drag and atmospheric wind conditions.
+syntax:
+- call: !Unary
+  - ownPos
+  - targetPos
+  - muzzleVelocity
+  - highAngle
+  - airFriction
+  - temperature
+  - airDensity
+  - windDir
+  - windSpeed
+  ret:
+    type: Number
+    desc: 'array of returns <ARRAY> 0: Angle of shot; Milliradians <NUMBER> 1: Angle adjust left or right; Milliradians <NUMBER> 2: Time of flight; seconds'
+  right: !Array
+  - !Item
+    name: ownPos
+    desc: Gun Position ASL;
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: targetPos
+    desc: Target Position ASL;
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: muzzleVelocity
+    desc: Muzzle Velocity; meters/second
+    type: Number
+  - !Item
+    name: highAngle
+    desc: High angle boolean (true is high angle)
+    type: Boolean
+  - !Item
+    name: airFriction
+    desc: Air Friction; meters^-1 [(m/s^2)/(m^2/s^2)]
+    type: Number
+  - !Item
+    name: temperature
+    desc: Temperature; degrees Celsius
+    type: Number
+  - !Item
+    name: airDensity
+    desc: Atmospheric Density; kg/(meters^3)
+    type: Number
+  - !Item
+    name: windDir
+    desc: Direction of wind; degrees clockwise from north
+    type: Number
+  - !Item
+    name: windSpeed
+    desc: Speed of wind; meters/second
+    type: Number
+examples:
+- '[myPos, targetPos, 200, true, -0.0001, 15, 1.225, 225, 5] call ace_artilleryTables_fnc_calculateSolution'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/artillerytables/functions/fnc_calculateSolution.sqf

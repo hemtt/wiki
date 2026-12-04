@@ -1,0 +1,30 @@
+name: ace_common_fnc_cbaSettings_settingChanged
+desc: |-
+  Function for handling a cba setting being changed.
+  Adds warning if global setting is changed after CBA_settingsInitialized.
+syntax:
+- call: !Unary
+  - settingName
+  - newValue
+  - canBeChanged
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: settingName
+    desc: Setting Name
+    type: String
+  - !Item
+    name: newValue
+    desc: New Value
+    type: Anything
+  - !Item
+    name: canBeChanged
+    desc: Can be changed mid-mission
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["ace_medical_level", 1, false] call ace_common_fnc_cbaSettings_settingChanged;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_cbaSettings_settingChanged.sqf

@@ -1,0 +1,19 @@
+name: BIS_fnc_enableSaving
+desc: Controls the enabling of saving. Will only enable saving if there are no remaining requests for disabled saving.
+syntax:
+- call: !Unary id
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful, [[false]] if not'
+  right: !Item
+    name: id
+    desc: unique id previously used to disable saving via [[BIS_fnc_disableSaving]]
+    type: String
+groups:
+- Missions
+since:
+  arma3: '1.00'
+examples:
+- <sqf>"savingID" call BIS_fnc_enableSaving;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_enableSaving

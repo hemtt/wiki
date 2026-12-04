@@ -1,0 +1,29 @@
+name: ace_map_fnc_flashlightGlow
+desc: Add or remove global flashlight glow for when player is looking at map.
+syntax:
+- call: !Unary
+  - unit
+  - flashlightType
+  - set
+  ret:
+    type: Object
+    desc: Glow object
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: flashlightType
+    desc: Flashlight classname ("" for off)
+    type: String
+  - !Item
+    name: set
+    desc: Set the PVAR?
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[ACE_player, "ACE_Flashlight_MX991"] call ace_map_fnc_flashlightGlow;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map/functions/fnc_flashlightGlow.sqf

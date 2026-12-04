@@ -1,0 +1,44 @@
+name: ace_common_fnc_loadPerson
+desc: Loads a specified unit into any nearby vehicle, or _vehicle parameter.
+syntax:
+- call: !Unary
+  - caller
+  - unit
+  - vehicle
+  - preferredSeats
+  - reverseFill
+  ret:
+    type: Object
+    desc: Vehicle that the unitToBeloaded has been loaded in. Returns objNull if function failed
+  right: !Array
+  - !Item
+    name: caller
+    desc: Unit that will load
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit to be loaded
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle that the unit will be loaded in
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: preferredSeats
+    desc: Preferred seats
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: reverseFill
+    desc: Reverse fill
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[bob, kevin] call ace_common_fnc_loadPerson'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_loadPerson.sqf

@@ -1,0 +1,24 @@
+name: ace_arsenal_fnc_recoverInvalidContainers
+desc: |-
+  Attempts to recover a loadout with invalid containers by substituting them for the currently worn containers.
+  It is meant to be passed a loadout modified by `[loadout, true] call ace_arsenal_fnc_verifyLoadout`, nested in the format: `[[_loadout, _extendedInfo], _nullItemsList, _unavailableItemsList, _missingExtendedInfo]`
+syntax:
+- call: !Unary
+  - unit
+  - loadout
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Copy of the passed loadout, with recovered containers
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit from which to get valid (worn) containers
+    type: Object
+  - !Item
+    name: loadout
+    desc: Verified loadout to insert valid containers into
+    type: !ArrayUnsized
+      value: Anything
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_recoverInvalidContainers.sqf

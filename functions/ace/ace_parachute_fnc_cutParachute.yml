@@ -1,0 +1,21 @@
+name: ace_parachute_fnc_cutParachute
+desc: Perform the cut parachute action (move unit out and delete)
+syntax:
+- call: !Unary
+  - unit
+  - parachute
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+  - !Item
+    name: parachute
+    desc: Parachute
+    type: Object
+examples:
+- '[player, vehicle player] call ace_parachute_fnc_cutParachute;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/parachute/functions/fnc_cutParachute.sqf

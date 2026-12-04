@@ -1,0 +1,34 @@
+name: ace_attach_fnc_canAttach
+desc: Check if a unit can attach a specific item.
+syntax:
+- call: !Unary
+  - attachToVehicle
+  - player
+  - args
+  ret:
+    type: Boolean
+    desc: Can Attach
+  right: !Array
+  - !Item
+    name: attachToVehicle
+    desc: vehicle that it will be attached to (player or vehicle)
+    type: Object
+  - !Item
+    name: player
+    desc: unit doing the attach (player)
+    type: Object
+  - !Item
+    name: args
+    desc: Array empty or containing a string of the attachable item
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+examples:
+- '[bob, bob, ["light"]] call ace_attach_fnc_canAttach;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/attach/functions/fnc_canAttach.sqf

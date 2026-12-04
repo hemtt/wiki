@@ -1,0 +1,22 @@
+name: ace_medical_feedback_fnc_effectPain
+desc: Triggers the pain effect (single flash).
+syntax:
+- call: !Unary
+  - enable
+  - intensity
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: enable
+    desc: Enable
+    type: Boolean
+  - !Item
+    name: intensity
+    desc: Intensity, can be omitted if enable is false
+    type: Number
+    optional: true
+examples:
+- '[true, 0.5] call ace_medical_feedback_fnc_effectPain'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_feedback/functions/fnc_effectPain.sqf

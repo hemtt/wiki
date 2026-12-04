@@ -1,0 +1,39 @@
+name: BIS_fnc_posUTMToDeg
+desc: |-
+  Generate Lat and Long fields from {{Link|https://en.wikipedia.org/wiki/Universal_Transverse_Mercator_coordinate_system#UTM_zone|UTM Zone}}, Easting and Northing.
+  It uses {{Link|https://en.wikipedia.org/wiki/North_American_Datum|NAD83 constants}}.
+syntax:
+- call: !Unary
+  - easting
+  - northing
+  - zone''
+  - hemisphere''
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: format [longitude, latitude]
+  right: !Array
+  - !Item
+    name: easting
+    type: Number
+  - !Item
+    name: northing
+    type: Number
+  - !Item
+    name: zone
+    type: Number
+  - !Item
+    name: hemisphere
+    desc: '"N" for northern hemisphere, "S" for southern hemisphere'
+    type: String
+    optional: true
+    default: '"N"'
+groups:
+- Map and Markers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[5273702, 560561, 10] call BIS_fnc_posUTMToDeg;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_posUTMToDeg

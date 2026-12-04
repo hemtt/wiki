@@ -1,0 +1,31 @@
+name: zen_modules_fnc_moduleSideRelations
+desc: Zeus module function to change the relationship of the given sides.
+syntax:
+- call: !Unary
+  - side1
+  - side2
+  - friendly
+  - radio
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: side1
+    desc: Side 1
+    type: Side
+  - !Item
+    name: side2
+    desc: Side 2
+    type: Side
+  - !Item
+    name: friendly
+    desc: Friendly
+    type: Boolean
+  - !Item
+    name: radio
+    desc: Play Radio Message
+    type: Boolean
+examples:
+- '[west, east, true, false] call zen_modules_fnc_moduleSideRelations'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/modules/functions/fnc_moduleSideRelations.sqf

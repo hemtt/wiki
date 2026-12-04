@@ -1,0 +1,36 @@
+name: BIS_fnc_loadEntry
+desc: Searches for config entry in mission, campaign and then in global config file.
+syntax:
+- call: !Unary
+  - path
+  - defaultConfig
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  right: !Array
+  - !Item
+    name: path
+    desc: path
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: defaultConfig
+    desc: default path used in case when the original one is not found
+    type: Config
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[["CfgWeapons","hgun_Rook40_snds_F","bullet3"], configfile >> "CfgWeapons" >> "hgun_Rook40_snds_F" >> "baseWeapon"] call BIS_fnc_loadEntry;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_loadEntry

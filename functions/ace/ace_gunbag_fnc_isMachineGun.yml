@@ -1,0 +1,17 @@
+name: ace_gunbag_fnc_isMachineGun
+desc: Reports true if a weapon is a machine gun.
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: Boolean
+    desc: Is machine gun
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapon class name
+    type: String
+examples:
+- (currentWeapon player) call ace_gunbag_fnc_isMachineGun
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/gunbag/functions/fnc_isMachineGun.sqf

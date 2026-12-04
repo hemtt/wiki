@@ -1,0 +1,25 @@
+name: BIS_fnc_ambientBlacklist
+desc: 'Check if area is blacklisted. Blacklist triggers are to be named ''bis_ambientBlacklist_#'', where # is number from 0 to 99.'
+syntax:
+- call: !Unary
+  - input
+  ret:
+    type: Boolean
+    desc: returns [[Boolean]] when in blacklisted area, when initialization was triggered, it returns [[nil]]
+  right: !Array
+  - !Item
+    name: input
+    desc: if array, function checks if givin position is in blacklisted areas. If any [[Number]] is passed to the function instead of an [[Array]] blacklisted areas are initialized and saved in BIS_ambientBlacklist
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Ambient
+- Positions
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[1337,1337,0] call BIS_fnc_ambientBlacklist;</sqf>
+- <sqf>[0] call BIS_fnc_ambientBlacklist;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ambientBlacklist

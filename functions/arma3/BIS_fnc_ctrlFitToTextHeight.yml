@@ -1,0 +1,35 @@
+name: BIS_fnc_ctrlFitToTextHeight
+desc: Resize structured text control to fit its text height.
+syntax:
+- call: !Unary
+  - control
+  - offset
+  - time
+  ret:
+    type: Number
+    desc: text height
+  right: !Array
+  - !Item
+    name: control
+    desc: the control which should be scaled
+    type: Control
+  - !Item
+    name: offset
+    desc: offset
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: time
+    desc: commit time
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _height = [_ctrl, 1.5, 3] call BIS_fnc_ctrlFitToTextHeight;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ctrlFitToTextHeight

@@ -1,0 +1,21 @@
+name: ace_common_fnc_handleEngine
+desc: Blocks turning on the vehicles engine if set by the status effect handler.
+syntax:
+- call: !Unary
+  - vehicle
+  - engineOn
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: engineOn
+    desc: Engine state
+    type: Boolean
+examples:
+- '[bob, "running"] call ace_common_fnc_handleEngine'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_handleEngine.sqf

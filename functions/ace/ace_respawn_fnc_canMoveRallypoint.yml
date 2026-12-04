@@ -1,0 +1,22 @@
+name: ace_respawn_fnc_canMoveRallypoint
+desc: Checks if a unit can move a rally point.
+syntax:
+- call: !Unary
+  - unit
+  - side
+  ret:
+    type: Boolean
+    desc: Can move
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+examples:
+- '[ACE_Player, side ACE_Player] call ace_respawn_fnc_canMoveRallypoint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/respawn/functions/fnc_canMoveRallypoint.sqf

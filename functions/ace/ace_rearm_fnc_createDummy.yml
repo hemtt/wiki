@@ -1,0 +1,22 @@
+name: ace_rearm_fnc_createDummy
+desc: Creates a carryable ammunition dummy object.
+syntax:
+- call: !Unary
+  - unit
+  - magazineClass
+  ret:
+    type: Object
+    desc: Created Dummy
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: magazineClass
+    desc: Magazine Classname
+    type: String
+examples:
+- '[player, "500Rnd_127x99_mag_Tracer_Red"] call ace_rearm_fnc_createDummy'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_createDummy.sqf

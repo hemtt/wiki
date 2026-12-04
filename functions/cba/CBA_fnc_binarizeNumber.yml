@@ -1,0 +1,23 @@
+name: CBA_fnc_binarizeNumber
+desc: Get a binary equivalent of a decimal number.
+syntax:
+- call: !Unary
+  - number
+  - minLength
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Booleans Examples (begin example) [5, 5] call CBA_fnc_binarizeNumber (end)
+  right: !Array
+  - !Item
+    name: number
+    desc: Decimal Number
+    type: Number
+  - !Item
+    name: minLength
+    desc: 'Minimum length of the returned Array, note: returned array can be larger'
+    type: Number
+    optional: true
+    default: '8'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_binarizeNumber.sqf

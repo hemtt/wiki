@@ -1,0 +1,25 @@
+name: BIS_fnc_invSlotType
+desc: Returns empty inventory slots of given unit.
+syntax:
+- call: !Unary
+  - class
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: numbers representing slots taken by given item (one item can take more slots of same or different type), empty if type 0 or not found
+  right: !Array
+  - !Item
+    name: class
+    desc: inventory item
+    type: String
+groups:
+- Inventory
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[currentWeapon player] call BIS_fnc_invSlotType;//Can return [1,0,0,0,0,0,0,0]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_invSlotType

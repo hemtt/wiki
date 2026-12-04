@@ -1,0 +1,17 @@
+name: ace_tagging_fnc_checkTaggable
+desc: Checks if there is a taggable surface within 2.5m in front of the player.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is surface taggable
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_tagging_fnc_checkTaggable'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_checkTaggable.sqf

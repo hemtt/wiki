@@ -1,0 +1,17 @@
+name: ace_cookoff_fnc_isMagazineFlare
+desc: Checks if the magazine's ammo are flares.
+syntax:
+- call: !Unary
+  - magazine
+  ret:
+    type: Boolean
+    desc: If magazine is type of flare
+  right: !Array
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+examples:
+- '"3Rnd_UGL_FlareWhite_F" call ace_cookoff_fnc_isMagazineFlare'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_isMagazineFlare.sqf

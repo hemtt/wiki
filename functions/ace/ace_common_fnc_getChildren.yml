@@ -1,0 +1,23 @@
+name: ace_common_fnc_getChildren
+desc: Obtain children of a config entry
+syntax:
+- call: !Unary
+  - name
+  - cfgClass
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: Names of direct child classes
+  right: !Array
+  - !Item
+    name: name
+    desc: Parent class name
+    type: String
+  - !Item
+    name: cfgClass
+    desc: Root config class name (e.g. "CfgVehicles")
+    type: String
+examples:
+- '["Car", "CfgVehicles"] call ace_common_fnc_getChildren'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getChildren.sqf

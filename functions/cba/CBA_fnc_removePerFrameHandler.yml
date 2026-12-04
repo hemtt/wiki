@@ -1,0 +1,20 @@
+name: CBA_fnc_removePerFrameHandler
+desc: Remove a handler that you have added using CBA_fnc_addPerFrameHandler.
+syntax:
+- call: !Unary
+  - handle
+  ret:
+    type: Boolean
+    desc: true if removed successful, false otherwise
+  right: !Array
+  - !Item
+    name: handle
+    desc: The function handle you wish to remove.
+    type: Number
+examples:
+- |-
+  _handle = [{player sideChat format["every frame! _this: %1", _this];}, 0, ["some","params",1,2,3]] call CBA_fnc_addPerFrameHandler;
+  sleep 10;
+  [_handle] call CBA_fnc_removePerFrameHandler;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_removePerFrameHandler.sqf

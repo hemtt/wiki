@@ -1,0 +1,19 @@
+name: BIS_fnc_moduleEffectsShells
+desc: Creates empty ammo cartridges on position of the module logic. {{Feature|informative|Mainly meant to be used by modules available in [[:Category:Eden Editor|Eden Editor]].}}
+syntax:
+- call: !Unary
+  - module
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: module
+    type: Object
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_module] call BIS_fnc_moduleEffectsShells;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleEffectsShells

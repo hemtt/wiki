@@ -1,0 +1,16 @@
+name: zen_loadout_fnc_clear
+desc: Handles clearing all magazines from the current weapon.
+syntax:
+- call: !Unary
+  - ctrlButtonClear
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlButtonClear
+    desc: Button
+    type: Control
+examples:
+- '[CONTROL] call zen_loadout_fnc_clear'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/loadout/functions/fnc_clear.sqf

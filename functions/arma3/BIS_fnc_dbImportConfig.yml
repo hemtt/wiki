@@ -1,0 +1,34 @@
+name: BIS_fnc_dbImportConfig
+desc: Copy config classes and adds them to Scripted Database. Config values can not be passed through this function. The passed array gets modified.
+syntax:
+- call: !Unary
+  - database
+  - path
+  - config
+  ret:
+    type: Boolean
+    desc: True if copied
+  right: !Array
+  - !Item
+    name: database
+    desc: Database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: Path to class
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: config
+    desc: Config from where to import database
+    type: Config
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbImportConfig

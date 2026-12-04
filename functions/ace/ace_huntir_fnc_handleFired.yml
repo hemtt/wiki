@@ -1,0 +1,46 @@
+name: ace_huntir_fnc_handleFired
+desc: Handles HuntIR projectiles. Called from the F_HuntIR ammo "fired" config event handler; only acts for the local player.
+syntax:
+- call: !Unary
+  - unit
+  - ''
+  - ''
+  - ''
+  - ''
+  - ''
+  - projectile
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: ''
+    desc: Weapon (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: Muzzle (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: Mode (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: Ammo (not used)
+    type: String
+  - !Item
+    name: ''
+    desc: Magazine (not used)
+    type: String
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+examples:
+- '[player, "", "", "", "F_HuntIR", "", _projectile] call ace_huntir_fnc_handleFired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/huntir/functions/fnc_handleFired.sqf

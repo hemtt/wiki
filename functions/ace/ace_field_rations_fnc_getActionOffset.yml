@@ -1,0 +1,18 @@
+name: ace_field_rations_fnc_getActionOffset
+desc: Returns the refill action offset for given object.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Action offset
+  right: !Array
+  - !Item
+    name: object
+    desc: Water source
+    type: Object
+examples:
+- '[cursorObject] call ace_field_rations_fnc_getActionOffset'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_getActionOffset.sqf

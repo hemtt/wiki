@@ -1,0 +1,23 @@
+name: ace_explosives_fnc_addTriggerActions
+desc: Opens the UI for explosive trigger selection.
+syntax:
+- call: !Unary
+  - magazine
+  - explosive
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Actions
+  right: !Array
+  - !Item
+    name: magazine
+    desc: Explosive magazine
+    type: String
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+examples:
+- '["SatchelCharge_Remote_Mag", cursorObject] call ace_explosives_fnc_addTriggerActions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_addTriggerActions.sqf

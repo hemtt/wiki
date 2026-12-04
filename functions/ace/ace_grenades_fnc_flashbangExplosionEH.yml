@@ -1,0 +1,17 @@
+name: ace_grenades_fnc_flashbangExplosionEH
+desc: Creates the flashbang effect and knock out AI units.
+syntax:
+- call: !Unary
+  - grenadePosASL
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: grenadePosASL
+    desc: Flashbang position ASL
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[0,0,0]] call ace_grenades_fnc_flashbangExplosionEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/grenades/functions/fnc_flashbangExplosionEH.sqf

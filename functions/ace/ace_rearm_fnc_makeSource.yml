@@ -1,0 +1,32 @@
+name: ace_rearm_fnc_makeSource
+desc: |-
+  Makes an object into a rearm source.
+  Run on server only.
+syntax:
+- call: !Unary
+  - source
+  - rearmCargo
+  - addToCurrent
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: source
+    desc: Rearm Source
+    type: Object
+  - !Item
+    name: rearmCargo
+    desc: Rearm amount
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: addToCurrent
+    desc: add rearm amount instead of set
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorObject, 1200] call ace_rearm_fnc_makeSource'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_makeSource.sqf

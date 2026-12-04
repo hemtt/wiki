@@ -1,0 +1,17 @@
+name: ace_medical_vitals_fnc_handleUnitVitals
+desc: Updates the vitals. Called from the statemachine's onState functions.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Update Ran (at least 1 second between runs)
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+examples:
+- '[player] call ace_medical_vitals_fnc_handleUnitVitals'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_vitals/functions/fnc_handleUnitVitals.sqf

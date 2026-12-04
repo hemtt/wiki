@@ -1,0 +1,16 @@
+name: acre_sys_intercom_fnc_initVehicleIntercom
+desc: Initialises all intercoms in a vehicle, as well as the infantry phone.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Unit
+    type: Object
+examples:
+- '[vehicle player] call acre_sys_intercom_fnc_initVehicleIntercom'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_initVehicleIntercom.sqf

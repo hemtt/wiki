@@ -1,0 +1,39 @@
+name: zen_building_markers_fnc_set
+desc: |-
+  Creates or deletes the given object's building marker.
+
+  Building markers are grey rectangle area markers for the object's bounding box
+  that mimic those of terrain buildings.
+
+  When called in create mode for an object that already has a building marker,
+  the object's marker is updated to reflect its current position and direction.
+
+  The marker is automatically updated if the object is edited by Zeus and
+  deleted when the object is deleted. However, the marker will not update if the
+  object is edited by some other means (e.g., through script).
+syntax:
+- call: !Unary
+  - object
+  - set
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object(s)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: set
+    desc: Set (create or delete)
+    type: Boolean
+examples:
+- '[_object, true] call zen_building_markers_fnc_set'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/building_markers/functions/fnc_set.sqf

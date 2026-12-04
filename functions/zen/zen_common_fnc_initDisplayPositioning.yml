@@ -1,0 +1,32 @@
+name: zen_common_fnc_initDisplayPositioning
+desc: |-
+  Initializes the given display by adjusting the positioning of controls based on the content height.
+  Requires that the display uses the common base display classes (or has a similar format).
+syntax:
+- call: !Unary
+  - display
+  - hasScrollbars
+  - maxHeight
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: hasScrollbars
+    desc: Has Scrollbars
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: maxHeight
+    desc: Max Height
+    type: Boolean
+    optional: true
+    default: 0.9 * safeZoneH
+examples:
+- '[DISPLAY] call zen_common_fnc_initDisplayPositioning'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_initDisplayPositioning.sqf

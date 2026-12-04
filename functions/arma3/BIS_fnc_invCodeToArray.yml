@@ -1,0 +1,25 @@
+name: BIS_fnc_invCodeToArray
+desc: Converts inventory code (used in configs) to array with numbers for weapons and magazines (and their counts).
+syntax:
+- call: !Unary
+  - configCode
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: items slots numbers
+  right: !Array
+  - !Item
+    name: configCode
+    desc: config code, see example
+    type: Number
+groups:
+- Inventory
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[call compile getText (configfile >> "CfgVehicles" >> typeOf player >> "weaponSlots")] call BIS_fnc_invCodeToArray;//Can return [1,0,0,0,0,0,0,0]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_invCodeToArray

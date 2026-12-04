@@ -1,0 +1,21 @@
+name: ace_medical_gui_fnc_updateTriageCard
+desc: Updates the triage card for the given target.
+syntax:
+- call: !Unary
+  - ctrl
+  - target
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Triage list
+    type: Control
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[_ctrlTriage, _target] call ace_medical_gui_fnc_updateTriageCard'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_gui/functions/fnc_updateTriageCard.sqf

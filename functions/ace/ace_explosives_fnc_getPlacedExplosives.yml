@@ -1,0 +1,29 @@
+name: ace_explosives_fnc_getPlacedExplosives
+desc: Gets all placed explosives by unit, optionally filtered by specific trigger type.
+syntax:
+- call: !Unary
+  - unit
+  - filter
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Explosives
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: filter
+    desc: Trigger classname to filter by
+    type: String
+    optional: true
+    default: '""'
+examples:
+- |-
+  _allExplosives = player call ace_explosives_fnc_getPlacedExplosives
+  _deadmanExplosives = [player, "DeadManSwitch"] call ace_explosives_fnc_getPlacedExplosives
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_getPlacedExplosives.sqf

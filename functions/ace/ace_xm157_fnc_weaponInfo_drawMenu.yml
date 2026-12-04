@@ -1,0 +1,21 @@
+name: ace_xm157_fnc_weaponInfo_drawMenu
+desc: Updates the menu display
+syntax:
+- call: !Unary
+  - display
+  - needsUpdate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: needsUpdate
+    desc: Menu Item Needs Updating
+    type: Boolean
+examples:
+- '[display, true] call ace_xm157_fnc_weaponInfo_drawMenu'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/xm157/functions/fnc_weaponInfo_drawMenu.sqf

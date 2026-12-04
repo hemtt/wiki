@@ -1,0 +1,21 @@
+name: ace_viewports_fnc_enterVehicle
+desc: Handle playerEH for new changing vehicle, check if it has any viewports and start PFEH
+syntax:
+- call: !Unary
+  - player
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: player
+    type: Object
+  - !Item
+    name: vehicle
+    desc: vehicle
+    type: Object
+examples:
+- '[player, vehicle player] call ace_viewports_fnc_enterVehicle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewports/functions/fnc_enterVehicle.sqf

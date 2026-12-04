@@ -1,0 +1,29 @@
+name: BIS_fnc_diagLoop
+desc: Runs scripted loop. Repeated call terminates previous loops.
+syntax:
+- call: !Unary
+  - code
+  - delay
+  ret:
+    type: ScriptHandle
+    desc: '[[spawn]] handle'
+  right: !Array
+  - !Item
+    name: code
+    desc: code to be executed
+    type: Code
+  - !Item
+    name: delay
+    desc: delay between loops
+    type: Number
+    optional: true
+    default: '0.1'
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[{ systemChat "Loop!" }, 0.5] spawn BIS_fnc_diagLoop;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagLoop

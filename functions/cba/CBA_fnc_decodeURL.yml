@@ -1,0 +1,17 @@
+name: CBA_fnc_decodeURL
+desc: Reverse URL encoded text to readable text.
+syntax:
+- call: !Unary
+  - string
+  ret:
+    type: String
+    desc: Human readable text
+  right: !Array
+  - !Item
+    name: string
+    desc: URL encoded text
+    type: String
+examples:
+- '"Mission%20Name" call CBA_fnc_decodeURL; // "Mission Name"'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_decodeURL.sqf

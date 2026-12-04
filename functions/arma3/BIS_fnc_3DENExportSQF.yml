@@ -1,0 +1,45 @@
+name: BIS_fnc_3DENExportSQF
+desc: Export 3DEN mission to SQF script. When called, the script will dynamically recreate the mission.
+syntax:
+- call: !Unary
+  - showWindow
+  - exportLayers
+  - center
+  - checkBlacklist
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: in form [[objects,groups,triggers,waypoints,logics,markers],[objectIDs,groupIDs,triggerIDs,waypointIDs,logicIDs,markerIDs]]
+  right: !Array
+  - !Item
+    name: showWindow
+    desc: '[[true]] to show window with script code'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: exportLayers
+    desc: '[[true]] to export layers as conditions (it''s possible to create only specific layers using params passed to the exported script)'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: center
+    desc: center position, all entity positions will be exported as relative
+    type: Position
+    optional: true
+    default: '[0,0,0]'
+  - !Item
+    name: checkBlacklist
+    desc: '[[true]] to export with check if specific entity ID was blacklisted'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Eden Editor
+since:
+  arma3: '1.86'
+examples:
+- <sqf>[true, false, [1337,1337,0], true] call BIS_fnc_3DENExportSQF;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_3DENExportSQF

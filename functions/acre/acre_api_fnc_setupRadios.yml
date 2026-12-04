@@ -1,0 +1,31 @@
+name: acre_api_fnc_setupRadios
+desc: When run locally, it will set the currently carried radios to the selected channels.
+syntax:
+- call: !Unary
+  - settings
+  - radioChannelOr
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: settings
+    desc: Radio Type (Base Class)
+    type: String
+  - !Item
+    name: radioChannelOr
+    desc: Radio Channel or [Channel, Block] or Frequency (MHz or [MHz, KHz]) <INTEGER> or
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- |-
+  _success = [ ["ACRE_PRC343", [2,3]], ["ACRE_PRC152", 3], ["ACRE_PRC77", [31,15]] ] call acre_api_fnc_setupRadios;
+  // Will set PRC343 to Ch2 Blk3, PRC152 to Ch3 and PRC77 to 31.15 MHz
+
+  _success = [ ["ACRE_PRC343", 6], ["ACRE_PRC152", 2], ["ACRE_PRC152", 3] ] call acre_api_fnc_setupRadios;
+  // Will set PRC343 to Ch6 Blk1, the first PRC152 to Ch2 and the second PRC152 to Ch3
+
+  _success = [ ["ACRE_SEM52SL", 8], ["ACRE_SEM70", [34,075]] ] call acre_api_fnc_setupRadios;
+  // Will set SEM52SL to Ch8 and SEM70 to 34.075 MHz
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setupRadios.sqf

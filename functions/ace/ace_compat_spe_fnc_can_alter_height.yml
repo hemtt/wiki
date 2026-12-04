@@ -1,0 +1,24 @@
+name: ace_compat_spe_fnc_can_alter_height
+desc: Checks if the static weapon's height can be adjusted.
+syntax:
+- call: !Unary
+  - weaponPlatform
+  - checkForCSW
+  ret:
+    type: Boolean
+    desc: If the player can alter the static weapon's height
+  right: !Array
+  - !Item
+    name: weaponPlatform
+    desc: Static Weapon
+    type: Object
+  - !Item
+    name: checkForCSW
+    desc: Check for ACE CSW
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- cursorObject call SPE_Weapons_Static_fnc_can_alter_height
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_spe/compat_spe_csw/functions/fnc_can_alter_height.sqf

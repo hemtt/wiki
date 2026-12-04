@@ -1,0 +1,33 @@
+name: ace_hunterkiller_fnc_slew
+desc: Slews turret to target pos and shows visual feedback
+syntax:
+- call: !Unary
+  - vehicle
+  - turret
+  - posASL
+  - isOverride
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: turret
+    desc: Turret (will be local)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: posASL
+    desc: Look PosASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: isOverride
+    desc: Override
+    type: Boolean
+examples:
+- '[vehicle, [0], [0,0,0], true] call ace_hunterkiller_fnc_slew'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hunterkiller/functions/fnc_slew.sqf

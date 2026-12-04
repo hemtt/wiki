@@ -1,0 +1,16 @@
+name: ace_missile_hud_fnc_showVehicleHud
+desc: Shows the missile info hud when data is available to be shown.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[player] call ace_missile_hud_fnc_showVehicleHud'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_hud/functions/fnc_showVehicleHud.sqf

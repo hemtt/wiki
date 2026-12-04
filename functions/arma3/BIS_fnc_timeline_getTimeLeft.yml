@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_getTimeLeft
+desc: The time left of given timeline.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Number
+    desc: returns time left
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _timeLeft = [timeline] call BIS_fnc_timeline_getTimeLeft;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getTimeLeft

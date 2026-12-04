@@ -1,0 +1,29 @@
+name: BIS_fnc_sceneSetBehaviour
+desc: Enables / disables a specific set of AI units, usable for cutscenes.
+syntax:
+- call: !Unary
+  - mode
+  - units
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: string to toggle AI ("enableAI","disableAI")
+    type: String
+  - !Item
+    name: units
+    desc: AI units that should be affected by function.
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Scenes
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["disableAI", [unit1, player, unit2, unit3]] call BIS_fnc_sceneSetBehaviour;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_sceneSetBehaviour

@@ -1,0 +1,48 @@
+name: acre_sys_core_fnc_processVehicleSystemAccessArray
+desc: |-
+  Parses the intercom and racks configuration arrays and converts it to a usable format.
+
+  The configuration arrays are used in order to determine seat functionality in a vehicle using high level entries like
+  "all", "inside", "crew". This function converts these configuration arrays to a format that is more easy to parse in
+  code.
+
+  The following keywords are supported:
+  - crew: selects positions of driver, commander, gunner and all non-ffv turrets.
+  - copilot: selects the copilot seat
+  - all: can be used in combination with cargo, turret, ffv and turnedOut entries. Selects all entries that matches the
+  vehicle role.
+  - cargo: identifier for cargo positions. It must be followed by a valid cargo index or the "all" keyword.
+  - turret: identifier for turret positions. It must be followed by a valid turret path or the "all" keyword.
+  - ffv: identifier for turret positions of the type ffv. It must be followed by a valid turret path or the "all" keyword.
+  - turnedOut: identifier for situations where the player is turned out of the vehicle. It must be followed by a valid
+  turret path or the "all" keyword.
+  - inside: selects all seats inside the vehicle.
+
+  The following cases are ilustrative examples of the outcome of this function:
+  - Configuration array ["driver", ["cargo", 1, 2]] -> ["driver", "cargo_1", "cargo_2"]
+  - Configuration array ["crew"] -> ["driver", "commander", "gunner", "turret_[0]", "turret_[1]"]
+  - Configuration array ["inside"] -> ["driver", "commander", "gunner", "cargo_1", "cargo_2", ..., "cargo_n"]
+  - Configuration array ["cargo", "all"] -> [["cargo_1"], ["cargo_2"], "cargo_3", ..., "cargo_n"]
+  - Configuration array [["turret", [1], [2]], [[turnedout, [3]]] -> ["turret_[1]", "turret_[2]", "turnedout_turret_[3]"]
+syntax:
+- call: !Unary
+  - vehicle
+  - configArray
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Formatted array
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: configArray
+    desc: Configuration array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[cursorTarget, ["driver", ["cargo", 1, 2]]] call acre_sys_core_fnc_processVehicleSystemAccessArray'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_processVehicleSystemAccessArray.sqf

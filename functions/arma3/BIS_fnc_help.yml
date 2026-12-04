@@ -1,0 +1,33 @@
+name: BIS_fnc_help
+desc: |-
+  Opens the Functions Viewer which lists all functions defined in:
+  * [[Arma 2: Functions Library]] (Also {{arma2oa}})
+  * [[Arma 3: Functions Library]]
+  * [[Take On Helicopters: Functions Library]]
+
+  <gallery>
+  File:Fnc_help.jpg|{{arma2}} and {{arma2oa}}
+  File:Take On Helicopters Functions Viewer.jpg|{{tkoh}}
+  File:A3 FunctionViewer Overview.png|{{arma3}}
+  </gallery>
+syntax:
+- call: !Unary parentDisplay
+  ret:
+    type: Nothing
+  right: !Item
+    name: parentDisplay
+    type: Display
+    optional: true
+    default: displayNull
+groups:
+- Diagnostic
+effect_loc: Local
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>call BIS_fnc_help;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_help

@@ -1,0 +1,29 @@
+name: ace_arsenal_fnc_handleStats
+desc: Handles the stats control group.
+syntax:
+- call: !Unary
+  - display
+  - control
+  - curSel
+  - itemCfg
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Arsenal display
+    type: Display
+  - !Item
+    name: control
+    desc: Current panel control
+    type: Control
+  - !Item
+    name: curSel
+    desc: Current panel selection
+    type: Number
+  - !Item
+    name: itemCfg
+    desc: Item config entry
+    type: Config
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_handleStats.sqf

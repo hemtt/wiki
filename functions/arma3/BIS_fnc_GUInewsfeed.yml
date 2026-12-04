@@ -1,0 +1,21 @@
+name: BIS_fnc_GUInewsfeed
+desc: Load newsfeed.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Boolean
+    desc: '[[true]] when online'
+  right: !Array
+  - !Item
+    name: display
+    desc: display where newsfeed with IDC 1101 is
+    type: Display
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_display] call BIS_fnc_GUInewsfeed;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_GUInewsfeed

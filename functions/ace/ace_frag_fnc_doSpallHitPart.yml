@@ -1,0 +1,55 @@
+name: ace_frag_fnc_doSpallHitPart
+desc: This function creates spalling when a projectile hits a object and comes to a stop.
+syntax:
+- call: !Unary
+  - projectile
+  - objectHit
+  - lastPosASL
+  - lastVelocity
+  - surfaceNorm
+  - surfaceType
+  - ammo
+  - vectorUp
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: projectile
+    desc: The projectile that may generate spalling
+    type: Object
+  - !Item
+    name: objectHit
+    desc: The object the projectile hit
+    type: Object
+  - !Item
+    name: lastPosASL
+    desc: The position (ASL) of the projectile hit
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: lastVelocity
+    desc: The velocity of the projectile before it hit the surface
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: surfaceNorm
+    desc: The surface normal of the surface hit
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: surfaceType
+    desc: The name of the config name or path to bisurf of the surface hit
+    type: String
+  - !Item
+    name: ammo
+    desc: The projectile's ammo classname
+    type: String
+  - !Item
+    name: vectorUp
+    desc: The "up" vector of the projectile when it hit the object
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_projectile, _objectHit, _posASL, _velocity, _surfNorm, _surfType, _ammo, _vectorUp] call ace_frag_fnc_doSpallHitPart;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/frag/functions/fnc_doSpallHitPart.sqf

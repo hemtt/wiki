@@ -1,0 +1,15 @@
+name: CBA_statusEffects_fnc_respawnEH
+desc: Handles the Respawn Event Handler to reset effects.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Anything
+    desc: None  Examples (begin example) [player, objNull] call CBA_statusEffects_fnc_respawnEH (end)
+  right: !Array
+  - !Item
+    name: object
+    desc: Vehicle that it will be attached to (player or vehicle)
+    type: Object
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statuseffects/fnc_respawnEH.sqf

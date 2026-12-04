@@ -1,0 +1,19 @@
+name: ace_spike_fnc_camera_userInCamera
+desc: Checks if the user is viewing through the given camera (or any camera if none is given)
+syntax:
+- call: !Unary
+  - cameraNamespace
+  ret:
+    type: Boolean
+    desc: User is in camera
+  right: !Array
+  - !Item
+    name: cameraNamespace
+    desc: Camera
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[cam] call ace_spike_fnc_camera_userInCamera'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_camera_userInCamera.sqf

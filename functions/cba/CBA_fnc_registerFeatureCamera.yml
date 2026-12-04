@@ -1,0 +1,26 @@
+name: CBA_fnc_registerFeatureCamera
+desc: Registers a feature camera for use with CBA_fnc_getActiveFeatureCamera.
+syntax:
+- call: !Unary
+  - name
+  - callback
+  ret:
+    type: Boolean
+    desc: Successfully registered
+  right: !Array
+  - !Item
+    name: name
+    desc: Name (unique/tagged)
+    type: String
+  - !Item
+    name: callback
+    desc: Activity check (should return true if active, false otherwise)
+    type: Code
+examples:
+- |-
+  _result = [
+      "ace_spectator",
+      {!isNull (missionNamespace getVariable ["ace_spectator_isSet", objNull])}
+  ] call CBA_fnc_registerFeatureCamera
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_registerFeatureCamera.sqf

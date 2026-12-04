@@ -1,0 +1,16 @@
+name: ace_advanced_fatigue_fnc_handleStaminaBar
+desc: Handles visual changes of the stamina bar.
+syntax:
+- call: !Unary
+  - stamina
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: stamina
+    desc: Fraction of stamina remaining (0..1)
+    type: Number
+examples:
+- '[0.5] call ace_advanced_fatigue_fnc_handleStaminaBar'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_handleStaminaBar.sqf

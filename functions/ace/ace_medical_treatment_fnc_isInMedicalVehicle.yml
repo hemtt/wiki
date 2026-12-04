@@ -1,0 +1,17 @@
+name: ace_medical_treatment_fnc_isInMedicalVehicle
+desc: Checks if the unit is in a medical vehicle.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: In Medical Vehicle
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_medical_treatment_fnc_isInMedicalVehicle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_isInMedicalVehicle.sqf

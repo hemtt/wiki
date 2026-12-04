@@ -1,0 +1,17 @@
+name: acre_api_fnc_setPTTDelay
+desc: The amount of time in seconds to delay releasing the radio PTT key.
+syntax:
+- call: !Unary
+  - delay
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: delay
+    desc: Delay in seconds between 0 and 1.
+    type: Number
+examples:
+- _delay = [0.2] call acre_api_fnc_setPTTDelay;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setPTTDelay.sqf

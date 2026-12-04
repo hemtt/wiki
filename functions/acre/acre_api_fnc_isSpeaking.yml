@@ -1,0 +1,17 @@
+name: acre_api_fnc_isSpeaking
+desc: Checks whether the provided unit is currently speaking, either on radio or direct.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Is unit speaking
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- _isSpeaking = [player] call acre_api_fnc_isSpeaking;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_isSpeaking.sqf

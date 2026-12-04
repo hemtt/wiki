@@ -1,0 +1,21 @@
+name: BIS_fnc_camera_getCinemaBordersEnabled
+desc: Check if camera uses cinema borders.
+syntax:
+- call: !Unary
+  - camera
+  ret:
+    type: Boolean
+    desc: returns [[true]] if cinema borders are used
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera] call BIS_fnc_camera_getCinemaBordersEnabled;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_getCinemaBordersEnabled

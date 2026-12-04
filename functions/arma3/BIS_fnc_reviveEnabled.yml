@@ -1,0 +1,23 @@
+name: BIS_fnc_reviveEnabled
+desc: Returns is revive is enabled or not for the unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: '[[true]] if enabled, [[false]] if not'
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit that is checked
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- |-
+  <sqf>private _reviveEnabled = [BIS_unit] call BIS_fnc_reviveEnabled;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveEnabled

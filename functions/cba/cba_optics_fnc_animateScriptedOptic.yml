@@ -1,0 +1,16 @@
+name: cba_optics_fnc_animateScriptedOptic
+desc: Executed every draw frame to update the scripted weapon info display.
+syntax:
+- call: !Unary
+  - display
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: CBA weapon info display
+    type: Display
+examples:
+- _weaponInfoDisplay call cba_optics_fnc_animateScriptedOptic;
+public: false
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/optics/fnc_animateScriptedOptic.sqf

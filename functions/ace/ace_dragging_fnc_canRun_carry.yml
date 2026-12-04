@@ -1,0 +1,17 @@
+name: ace_dragging_fnc_canRun_carry
+desc: Check if weight can be carried while running
+syntax:
+- call: !Unary
+  - weight
+  ret:
+    type: Boolean
+    desc: Can the weight be carried while running?
+  right: !Array
+  - !Item
+    name: weight
+    desc: Weight
+    type: Number
+examples:
+- '[500] call ace_dragging_fnc_canRun_carry'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_canRun_carry.sqf

@@ -1,0 +1,39 @@
+name: ace_explosives_fnc_startTimer
+desc: Starts a timer for an explosive.
+syntax:
+- call: !Unary
+  - explosive
+  - delay
+  - trigger
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: delay
+    desc: Time until detonation
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: trigger
+    desc: Trigger classname
+    type: String
+    optional: true
+    default: '"#timer"'
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[cursorObject, 10] call ace_explosives_fnc_startTimer'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_startTimer.sqf

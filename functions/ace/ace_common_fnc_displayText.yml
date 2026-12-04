@@ -1,0 +1,37 @@
+name: ace_common_fnc_displayText
+desc: Display a message.
+syntax:
+- call: !Unary
+  - text
+  - sound
+  - delay
+  - priority
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: text
+    desc: Message
+    type: String
+  - !Item
+    name: sound
+    desc: Play a clicking sound
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: delay
+    desc: How long before hiding the message in seconds
+    type: Number
+    optional: true
+    default: '2'
+  - !Item
+    name: priority
+    desc: Priority, higher priority messages will override lesser important ones
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '["Message", true, 5, 2] call ace_common_fnc_displayText'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_displayText.sqf

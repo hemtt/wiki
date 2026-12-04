@@ -1,0 +1,48 @@
+name: ace_missileguidance_fnc_navigationType_line
+desc: Assumes targetDir is pointing toward line we want to stay on
+syntax:
+- call: !Unary
+  - args
+  - timestep
+  - seekerTargetPos
+  - profileAdjustedTargetPos
+  - targetData
+  - navigationParams
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Commanded acceleration normal to LOS in world space
+  right: !Array
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: timestep
+    desc: Timestep (not used)
+    type: Number
+  - !Item
+    name: seekerTargetPos
+    desc: Seeker Target PosASL (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: profileAdjustedTargetPos
+    desc: Profile Adjusted Target PosASL (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: targetData
+    desc: Target Data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: navigationParams
+    desc: Navigation Parameters
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call ace_missileguidance_fnc_navigationType_line'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_navigationType_line.sqf

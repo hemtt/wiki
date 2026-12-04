@@ -1,0 +1,27 @@
+name: CBA_fnc_getAlive
+desc: A function used to find out who is alive in an array or a group.
+syntax:
+- call: !Unary
+  - entities
+  ret:
+    type: Boolean
+    desc: <ARRAY> (or if a single object is passed)
+  right: !Array
+  - !Item
+    name: entities
+    desc: Array or Group
+    type: !OneOf
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+examples:
+- _alive = (units player) call CBA_fnc_getAlive
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getAlive.sqf

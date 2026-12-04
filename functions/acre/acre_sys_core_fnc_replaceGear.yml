@@ -1,0 +1,26 @@
+name: acre_sys_core_fnc_replaceGear
+desc: Replaces an item in a unit with another one. It is not limited to ACRE 2 related items
+syntax:
+- call: !Unary
+  - unit
+  - itemToReplace
+  - itemReplaceWith
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: itemToReplace
+    desc: Item to be replaced
+    type: String
+  - !Item
+    name: itemReplaceWith
+    desc: Item used as a replacement
+    type: String
+examples:
+- '[player, "ACRE_PRC343", "ACRE_PRC152"] call acre_sys_core_fnc_replaceGear'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_replaceGear.sqf

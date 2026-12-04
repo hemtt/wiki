@@ -1,0 +1,32 @@
+name: ace_explosives_fnc_addCellphoneIED
+desc: Adds an IED to the cellphone list.
+syntax:
+- call: !Unary
+  - unit
+  - explosive
+  - magazineClass
+  - extra
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: explosive
+    desc: Explosive
+    type: Object
+  - !Item
+    name: magazineClass
+    desc: Magazine classname
+    type: String
+  - !Item
+    name: extra
+    desc: Extra variables
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, cursorObject, "SatchelCharge_Remote_Mag", [configFile >> "ACE_Triggers" >> "Command"]] call ace_explosives_fnc_addCellphoneIED'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_addCellphoneIED.sqf

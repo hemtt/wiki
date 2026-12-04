@@ -1,0 +1,17 @@
+name: ace_interact_menu_fnc_keyDown
+desc: Handle interactions key down
+syntax:
+- call: !Unary
+  - menuType
+  ret:
+    type: Boolean
+    desc: 'true'
+  right: !Array
+  - !Item
+    name: menuType
+    desc: 'Type of key: 0 interaction / 1 self interaction'
+    type: Number
+examples:
+- '[0] call ACE_interact_menu_fnc_keyDown'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_keyDown.sqf

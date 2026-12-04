@@ -1,0 +1,20 @@
+name: BIS_fnc_setOvercast
+desc: Instantly set weather conditions and share it across network. Must be executed in [[Scheduler#Scheduled_Environment|scheduled environment]].
+syntax:
+- call: !Unary
+  - value
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: value
+    desc: value ranging from 0 (sunny) to 1 (stormy).
+    type: Number
+groups:
+- Environment
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[0.5] call BIS_fnc_setOvercast;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setOvercast

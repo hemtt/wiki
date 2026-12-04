@@ -1,0 +1,42 @@
+name: BIS_fnc_setDate
+desc: Instantly set date and share it across network with optional transition effect. [[File:BIS_fnc_setDate.jpg|right|300px]]
+syntax:
+- call: !Unary
+  - value
+  - global
+  - transition
+  ret:
+    type: ArrayDate
+    desc: the new date
+  right: !Array
+  - !Item
+    name: value
+    type: !OneOf
+    - type: Number
+      desc: hours to skip. To show exactly ''30 minutes later'' put <sqf inline>30 / 60</sqf>; <sqf inline>0.5</sqf> will show {{hl|29 minutes later}}
+      since: null
+    - type: ArrayDate
+      desc: date
+      since: null
+  - !Item
+    name: global
+    desc: '[[true]] for global execution'
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: transition
+    desc: '[[true]] to show a transition effect instead of an immediate skip'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Environment
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[[2035, 12, 31, 23, 59], true, true] call BIS_fnc_setDate;</sqf>
+- <sqf>[4, true, true] call BIS_fnc_setDate; // skip 4 hours. Same as image in description</sqf>
+- <sqf>[30 / 60, true, true] call BIS_fnc_setDate; // skip 30 minutes and show a "30 minutes later" message</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setDate

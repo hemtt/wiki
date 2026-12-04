@@ -1,0 +1,33 @@
+name: BIS_fnc_isEqualVector
+desc: Checks whether two vectors are equal with given tolerance.
+syntax:
+- call: !Unary
+  - vector1
+  - vector2
+  - tolerance
+  ret:
+    type: Boolean
+    desc: returns [[true]] if in tolerance, otherwise [[false]]
+  right: !Array
+  - !Item
+    name: vector1
+    desc: vector 1
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: vector2
+    desc: vector 2
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: tolerance
+    desc: the tolerance
+    type: Number
+groups:
+- Vectors
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[[1,1,1], [2,2,2], 1] call BIS_fnc_isEqualVector; // returns true</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isEqualVector

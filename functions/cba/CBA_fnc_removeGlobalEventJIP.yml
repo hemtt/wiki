@@ -1,0 +1,21 @@
+name: CBA_fnc_removeGlobalEventJIP
+desc: Removes a globalEventJIP ID. Optionaly will wait until an object is deleted.
+syntax:
+- call: !Unary
+  - jipID
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: jipID
+    desc: A unique ID from CBA_fnc_globalEventJIP.
+    type: String
+  - !Item
+    name: object
+    desc: Will remove JIP EH when object is deleted or immediately if omitted.
+    type: Object
+    optional: true
+    default: objNull
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/events/fnc_removeGlobalEventJIP.sqf

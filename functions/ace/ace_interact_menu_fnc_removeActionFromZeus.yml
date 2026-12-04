@@ -1,0 +1,17 @@
+name: ace_interact_menu_fnc_removeActionFromZeus
+desc: Removes an action from Zeus
+syntax:
+- call: !Unary
+  - fullPath
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: fullPath
+    desc: Full path of the action to remove
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[["ACE_ZeusActions", "MyZeusAction"]] call ace_interact_menu_fnc_removeActionFromZeus;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_removeActionFromZeus.sqf

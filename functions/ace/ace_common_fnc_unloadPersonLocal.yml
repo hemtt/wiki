@@ -1,0 +1,29 @@
+name: ace_common_fnc_unloadPersonLocal
+desc: Unload a person from a vehicle, local
+syntax:
+- call: !Unary
+  - unit
+  - vehicle
+  - unloader
+  ret:
+    type: Boolean
+    desc: Successfully unloaded person
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to unload
+    type: Object
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: unloader
+    desc: Unloader (player)
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[bob, car, bob] call ace_common_fnc_unloadPersonLocal'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_unloadPersonLocal.sqf

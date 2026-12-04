@@ -1,0 +1,26 @@
+name: ace_overheating_fnc_coolWeaponWithItem
+desc: Cool a weapon with an item and consume the item being used to cool it.
+syntax:
+- call: !Unary
+  - target
+  - unit
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+  - !Item
+    name: item
+    desc: Item
+    type: String
+examples:
+- '[ACE_player, ACE_player, "ACE_WaterBottle"] call ace_overheating_fnc_coolWeaponWithItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_coolWeaponWithItem.sqf

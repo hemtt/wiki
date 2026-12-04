@@ -1,0 +1,22 @@
+name: acre_api_fnc_isKindOf
+desc: Checks whether the provided weapon/item is the specified ACRE radio type.
+syntax:
+- call: !Unary
+  - radioId
+  - radioType
+  ret:
+    type: Boolean
+    desc: Whether the provided item is of the radio base type
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID/Item classname
+    type: String
+  - !Item
+    name: radioType
+    desc: Radio base type
+    type: String
+examples:
+- _ret = ["ACRE_PRC117F_ID_123", "ACRE_PRC117F"] call acre_api_fnc_isKindOf;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_isKindOf.sqf

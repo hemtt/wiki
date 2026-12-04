@@ -1,0 +1,11 @@
+name: BIN_fnc_setSite
+desc: "<pre>#define DEBUG\n#define ALPHA_ON\t1.0\n#define ALPHA_OFF\t0.4\n#define DRAW(SHOW)\\\n\t_color = [[1,0,0,1],[0,1,0,1],[0,0,1,1],[1,1,0,1],[1,0,1,1],[0,1,1,1],[1,0.5,0,1]] select ((_logic getvariable [\"#index\",0]) % 7);\\\n\tif !(SHOW) then {_color set [3,0.4];};\\\n\t_drawIcon = [\"\\a3\\Ui_f\\data\\Map\\LocationTypes\\borderCrossing_CA.paa\",_color,position _logic,0.75,0.75,0,_class,2,0.04,\"RobotoCondensed\",\"right\"];\\\n\t[\"bin_diagSites\",_class,\"icon\",[_drawIcon]] call BIN_fnc_debugDraw;\\\n\t_isRectangle = false;\\\n\t_drawArea = if (SHOW) then {\\\n\t\t_areaOut = _logic getvariable [\"areaOut\",[position _logic,0,0,0,false]];\\\n\t\t_isRectangle = _areaOut select 4;\\\n\t\t[_areaOut select 0,_areaOut select 1,_areaOut select 2,_areaOut select 3,_color,\"\"]\\\n\t} else {\\\n\t\t_areaIn = _logic getvariable [\"areaIn\",[position _logic,0,0,0,false]];\\\n\t\t_isRectangle = _areaIn select 4;\\\n\t\t[_areaIn select 0,_areaIn select 1,_areaIn select 2,_areaIn select 3,_color,\"\"]\\\n\t};\\\n\t[\"bin_diagSites\",_class,if (_isRectangle) then {\"rectangle\"} else {\"ellipse\"},[_drawArea]] call BIN_fnc_debugDraw;\n\n#define VAR_IGNORE\t\"$i\"\n#define VAR_KILL\t\"$k\"\n#define VAR_VISITED\t\"$v\"\n#define VAR_SPAWNED\t\"#spawned\"</pre>\n\n{{Wiki|placeholder}}\n{{Feature|arma3contact}}"
+syntax: []
+groups:
+- Contact
+since:
+  arma3: '1.94'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_setSite

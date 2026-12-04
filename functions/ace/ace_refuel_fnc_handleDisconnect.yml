@@ -1,0 +1,16 @@
+name: ace_refuel_fnc_handleDisconnect
+desc: Cleans up refuel on client disconnect.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Player
+    type: Object
+examples:
+- player call ace_refuel_fnc_handleDisconnect
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_handleDisconnect.sqf

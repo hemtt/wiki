@@ -1,0 +1,18 @@
+name: acre_sys_core_fnc_processDirectSpeaker
+desc: Calculates the information required by TeamSpeak for a direct speech speaker.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Parameters to send to TeamSpeak
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[unit] call acre_sys_core_fnc_processDirectSpeaker'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_processDirectSpeaker.sqf

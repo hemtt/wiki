@@ -1,0 +1,22 @@
+name: acre_sys_data_fnc_handleSetData
+desc: SHORT DESCRIPTION
+syntax:
+- call: !Unary
+  - radioId
+  - event
+  ret:
+    type: Anything
+    desc: RETURN VALUE
+  right: !Array
+  - !Item
+    name: radioId
+    desc: ARGUMENT ONE
+    type: Anything
+  - !Item
+    name: event
+    desc: ARGUMENT TWO
+    type: Anything
+examples:
+- '[ARGUMENTS] call acre_sys_data_fnc_handleSetData'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_data/fnc_handleSetData.sqf

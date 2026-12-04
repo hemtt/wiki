@@ -1,0 +1,39 @@
+name: BIS_fnc_target
+desc: "[[File:A3 BIS_fnc_target.jpg|300px|thumb|right|Target Board display]]\nHandles the shooting targets in the Bootcamp DLC, statistics, animation, etc. (targets such as {{hl|TargetBootcampHuman_f}})\n\n{{{!}} class=\"wikitable mw-collapsible mw-collapsed\" style=\"min-width: 50em\"\n{{!}}+ Action/Parameter Table\n! Action ([[String]])\n! Parameters ([[Array]]) arguments\n{{!}}-\n{{!}} '''initialize'''<br>Initializes the target and sets it to the \"up\" position \n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}} '''terminate'''<br>Doesn't do anything {{!}}{{!}} {{n/a}}\n\n{{!}}-\n{{!}} '''animate'''<br>Animate the object to the given position (\"up\" or \"down\")\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* position: [[String]] - \"up\" or \"down\" (default)\n\n{{!}}-\n{{!}} '''getAnimationPhase'''<br><br>'''Return Value:''' [[Number]] - 0 (up) or 1 (down) depending on current state\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}} '''getAnimationPhaseString'''<br><br>'''Return Value:''' [[String]] - \"up\" or \"down\" depending on current state\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}}'''getAnimatedSelection'''<br><br>'''Return Value:''' [[String]] - the name of the \"animatedSelection\" from object config\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}} '''hit'''<br>Handles the hit event to animate the target down and up again\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* unit: [[Object]] - Unit which shot the target\n* damage: [[Number]] - Amount of damage done to the target\n\n{{!}}-\n{{!}} '''hitPart'''<br>Handles the hit event and stores the data\n{{!}}\n* partsList: [[Array]] - Contains list of all parts which got hit (see [[Arma 3: Event Handlers#HitPart|HitPart EH]] format) to format [target, shooter]:\n** target: [[Object]] - Target object of type 'TargetBootcamp_base_F'\n** shooter: [[Object]] - Unit which shot the target\n\n{{!}}-\n{{!}} '''getShooterDataIndex'''<br><br>'''Return Value:''' [[Number]] - index from Shooter Data for specific unit\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n\n{{!}}-\n{{!}} '''getShooterData'''<br><br>'''Return Value:''' [[Array]] - all data from Shooter Data for specific unit<br>\nFormat: {{hl|[[\"uid\", \"\"], [\"name\", \"\"], [\"shots\", [[[\"time\", 0], [\"distance\", 0], [\"weapon\", \"\"], [\"direct\", 0]]]]]}}\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n\n{{!}}-\n{{!}} '''setShooterData'''<br>Set Shooter Data for specific unit\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n* data: [[Array]] - Shooter Data\n\n{{!}}-\n{{!}} '''getShotsData'''<br><br>'''Return Value:''' [[Array]] - Shots Data for specific unit\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n\n{{!}}-\n{{!}} '''getShotsDataFromTargets'''<br><br>'''Return Value:''' [[Number]] - total amount of shots hit\n{{!}}\n* targets: [[Array]] of [[Object]] - List of target objects of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n\n{{!}}-\n{{!}} '''getShotsDataWithFilter'''<br><br>'''Return Value:''' [[Array]] - Shot Data after custom filter\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n* filter: [[String]] - One of \"time\", \"distance\", \"weapon\" or \"direct\"\n* code: [[Code]] - Custom code to validate the shot. _this is the value of filtered data\n\n{{!}}-\n{{!}} '''setShotsData'''<br>Set Shots Data for specific unit\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n* data: [[Array]] - Shots Data\n\n{{!}}-\n{{!}} '''getShootersData'''<br><br>'''Return Value:''' [[Array]] - full Shooters Data\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}} '''setShootersData'''<br>Set full Shooters Data\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* data: [[Array]] - Shooter Data\n\n{{!}}-\n{{!}} '''resetShootersData'''<br>Remove all data from Shooters Data array\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}} '''getShooterTemplate'''<br><br>'''Return Value:''' [[Array]] - template for Shooter Data\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* uid: [[String]] - Player UID of unit who shot the target\n\n{{!}}-\n{{!}} '''getShotTemplate'''<br><br>'''Return Value:''' [[Array]] - template for Shot Data (see [[Arma 3: Event Handlers#HitPart|HitPart EH]] format)\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* shooter: [[Object]] - Unit who shot the target\n* projectile: [[Object]] - (\"_bullet\" not used)\n* position: [[Array]] format [[Position]] - (\"_position\" not used)\n* velocity: [[Array]] - (\"_velocity\" not used)\n* selection: [[Array]] - (\"_selection\" not used)\n* ammo: [[Array]] - (\"_ammo\" not used)\n* vector: [[Array]] - (\"_direction\" not used)\n* radius: [[Array]] - (\"_radius\" not used)\n* surfaceType: [[String]] - (\"_surface\" not used)\n* isDirect: [[Boolean]] - [[true]] if object was directly hit, [[false]] if it was hit by indirect/splash damage.\n\n{{!}}-\n{{!}} '''getShooterByUid'''<br><br>'''Return Value:''' [[Object]] - corresponding shooter unit\n{{!}}\n* uid: [[String]] - Player UID of unit who shot the target\n\n{{!}}-\n{{!}} '''uiOpen'''<br>Opens the Target Board display\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}} '''uiOpenToAll'''<br>Opens the Target Board display for all connected players\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n\n{{!}}-\n{{!}} '''uiOnLoad'''<br>Triggered when display is opened (internal)\n{{!}}\n* display: [[Display]]\n\n{{!}}-\n{{!}} '''uiFillTable'''<br>Triggered when display is opened, fills UI with Shooters Data (internal)\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* control: [[Control]] - \"_listBox\"\n\n{{!}}-\n{{!}} '''uiFillTableRow'''<br>Triggered when display is opened, fills UI with Shooter Data (internal)\n{{!}}\n* target: [[Object]] - Target object of type \"TargetBootcamp_base_F\"\n* control: [[Control]] - \"_listBox\"\n* data: [[Array]] - Shooter Data\n{{!}}}"
+syntax:
+- call: !Unary
+  - action
+  - parameters
+  ret:
+    type: Anything
+    desc: see [[#Description|above table]]
+  right: !Array
+  - !Item
+    name: action
+    type: String
+  - !Item
+    name: parameters
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Interaction
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  // open the Score Board
+  ["uiOpen", [myTarget]] call BIS_fnc_target;
+  </sqf>
+- |-
+  <sqf>
+  // open the Score Board for all players in MP
+  ["uiOpenToAll", [myTarget]] call BIS_fnc_target;
+  </sqf>
+- |-
+  <sqf>
+  // clear all data from Score Board
+  ["resetShootersData", [myTarget]] call BIS_fnc_target;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_target

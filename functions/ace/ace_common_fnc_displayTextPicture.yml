@@ -1,0 +1,45 @@
+name: ace_common_fnc_displayTextPicture
+desc: Display a structured text with image.
+syntax:
+- call: !Unary
+  - text
+  - image
+  - imageColor
+  - target
+  - size
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: text
+    desc: Text
+    type: Anything
+  - !Item
+    name: image
+    desc: Image
+    type: String
+  - !Item
+    name: imageColor
+    desc: Image color
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[1, 1, 1]'
+  - !Item
+    name: target
+    desc: Target Unit. Will only display if target is the player controlled object
+    type: Object
+    optional: true
+    default: ACE_player
+  - !Item
+    name: size
+    desc: Size
+    type: Number
+    optional: true
+    default: '2'
+examples:
+- |-
+  ["text", "image", [1, 1, 1], ACE_player, 2] call ace_common_fnc_displayTextPicture
+  ["text", "image", nil, nil, 3] call ace_common_fnc_displayTextPicture
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_displayTextPicture.sqf

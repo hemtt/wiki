@@ -1,0 +1,27 @@
+name: BIS_fnc_VRDrawBorder
+desc: Visualizes area border (used primarily for VR missions).
+syntax:
+- call: !Unary
+  - center
+  - radius
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of created objects for easy deletion
+  right: !Array
+  - !Item
+    name: center
+    desc: center position
+    type: Position
+  - !Item
+    name: radius
+    desc: radius
+    type: Number
+groups:
+- VR
+since:
+  arma3: '1.24'
+examples:
+- <sqf>[[0,0,0], 200] call BIS_fnc_VRDrawBorder;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_VRDrawBorder

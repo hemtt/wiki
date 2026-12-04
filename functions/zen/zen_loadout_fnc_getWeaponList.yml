@@ -1,0 +1,20 @@
+name: zen_loadout_fnc_getWeaponList
+desc: |-
+  Returns a list of all turret weapons with the count of every compatible
+  magazine current in the turret from the given vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'Weapon List <ARRAY> N: [Weapon <STRING>, Turret Path <ARRAY>, Magazines <ARRAY>]'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[_vehicle] call zen_loadout_fnc_getWeaponList'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/loadout/functions/fnc_getWeaponList.sqf

@@ -1,0 +1,21 @@
+name: CBA_fnc_switchPlayer
+desc: Switch player to another unit.
+syntax:
+- call: !Unary
+  - type
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: type
+    desc: 'The type of the new unit the player should switch to Optional: [type, "LEAVEWEAPS"] - switch to new unit of the given type, but keep the weapons the player had before. NOTE: the function must be spawned. It cannot be called.'
+    type: String
+examples:
+- |-
+  // Change into a M136 AT rifleman
+  _h = ["USMC_Soldier_LAT"] spawn CBA_fnc_switchPlayer;
+
+  // Switch into a corpsman, but keep the weapons
+  _h = ["USMC_Soldier_Medic", "LEAVEWEAPS"] spawn CBA_fnc_switchPlayer;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_switchPlayer.sqf

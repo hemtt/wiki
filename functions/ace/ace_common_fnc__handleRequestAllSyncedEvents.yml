@@ -1,0 +1,17 @@
+name: ace_common_fnc__handleRequestAllSyncedEvents
+desc: Handles a server-side request for synchronization ALL events on JIP to a client.
+syntax:
+- call: !Unary
+  - client
+  ret:
+    type: Boolean
+    desc: Event is successed
+  right: !Array
+  - !Item
+    name: client
+    desc: client
+    type: Object
+examples:
+- '[bob] call ace_common_fnc__handleRequestAllSyncedEvents'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc__handleRequestAllSyncedEvents.sqf

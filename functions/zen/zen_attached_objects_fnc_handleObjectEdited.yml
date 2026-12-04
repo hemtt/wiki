@@ -1,0 +1,21 @@
+name: zen_attached_objects_fnc_handleObjectEdited
+desc: Handles editing of an object by Zeus.
+syntax:
+- call: !Unary
+  - ''
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Curator (not used)
+    type: Object
+  - !Item
+    name: object
+    desc: Edited Object
+    type: Object
+examples:
+- '[_curator, _object] call zen_attached_objects_fnc_handleObjectEdited'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attached_objects/functions/fnc_handleObjectEdited.sqf

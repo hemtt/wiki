@@ -1,0 +1,49 @@
+name: BIS_fnc_initInspectable
+desc: 'Initialize inspectable object: add "Inspect" action to the object. When a player activates it, full-screen detail of the objects is shown.'
+syntax:
+- call: !Unary
+  - inspectable
+  - textureInfos
+  - fullScreenText
+  - soundName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: inspectable
+    desc: object on which the action is added
+    type: Object
+  - !Item
+    name: textureInfos
+    type: !OneOf
+    - type: String
+      desc: texture path
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: |-
+        [texture, index, aspectRatio]:
+        * texture: [[String]] - texture path
+        * index: [[Number]] - (Optional, default 0) index on which the texture will be mapped on the object using setObjectTexture. Use -1 to ignore.
+        * aspectRatio: [[Number]] - (Optional, default -1) texture aspect ratio. 0.5 means width will be 0.5 of the height. -1 means texture default.
+      since: null
+    - type: Boolean
+      desc: '[[true]] to instantly show the ''''inspectable'''' full-screen preview (following params are then ignored)'
+      since: null
+  - !Item
+    name: fullScreenText
+    desc: text to be shown after clicking on READ button. Ideally localized.
+    type: String
+  - !Item
+    name: soundName
+    desc: sound played when entering full-screen preview. Sould be defined in [[Description.ext#CfgSounds|CfgSounds]].
+    type: String
+groups:
+- Interaction
+since:
+  arma3: '1.76'
+examples:
+- <sqf>[myLeaflet, "#(argb,8,8,3)color(1,0,1,1)", "This is some Magic Pink"] call BIS_fnc_initInspectable; // initialize</sqf>
+- <sqf>[myLeaflet, true] call BIS_fnc_initInspectable; // Show preview instantly</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_initInspectable

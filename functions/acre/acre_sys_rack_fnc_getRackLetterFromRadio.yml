@@ -1,0 +1,17 @@
+name: acre_sys_rack_fnc_getRackLetterFromRadio
+desc: Returns the rack letter if a radio is currently mounted.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: String
+    desc: Letter on Work knob corresponding to the rack, or "" if radio is not in a rack
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+examples:
+- '["ACRE_PRC152_ID_1"] call acre_sys_rack_fnc_getRackLetterFromRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_getRackLetterFromRadio.sqf

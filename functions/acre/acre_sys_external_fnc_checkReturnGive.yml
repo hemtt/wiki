@@ -1,0 +1,22 @@
+name: acre_sys_external_fnc_checkReturnGive
+desc: Check if a radio being used externally is being returned to the owner or given to another unit.
+syntax:
+- call: !Unary
+  - radioId
+  - target
+  ret:
+    type: Boolean
+    desc: Radio is returned (true) or given (false)
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio ID
+    type: String
+  - !Item
+    name: target
+    desc: Unit to be given/returned a radio
+    type: Object
+examples:
+- '[cursorTarget] call acre_sys_external_fnc_checkReturnGive'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_checkReturnGive.sqf

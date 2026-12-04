@@ -1,0 +1,22 @@
+name: BIS_fnc_paramViewDistance
+desc: Set view distance.
+syntax:
+- call: !Unary
+  - - viewDistance
+  ret:
+    type: Number
+    desc: '[[viewDistance]]'
+  right: !Array
+  - !Array
+    - !Item
+      name: viewDistance
+      desc: wanted view distance
+      type: Number
+groups:
+- Mission Parameters
+since:
+  arma3: '1.00'
+examples:
+- <sqf>7500 call BIS_fnc_paramViewDistance;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_paramViewDistance

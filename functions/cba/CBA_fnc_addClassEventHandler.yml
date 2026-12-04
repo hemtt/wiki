@@ -1,0 +1,52 @@
+name: CBA_fnc_addClassEventHandler
+desc: Add an eventhandler to a class and all children.
+syntax:
+- call: !Unary
+  - className
+  - eventName
+  - eventFunc
+  - allowInheritance
+  - excludedClasses
+  - applyInitRetroactively
+  ret:
+    type: Boolean
+    desc: Whether adding the event was successful or not.
+  right: !Array
+  - !Item
+    name: className
+    desc: _className        - The classname of objects you wish to add the eventhandler too. Can be a base class.
+    type: String
+  - !Item
+    name: eventName
+    desc: _eventName        - The type of the eventhandler. E.g. "init", "fired", "killed" etc.
+    type: String
+  - !Item
+    name: eventFunc
+    desc: _eventFunc        - Function to execute when event happens.
+    type: Code
+  - !Item
+    name: allowInheritance
+    desc: _allowInheritance - Allow event for objects that only inherit from the given classname?
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: excludedClasses
+    desc: _excludedClasses  - Exclude these classes from this event including their children
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: applyInitRetroactively
+    desc: _applyInitRetroactively - Apply "init" event type on existing units that have already been initilized. (
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  ["CAManBase", "fired", {systemChat str _this}] call CBA_fnc_addClassEventHandler;
+  ["All", "init", {systemChat str _this}] call CBA_fnc_addClassEventHandler;
+  ["Car", "init", {(_this select 0) engineOn true}, true, [], true] call CBA_fnc_addClassEventHandler; //Starts all current cars and those created later
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/xeh/fnc_addClassEventHandler.sqf

@@ -1,0 +1,31 @@
+name: ace_common_fnc_statusEffect_set
+desc: Adds or removes an id to a status effect and will send an event to apply.
+syntax:
+- call: !Unary
+  - object
+  - effectName
+  - ID
+  - set
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Vehicle that it will be attached to (player or vehicle)
+    type: Object
+  - !Item
+    name: effectName
+    desc: Effect Name
+    type: String
+  - !Item
+    name: ID
+    desc: Unique Reason ID
+    type: String
+  - !Item
+    name: set
+    desc: Is Set (true adds/false removes)
+    type: Boolean
+examples:
+- '[player, "setCaptive", "reason1", true] call ace_common_fnc_statusEffect_set'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_statusEffect_set.sqf

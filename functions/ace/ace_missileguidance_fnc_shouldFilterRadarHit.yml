@@ -1,0 +1,42 @@
+name: ace_missileguidance_fnc_shouldFilterRadarHit
+desc: Whether or not we should filter out this target due to masking. Useful for only Doppler radar types
+syntax:
+- call: !Unary
+  - target
+  - projectile
+  - minimumSpeed
+  - minimumTime
+  - maximumTerrainCheck
+  - seekerAngle
+  ret:
+    type: Boolean
+    desc: Whether or not to filter out this target
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+  - !Item
+    name: minimumSpeed
+    desc: Minimum speed for Doppler return to filter out
+    type: Number
+  - !Item
+    name: minimumTime
+    desc: Minimum time for Doppler return to filter out
+    type: Number
+  - !Item
+    name: maximumTerrainCheck
+    desc: Maximum distance to check for terrain
+    type: Number
+  - !Item
+    name: seekerAngle
+    desc: Radar seeker angle
+    type: Number
+examples:
+- '[] call ace_missileguidance_fnc_shouldFilterRadarHit;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_shouldFilterRadarHit.sqf

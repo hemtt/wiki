@@ -1,0 +1,22 @@
+name: ace_disarming_fnc_showItemsInListbox
+desc: Shows a list of inventory items in a listBox control.
+syntax:
+- call: !Unary
+  - listBoxCtrl
+  - itemsCountArray
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: listBoxCtrl
+    desc: RscListBox
+    type: Control
+  - !Item
+    name: itemsCountArray
+    desc: Items array [["itemClassnames"], [counts]]
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[theListBox, [["ace_bandage"], [2]]] call ace_disarming_fnc_showItemsInListbox'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/disarming/functions/fnc_showItemsInListbox.sqf

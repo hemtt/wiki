@@ -1,0 +1,32 @@
+name: BIS_fnc_posDegToWorld
+desc: "Convert latitude/longtitude coordinates into game world position.<br>\nWorld config '''must''' contain following settings to convert the position correctly:\n<syntaxhighlight lang=\"cpp\">\n// Required for scripting\nmapSize = 61440;\t// Can differ from mapArea size, as ingame world can be resized\nmapZone = 10;\t\t// UTM zone\nmapArea[] = {\t\t// lon/lat coordinates (not in UTM to assure .kml precision)\n\t-122.754367782585,47.3272454065969,\t// Bottom Left\n\t-121.930117859276,47.8753494907418\t// Top Right\n};\n</syntaxhighlight>"
+syntax:
+- call: !Unary
+  - longitude
+  - latitude
+  - world
+  ret:
+    type: !ArrayUnsized
+      value: Number
+    desc: format [easting, northing, zone]
+  right: !Array
+  - !Item
+    name: longitude
+    type: Number
+  - !Item
+    name: latitude
+    type: Number
+  - !Item
+    name: world
+    type: String
+    optional: true
+    default: worldName
+groups:
+- Map and Markers
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[47.63959,-122.127249] call BIS_fnc_posDegToWorld;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_posDegToWorld

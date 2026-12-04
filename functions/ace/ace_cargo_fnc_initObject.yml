@@ -1,0 +1,16 @@
+name: ace_cargo_fnc_initObject
+desc: Initializes variables for loadable objects. Called from init EH.
+syntax:
+- call: !Unary
+  - item
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: item
+    desc: Item
+    type: Object
+examples:
+- cursorObject call ace_cargo_fnc_initObject
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_initObject.sqf

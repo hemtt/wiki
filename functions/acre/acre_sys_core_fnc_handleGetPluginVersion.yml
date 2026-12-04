@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_handleGetPluginVersion
+desc: Handles the return of the current plugin version from TeamSpeak. Displays messages to the player if any of the versions do not match.
+syntax:
+- call: !Unary
+  - teamspeakPluginVersion
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: teamspeakPluginVersion
+    desc: TeamSpeak plugin version
+    type: String
+examples:
+- '["2.3.0.926"] call acre_sys_core_fnc_handleGetPluginVersion'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_handleGetPluginVersion.sqf

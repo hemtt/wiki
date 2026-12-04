@@ -1,0 +1,83 @@
+name: BIS_fnc_inTrigger
+desc: |-
+  Detects whether position is within area '''or''' calculates distance to the nearest edge of trigger area by using optional params.
+  {{Feature|arma3|Since {{arma3}} v1.58 [[inArea]] is available for an area check.}}
+syntax:
+- call: !Unary
+  - area
+  - position
+  - returnDistance
+  - includeFloorCeiling
+  ret:
+    type: !OneOf
+    - type: Boolean
+      desc: '[[true]] when position is in area, false if not'
+      since: null
+    - type: Number
+      desc: '(when ''''returnDistance'''' is [[true]]) - distance from closest border: negative distance - from inside, positive distance - from outside'
+      since: null
+  right: !Array
+  - !Item
+    name: area
+    type: !OneOf
+    - type: Object
+      desc: trigger
+      since: null
+    - type: String
+      desc: marker
+      since: null
+    - type: Location
+      desc: location
+      since: null
+    - type: !ArraySized
+      - name: center
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: distance
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      desc: or [center, [a, b, angle, rect]] or [center, [a, b, angle, rect, height]]
+      since: null
+  - !Item
+    name: position
+    desc: position to check (e.g. [[player]]) or [[Position]]
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: returnDistance
+    desc: '[[true]] to return distance to nearest edge of trigger area'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: includeFloorCeiling
+    desc: to include trigger area floor and ceiling in calculation when calculating distance to nearest edge
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Object Manipulation
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  private _trigger = createTrigger ["EmptyDetector", getPosATL player];
+  _trigger setTriggerArea [10, 10, 0, false];
+  _inTrigger = [_trigger, player] call BIS_fnc_inTrigger; // _inTrigger = true
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_inTrigger

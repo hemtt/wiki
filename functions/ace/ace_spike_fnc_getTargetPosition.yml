@@ -1,0 +1,48 @@
+name: ace_spike_fnc_getTargetPosition
+desc: Return the position of a potential EO target via a "edge detection" algorithm. Compares object bounding boxes to see what we are most likely hitting
+syntax:
+- call: !Unary
+  - origin
+  - direction
+  - designateInput
+  - seekerTargetPos
+  - seeker
+  - ignoreObject
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL
+  right: !Array
+  - !Item
+    name: origin
+    desc: Origin PosASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: direction
+    desc: Direction
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: designateInput
+    desc: If we are designating (0 or 1)
+    type: Number
+  - !Item
+    name: seekerTargetPos
+    desc: Current Seeker Target PosASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: seeker
+    desc: Seeker (not used)
+    type: Object
+  - !Item
+    name: ignoreObject
+    desc: Object to ignore in intersections
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[[], [], []] call ace_spike_fnc_getTargetPosition'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_getTargetPosition.sqf

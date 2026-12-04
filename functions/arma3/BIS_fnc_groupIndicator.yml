@@ -1,0 +1,24 @@
+name: BIS_fnc_groupIndicator
+desc: Displays Group Indicator (to the right of the screen in {{GVI|arma3|1.82}})
+syntax:
+- call: !Unary argument
+  ret:
+    type: Nothing
+  right: !Item
+    name: argument
+    desc: |-
+      case-sensitive, can be:
+      * [] - displays Group Indicator
+      * ["Exit"] - closes Group Indicator
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[] call BIS_fnc_groupIndicator; // starts group indicator</sqf>
+- <sqf>["Exit"] call BIS_fnc_groupIndicator; // closes group indicator</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_groupIndicator

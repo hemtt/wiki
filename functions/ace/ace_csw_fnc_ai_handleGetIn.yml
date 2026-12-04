@@ -1,0 +1,24 @@
+name: ace_csw_fnc_ai_handleGetIn
+desc: Handles AI GetIn on an empty CSW.
+syntax:
+- call: !Unary
+  - vehicle
+  - ''
+  - gunner
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: CSW
+    type: Object
+  - !Item
+    name: ''
+    desc: Role (not used)
+    type: String
+  - !Item
+    name: gunner
+    desc: Unit that got in
+    type: Object
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_ai_handleGetIn.sqf

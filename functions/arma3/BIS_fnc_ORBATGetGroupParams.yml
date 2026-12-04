@@ -1,0 +1,21 @@
+name: BIS_fnc_ORBATGetGroupParams
+desc: Returns group params from CfgORBAT.
+syntax:
+- call: !Unary
+  - path
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+  right: !Array
+  - !Item
+    name: path
+    desc: path to group in CfgORBAT.
+    type: Config
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgORBAT" >> "BIS" >> "B_1_A_1"] call BIS_fnc_ORBATGetGroupParams;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATGetGroupParams

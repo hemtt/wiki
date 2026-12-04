@@ -1,0 +1,46 @@
+name: BIS_fnc_objectSide
+desc: Returns object side as defined in config (i.e. not affected by dynamic changing like rating)
+syntax:
+- call: !Unary
+  - target
+  - boolean
+  ret:
+    type: Side
+  right: !Array
+  - !Item
+    name: target
+    desc: the object to be tested
+    type: Object
+  - !Item
+    name: boolean
+    desc: false to return actual object side, true to return the default config value
+    type: Boolean
+    optional: true
+    default: 'false'
+- call: !Unary target
+  ret:
+    type: Side
+  right: !Item
+    name: target
+    desc: the object to be tested. This syntax is equal to calling the method with [[false]] as a second parameter.
+    type: Object
+groups:
+- Sides
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _realVehicleSide = [vehicle player, true] call BIS_fnc_objectSide;</sqf>
+- |-
+  <sqf>
+  private _unknownSide = [objNull, false] call BIS_fnc_objectSide; // will return sideUnknown
+  private _eastSide    = [objNull, true]  call BIS_fnc_objectSide; // will return east
+  </sqf>
+- |-
+  <sqf>
+  // same results
+  _result1 = myVehicle call BIS_fnc_objectSide;
+  _result2 = [myVehicle] call BIS_fnc_objectSide;
+  _result3 = [myVehicle, false] call BIS_fnc_objectSide;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_objectSide

@@ -1,0 +1,38 @@
+name: CBA_fnc_registerKeybind
+syntax:
+- call: !Unary
+  - modName
+  - actionName
+  - code
+  - defaultKeybind
+  - overwrite
+  - keypressType
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: modName
+    type: Anything
+  - !Item
+    name: actionName
+    type: Anything
+  - !Item
+    name: code
+    type: Anything
+  - !Item
+    name: defaultKeybind
+    type: Anything
+    optional: true
+    default: _nullKeybind
+  - !Item
+    name: overwrite
+    type: Anything
+    optional: true
+    default: 'false'
+  - !Item
+    name: keypressType
+    type: Anything
+    optional: true
+    default: '"KeyDown"'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/keybinding/fnc_registerKeybind.sqf

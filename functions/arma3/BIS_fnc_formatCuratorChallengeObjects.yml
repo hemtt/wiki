@@ -1,0 +1,19 @@
+name: BIS_fnc_formatCuratorChallengeObjects
+desc: Format the list of objects compatible with curator challenge to be displayed in the task descriptipon.
+syntax:
+- call: !Unary classes
+  ret:
+    type: String
+  right: !Item
+    name: classes
+    desc: CfgVehicle classes
+    type: !ArrayUnsized
+      value: String
+groups:
+- CuratorChallenges
+since:
+  arma3: '1.16'
+examples:
+- <sqf>["class_1","class_2"] call BIS_fnc_formatCuratorChallengeObjects;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_formatCuratorChallengeObjects

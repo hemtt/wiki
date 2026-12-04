@@ -1,0 +1,26 @@
+name: ace_interaction_fnc_tapShoulder
+desc: Taps a shoulder
+syntax:
+- call: !Unary
+  - unit
+  - target
+  - shoulderNum
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: shoulderNum
+    desc: 'Shoulder which was tapped [0: left, 1: right]'
+    type: Number
+examples:
+- '[player, target, 0] call ace_interaction_fnc_tapShoulder'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_tapShoulder.sqf

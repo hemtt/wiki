@@ -1,0 +1,38 @@
+name: ace_fortify_fnc_updateBudget
+desc: Updates the given sides budget.
+syntax:
+- call: !Unary
+  - side
+  - change
+  - hint
+  - tokensUsed
+  ret:
+    type: Number
+    desc: Tokens used
+  right: !Array
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+  - !Item
+    name: change
+    desc: Change
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: hint
+    desc: Display hint
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: tokensUsed
+    desc: Tokens to return (only when adding)
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[west, -250, false] call ace_fortify_fnc_updateBudget'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_updateBudget.sqf

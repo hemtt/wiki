@@ -1,0 +1,24 @@
+name: CBA_fnc_floatToString
+desc: |-
+  Returns a higher precision string representation of a IEEE 754 floating point
+  number than the str function.
+
+  This function is as barebones as possible. Inline macro version of this
+  function can be used with FLOAT_TO_STRING(num).
+syntax:
+- call: !Unary
+  - number
+  ret:
+    type: String
+    desc: The number formatted into a string .
+  right: !Array
+  - !Item
+    name: number
+    desc: Number to format
+    type: Number
+examples:
+- |-
+  _str = 100.12345678 call CBA_fnc_floatToString; // _str = "100.123459", using (str 100.12345678) results in "100.123"
+  _str = 2000.1236 call CBA_fnc_floatToString; // _str = "2000.1236570", using (str 2000.1236) results in "2000.12"
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_floatToString.sqf

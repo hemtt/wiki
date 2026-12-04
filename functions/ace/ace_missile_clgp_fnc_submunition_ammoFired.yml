@@ -1,0 +1,51 @@
+name: ace_missile_clgp_fnc_submunition_ammoFired
+desc: Generic handler for firing a clgp submuntion ammo. Called from the ammo's fired EH.
+syntax:
+- call: !Unary
+  - unit
+  - ''
+  - ''
+  - ''
+  - ammo
+  - ''
+  - projectile
+  - gunner
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: ''
+    desc: Weapon
+    type: String
+  - !Item
+    name: ''
+    desc: Muzzle
+    type: String
+  - !Item
+    name: ''
+    desc: Mode
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+  - !Item
+    name: ''
+    desc: Magazine
+    type: String
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+  - !Item
+    name: gunner
+    desc: Gunner
+    type: Object
+examples:
+- '[] call ace_missile_clgp_fnc_submunition_ammoFired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_clgp/functions/fnc_submunition_ammoFired.sqf

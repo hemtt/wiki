@@ -1,0 +1,17 @@
+name: ace_flags_fnc_isCarryingFlag
+desc: Checks if the unit carries a flag.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Unit is carrying a flag
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_flags_fnc_isCarryingFlag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/flags/functions/fnc_isCarryingFlag.sqf

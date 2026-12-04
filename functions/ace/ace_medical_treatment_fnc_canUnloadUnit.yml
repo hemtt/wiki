@@ -1,0 +1,22 @@
+name: ace_medical_treatment_fnc_canUnloadUnit
+desc: Checks if unit can be unloaded.
+syntax:
+- call: !Unary
+  - unloader
+  - target
+  ret:
+    type: Boolean
+    desc: Can Unload
+  right: !Array
+  - !Item
+    name: unloader
+    desc: Unloader
+    type: Object
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+examples:
+- '[player, bob] call ace_medical_treatment_fnc_canUnloadUnit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_canUnloadUnit.sqf

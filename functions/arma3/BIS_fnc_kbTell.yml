@@ -1,0 +1,126 @@
+name: BIS_fnc_kbTell
+desc: |-
+  Play given sentence/conversation. Script terminates itself when conversation is finished.<br>
+  Conversation must be declared in [[Description.ext#CfgSentences|Description.ext/CfgSentences]].
+  {{Feature|informative|This function can also be executed with [[call]]. Doing so will make it internally [[spawn]] since it needs to be able suspend its execution.}}
+syntax:
+- call: !Unary
+  - topic
+  - container
+  - section
+  - radioMode
+  - code
+  - speakers
+  - soundVolume
+  - radioProtocol
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: topic
+    desc: topic name
+    type: String
+  - !Item
+    name: container
+    desc: container name ([[Description.ext#CfgSentences|CfgSentences]] sub-category)
+    type: String
+    optional: true
+    default: missionName
+  - !Item
+    name: section
+    desc: |-
+      section to be played. Elements can be:
+      * [[String]] - "variant" - play specific variant
+      * [[Array]]
+      ** [startingSentence(, endingSentence)] - play all sentences between specific start and end
+      *** startingSentence and endingSentence can be in format:
+      **** [[String]] - full sentence name (example: "04_intro_team_PLA_0")
+      **** [[Array]] - [<actorID>(, <sentenceID>)] (example: ["PLA", 0] or just ["PLA_0"])
+      **** [[Boolean]] - true to play random sentence, false to play first sentence
+      **** default - first sentence for startingSentence, last sentence for endingSentence
+      * default: play everything
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    optional: true
+    default: '""'
+  - !Item
+    name: radioMode
+    desc: |-
+      true to force radio
+      name of radio channel ("DIRECT" or "VEHICLE")
+      [[radioChannelCreate|custom]] radio channel
+      listener's channel
+      returned value of code
+    type: !OneOf
+    - type: Boolean
+      desc: true to force radio
+      since: null
+    - type: String
+      desc: name of radio channel ("DIRECT" or "VEHICLE")
+      since: null
+    - type: Number
+      desc: '[[radioChannelCreate|custom]] radio channel'
+      since: null
+    - type: Object
+      desc: listener's channel
+      since: null
+    - type: Code
+      desc: returned value of code
+      since: null
+  - !Item
+    name: code
+    desc: |-
+      (Optional, default <sqf inline>{ true }</sqf>) can be
+      * [[Code]] - executed at the start of every sentence (arguments are same as in kbAddTopic event handler)
+      * [[Array]] - code with arguments in format [code, arguments]
+    type: !OneOf
+    - type: Code
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: speakers
+    desc: |-
+      replacement units for those defined in .bikb file (in chronological order)
+      when true, dummy logics will be created for all actor units which doesn't exist (default: false or value of 'BIS_fnc_kbTell_createDummy' variable)
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: replacement units for those defined in .bikb file (in chronological order)
+      since: null
+    - type: Boolean
+      desc: 'when true, dummy logics will be created for all actor units which doesn''t exist (default: false or value of ''BIS_fnc_kbTell_createDummy'' variable)'
+      since: null
+  - !Item
+    name: soundVolume
+    desc: music and sound volumes lowering ratio during the conversation, range 0..1 (e.g 0 = no music, 0.25 = a quarter of the current volume, 1 or out of range = no change)
+    type: Number
+    optional: true
+    default: '{{GVI|tkoh|1.00|size= 0.75}} 0.2, {{GVI|arma3|1.00|size= 0.75}} -1'
+  - !Item
+    name: radioProtocol
+    desc: true to disable radio protocol message while the conversation is playing
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Conversations
+argument_loc: Global
+effect_loc: Global
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["01_Wave", "A_in", nil, "SIDE", nil, nil, 1, false] spawn BIS_fnc_kbTell;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_kbTell

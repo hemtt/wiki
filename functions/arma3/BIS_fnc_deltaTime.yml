@@ -1,0 +1,40 @@
+name: BIS_fnc_deltaTime
+desc: |-
+  Calculates and returns the time's delta between previous and current call to this function.
+
+  {{Feature|informative|This commands internally uses [[time]]. For accurate-critical time measurement, use [[diag_tickTime]].}}
+syntax:
+- call: !Unary
+  - id
+  - clear
+  ret:
+    type: Number
+    desc: the delta time - 0.001 if ''clear'' is [[true]]
+  right: !Array
+  - !Item
+    name: id
+    desc: used to not create conflicts between different systems calling this function, each system can calculate delta time since it last ticked. Will be a [[missionNamespace]] variable
+    type: String
+    optional: true
+    default: '"generic"'
+  - !Item
+    name: clear
+    desc: if set to [[true]], will delete the [[missionNamespace]] variable (defined by ''id'')
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Math
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>["TAG_duration"] call BIS_fnc_deltaTime; // Defines the starting point
+  // ...
+  private _duration1 = ["TAG_duration"] call BIS_fnc_deltaTime; // Gets time between starting point and now
+  // ...
+  private _duration2 = ["TAG_duration"] call BIS_fnc_deltaTime; // Gets time between _duration1 and now
+  ["TAG_duration", true] call BIS_fnc_deltaTime; // deletes the global variable "TAG_duration"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_deltaTime

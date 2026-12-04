@@ -1,0 +1,27 @@
+name: ace_common_fnc_addSwayFactor
+desc: Adds a factor to player sway calculation
+syntax:
+- call: !Unary
+  - type
+  - code
+  - id
+  ret:
+    type: Boolean
+    desc: Factor added
+  right: !Array
+  - !Item
+    name: type
+    desc: Type of factor, "baseline" or "multiplier"
+    type: String
+  - !Item
+    name: code
+    desc: Factor function, must return number
+    type: Code
+  - !Item
+    name: id
+    desc: Factor ID, unique to type
+    type: String
+examples:
+- '["baseline", {1}, "ace_common"] call ace_common_fnc_addSwayFactor'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_addSwayFactor.sqf

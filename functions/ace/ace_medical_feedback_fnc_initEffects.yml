@@ -1,0 +1,16 @@
+name: ace_medical_feedback_fnc_initEffects
+desc: Initializes visual effects of medical.
+syntax:
+- call: !Unary
+  - updateOnly
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: updateOnly
+    desc: Update pain and low blood volume effects only
+    type: Boolean
+examples:
+- '[false] call ace_medical_feedback_fnc_initEffects'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_feedback/functions/fnc_initEffects.sqf

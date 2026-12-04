@@ -1,0 +1,34 @@
+name: BIS_fnc_VRSpawnEffect
+desc: VR (unit) spawn effect.
+syntax:
+- call: !Unary
+  - object
+  - reverse
+  - size
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: object
+    type: Object
+  - !Item
+    name: reverse
+    desc: reverse effect (hiding)
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: size
+    desc: size of the effect
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- VR
+since:
+  arma3: '1.24'
+examples:
+- <sqf>[player, false, 5] call BIS_fnc_VRSpawnEffect;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_VRSpawnEffect

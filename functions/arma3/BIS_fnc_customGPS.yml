@@ -1,0 +1,37 @@
+name: BIS_fnc_customGPS
+desc: |-
+  Replaces GPS frame.<br>
+  The following line '''must''' be defined in mission [[Description.ext]]:
+  <syntaxhighlight lang="cpp">onMinimapScript[] = {"BIS_fnc_customGPS_Spawn"};
+  </syntaxhighlight>
+syntax:
+- call: !Unary
+  - path
+  - '''''deltaX'''''
+  - '''''deltaY'''''
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: path
+    desc: full path to image file
+    type: String
+  - !Item
+    name: deltaX
+    type: Number
+    optional: true
+  - !Item
+    name: deltaY
+    type: Number
+    optional: true
+groups:
+- GUI
+effect_loc: Local
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["ca\missions_pmc\data\ui_gps_ca.paa", -0.05, 0.16] call BIS_fnc_customGPS;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_customGPS

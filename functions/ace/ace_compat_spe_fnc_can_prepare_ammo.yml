@@ -1,0 +1,29 @@
+name: ace_compat_spe_fnc_can_prepare_ammo
+desc: Checks if the player can prepare the static weapon's ammo.
+syntax:
+- call: !Unary
+  - weaponPlatform
+  - ammo
+  - isSelected
+  ret:
+    type: Boolean
+    desc: If the player can prepare the static weapon's ammo
+  right: !Array
+  - !Item
+    name: weaponPlatform
+    desc: Static Weapon
+    type: Object
+  - !Item
+    name: ammo
+    desc: Magazine to load
+    type: String
+  - !Item
+    name: isSelected
+    desc: If the magazine has been selected to be prepped for loading
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[cursorObject, currentMagazine player] call SPE_Weapons_Static_fnc_can_prepare_ammo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/compat_spe/compat_spe_csw/functions/fnc_can_prepare_ammo.sqf

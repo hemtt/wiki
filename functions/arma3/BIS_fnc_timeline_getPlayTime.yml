@@ -1,0 +1,21 @@
+name: BIS_fnc_timeline_getPlayTime
+desc: The time at which timeline started playing.
+syntax:
+- call: !Unary
+  - timeline
+  ret:
+    type: Number
+    desc: returns start time
+  right: !Array
+  - !Item
+    name: timeline
+    desc: the timeline object
+    type: Object
+groups:
+- Timeline
+since:
+  arma3: '1.76'
+examples:
+- <sqf>private _startTime = [timeline] call BIS_fnc_timeline_getPlayTime;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_timeline_getPlayTime

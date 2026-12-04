@@ -1,0 +1,31 @@
+name: ace_csw_fnc_reload_canUseSource
+desc: |-
+  Tests whether a magazine source is close enough to the unit loading, and still holds the magazine.
+
+  Measured from the unit rather than from the gun: they are the one reaching for it, and
+  FUNC(getNearbySources) gathers around them too. Measuring from both leaves only the overlap.
+syntax:
+- call: !Unary
+  - unit
+  - carryMag
+  - magSource
+  ret:
+    type: Boolean
+    desc: Source is usable
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit loading
+    type: Object
+  - !Item
+    name: carryMag
+    desc: Carryable Magazine
+    type: String
+  - !Item
+    name: magSource
+    desc: Magazine source
+    type: Object
+examples:
+- '[player, "ACE_csw_100Rnd_127x99_mag_red", backpackContainer player] call ace_csw_fnc_reload_canUseSource'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_reload_canUseSource.sqf

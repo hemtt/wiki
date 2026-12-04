@@ -1,0 +1,15 @@
+name: ace_csw_fnc_statTextCondition_tripods
+desc: Text condition for displaying which tripods are needed for a CSW.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: Boolean
+    desc: Whether to display stat or not
+  right: !Array
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/csw/functions/fnc_statTextCondition_tripods.sqf

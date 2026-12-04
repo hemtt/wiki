@@ -1,0 +1,39 @@
+name: acre_sys_bf888s_fnc_getCurrentChannel
+desc: Returns the current channel of the active radio.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - ''
+  - radioData
+  - ''
+  ret:
+    type: Number
+    desc: Current channel id
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "getCurrentChannel" (Unused)'
+    type: String
+  - !Item
+    name: ''
+    desc: Event data (Unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_BF888S_ID_1", "getCurrentChannel", [], _radioData, false] call acre_sys_bf888s_fnc_getCurrentChannel'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_bf888s/radio/fnc_getCurrentChannel.sqf

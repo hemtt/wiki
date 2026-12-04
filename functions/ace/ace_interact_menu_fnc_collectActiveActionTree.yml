@@ -1,0 +1,35 @@
+name: ace_interact_menu_fnc_collectActiveActionTree
+desc: Collect a entire tree of active actions
+syntax:
+- call: !Unary
+  - object
+  - origAction
+  - parentPath
+  - distanceToBasePoint
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Active children
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: origAction
+    desc: Original action tree
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: parentPath
+    desc: Parent path
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: distanceToBasePoint
+    desc: Distance to base point (will be 0 for self/zeus/in-vehicle)
+    type: Number
+examples:
+- '[bob, [array], [array], 5] call ACE_interact_menu_fnc_collectActiveActionTree'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_collectActiveActionTree.sqf

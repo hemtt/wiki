@@ -1,0 +1,18 @@
+name: ace_repair_fnc_getSelectionsToIgnore
+desc: Get list of vehicle hitpoints to ignore
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: HitPoints to ignore
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[vehicle] call ace_repair_fnc_getSelectionsToIgnore'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_getSelectionsToIgnore.sqf

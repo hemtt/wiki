@@ -1,0 +1,23 @@
+name: CBA_fnc_getGroupIndex
+desc: |-
+  Finds out the actual ID number of a person within his group as assigned by
+  the game and used in the squad leader's command menu.
+
+  This is not just the order within the units of his group (this order can
+  change due to players joining and leaving the game, deaths or promotions).
+
+  Inspired by the OFP function, squadNumber.sqf, by General Barron
+  (http://www.ofpec.com/ed_depot/index_new.php?action=details&id=139&page=1&game=OFP&type=fu&cat=xyz)
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: Number of person in his group
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check
+    type: Object
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getGroupIndex.sqf

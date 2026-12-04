@@ -1,0 +1,35 @@
+name: CBA_fnc_sortNestedArray
+desc: |-
+  Sorts the given nested array in either ascending or descending order based on the
+  numerical value at specified index of sub arrays.
+
+  Original array is modified.
+syntax:
+- call: !Unary
+  - array
+  - index
+  - order
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Sorted array
+  right: !Array
+  - !Item
+    name: array
+    desc: Nested array to be sorted
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: index
+    desc: Sub array item index to be sorted on
+    type: Number
+  - !Item
+    name: order
+    desc: 'true: ascending, false: descending'
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- _array = [_array, 1] call CBA_fnc_sortNestedArray
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_sortNestedArray.sqf

@@ -1,0 +1,21 @@
+name: ace_spectator_fnc_ui_handleMouseZChanged
+desc: Function used to handle mouse scroll event
+syntax:
+- call: !Unary
+  - control
+  - changeInZ
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: control
+    desc: Control
+    type: Control
+  - !Item
+    name: changeInZ
+    desc: Change in Z
+    type: Number
+examples:
+- _this call ace_spectator_fnc_ui_handleMouseZChanged
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_ui_handleMouseZChanged.sqf

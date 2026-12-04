@@ -1,0 +1,47 @@
+name: ace_headless_fnc_blacklist
+desc: Modifies which units are blacklisted from being transferred to HCs.
+syntax:
+- call: !Unary
+  - units
+  - blacklist
+  - owner
+  - rebalance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: units
+    desc: Units
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: blacklist
+    desc: Add (true) or remove (false) from blacklist
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: owner
+    desc: Owner to transfer units to
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: rebalance
+    desc: Rebalance
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[cursorObject, true] call ace_headless_fnc_blacklist'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/headless/functions/fnc_blacklist.sqf

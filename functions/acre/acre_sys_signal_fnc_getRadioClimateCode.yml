@@ -1,0 +1,17 @@
+name: acre_sys_signal_fnc_getRadioClimateCode
+desc: Returns the Longley-Rice (ITM) or ITWOM radio climate code for a specific map.
+syntax:
+- call: !Unary
+  - map
+  ret:
+    type: Number
+    desc: Radio climate code
+  right: !Array
+  - !Item
+    name: map
+    desc: Map
+    type: String
+examples:
+- '["Altis"] call acre_sys_signal_fnc_getRadioClimateCode'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_signal/fnc_getRadioClimateCode.sqf

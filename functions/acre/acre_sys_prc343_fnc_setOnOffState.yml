@@ -1,0 +1,37 @@
+name: acre_sys_prc343_fnc_setOnOffState
+desc: Sets the radio on (1) or off (0).
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - radioData
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "setOnOffState" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data
+    type: Number
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- '["ACRE_PRC343_ID_1", "setOnOffState", 1, [], false] call acre_sys_prc343_fnc_setOnOffState'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_setOnOffState.sqf

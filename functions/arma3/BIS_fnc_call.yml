@@ -1,0 +1,38 @@
+name: BIS_fnc_call
+desc: |-
+  Execute given code with or without parameter.
+  {{Feature|arma3|Since {{GVI|arma3|1.50}}, use [[remoteExec]]/[[remoteExecCall]] instead.}}
+syntax:
+- call: !Unary
+  - params
+  - code
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: params
+    desc: function arguments
+    type: Anything
+  - !Item
+    name: code
+    desc: function code
+    type: Code
+- call: !Unary code
+  ret:
+    type: Anything
+  right: !Item
+    name: code
+    type: Code
+groups:
+- Program Flow
+since:
+  arma3: '0.50'
+examples:
+- |-
+  Show a message for the current player.
+  <sqf>[["Hello"], {hint (_this select 0);}] call BIS_fnc_call;</sqf>
+- |-
+  Alternative syntax
+  <sqf>{ hint "Hello"; } call BIS_fnc_call;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_call

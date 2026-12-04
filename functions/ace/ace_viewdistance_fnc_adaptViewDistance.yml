@@ -1,0 +1,16 @@
+name: ace_viewdistance_fnc_adaptViewDistance
+desc: Sets the player's current view distance according to whether s/he is on foot, in a land vehicle or in an air vehicle.
+syntax:
+- call: !Unary
+  - showPrompt
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: showPrompt
+    desc: Show Prompt
+    type: Boolean
+examples:
+- '[] call ace_viewdistance_fnc_adaptViewDistance'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewdistance/functions/fnc_adaptViewDistance.sqf

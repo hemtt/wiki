@@ -1,0 +1,22 @@
+name: BIN_fnc_CBRNHoseInit
+desc: Initialises CBRN Hose for given unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+groups:
+- Contact
+argument_loc: Local
+effect_loc: Local
+since:
+  arma3: '1.94'
+examples:
+- <sqf>player call BIN_fnc_CBRNHoseInit;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_CBRNHoseInit

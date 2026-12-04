@@ -1,0 +1,20 @@
+name: acre_sys_gui_fnc_setVoiceCurveLevel
+desc: |-
+  Sets the voice curve level based on the given volume level.
+  Used to convert between the level displayed by the volume control and the actual voice level used.
+  Handles a custom voice curve being defined by the ACRE_CustomVolumeControl function.
+syntax:
+- call: !Unary
+  - volumeLevel
+  ret:
+    type: Number
+    desc: Voice Level
+  right: !Array
+  - !Item
+    name: volumeLevel
+    desc: Volume Level (0..1)
+    type: Number
+examples:
+- '[0.5] call acre_sys_gui_fnc_setVoiceCurveLevel'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gui/fnc_setVoiceCurveLevel.sqf

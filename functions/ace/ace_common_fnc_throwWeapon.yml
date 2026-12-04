@@ -1,0 +1,19 @@
+name: ace_common_fnc_throwWeapon
+desc: |-
+  Makes the unit throw their currently selected weapon.
+  Unit must be local and not inside a vehicle or attached to another object.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Object
+    desc: Weapon holder, objNull if nothing was thrown
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- player call ace_common_fnc_throwWeapon
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_throwWeapon.sqf

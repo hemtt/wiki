@@ -1,0 +1,24 @@
+name: ace_markers_fnc_setMarkerNetwork
+desc: |-
+  Sets newly placed marker
+  Handles the QGVAR(setMarkerNetwork) event.
+syntax:
+- call: !Unary
+  - marker
+  - data
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: marker
+    desc: Markername
+    type: String
+  - !Item
+    name: data
+    desc: Marker Data
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[],[],dummyLogic] call ace_markers_fnc_setMarkerNetwork;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_setMarkerNetwork.sqf

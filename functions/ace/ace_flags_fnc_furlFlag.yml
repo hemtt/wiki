@@ -1,0 +1,16 @@
+name: ace_flags_fnc_furlFlag
+desc: Stops carrying flag and adds flag item back to unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_flags_fnc_furlFlag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/flags/functions/fnc_furlFlag.sqf

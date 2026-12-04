@@ -1,0 +1,42 @@
+name: zen_attributes_fnc_gui_checkboxes
+desc: Initializes the "checkboxes" attribute control type.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  - valueInfo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: valueInfo
+    desc: Value Info
+    type: !ArraySized
+    - name: element0
+      type: Number
+      default: null
+      desc: 'Check Boxes N: [X Position <NUMBER>, Y Position <NUMBER>, Width <NUMBER>, Text <STRING>, Tooltip <STRING>] <ARRAY>'
+      since: null
+    - name: element1
+      type: Number
+      default: null
+      desc: Height
+      since: null
+    - name: element2
+      type: Boolean
+      default: null
+      desc: Hide Label
+      since: null
+examples:
+- '[_controlsGroup, _defaultValue, _valueInfo] call zen_attributes_fnc_gui_checkboxes'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/attributes/functions/fnc_gui_checkboxes.sqf

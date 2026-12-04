@@ -1,0 +1,24 @@
+name: ace_dogtags_fnc_showDogtag
+desc: Shows dog tag.
+syntax:
+- call: !Unary
+  - dogtagData
+  - doubleTags
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: dogtagData
+    desc: Dog tag data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: doubleTags
+    desc: Display as double tag
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[["name", "610-27-5955", "A POS"], true] call ace_dogtags_fnc_showDogtag'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dogtags/functions/fnc_showDogtag.sqf

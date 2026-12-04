@@ -1,0 +1,68 @@
+name: ace_cookoff_fnc_handleDamageBox
+desc: Handles all incoming damage for boxes.
+syntax:
+- call: !Unary
+  - box
+  - selection
+  - damage
+  - source
+  - ammo
+  - hitIndex
+  - instigator
+  - hitPoint
+  - ''
+  - context
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: Damage to be inflicted (can be nil)
+  right: !Array
+  - !Item
+    name: box
+    desc: Ammo box
+    type: Object
+  - !Item
+    name: selection
+    desc: Selection
+    type: String
+  - !Item
+    name: damage
+    desc: New level of damage
+    type: Number
+  - !Item
+    name: source
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: ammo
+    desc: Projectile that caused damage
+    type: String
+  - !Item
+    name: hitIndex
+    desc: Hit index
+    type: Number
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+  - !Item
+    name: hitPoint
+    desc: Hit point
+    type: String
+  - !Item
+    name: ''
+    desc: Direct hit (not used)
+    type: Boolean
+  - !Item
+    name: context
+    desc: Context
+    type: Number
+examples:
+- _this call ace_cookoff_fnc_handleDamageBox
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cookoff/functions/fnc_handleDamageBox.sqf

@@ -1,0 +1,20 @@
+name: BIS_fnc_stringToMarkerLocal
+desc: Converts serialized data from [[BIS_fnc_markerToString]] into a [[Multiplayer Scripting#Locality|local]] map marker.
+syntax:
+- call: !Unary data
+  ret:
+    type: String
+    desc: created [[Multiplayer Scripting#Locality|local]] marker
+  right: !Item
+    name: data
+    desc: serialized data
+    type: String
+groups:
+- Map and Markers
+effect_loc: Local
+since:
+  arma3: '1.92'
+examples:
+- <sqf>"|marker_0|[3799.0110,2781.9880,0.0000]|mil_pickup|ICON|[1,1]|0|Solid|Default|1|You are here" call BIS_fnc_stringToMarkerLocal;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_stringToMarkerLocal

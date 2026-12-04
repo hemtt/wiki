@@ -1,0 +1,46 @@
+name: BIS_fnc_missionSelector
+desc: Function that draws clickable, hoverable and animated icons on the map that execute a user-defined code when pressed.
+syntax:
+- call: !Unary
+  - area
+  - mapCenter
+  - missionsArray
+  ret:
+    type: Number
+    desc: index of the chosen mission
+  right: !Array
+  - !Item
+    name: area
+    desc: used to determine map's zoom, format [width, height]
+    type: !ArrayUnsized
+      value: Number
+    optional: true
+    default: '[100,100]'
+  - !Item
+    name: mapCenter
+    desc: center position where the map camera will be positioned
+    type: Position2d
+    optional: true
+    default: '[0,0]'
+  - !Item
+    name: missionsArray
+    desc: |-
+      list of selectable missions and their parameters, to format [pos, text, tooltip, picture, code]:
+      * pos: [[Array]] - where the clickable marker will be placed
+      * text: [[String]] - text that should be displayed next to the icon
+      * tooltip: [[String]] - text to be displayed in the tooltip (on mouse over)
+      * picture: [[String]] - location of the picture to be displayed in the tooltip
+      * code: [[Code]] - code spawned when the icon is clicked
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Systems
+effect_loc: Local
+since:
+  arma3: '1.78'
+examples:
+- "<sqf>\nprivate _area = [750, 400];\nprivate _missionsList =\n[\n\t[\n\t\tgetMarkerPos \"BIS_briefMarkerINFANTRY\",\n\t\t\"Infantry\",\n\t\t\"Your mission is to do stuff\",\n\t\t\"AnimBriefing\\intro_stage1a_CA.paa\",\n\t\t{ hint \"infantry mission selected\" }\n\t],\n\t[\n\t\tgetMarkerPos \"BIS_briefMarkerSPECIALFORCES\",\n\t\t\"Special Forces\",\n\t\t\"Your mission is to do stuff but in a more special way\",\n\t\t\"AnimBriefing\\intro_stage1a_CA.paa\",\n\t\t{ hint \"special forces mission selected\" }\n\t]\n];\n\nprivate _index = [_area, getMarkerPos \"BIS_cameraCenter\", _missionsList] call BIS_fnc_missionSelector;\nprivate _missionDetails = _missionsList select _index;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_missionSelector

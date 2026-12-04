@@ -1,0 +1,43 @@
+name: BIS_fnc_crows
+desc: Spawns flock of crows circling the area.
+syntax:
+- call: !Unary
+  - position
+  - '''''areaSize'''''
+  - '''''number'''''
+  - '''''height'''''
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: list of spawned crows<br><br>
+  right: !Array
+  - !Item
+    name: position
+    desc: (in format [[position]]) or [[Object]] (object position) or [[String]] (marker position)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: areaSize
+    desc: 'area radius - default: 50'
+    type: Number
+    optional: true
+  - !Item
+    name: number
+    desc: 'of crows - (Optional) default: areaSize/5'
+    type: Number
+  - !Item
+    name: height
+    desc: 'height in which crows flies - default: 30 + random 10'
+    type: Number
+    optional: true
+groups:
+- Environment
+effect_loc: Local
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>bis_crows = [BIS_scientist, 20, 8, 20] call BIS_fnc_crows;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_crows

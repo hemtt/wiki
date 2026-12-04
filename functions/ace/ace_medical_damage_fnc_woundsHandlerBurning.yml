@@ -1,0 +1,27 @@
+name: ace_medical_damage_fnc_woundsHandlerBurning
+desc: Custom wound handler for burns. Stores up small damage events until there's enough to create a wound.
+syntax:
+- call: !Unary
+  - unit
+  - allDamages
+  - typeOfDamage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit That Was Hit
+    type: Object
+  - !Item
+    name: allDamages
+    desc: Damage done to each body part
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: typeOfDamage
+    desc: Type of the damage done
+    type: String
+examples:
+- '[player, [[0.5, "Body", 0.5]], "burning"] call ace_medical_damage_fnc_woundsHandlerBurning'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_damage/functions/fnc_woundsHandlerBurning.sqf

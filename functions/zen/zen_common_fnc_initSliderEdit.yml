@@ -1,0 +1,96 @@
+name: zen_common_fnc_initSliderEdit
+desc: |-
+  Initializes a slider with an edit box showing its value.
+
+  Formatting can be specified as:
+  - NUMBER of displayed decimal places.
+  - CODE which is passed the value (_this) and must return a STRING.
+
+  If a non-positive speed value is provided, an appropriate speed will be calculated based on the range.
+
+  Is percentage will make the slider and edit controls properly handle the value as a percentage.
+  The displayed value will be multiplied by 100 and formatted with a percent sign.
+  The returned value will still be within the min and max values (ideally 0 to 1).
+  This allows the user to input a percent from 0 to 100 instead of 0 to 1.
+
+  Optionally, a value changed callback can be provided. This code will be called any time
+  the value of the slider or edit changes. It is passed the following parameters:
+  0: Slider <CONTROL>
+  1: Edit <CONTROL>
+  2: Value <NUMBER>
+  3: Arguments <ANY>
+syntax:
+- call: !Unary
+  - ctrlSlider
+  - ctrlEdit
+  - min
+  - max
+  - value
+  - speed
+  - formatting
+  - isPercentage
+  - fnc_valueChanged
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlSlider
+    desc: Slider
+    type: Control
+  - !Item
+    name: ctrlEdit
+    desc: Edit
+    type: Control
+  - !Item
+    name: min
+    desc: Min
+    type: Number
+  - !Item
+    name: max
+    desc: Max
+    type: Number
+  - !Item
+    name: value
+    desc: Value
+    type: Number
+  - !Item
+    name: speed
+    desc: Speed
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: formatting
+    desc: Formatting
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    optional: true
+    default: '0'
+  - !Item
+    name: isPercentage
+    desc: Is Percentage
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: fnc_valueChanged
+    desc: Value Changed
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: args
+    desc: Arguments
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[CONTROL, CONTROL, 0, 1, 0.5, 0.05, 0] call zen_common_fnc_initSliderEdit'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_initSliderEdit.sqf

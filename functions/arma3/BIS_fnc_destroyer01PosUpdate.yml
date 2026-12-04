@@ -1,0 +1,23 @@
+name: BIS_fnc_destroyer01PosUpdate
+desc: |-
+  Moves all parts of a multi-part ship back onto their places after the ship's base object has been moved. For every part stored in the base's {{hl|"bis_carrierParts"}} variable (see [[BIS_fnc_destroyer01Init]]), it applies the base's direction, pitch and bank and puts the part on its memory point of the base.
+  The function is called by the {{hl|Dragged3DEN}} event handler of the ship's base class, so that the ship follows when it is dragged in the Eden Editor. It does nothing outside the server.
+syntax:
+- call: !Unary
+  - ship
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ship
+    desc: the ship's base object
+    type: Object
+groups:
+- Destroyer
+effect_loc: Global
+since:
+  arma3: '1.84'
+examples:
+- "Event handler of the ship's base class:\n<syntaxhighlight lang=\"cpp\">\nclass EventHandlers\n{\n\tDragged3DEN = \"_this call BIS_fnc_Destroyer01PosUpdate\";\n};\n</syntaxhighlight>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_destroyer01PosUpdate

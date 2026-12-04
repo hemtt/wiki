@@ -1,0 +1,22 @@
+name: acre_sys_intercom_fnc_switchIntercomFast
+desc: Handles the intercom switching keybind.
+syntax:
+- call: !Unary
+  - dir
+  - disconnectOthers
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: dir
+    desc: Intercom change amount (expected -1 or 1)
+    type: Number
+  - !Item
+    name: disconnectOthers
+    desc: Disconnect others
+    type: Boolean
+examples:
+- '[1, true] call acre_sys_intercom_fnc_switchIntercomFast'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_switchIntercomFast.sqf

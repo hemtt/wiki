@@ -1,0 +1,28 @@
+name: BIS_fnc_dbConfigPath
+desc: If there is a database present in the config (config.cpp or descritpion.ext) then this function can be used to get the config path of the passed array. So it basically converts the array into a config entry.
+syntax:
+- call: !Unary
+  - path
+  - config
+  ret:
+    type: Config
+    desc: Config path to the class or value
+  right: !Array
+  - !Item
+    name: path
+    desc: Path to class or value
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: config
+    desc: Database config
+    type: Config
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbConfigPath

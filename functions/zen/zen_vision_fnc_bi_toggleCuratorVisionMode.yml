@@ -1,0 +1,24 @@
+name: zen_vision_fnc_bi_toggleCuratorVisionMode
+desc: Toggles between avaiable curator vision modes.
+syntax:
+- call: !Unary
+  - curator
+  - change
+  ret:
+    type: Number
+    desc: Current mode
+  right: !Array
+  - !Item
+    name: curator
+    desc: Curator
+    type: Object
+  - !Item
+    name: change
+    desc: Change
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[LOGIC, 1] call BIS_fnc_toggleCuratorVisionMode'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/vision/functions/fnc_bi_toggleCuratorVisionMode.sqf

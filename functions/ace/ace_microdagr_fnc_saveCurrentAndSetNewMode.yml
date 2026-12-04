@@ -1,0 +1,18 @@
+name: ace_microdagr_fnc_saveCurrentAndSetNewMode
+desc: |-
+  Saves the current mode and sets a new mode
+  Used to backup display when switching display modes
+syntax:
+- call: !Unary
+  - newMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newMode
+    desc: New Mode
+    type: Number
+examples:
+- '[2] call ace_microdagr_fnc_saveCurrentAndSetNewMode'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/microdagr/functions/fnc_saveCurrentAndSetNewMode.sqf

@@ -1,0 +1,17 @@
+name: acre_sys_rpc_fnc_handleData
+desc: Handles the receipt of messages from the teamspeak plugin. Firstly by de-serializing the recieved message. It will then call any procedure handlers.
+syntax:
+- call: !Unary
+  - message
+  ret:
+    type: Boolean
+    desc: Handled (returns true if a handler was called)
+  right: !Array
+  - !Item
+    name: message
+    desc: Message
+    type: String
+examples:
+- '["localStopSpeaking:1,0,'''',"] call acre_sys_rpc_fnc_handleData'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rpc/fnc_handleData.sqf

@@ -1,0 +1,21 @@
+name: BIS_fnc_taskCurrent
+desc: 'Returns unit''s current task. {{Feature|informative| See [[Arma 3: Task Framework]] for more information.}}'
+syntax:
+- call: !Unary unit
+  ret:
+    type: String
+    desc: task ID
+  right: !Item
+    name: unit
+    desc: unit to be checked
+    type: Object
+groups:
+- Tasks
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _currentTask = player call BIS_fnc_taskCurrent;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_taskCurrent

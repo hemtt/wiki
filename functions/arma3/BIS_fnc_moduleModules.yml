@@ -1,0 +1,21 @@
+name: BIS_fnc_moduleModules
+desc: Scans synchronized objects and returns synchronized modules
+syntax:
+- call: !Unary
+  - module
+  ret:
+    type: !ArrayUnsized
+      value: Object
+    desc: Modules
+  right: !Array
+  - !Item
+    name: module
+    type: Anything
+groups:
+- Modules
+since:
+  arma3: '1.00'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_moduleModules

@@ -1,0 +1,75 @@
+name: BIS_fnc_diagAAR
+desc: |-
+  Opens an '''AAR''' (After Action Review) display and fills it with data and Event Handlers. The display replays recordings made by [[BIS_fnc_diagAARrecord]] (recording is enabled by {{hl|1=diagAAR = 1;}} in the mission's [[Description.ext]]), which are stored in [[profileNamespace]] in the variable "BIS_fnc_diagAAR_data".
+  {{Feature|important|
+  [[BIS_fnc_diagAARrecord]] '''must''' have been previously executed to have data to display. If there are no recordings for the current world, the display is closed and an error message is shown.}}
+
+  The display lists the recorded missions of the current world and their recordings:
+  * selecting a mission draws the player's path from all its recordings on the map, with start and end markers, death markers and circles where the player moved less than 5 m between two steps
+  * selecting a recording plays it back, one recorded step per second: units are drawn with their side colour (black when dead) and the player is highlighted; the player's deaths are marked in red on the timeline slider, which can be dragged to jump in time
+  Keys:
+  * {{Controls|Space}} - pause / resume the playback
+  * {{Controls|I}} - cycle unit labels: none, unit identifier, unit type, damage
+  * {{Controls|Del}} - delete the selected recording; {{Controls|Shift|Del}} - delete all recordings of the selected mission
+  * {{Controls|Esc}} - quit the display (after confirmation)
+
+  All modes except "Init" are used internally by the Event Handlers that "Init" adds to the display.
+syntax:
+- call: !Unary []
+  ret:
+    type: Boolean
+    desc: '[[true]] if the AAR display ("RscDisplayAAR") was created, as returned by [[createDialog]]'
+  right: !Array []
+- call: !Unary
+  - mode
+  - arguments
+  ret:
+    type: Boolean
+    desc: for "Display_keydown" ([[true]] for {{Controls|Esc}} and {{Controls|Space}}, which overrides the default action of these keys), [[Nothing]] for the other modes
+  right: !Array
+  - !Item
+    name: mode
+    desc: ''
+    type: !StringEnum
+    - value: Init
+      desc: Fill display with AAR data
+      since: null
+    - value: Init_List
+      desc: '''''internal function usage'''''
+      since: null
+    - value: Display_keydown
+      desc: '''''internal function usage'''''
+      since: null
+    - value: Timeline_sliderposchanged
+      desc: '''''internal function usage'''''
+      since: null
+    - value: ListMissions_lbselchanged
+      desc: '''''internal function usage'''''
+      since: null
+    - value: ListSessions_lbselchanged
+      desc: '''''internal function usage''''; it plays the recording in a loop and must be [[spawn]]ed'
+      since: null
+    - value: draw
+      desc: '''''internal function usage'''''
+      since: null
+  - !Item
+    name: arguments
+    desc: |-
+      * "Init" arguments: [display]: [[Display]]
+      * "Init_List" arguments: [display]: [[Display]]
+      * "Display_keydown" arguments: see [[User_Interface_Event_Handlers#onKeyDown|onKeyDown]] event
+      * "Timeline_sliderposchanged" arguments: see [[User_Interface_Event_Handlers#onSliderPosChanged|onSliderPosChanged]] event
+      * "ListMissions_lbselchanged" arguments: see [[User_Interface_Event_Handlers#onLbSelChanged|onLBSelChanged]] event
+      * "ListSessions_lbselchanged" arguments: see [[User_Interface_Event_Handlers#onLbSelChanged|onLBSelChanged]] event
+      * "draw" arguments: see [[User_Interface_Event_Handlers#onDraw|onDraw]] event
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[] call BIS_fnc_diagAAR; // opens the AAR display</sqf>
+- <sqf>["Init", [_anAARDisplay]] call BIS_fnc_diagAAR;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_diagAAR

@@ -1,0 +1,42 @@
+name: ace_repair_fnc_doPatchWheelProgress
+desc: Called by repair action / progress bar. Raise events to set the new hitpoint damage.
+syntax:
+- call: !Unary
+  - args
+  - elapsedTime
+  - totalTime
+  ret:
+    type: Boolean
+    desc: Should patching continue?
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Unit that does the patching
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Vehicle to patch
+      since: null
+    - name: element2
+      type: String
+      default: null
+      desc: Selected wheel hitpoint
+      since: null
+  - !Item
+    name: elapsedTime
+    desc: Elapsed Time
+    type: Number
+  - !Item
+    name: totalTime
+    desc: Total Time
+    type: Number
+examples:
+- '[[unit, vehicle, "hitpoint"], 1, 2] call ace_repair_fnc_doPatchWheelProgress'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_doPatchWheelProgress.sqf

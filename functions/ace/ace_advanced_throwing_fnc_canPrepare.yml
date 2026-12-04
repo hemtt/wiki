@@ -1,0 +1,24 @@
+name: ace_advanced_throwing_fnc_canPrepare
+desc: Checks if a throwable can be prepared.
+syntax:
+- call: !Unary
+  - unit
+  - ignoreLastThrownTime
+  ret:
+    type: Boolean
+    desc: Can Prepare
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: ignoreLastThrownTime
+    desc: Ignore Last Thrown Time
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[unit] call ace_advanced_throwing_fnc_canPrepare'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_throwing/functions/fnc_canPrepare.sqf

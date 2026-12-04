@@ -1,0 +1,30 @@
+name: BIS_fnc_bitwiseXOR
+desc: "Performs bitwise XOR operation on two decimal or hexadecimal unsigned 24 bit integers <br>(Hexadecimal number representation is simply auto-converted into decimal by the engine)<br><br>\n'''Limitations''':<br>\nDue to various limitations of the Real Virtuality engine this function is \nintended to work with unsigned 24 bit integers only. This means that the \nsupported range is 2^0...2^24 (1...16777216)"
+syntax:
+- call: !Unary
+  - num1
+  - num2
+  ret:
+    type: Number
+    desc: decimal number
+  right: !Array
+  - !Item
+    name: num1
+    desc: decimal or hexadecimal unsigned 24 bit integer
+    type: Number
+  - !Item
+    name: num2
+    desc: decimal or hexadecimal unsigned 24 bit integer
+    type: Number
+groups:
+- Bitwise
+since:
+  arma3: '1.66'
+examples:
+- |-
+  <sqf>[1 + 4 + 16, 1] call BIS_fnc_bitwiseXOR; // 20
+  [1 + 2 + 32, 4 + 8] call BIS_fnc_bitwiseXOR; // 47
+  [16 + 32, 4 + 16] call BIS_fnc_bitwiseXOR; // 36
+  [1 + 16 + 32, 2 + 32] call BIS_fnc_bitwiseXOR; // 19</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_bitwiseXOR

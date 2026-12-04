@@ -1,0 +1,38 @@
+name: acre_sys_radio_fnc_playRadioSound
+desc: Plays a radio sound.
+syntax:
+- call: !Unary
+  - radioId
+  - className
+  - ''
+  - direction
+  - volume
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique Radio ID
+    type: String
+  - !Item
+    name: className
+    desc: Sound classname
+    type: String
+  - !Item
+    name: ''
+    desc: Position (unused)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: direction
+    desc: Direction
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: volume
+    desc: Volume
+    type: Number
+examples:
+- '["ACRE_PRC343_ID_1", "Acre_GenericClickOff", [0,0,0], [0,1,0], 0.3] call acre_sys_radio_fnc_playRadioSound'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_playRadioSound.sqf

@@ -1,0 +1,42 @@
+name: BIS_fnc_hasItem
+desc: |-
+  Returns [[true]] if object contains given item in inventory / cargo storage.
+  {{Feature | important | This function performs a deep search of inventory / cargo storage, thus is not suitable for per-frame execution.}}
+syntax:
+- call: !Unary
+  - object
+  - item
+  - searchCrew
+  ret:
+    type: Boolean
+    desc: '[[true]] if has item'
+  right: !Array
+  - !Item
+    name: object
+    desc: unit, vehicle, container or group of units (since v1.95)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+  - !Item
+    name: item
+    desc: item to find
+    type: String
+  - !Item
+    name: searchCrew
+    desc: '[[true]] to search vehicle crew as well if object is a vehicle'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Inventory
+since:
+  arma3: '1.94'
+examples:
+- <sqf>[player, "ItemMap"] call BIS_fnc_hasItem;</sqf>
+- <sqf>[tank, "FirstAidKit", true] call BIS_fnc_hasItem;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_hasItem

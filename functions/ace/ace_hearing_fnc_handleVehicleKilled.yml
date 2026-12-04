@@ -1,0 +1,31 @@
+name: ace_hearing_fnc_handleVehicleKilled
+desc: Handles the explosion noise when a vehicle is destroyed.
+syntax:
+- call: !Unary
+  - vehicle
+  - ''
+  - ''
+  - useEffects
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: ''
+    desc: Killer
+    type: Object
+  - !Item
+    name: ''
+    desc: Instigator
+    type: Object
+  - !Item
+    name: useEffects
+    desc: Use effects
+    type: Boolean
+examples:
+- '[vehicle player, player, player, true] call ace_hearing_fnc_handleVehicleKilled'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_handleVehicleKilled.sqf

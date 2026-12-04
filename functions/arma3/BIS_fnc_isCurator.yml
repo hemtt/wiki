@@ -1,0 +1,18 @@
+name: BIS_fnc_isCurator
+desc: Returns if given object is curator logic. Despite the misleading name this does not check if a player has access to Zeus. It just check if the given object's simulation is of type "curator".
+syntax:
+- call: !Unary object
+  ret:
+    type: Boolean
+  right: !Item
+    name: object
+    desc: object which should be checked
+    type: Object
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>player call BIS_fnc_isCurator;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isCurator

@@ -1,0 +1,65 @@
+name: BIS_fnc_addRespawnPosition
+desc: 'Add a respawn position for the [[Arma 3: Respawn|{{arma3}} Respawn Menu]].'
+syntax:
+- call: !Unary
+  - target
+  - position
+  - name
+  ret:
+    type: !ArraySized
+    - name: target
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: id
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    desc: (used in [[BIS_fnc_removeRespawnPosition]])
+  right: !Array
+  - !Item
+    name: target
+    desc: receiver of the respawn position. Use [[missionNamespace]] to add the position to everyone
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Side
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+  - !Item
+    name: position
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: format [[Position#PositionATL|PositionATL]]
+      since: null
+    - type: Object
+      desc: specific object. When some crew positions are available and unlocked, players will be respawned on them, otherwise they will appear around the object.
+      since: null
+    - type: String
+      desc: marker name
+      since: null
+  - !Item
+    name: name
+    desc: respawn name, can be text or link to localization key
+    type: String
+    optional: true
+groups:
+- Respawn
+effect_loc: Global
+since:
+  arma3: '0.50'
+examples:
+- <sqf>[west, myRespawnAPC] call BIS_fnc_addRespawnPosition;</sqf>
+- <sqf>myRespawn = [missionNamespace,"arena","Battle Arena"] call BIS_fnc_addRespawnPosition;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_addRespawnPosition

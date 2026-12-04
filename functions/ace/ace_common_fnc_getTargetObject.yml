@@ -1,0 +1,17 @@
+name: ace_common_fnc_getTargetObject
+desc: Get the nearest object the player is looking at. Used for laser designator instead of cursorTarget.
+syntax:
+- call: !Unary
+  - maxDistance
+  ret:
+    type: Object
+    desc: Nearest object in line of sight, objNull if none are found
+  right: !Array
+  - !Item
+    name: maxDistance
+    desc: Maximum search distance
+    type: Number
+examples:
+- '[56] call ace_common_fnc_getTargetObject'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getTargetObject.sqf

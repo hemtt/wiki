@@ -1,0 +1,32 @@
+name: zen_common_fnc_isReloading
+desc: Checks if the given unit or vehicle's weapon or muzzle is reloading.
+syntax:
+- call: !Unary
+  - entity
+  - turretPath
+  - weaponOrMuzzle
+  ret:
+    type: Boolean
+    desc: Is Reloading
+  right: !Array
+  - !Item
+    name: entity
+    desc: Unit or Vehicle
+    type: Object
+  - !Item
+    name: turretPath
+    desc: Turret Path - Only used if the given entity is a vehicle.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0]'
+  - !Item
+    name: weaponOrMuzzle
+    desc: Weapon or Muzzle - Use "" for current weapon.
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[_unit, "arifle_MX_F"] call zen_common_fnc_isReloading'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_isReloading.sqf

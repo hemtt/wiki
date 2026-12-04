@@ -1,0 +1,21 @@
+name: ace_common_fnc_eraseCache
+desc: Deletes a cached result
+syntax:
+- call: !Unary
+  - namespace
+  - uid
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: namespace
+    desc: Namespace (any type that supports setVariable) to store the cache on
+    type: Anything
+  - !Item
+    name: uid
+    desc: Cache uid
+    type: String
+examples:
+- '[NAMESPACE, "UID"] call ace_common_fnc_eraseCache'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_eraseCache.sqf

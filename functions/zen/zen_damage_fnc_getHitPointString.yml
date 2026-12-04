@@ -1,0 +1,19 @@
+name: zen_damage_fnc_getHitPointString
+desc: |-
+  Finds a localized string for the given hitpoint name.
+  Uses the hitpoint name if a string could not be found.
+syntax:
+- call: !Unary
+  - hitPoint
+  ret:
+    type: String
+    desc: Localized Hitpoint String
+  right: !Array
+  - !Item
+    name: hitPoint
+    desc: Hitpoint Name
+    type: String
+examples:
+- '["HitFuel"] call zen_damage_fnc_getHitPointString'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/damage/functions/fnc_getHitPointString.sqf

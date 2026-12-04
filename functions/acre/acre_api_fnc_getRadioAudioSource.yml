@@ -1,0 +1,17 @@
+name: acre_api_fnc_getRadioAudioSource
+desc: Gets the audio source currently selected on the provided radio ID.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: String
+    desc: Audio Source
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+examples:
+- _audioSource = ["ACRE_PRC148_ID_123"] call acre_api_fnc_getRadioAudioSource
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getRadioAudioSource.sqf

@@ -1,0 +1,16 @@
+name: CBA_fnc_removeUnitTrackProjectiles
+desc: Removes projectile tracking from a given unit or vehicle.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit or vehicle to track
+    type: Object
+examples:
+- '[vehicle player] call CBA_fnc_removeUnitTrackProjectiles;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/diagnostic/fnc_removeUnitTrackProjectiles.sqf

@@ -1,0 +1,45 @@
+name: BIS_fnc_dbValueSet
+desc: Add value to Scripted Database. If the provided path does not exist it is created, otherwise the value is overwritten. The passed array gets modified.
+syntax:
+- call: !Unary
+  - database
+  - path
+  - newValue
+  ret:
+    type: Boolean
+    desc: True if value was added
+  right: !Array
+  - !Item
+    name: database
+    desc: database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: path to value
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: newValue
+    desc: value to set
+    type: Anything
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>
+  private _db = ["#MILLER", ["&KILLS", 1000, "&RANK", "CAPTAIN"]];
+  [_db, ["miller","kills"],200] call BIS_fnc_dbValueSet;
+  _db // ["#MILLER",["&KILLS",200,"&RANK","CAPTAIN"]]
+  </sqf>
+- |-
+  <sqf>
+  private _db = ["#MILLER", ["&KILLS", 1000, "&RANK", "CAPTAIN"]];
+  [_db, ["miller","iq"],200] call BIS_fnc_dbValueSet;
+  _db // ["#MILLER",["&KILLS",1000,"&RANK","CAPTAIN","&IQ",200]]
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbValueSet

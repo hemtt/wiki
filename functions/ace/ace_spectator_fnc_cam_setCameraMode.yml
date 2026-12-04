@@ -1,0 +1,19 @@
+name: ace_spectator_fnc_cam_setCameraMode
+desc: |-
+  Function used to select the camera mode
+
+  Intended to run even if new mode == old mode, as it handles focus
+syntax:
+- call: !Unary
+  - newMode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: newMode
+    desc: New camera mode
+    type: Number
+examples:
+- '[1] call ace_spectator_fnc_cam_setCameraMode'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_cam_setCameraMode.sqf

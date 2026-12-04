@@ -1,0 +1,59 @@
+name: BIS_fnc_unitHeadgear
+desc: |-
+  Randomise headgear and facewear of a character.
+  {{Feature|important|If the randomization is disabled, only strings parameters will be processed, array will be ignored and considered as false.}}
+syntax:
+- call: !Unary
+  - unit
+  - headgear
+  - facewear
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: unit
+    type: Object
+  - !Item
+    name: headgear
+    desc: |-
+      if [[false]], change nothing to the headgear
+      valid Headgear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
+      headgear list with individual probability
+    type: !OneOf
+    - type: Boolean
+      desc: if [[false]], change nothing to the headgear
+      since: null
+    - type: String
+      desc: valid Headgear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: headgear list with individual probability
+      since: null
+  - !Item
+    name: facewear
+    desc: |-
+      if [[false]], change nothing to the facewear
+      valid facewear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
+      facewear list with individual probability
+    type: !OneOf
+    - type: Boolean
+      desc: if [[false]], change nothing to the facewear
+      since: null
+    - type: String
+      desc: valid facewear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: facewear list with individual probability
+      since: null
+groups:
+- Inventory
+argument_loc: Local
+since:
+  arma3: '1.48'
+examples:
+- "<sqf>\n[this] call BIS_fnc_unitHeadgear;\t\t\t\t\t// headgear and face wear, same as [this, [], []]\n[this, [], []] call BIS_fnc_unitHeadgear;\t\t\t// headgear only\n[this, nil, []] call BIS_fnc_unitHeadgear;\t\t\t// facewear only\n[this, \"myTemplate\"] call BIS_fnc_unitHeadgear;\t// class defined in Description.ext - CfgUnitTemplates\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_unitHeadgear

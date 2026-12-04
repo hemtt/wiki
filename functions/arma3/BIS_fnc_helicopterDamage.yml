@@ -1,0 +1,40 @@
+name: BIS_fnc_helicopterDamage
+desc: |-
+  Handling EH-based helicopter damage, event handler in question being {{sic|[[Arma 3: Event Handlers#Dammaged|Da''mm''aged]]}}.
+
+  {{Feature|informative|
+  Executed script is:
+  <sqf>helicopter execVM "hsim\air_h\data\scripts\main_rotor_destruction.sqf";</sqf>
+
+  helicopter rotor status can be found via variable '''HSim_mainRotorDestroyed''':
+  <sqf>_isRotorDestroyed = helicopter getVariable ["HSim_mainRotorDestroyed", false];</sqf>
+  }}
+syntax:
+- call: !Unary
+  - helicopter
+  - selection
+  - damage
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: helicopter
+    type: Object
+  - !Item
+    name: selection
+    desc: name of the helicopter selection receiving damage. Must be "main rotor"
+    type: String
+  - !Item
+    name: damage
+    desc: '''''selections damage. Will only trigger effects if ''''damage'''' &gt; 0.999'
+    type: Number
+groups:
+- Helicopters
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>myHelicopter addEventHandler ["Dammaged", { _this call BIS_fnc_helicopterDamage; }];</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_helicopterDamage

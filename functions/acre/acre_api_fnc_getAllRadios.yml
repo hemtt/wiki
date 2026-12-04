@@ -1,0 +1,12 @@
+name: acre_api_fnc_getAllRadios
+desc: Returns all radios defined in CfgAcreRadios. Caches result for future calls.
+syntax:
+- call: Nular
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '1: Radio Class Names <ARRAY> 2: Radio Display Names'
+examples:
+- '[] call acre_api_fnc_getAllRadios;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getAllRadios.sqf

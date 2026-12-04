@@ -1,0 +1,30 @@
+name: BIS_fnc_logFormat
+desc: "Display debug message. \n{{Feature|informative|{{hl|[[Description.ext#allowFunctionsLog|allowFunctionsLog]]}} has to be set to '''1''' in [[Description.ext]] for this function to have any effect.}}"
+syntax:
+- call: !Unary
+  - text
+  - parameters
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: text
+    desc: formatted message or first param
+    type: String
+  - !Item
+    name: parameters
+    desc: additional parameters
+    type: Anything
+    optional: true
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>["My logged name: %1, My position: %2", name player, getPos player] call BIS_fnc_logFormat;
+  // RPT output:
+  // 12:34:56 "BIS_fnc_log: [BIS_fnc_debugConsoleExec] My logged name: Miller, My position: [4866.73,21947.9,0.00143433]"</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_logFormat

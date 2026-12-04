@@ -1,0 +1,18 @@
+name: zen_garage_fnc_getVehicleData
+desc: Returns animation and texture data for given vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Vehicle data
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[car] call zen_garage_fnc_getVehicleData'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_getVehicleData.sqf

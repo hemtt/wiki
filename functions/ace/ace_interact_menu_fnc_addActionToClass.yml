@@ -1,0 +1,50 @@
+name: ace_interact_menu_fnc_addActionToClass
+desc: Inserts an ACE action to a class, under a certain path.
+syntax:
+- call: !Unary
+  - objectType
+  - typeNum
+  - parentPath
+  - action
+  - useInheritance
+  - classesExcludedFrom
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: The entry full path, which can be used to remove the entry, or add children entries .
+  right: !Array
+  - !Item
+    name: objectType
+    desc: TypeOf of the class
+    type: String
+  - !Item
+    name: typeNum
+    desc: Type of action, 0 for actions, 1 for self-actions
+    type: Number
+  - !Item
+    name: parentPath
+    desc: Parent path of the new action
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: action
+    desc: Action
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: useInheritance
+    desc: Use Inheritance
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: classesExcludedFrom
+    desc: Classes excluded from inheritance (children included)
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[typeOf cursorTarget, 0, ["ACE_TapShoulderRight"], VulcanPinchAction] call ace_interact_menu_fnc_addActionToClass;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_addActionToClass.sqf

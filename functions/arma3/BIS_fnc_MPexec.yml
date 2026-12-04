@@ -1,0 +1,54 @@
+name: BIS_fnc_MPexec
+desc: |-
+  Execute received remote execution. This function is used by [[BIS_fnc_MP]] and should not be called directly.
+  {{Feature|arma3|Obsolete and entirely effectless (empty file) since {{GVI|arma3|1.52}} and the introduction of [[remoteExec]]/[[remoteExecCall]].}}
+syntax:
+- call: !Unary
+  - packetName
+  - packetValue
+  ret:
+    type: Boolean
+    desc: true if function was executed successfully
+  right: !Array
+  - !Item
+    name: packetName
+    desc: packet variable name - always "BIS_fnc_MP_packet" (not used in the function)
+    type: String
+  - !Item
+    name: packetValue
+    desc: packet sent by [[BIS_fnc_MP]]; see its page for more details
+    type: !ArraySized
+    - name: params
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: functionName
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: target
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: isSpawn
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: isPersistent
+      type: Anything
+      default: null
+      desc: null
+      since: null
+groups:
+- Multiplayer
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["BIS_fnc_MP_packet", ["Hello World", "hint", true, true]] call BIS_fnc_MPexec;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_MPexec

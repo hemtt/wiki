@@ -1,0 +1,22 @@
+name: ace_scopes_fnc_getBoreHeight
+desc: Gets the bore height of the weapon & optic combination with the given weapon index
+syntax:
+- call: !Unary
+  - unit
+  - weaponIndex
+  ret:
+    type: Number
+    desc: bore height
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weaponIndex
+    desc: Weapon index
+    type: Number
+examples:
+- '[player, 0] call ace_scopes_fnc_getBoreHeight'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/scopes/functions/fnc_getBoreHeight.sqf

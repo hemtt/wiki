@@ -1,0 +1,26 @@
+name: zen_garage_fnc_handleMouse
+desc: Handles mouse movement for repositioning and rotating the camera.
+syntax:
+- call: !Unary
+  - ''
+  - mouseX
+  - mouseY
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Mouse control (not used)
+    type: Control
+  - !Item
+    name: mouseX
+    desc: Mouse X position
+    type: Number
+  - !Item
+    name: mouseY
+    desc: Mouse Y position
+    type: Number
+examples:
+- '[CONTROL, 0.5, 0.5] call zen_garage_fnc_handleMouse'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/garage/functions/fnc_handleMouse.sqf

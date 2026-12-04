@@ -1,0 +1,18 @@
+name: CBA_fnc_allNamespaces
+desc: Reports namespaces created with CBA_fnc_createNamespace.
+syntax:
+- call: Nular
+  ret:
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Location
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    desc: all custom namespaces
+examples:
+- _namespaces = call CBA_fnc_allNamespaces;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_allNamespaces.sqf

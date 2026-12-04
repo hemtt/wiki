@@ -1,0 +1,66 @@
+name: BIS_fnc_param
+desc: |-
+  Load a script parameter. See [[Arma 3: Functions Library#Loading Parameters|Arma 3: Functions Library]] for detailed description.
+
+  {{Feature|Arma3|Use [[param]] or [[params]] commands instead.}}
+syntax:
+- call: !Unary
+  - input
+  - index
+  - defaultValue
+  - dataTypes
+  - requiredCount
+  ret:
+    type: Anything
+  right: !Array
+  - !Item
+    name: input
+    desc: list of params
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: index
+    desc: selected index
+    type: Number
+  - !Item
+    name: defaultValue
+    desc: default param (used when param is missing or of wrong type).<br>You can overload default value by declaring variable ''BIS_fnc_<functionName>_<index>'' in [[Namespace]] where BIS_fnc_param is called from.<br>[[BIS_fnc_paramIn]] is a variant of the function with overloading disabled.
+    type: Anything
+    optional: true
+    default: Nothing
+  - !Item
+    name: dataTypes
+    desc: list of allowed type examples (e.g. ["",[],0,[[objNull]]])
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: Anything
+  - !Item
+    name: requiredCount
+    desc: if value is Array, checks if it has required number of elements
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    optional: true
+groups:
+- Arrays
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>_target = [_this, 0, objNull, [objNull,[]], [2,3]] call BIS_fnc_param;</sqf>
+  * if (_this select 0) is not defined, default objnull is used.
+  * if (_this select 0) is defined, but is neither of type [[Object]] nor [[Array]], error message is logged and default [[objNull]] is used.
+  * if (_this select 0) and is [[Array]], but it is count is neither 2 nor 3, error message is logged and default [[objNull]] is used.
+- |-
+  <sqf>_answer = [_this, 1, 42] call BIS_fnc_param;</sqf>
+  * if (_this select 1) is not defined, default 42 is used.
+  * no limit for data types or number of elements exists.
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_param

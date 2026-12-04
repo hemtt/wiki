@@ -1,0 +1,52 @@
+name: ace_tagging_fnc_generateStencilTexture
+desc: Generate a "Text to Texture"
+syntax:
+- call: !Unary
+  - text
+  - textSize
+  - textColor
+  - backgroundColor
+  - autoMultiline
+  - dimension
+  ret:
+    type: String
+    desc: Texture
+  right: !Array
+  - !Item
+    name: text
+    desc: Display Text
+    type: String
+  - !Item
+    name: textSize
+    desc: Text Size
+    type: Number
+    optional: true
+    default: '0.3'
+  - !Item
+    name: textColor
+    desc: Text Color (in HEX 6 or 8)
+    type: String
+    optional: true
+    default: '"000000" - black'
+  - !Item
+    name: backgroundColor
+    desc: Background Color (in HEX 6 or 8)
+    type: String
+    optional: true
+    default: '"00000000" - transparent'
+  - !Item
+    name: autoMultiline
+    desc: Auto newlines
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: dimension
+    desc: Texture Dimensions
+    type: Number
+    optional: true
+    default: '512'
+examples:
+- '["your text"] call ace_tagging_fnc_generateStencilTexture'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tagging/functions/fnc_generateStencilTexture.sqf

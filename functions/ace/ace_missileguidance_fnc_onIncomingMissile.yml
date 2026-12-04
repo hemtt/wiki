@@ -1,0 +1,26 @@
+name: ace_missileguidance_fnc_onIncomingMissile
+desc: Handles AI shooting a locking missile
+syntax:
+- call: !Unary
+  - target
+  - ammo
+  - shooter
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Target
+    type: Object
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+  - !Item
+    name: shooter
+    desc: Shooter
+    type: Object
+examples:
+- '[cursorTarget, "x", player] call ace_missileguidance_fnc_onIncomingMissile;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_onIncomingMissile.sqf

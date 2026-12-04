@@ -1,0 +1,23 @@
+name: ace_overheating_fnc_sendSpareBarrelsTemperaturesHint
+desc: |-
+  Collect the temperature of all the spare barrels a unit has and send a hint
+  to a client. Runs on the server.
+syntax:
+- call: !Unary
+  - player
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Target unit of the hint
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit that has the spare barrels
+    type: Object
+examples:
+- '[player, player] call ace_overheating_fnc_sendSpareBarrelsTemperaturesHint'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_sendSpareBarrelsTemperaturesHint.sqf

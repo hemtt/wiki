@@ -1,0 +1,24 @@
+name: CBA_fnc_execNextFrame
+desc: Executes a code once in non sched environment on the next frame.
+syntax:
+- call: !Unary
+  - function
+  - args
+  ret:
+    type: Anything
+    desc: Nothing Useful
+  right: !Array
+  - !Item
+    name: function
+    desc: The function to run.
+    type: Code
+  - !Item
+    name: args
+    desc: Parameters passed to the function executing. This will be the same array every execution.
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[{player sideChat format ["This is frame %1, not %2", diag_frameNo, _this select 0];}, [diag_frameNo]] call CBA_fnc_execNextFrame;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_execNextFrame.sqf

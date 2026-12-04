@@ -1,0 +1,28 @@
+name: zen_editor_fnc_switchStance
+desc: Sets the stance of the units and shows an icon as hint.
+syntax:
+- call: !Unary
+  - units
+  - stance
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: units
+    desc: Unit(s)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: stance
+    desc: Stance ("UP", "MIDDLE", "DOWN", "AUTO")
+    type: String
+examples:
+- '[cursorObject, "UP"] call zen_editor_fnc_switchStance'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/editor/functions/fnc_switchStance.sqf

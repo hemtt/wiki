@@ -1,0 +1,16 @@
+name: ace_overheating_fnc_checkSpareBarrelsTemperatures
+desc: Make the player check the temperature of his spare barrels
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Player
+    type: Object
+examples:
+- '[bob] call ace_overheating_fnc_checkSpareBarrelsTemperatures'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overheating/functions/fnc_checkSpareBarrelsTemperatures.sqf

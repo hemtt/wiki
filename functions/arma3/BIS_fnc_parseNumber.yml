@@ -1,0 +1,41 @@
+name: BIS_fnc_parseNumber
+desc: Return number from expression
+syntax:
+- call: !Unary value
+  ret:
+    type: Number
+    desc: parsed number, -1 if value is not a number
+  right: !Item
+    name: value
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+groups:
+- Math
+- Strings
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>private _result = 7.62 call BIS_fnc_parseNumber;
+  _result = "7.62" call BIS_fnc_parseNumber;
+  _result = { 7.62 } call BIS_fnc_parseNumber;</sqf>
+- |-
+  <sqf>
+  "[10,20,30]" call BIS_fnc_parseNumber; //returns [10,20,30]
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_parseNumber

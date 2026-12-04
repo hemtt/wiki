@@ -1,0 +1,21 @@
+name: zen_comments_fnc_handleMouseButtonUp
+desc: Handles releasing a mouse button on a comment's icon.
+syntax:
+- call: !Unary
+  - ''
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Mouse Control (not used)
+    type: Control
+  - !Item
+    name: button
+    desc: Button
+    type: Number
+examples:
+- '[CONTROL, 0] call zen_comments_fnc_handleMouseButtonUp'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_handleMouseButtonUp.sqf

@@ -1,0 +1,22 @@
+name: ace_dragging_fnc_createClone
+desc: Creates a draggable / carryable clone of a dead unit.
+syntax:
+- call: !Unary
+  - unit
+  - target
+  ret:
+    type: Object
+    desc: Cloned unit
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit dragging/carrying
+    type: Object
+  - !Item
+    name: target
+    desc: Dead unit
+    type: Object
+examples:
+- '[player, cursorObject] call ace_dragging_fnc_createClone;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_createClone.sqf

@@ -1,0 +1,27 @@
+name: CBA_fnc_viewDir
+desc: Reports azimuth and inclination of a units head or weapon direction.
+syntax:
+- call: !Unary
+  - vehicle
+  - weapon
+  ret:
+    type: Number
+    desc: 'Azimuth + Inclination <ARRAY> 0: _azimuth (0-360 degree, 0/360: North, 90: East, 180: South, 270: West) <NUMBER> 1: _inclination (90 to -90 degree, 0: horizontally forward)'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The Unit or Vehicle.
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon.
+    type: String
+    optional: true
+    default: nil
+examples:
+- |-
+  player call CBA_fnc_viewDir;
+  [player, currentWeapon player] call CBA_fnc_viewDir;
+  [vehicle player, "M2HB"] call CBA_fnc_viewDir;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_viewDir.sqf

@@ -1,0 +1,34 @@
+name: BIS_fnc_aircraftTailhookAi
+desc: Handles landing on the aircraft carrier for AI and player autopilot.
+syntax:
+- call: !Unary
+  - params
+  - isLanding
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: params
+    type: !ArraySized
+    - name: aircraft
+      type: Object
+      default: null
+      desc: null
+      since: null
+    - name: needsHook
+      type: Boolean
+      default: 'false'
+      desc: if [[false]], function will exit and no tailhook functionality is initialized
+      since: null
+  - !Item
+    name: isLanding
+    desc: whether the aircraft is landing
+    type: Boolean
+groups:
+- Aircraft Functionality
+since:
+  arma3: '1.70'
+examples:
+- '-'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_aircraftTailhookAi

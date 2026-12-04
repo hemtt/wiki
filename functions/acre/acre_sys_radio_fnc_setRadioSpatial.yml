@@ -1,0 +1,22 @@
+name: acre_sys_radio_fnc_setRadioSpatial
+desc: Sets the radio spatial configuration.
+syntax:
+- call: !Unary
+  - radio
+  - side
+  ret:
+    type: Boolean
+    desc: Radio spatial successfully updated
+  right: !Array
+  - !Item
+    name: radio
+    desc: Unique radio ID
+    type: String
+  - !Item
+    name: side
+    desc: Spatial configuration
+    type: String
+examples:
+- '[ARGUMENTS] call acre_sys_radio_fnc_setRadioSpatial'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_radio/fnc_setRadioSpatial.sqf

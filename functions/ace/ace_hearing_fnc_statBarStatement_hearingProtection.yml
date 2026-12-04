@@ -1,0 +1,21 @@
+name: ace_hearing_fnc_statBarStatement_hearingProtection
+desc: Bar statement for hearing protection.
+syntax:
+- call: !Unary
+  - stats
+  - config
+  ret:
+    type: Number
+    desc: Bar statement
+  right: !Array
+  - !Item
+    name: stats
+    desc: Stats
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_statBarStatement_hearingProtection.sqf

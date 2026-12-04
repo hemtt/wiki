@@ -1,0 +1,22 @@
+name: ace_common_fnc_lightIntensityFromObject
+desc: Calculate light intensity object 1 receives from object 2
+syntax:
+- call: !Unary
+  - unit
+  - lightSource
+  ret:
+    type: Number
+    desc: Brightest light level
+  right: !Array
+  - !Item
+    name: unit
+    desc: Object that receives light
+    type: Object
+  - !Item
+    name: lightSource
+    desc: Object that emits light
+    type: Object
+examples:
+- '[receiver, giver] call ace_common_fnc_lightIntensityFromObject'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_lightIntensityFromObject.sqf

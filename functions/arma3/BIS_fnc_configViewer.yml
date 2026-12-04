@@ -1,0 +1,64 @@
+name: BIS_fnc_configViewer
+desc: 'Opens the [[Arma 3: Splendid Config Viewer|Splendid&trade; Config Viewer]].'
+syntax:
+- call: !Unary
+  - parent
+  - cfg
+  - showOk
+  - onSelect
+  - onAdd
+  - header
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: |-
+      * When OK button is not displayed, empty array is returned
+      * Else, an array of currently selected entries in format [class ([[Config]]), param ([[String]])] is returned.
+  right: !Array
+  - !Item
+    name: parent
+    desc: parent display
+    type: Display
+    optional: true
+    default: mission display
+  - !Item
+    name: cfg
+    desc: root config
+    type: Config
+    optional: true
+    default: all configs
+  - !Item
+    name: showOk
+    desc: '[[true]] to display OK button. Script will then wait until viewer is closed and return selected class and param'
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: onSelect
+    desc: executed upon selecting a class. Must return [[String]], which will be shown as structured text instead of params. Currently evaluated config is passed in the {{hl|_this}} variable.
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: onAdd
+    desc: executed upon adding a class to list. Returned value (STRING) is item text. Empty string will skip the item. Currently evaluated config is passed in the {{hl|_this}} variable.
+    type: Code
+    optional: true
+    default: '{}'
+  - !Item
+    name: header
+    desc: custom header. Use %1 to refer to original name ("Splendid Config Viewer")
+    type: String
+    optional: true
+    default: '"%1"'
+groups:
+- Diagnostic
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>call BIS_fnc_configViewer;</sqf>
+- "<sqf>\nprivate _return = [\n\tnil,\n\tconfigFile >> \"CfgWeapons\",\n\ttrue,\n\tnil,\n\t{\n\t\tparams [\"_cfg\"];\n\t\tif (\n\t\t\tgetNumber(_cfg >> \"scope\") == 2 &&\n\t\t\t{ // Layzy evaluation\n\t\t\t\tgetNumber(_cfg >> \"type\") in [1,2,4] && // primary, secondary, handgun weapons\n\t\t\t\t{ !isClass (_cfg >> \"LinkedItems\") or getText(_cfg >> \"baseWeapon\") == configName _cfg } // only base weapons, no accessories\n\t\t\t}\n\t\t) exitWith {\n\t\t\t[_cfg] call BIS_fnc_displayName; // add the weapon with its displayname\n\t\t};\n\t\t\"\" // don't add\n\t},\n\t\"Select Weapon\"\n] call BIS_fnc_configViewer;\n_cfgSelected = _return param [0, configNull];\nsystemChat str [configName _cfgSelected, _cfgSelected];\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_configViewer

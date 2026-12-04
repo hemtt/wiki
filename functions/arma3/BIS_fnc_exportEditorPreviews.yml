@@ -1,0 +1,98 @@
+name: BIS_fnc_exportEditorPreviews
+desc: |-
+  Export screenshots of objects for [[:Category:Eden Editor|Eden Editor]] and Community Wiki to {{hl|<Arma 3 Profile>\Screenshots\EditorPreviews}} directory. See [[:Category:Arma 3: Assets|Arma 3 assets]].
+  {{Feature|informative|
+  The file is saved into ''Screenshots'' folder in the [[Profile]] directory. The folder is by default limited to 250 MB to prevent abuse.<br>
+  To increase the limit, add the following line at the end of the profile file:
+  <syntaxhighlight lang="cpp">maxScreenShotFolderSizeMB = 2000; // size in MB</syntaxhighlight>
+  }}
+syntax:
+- call: !Unary
+  - duration
+  - type
+  - sides
+  - mods
+  - addons
+  - classes
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: duration
+    desc: duration in seconds for which an objects remains on the screen before its screen is captured
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: type
+    desc: (Optional, default "all")
+    type: !StringEnum
+    - value: vehicles
+      desc: only characters and vehicles will be used
+      since: null
+    - value: props
+      desc: only props will be used
+      since: null
+    - value: all
+      desc: all objects will be used
+      since: null
+  - !Item
+    name: sides
+    desc: list of sides. Only objects of these sides will be used
+    type: !ArrayUnsized
+      value: Side
+    optional: true
+    default: all sides
+  - !Item
+    name: mods
+    desc: list of CfgMods classes. External mods should be prefixed with "@". Only objects belonging to these mods will be used
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: all mods
+  - !Item
+    name: addons
+    desc: list of CfgPatches classes. Only objects belonging to these addons will be used
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: all addons
+  - !Item
+    name: classes
+    desc: list of CfgVehicles classes. Only these objects will be used
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: all classes
+groups:
+- Diagnostic
+since:
+  arma3: '1.60'
+examples:
+- |-
+  <sqf>// All objects
+  [] spawn BIS_fnc_exportEditorPreviews;</sqf>
+- |-
+  <sqf>// All characters and vehicles. Capturing delay will be 0.5 seconds
+  [0.5, "vehicles"] spawn BIS_fnc_exportEditorPreviews;</sqf>
+- |-
+  <sqf>// BLUFOR characters and vehicles
+  [nil, "vehicles", [west]] spawn BIS_fnc_exportEditorPreviews;</sqf>
+- |-
+  <sqf>// Props in Karts DLC
+  [nil, "props", [], ["kart"]] spawn BIS_fnc_exportEditorPreviews;</sqf>
+- |-
+  <sqf>// All objects in specified addons
+  [nil, "all", [], [], ["A3_Armor_F_Slammer", "A3_Air_F_Heli_Heli_Transport_03"]] spawn BIS_fnc_exportEditorPreviews;</sqf>
+- |-
+  <sqf>// BLUFOR characters and vehicles in Marksmen DLC
+  [nil, "vehicles", [west], ["mark"]] spawn BIS_fnc_exportEditorPreviews;</sqf>
+- |-
+  <sqf>// Only the B_Soldier_F
+  [nil, "all", [], [], [], ["B_Soldier_F"]] spawn BIS_fnc_exportEditorPreviews;</sqf>
+- |-
+  <sqf>// Props in CBA
+  [nil, "props", [], ["@cba_a3"]] spawn BIS_fnc_exportEditorPreviews;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportEditorPreviews

@@ -1,0 +1,17 @@
+name: zen_common_fnc_isRemoteControlled
+desc: Checks if the given unit is currently remote controlled.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Unit is Remote Controlled
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[_unit] call zen_common_fnc_isRemoteControlled'
+public: true
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_isRemoteControlled.sqf

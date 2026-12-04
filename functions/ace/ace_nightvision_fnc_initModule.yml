@@ -1,0 +1,16 @@
+name: ace_nightvision_fnc_initModule
+desc: Initializes the settings for the disable NVGs in sight module.
+syntax:
+- call: !Unary
+  - module
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: module
+    desc: Module
+    type: Object
+examples:
+- '[_module] call ace_nightvision_fnc_initModule'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nightvision/functions/fnc_initModule.sqf

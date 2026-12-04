@@ -1,0 +1,61 @@
+name: BIS_fnc_dirIndicator
+desc: |-
+  Show a 4-directions indicator.<br>
+  Indicator GUI layer is 17, its [[Display]] is accessible with <sqf inline>uiNamespace getVariable "BIS_RscMissionScreen_dirIndicator"</sqf>.<br>
+  Can be reexecuted to change its colour, but once executed this function '''cannot''' be halted  until ''origin'''s death.
+syntax:
+- call: !Unary
+  - origin
+  - target
+  - color
+  - sizeCoef
+  ret:
+    type: ScriptHandle
+  right: !Array
+  - !Item
+    name: origin
+    desc: origin, usually [[player]]
+    type: Object
+  - !Item
+    name: target
+    desc: |-
+      code result must be [[Object]] or [[Position]]
+      [[missionNamespace]] variable name
+      any object
+      any position
+    type: !OneOf
+    - type: Code
+      desc: code result must be [[Object]] or [[Position]]
+      since: null
+    - type: String
+      desc: '[[missionNamespace]] variable name'
+      since: null
+    - type: Object
+      desc: any object
+      since: null
+    - type: Position
+      desc: any position
+      since: null
+  - !Item
+    name: color
+    type: ArrayColorRgba
+    optional: true
+    default: '[0.424,0.651,0.247,1] ({{arma2}} green)'
+  - !Item
+    name: sizeCoef
+    desc: size coefficient
+    type: Number
+    optional: true
+    default: 0.1045752 (command bar height)
+groups:
+- GUI
+argument_loc: Global
+effect_loc: Local
+since:
+  arma2oa: '1.56'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player, TheBoss, [0.706, 0.0745, 0.0196, 1]] call BIS_fnc_dirIndicator;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dirIndicator

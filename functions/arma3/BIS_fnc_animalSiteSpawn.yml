@@ -1,0 +1,31 @@
+name: BIS_fnc_animalSiteSpawn
+desc: Create an area that spawns animals. The animals will be created or deleted if a player is inside or outside the area's radius.
+syntax:
+- call: !Unary
+  - animalSite
+  - classnamesToSpawn
+  - radius
+  ret:
+    type: ScriptHandle
+  right: !Array
+  - !Item
+    name: animalSite
+    desc: the object to create the site around.
+    type: Object
+  - !Item
+    name: classnamesToSpawn
+    desc: animals that can be spawned.
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: radius
+    desc: the radius by which animals are created or deleted.
+    type: Number
+groups:
+- Ambient
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, ["rabbit_f", "turtle_f", "hen_random_f"], 200] call BIS_fnc_animalSiteSpawn;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_animalSiteSpawn

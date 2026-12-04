@@ -1,0 +1,31 @@
+name: ace_laser_fnc_rotateVectLineGetMap
+desc: Precomputes the map used by rotateVectLine to rotate a point around the line through two points.
+syntax:
+- call: !Unary
+  - p
+  - p1
+  - p2
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Map parameters for rotateVectLine
+  right: !Array
+  - !Item
+    name: p
+    desc: Point to rotate around
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: p1
+    desc: First point defining the line
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: p2
+    desc: Second point defining the line
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- call ace_laser_fnc_rotateVectLineGetMap
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_rotateVectLineGetMap.sqf

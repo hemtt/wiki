@@ -1,0 +1,23 @@
+name: BIS_fnc_reviveEhHandleHeal
+desc: Handles healing of unit. Unit gets fully healed after 10 seconds if current damage is smaller than initial damage, e.g. a medic healed the unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: if revive is enabled for given unit it always returns [[false]], if revive is disabled it returns [[Nothing]]
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit to be healed
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- |-
+  <sqf>[BIS_unit] call BIS_fnc_reviveEhHandleHeal;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveEhHandleHeal

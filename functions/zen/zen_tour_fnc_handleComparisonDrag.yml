@@ -1,0 +1,23 @@
+name: zen_tour_fnc_handleComparisonDrag
+desc: Handles the mouse events for a comparison control to enable dragging the divider.
+syntax:
+- call: !Unary
+  - ctrlMouse
+  - isDragging
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlMouse
+    desc: Mouse Area
+    type: Control
+  - !Item
+    name: isDragging
+    desc: Dragging - Starts or stops dragging when given.
+    type: Boolean
+    optional: true
+    default: nil
+examples:
+- '[CONTROL, true] call zen_tour_fnc_handleComparisonDrag'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_handleComparisonDrag.sqf

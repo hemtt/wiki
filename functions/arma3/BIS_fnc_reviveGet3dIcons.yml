@@ -1,0 +1,21 @@
+name: BIS_fnc_reviveGet3dIcons
+desc: Returns structured text that can be displayed in 'Hold Action' tech as animated unconscious state icon.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: StructuredText
+    desc: structured text with animated unconscious state 'Hold Action' icon.
+  right: !Array
+  - !Item
+    name: unit
+    desc: unconscious unit
+    type: Object
+groups:
+- Revive
+since:
+  arma3: '1.42'
+examples:
+- <sqf>private _structuredText = [BIS_unit] call BIS_fnc_reviveGet3dIcons;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_reviveGet3dIcons

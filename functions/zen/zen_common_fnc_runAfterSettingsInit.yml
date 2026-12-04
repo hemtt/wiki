@@ -1,0 +1,23 @@
+name: zen_common_fnc_runAfterSettingsInit
+desc: Executes the given code after settings are initialized.
+syntax:
+- call: !Unary
+  - function
+  - args
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: function
+    desc: Function
+    type: Code
+  - !Item
+    name: args
+    desc: Arguments
+    type: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[_function, _args] call zen_common_fnc_runAfterSettingsInit'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_runAfterSettingsInit.sqf

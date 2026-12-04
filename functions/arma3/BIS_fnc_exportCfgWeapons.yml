@@ -1,0 +1,49 @@
+name: BIS_fnc_exportCfgWeapons
+desc: 'Export list of weapons for Community Wiki [[:Category:Arma 3: Assets|Arma 3 Assets Category]].'
+syntax:
+- call: !Unary
+  - mode
+  - patches
+  - types
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+  right: !Array
+  - !Item
+    name: mode
+    desc: ''
+    type: !StringEnum
+    - value: Equipment
+      desc: null
+      since: null
+    - value: Item
+      desc: null
+      since: null
+    - value: VehicleWeapon
+      desc: null
+      since: null
+    - value: Weapon
+      desc: specific item type, based on [[BIS_fnc_itemType]]
+      since: null
+  - !Item
+    name: patches
+    desc: list of [[CfgPatches]] classes. Only weapons belonging to these addons will be used
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: <sqf inline>[]</sqf>
+  - !Item
+    name: types
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: <sqf inline>[]</sqf>
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n[\"Weapon\"]\t\t\tspawn BIS_fnc_exportCfgWeapons;\t// exports [[Arma 3: CfgWeapons Weapons]]\n[\"VehicleWeapon\"]\tspawn BIS_fnc_exportCfgWeapons;\t// exports [[Arma 3: CfgWeapons Vehicle Weapons]]\n[\"Item\"]\t\t\tspawn BIS_fnc_exportCfgWeapons;\t// exports [[Arma 3: CfgWeapons Items]]\n[\"Equipment\"]\t\tspawn BIS_fnc_exportCfgWeapons;\t// exports [[Arma 3: CfgWeapons Equipment]]\n[\"screenshots\"]\t\tspawn BIS_fnc_exportCfgWeapons;\t// screenshots\n[\"screenshotsTest\"]\tspawn BIS_fnc_exportCfgWeapons;\t// screenshots test mode, does nothing\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportCfgWeapons

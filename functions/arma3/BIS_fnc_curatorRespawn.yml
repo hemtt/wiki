@@ -1,0 +1,28 @@
+name: BIS_fnc_curatorRespawn
+desc: |-
+  Restore unit for curators after respawn.
+  When curator owner, it will transfer ownership to the new unit.
+  When editable by curator, it will remove the dead unit and register the new one.
+syntax:
+- call: !Unary
+  - newUnit
+  - oldUnit
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: newUnit
+    desc: new unit
+    type: Object
+  - !Item
+    name: oldUnit
+    desc: old, dead unit
+    type: Object
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[BIS_newUnit,BIS_oldUnit] call BIS_fnc_curatorRespawn;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_curatorRespawn

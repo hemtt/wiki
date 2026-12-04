@@ -1,0 +1,22 @@
+name: zen_comments_fnc_handleKeyDown
+desc: Handles pressing a key down in the Zeus display.
+syntax:
+- call: !Unary
+  - ''
+  - key
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: ''
+    desc: Display (not used)
+    type: Display
+  - !Item
+    name: key
+    desc: Key Code
+    type: Number
+examples:
+- '[DISPLAY, 0] call zen_comments_fnc_handleKeyDown'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/comments/functions/fnc_handleKeyDown.sqf

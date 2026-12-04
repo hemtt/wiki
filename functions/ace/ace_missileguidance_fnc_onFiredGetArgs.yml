@@ -1,0 +1,48 @@
+name: ace_missileguidance_fnc_onFiredGetArgs
+desc: Gets guidance args for a fired missile, running fired EHs and returning the full guidance arg array
+syntax:
+- call: !Unary
+  - shooter
+  - weapon
+  - ''
+  - mode
+  - ammo
+  - ''
+  - projectile
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Guidance Arg Array
+  right: !Array
+  - !Item
+    name: shooter
+    desc: Shooter (Man/Vehicle)
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+  - !Item
+    name: ''
+    desc: Muzzle (not used)
+    type: String
+  - !Item
+    name: mode
+    desc: Mode
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+  - !Item
+    name: ''
+    desc: Magazine (not used)
+    type: String
+  - !Item
+    name: projectile
+    desc: Projectile
+    type: Object
+examples:
+- '[player, "", "", "", "ACE_Javelin_FGM148", "", theMissile] call ace_missileguidance_fnc_onFiredGetArgs'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_onFiredGetArgs.sqf

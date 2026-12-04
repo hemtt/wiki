@@ -1,0 +1,22 @@
+name: zen_dialog_fnc_close
+desc: Closes the given dialog. Handles calling the appropriate confirm/cancel function and saving values.
+syntax:
+- call: !Unary
+  - display
+  - confirmed
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: confirmed
+    desc: Confirmed
+    type: Boolean
+examples:
+- '[DISPLAY, true] call zen_dialog_fnc_close'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_close.sqf

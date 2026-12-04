@@ -1,0 +1,26 @@
+name: ace_atragmx_fnc_insert_c1_ballistic_coefficient_data
+desc: Inserts entry in the c1 ballistic coefficient vs. distance interpolation table
+syntax:
+- call: !Unary
+  - transonicRange
+  - subsonicRange
+  - c1
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: transonicRange
+    desc: Transonic range
+    type: Number
+  - !Item
+    name: subsonicRange
+    desc: Subsonic range
+    type: Number
+  - !Item
+    name: c1
+    desc: C1 ballistic coefficient
+    type: Number
+examples:
+- '[800, 1200, 0.485] call ace_atragmx_fnc_insert_c1_ballistic_coefficient_data'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/atragmx/functions/fnc_insert_c1_ballistic_coefficient_data.sqf

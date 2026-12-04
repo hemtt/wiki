@@ -1,0 +1,23 @@
+name: BIS_fnc_activateAddons
+desc: Activate addons upon mission start. Doesn't work when the mission is already running.
+syntax:
+- call: !Unary
+  - addons
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: activated addons
+  right: !Array
+  - !Item
+    name: addons
+    desc: addon classes from CfgPatches or object classes from CfgVehicles
+    type: !ArrayUnsized
+      value: String
+groups:
+- Systems
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["class_1","class_2"] call BIS_fnc_activateAddons;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_activateAddons

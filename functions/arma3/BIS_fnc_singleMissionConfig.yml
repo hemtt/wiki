@@ -1,0 +1,22 @@
+name: BIS_fnc_singleMissionConfig
+desc: Returns config of current single mission.
+syntax:
+- call: Nular
+  ret:
+    type: !OneOf
+    - type: Config
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: returns [[Config]] if mission was found, otherwise [[Nothing]]
+groups:
+- Missions
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _config = call BIS_fnc_singleMissionConfig;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_singleMissionConfig

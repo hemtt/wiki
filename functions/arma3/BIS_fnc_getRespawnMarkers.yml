@@ -1,0 +1,31 @@
+name: BIS_fnc_getRespawnMarkers
+desc: Returns all respawn markers for given side.
+syntax:
+- call: !Unary
+  - side
+  - vehicleMarkers
+  ret:
+    type: !ArrayUnsized
+      value: String
+    desc: respawn markers of given side
+  right: !Array
+  - !Item
+    name: side
+    desc: side to which returned markers belong to
+    type: Side
+    optional: true
+    default: <sqf inline>player call BIS_fnc_objectSide</sqf>
+  - !Item
+    name: vehicleMarkers
+    desc: '[[true]] to return vehicle respawn markers, [[false]] to return units respawn markers'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[west, false] call BIS_fnc_getRespawnMarkers;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getRespawnMarkers

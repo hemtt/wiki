@@ -1,0 +1,24 @@
+name: ace_minedetector_fnc_activateDetector
+desc: Activates the mine detector. Selects the mine detector if not selected.
+syntax:
+- call: !Unary
+  - unit
+  - detectorType
+  ret:
+    type: Boolean
+    desc: If the detector was activated
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: detectorType
+    desc: Detector type
+    type: String
+    optional: true
+    default: currentWeapon Unit
+examples:
+- '[player, currentWeapon player] call ace_minedetector_fnc_activateDetector'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/minedetector/functions/fnc_activateDetector.sqf

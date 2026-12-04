@@ -1,0 +1,16 @@
+name: ace_laser_fnc_handleLaserTargetCreation
+desc: Associates a newly created laser target to it's owner
+syntax:
+- call: !Unary
+  - targetObject
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: targetObject
+    desc: Vanilla Laser (base type LaserTarget)
+    type: Object
+examples:
+- '[laserTarget player] call ace_laser_fnc_handleLaserTargetCreation;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_handleLaserTargetCreation.sqf

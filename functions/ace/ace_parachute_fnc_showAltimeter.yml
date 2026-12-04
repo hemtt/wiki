@@ -1,0 +1,16 @@
+name: ace_parachute_fnc_showAltimeter
+desc: Displays the altimeter on screen.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[player] call ACE_Parachute_fnc_showAltimeter'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/parachute/functions/fnc_showAltimeter.sqf

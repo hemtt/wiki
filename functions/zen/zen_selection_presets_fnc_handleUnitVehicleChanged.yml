@@ -1,0 +1,26 @@
+name: zen_selection_presets_fnc_handleUnitVehicleChanged
+desc: Handles a unit getting in or out of a vehicle.
+syntax:
+- call: !Unary
+  - unit
+  - ''
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: ''
+    desc: Role (not used)
+    type: String
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[_unit, "driver", _vehicle] call zen_selection_presets_fnc_handleUnitVehicleChanged'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_handleUnitVehicleChanged.sqf

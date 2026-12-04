@@ -1,0 +1,33 @@
+name: ace_fire_fnc_medical_success
+desc: |-
+  Decreases burning intensity on successful medical action.
+  The medical action is looped until the user stops the interaction or the unit is no longer burning.
+syntax:
+- call: !Unary
+  - medic
+  - patient
+  - bodyPart
+  - classname
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: medic
+    desc: Medic
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+  - !Item
+    name: classname
+    desc: Treatment
+    type: String
+examples:
+- '[player, cursorObject] call ace_fire_fnc_medical_success'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fire/functions/fnc_medical_success.sqf

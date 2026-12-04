@@ -1,0 +1,28 @@
+name: zen_tour_fnc_selectSlide
+desc: Shows the slide at the given index in a slideshow, wrapping around past the last slide.
+syntax:
+- call: !Unary
+  - ctrlSlideshow
+  - index
+  - duration
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlSlideshow
+    desc: Slideshow
+    type: Control
+  - !Item
+    name: index
+    desc: Index
+    type: Number
+  - !Item
+    name: duration
+    desc: Duration
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[CONTROL, 1] call zen_tour_fnc_selectSlide'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_selectSlide.sqf

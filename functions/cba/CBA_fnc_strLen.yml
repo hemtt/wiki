@@ -1,0 +1,24 @@
+name: CBA_fnc_strLen
+desc: |-
+  Counts the number of characters in a string.
+  Reliably supports strings with ANSI characters only.
+syntax:
+- call: !Unary
+  - string
+  ret:
+    type: Number
+    desc: Number of characters in string
+  right: !Array
+  - !Item
+    name: string
+    desc: String to measure
+    type: String
+examples:
+- |-
+  _length = [""] call CBA_fnc_strLen;
+  // _result => 0
+
+  _length = ["frogs are fishy"] call CBA_fnc_strLen;
+  // _result => 15
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/strings/fnc_strLen.sqf

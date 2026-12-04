@@ -1,0 +1,36 @@
+name: ace_fcs_fnc_handleAirBurstAmmunitionPFH
+desc: Handle Air burst ammunition. Called from per frame handler.
+syntax:
+- call: !Unary
+  - vehicle
+  - projectile
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Vehicle
+      since: null
+    - name: element1
+      type: Object
+      default: null
+      desc: Projectile
+      since: null
+    - name: element2
+      type: Number
+      default: null
+      desc: Zeroing distance
+      since: null
+  - !Item
+    name: projectile
+    desc: PFH handle
+    type: Number
+examples:
+- '[[array]] call ace_fcs_fnc_handleAirBurstAmmunitionPFH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_handleAirBurstAmmunitionPFH.sqf

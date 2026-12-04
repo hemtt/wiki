@@ -1,0 +1,19 @@
+name: BIS_fnc_compatibleItems
+desc: '{{Feature|obsolete|Use [[compatibleItems]] instead.}} Return all compatible weapon attachments.'
+syntax:
+- call: !Unary weapon
+  ret:
+    type: !ArrayUnsized
+      value: String
+  right: !Item
+    name: weapon
+    desc: weapon class
+    type: String
+groups:
+- Inventory
+since:
+  arma3: '1.24'
+examples:
+- <sqf>(currentWeapon player) call BIS_fnc_compatibleItems;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_compatibleItems

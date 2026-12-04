@@ -1,0 +1,28 @@
+name: BIS_fnc_AAN
+desc: Add an AAN overlay to the screen, with one headline and a rolling text on the bottom.
+syntax:
+- call: !Unary
+  - headline
+  - rollingText
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: headline
+    desc: main title, shown in bigger size
+    type: StructuredText
+  - !Item
+    name: rollingText
+    desc: bottom text under ''headline'' scrolling right to left
+    type: StructuredText
+groups:
+- GUI
+since:
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- "<sqf>\n[\n\tparseText \"<t size='2'>AAN live in Takistan</t>\",\n\tparseText \"Weather coming up hot and steamy - Takistan shelled again from border area\"\n] spawn BIS_fnc_AAN;\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_AAN

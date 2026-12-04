@@ -1,0 +1,21 @@
+name: acre_sys_external_fnc_startUsingExternalRadio
+desc: Start using an external radio.
+syntax:
+- call: !Unary
+  - radioID
+  - endUser
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: radioID
+    desc: Unique radio identity
+    type: String
+  - !Item
+    name: endUser
+    desc: End user
+    type: Object
+examples:
+- '["ACRE_PRC343_ID_1", acre_player] call acre_sys_external_fnc_startUsingExternalRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_external/fnc_startUsingExternalRadio.sqf

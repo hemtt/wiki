@@ -1,0 +1,34 @@
+name: CBA_fnc_isPerson
+desc: Checks if an object is a person - soldier or civilian.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: True if object is a person, otherwise false
+  right: !Array
+  - !Item
+    name: unit
+    desc: A unit or classname
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- |-
+  player call CBA_fnc_isPerson;
+  -> true
+
+  "CAManBase" call CBA_fnc_isPerson;
+  -> true
+
+  (vehicle player) call CBA_fnc_isPerson;
+  -> false
+
+  _projectile call CBA_fnc_isPerson;
+  -> false
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_isPerson.sqf

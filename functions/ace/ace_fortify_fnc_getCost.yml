@@ -1,0 +1,22 @@
+name: ace_fortify_fnc_getCost
+desc: Gets the cost for the given side and classname.
+syntax:
+- call: !Unary
+  - side
+  - classname
+  ret:
+    type: Number
+    desc: Cost
+  right: !Array
+  - !Item
+    name: side
+    desc: Side
+    type: Side
+  - !Item
+    name: classname
+    desc: Classname
+    type: String
+examples:
+- '[west, "Sandbag"] call ace_fortify_fnc_getCost'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fortify/functions/fnc_getCost.sqf

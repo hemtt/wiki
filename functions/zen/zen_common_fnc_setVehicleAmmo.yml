@@ -1,0 +1,21 @@
+name: zen_common_fnc_setVehicleAmmo
+desc: Sets the ammo level of all magazines and pylons of a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - percentage
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: percentage
+    desc: Ammo Level
+    type: Number
+examples:
+- '[vehicle player, 1] call zen_common_fnc_setVehicleAmmo'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_setVehicleAmmo.sqf

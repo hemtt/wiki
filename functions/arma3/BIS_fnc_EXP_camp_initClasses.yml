@@ -1,0 +1,23 @@
+name: BIS_fnc_EXP_camp_initClasses
+desc: Initializes the classes players can choose from before spawning.
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Boolean
+    desc: returns [[true]] if successful, [[false]] if not
+  right: !Array
+  - !Item
+    name: mode
+    desc: can be either "DAY" (unsilenced, no NVGs, default) or "NIGHT" (silenced, NVGs)
+    type: String
+    optional: true
+    default: '"DAY"'
+groups:
+- Campaign
+since:
+  arma3: '1.62'
+examples:
+- <sqf>["NIGHT"] call BIS_fnc_EXP_camp_initClasses;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_initClasses

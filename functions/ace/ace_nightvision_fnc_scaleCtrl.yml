@@ -1,0 +1,27 @@
+name: ace_nightvision_fnc_scaleCtrl
+desc: Determines night vision source (player/vehicle) - Updates UI based on type.
+syntax:
+- call: !Unary
+  - ctrl
+  - default_pos
+  - scale
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrl
+    desc: Control
+    type: Control
+  - !Item
+    name: default_pos
+    desc: Default position [x,y,w,h]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: scale
+    desc: Zoom Level
+    type: Number
+examples:
+- '[] call ace_nightvision_fnc_scaleCtrl'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/nightvision/functions/fnc_scaleCtrl.sqf

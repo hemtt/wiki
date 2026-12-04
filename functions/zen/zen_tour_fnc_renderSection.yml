@@ -1,0 +1,30 @@
+name: zen_tour_fnc_renderSection
+desc: |-
+  Renders a section of a feature's page, with an optional heading.
+  Sections show their text and list, either as a callout or alongside their media.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - position
+  - section
+  ret:
+    type: Control
+    desc: Section
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: position
+    desc: Position - The height is determined by the content.
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: section
+    desc: Section
+    type: Config
+examples:
+- '[CONTROL, [0, 0, 1], _section] call zen_tour_fnc_renderSection'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/tour/functions/fnc_renderSection.sqf

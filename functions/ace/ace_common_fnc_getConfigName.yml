@@ -1,0 +1,17 @@
+name: ace_common_fnc_getConfigName
+desc: Returns an item's config case sensitive name.
+syntax:
+- call: !Unary
+  - className
+  ret:
+    type: String
+    desc: Config case item name ("" if config is not found)
+  right: !Array
+  - !Item
+    name: className
+    desc: Class name (item or object)
+    type: String
+examples:
+- '["arifle_AK12_F"] call ace_common_fnc_getConfigName'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getConfigName.sqf

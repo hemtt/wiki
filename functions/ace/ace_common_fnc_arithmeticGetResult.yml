@@ -1,0 +1,38 @@
+name: ace_common_fnc_arithmeticGetResult
+desc: Returns the arithmetic result of performing the given operation on a set.
+syntax:
+- call: !Unary
+  - namespace
+  - setID
+  - operation
+  ret:
+    type: Number
+    desc: Value
+  right: !Array
+  - !Item
+    name: namespace
+    desc: Namespace
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Namespace
+      desc: null
+      since: null
+  - !Item
+    name: setID
+    desc: Number Set ID
+    type: String
+  - !Item
+    name: operation
+    desc: Operation (max, min, sum, product, avg) (Case Sensitive)
+    type: String
+examples:
+- |-
+  [ace_player, "ace_aimCoefficents", "product"] call ace_common_fnc_arithmeticGetResult
+  [missionNamespace, "ace_hearing", "min"] call ace_common_fnc_arithmeticGetResult
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_arithmeticGetResult.sqf

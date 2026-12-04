@@ -1,0 +1,17 @@
+name: acre_api_fnc_isRackRadioRemovable
+desc: Checks wether a rack can have its radios unmounted.
+syntax:
+- call: !Unary
+  - rackId
+  ret:
+    type: Boolean
+    desc: Racked radio can be unmounted
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Unique rack ID
+    type: String
+examples:
+- '["ACRE_VRC103_ID_1"] call acre_api_fnc_isRackRadioRemovable'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_isRackRadioRemovable.sqf

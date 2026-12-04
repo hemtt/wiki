@@ -1,0 +1,24 @@
+name: ace_common_fnc_getAllDefinedSetVariables
+desc: Returns an 2d array of all variables that have been set on the object
+syntax:
+- call: !Unary
+  - object
+  - category
+  ret:
+    type: Boolean
+    desc: 'Variable Data <ARRAY> 0: Name <STRING> 1: typeName <STRING> 2: value <ANY> 3: publicFlag <BOOL> 4: peristentFlag'
+  right: !Array
+  - !Item
+    name: object
+    desc: Unit
+    type: Object
+  - !Item
+    name: category
+    desc: Limiting Category
+    type: String
+    optional: true
+    default: '""'
+examples:
+- '[bob, ""] call ace_common_fnc_getAllDefinedSetVariables'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getAllDefinedSetVariables.sqf

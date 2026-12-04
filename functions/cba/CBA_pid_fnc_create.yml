@@ -1,0 +1,68 @@
+name: CBA_pid_fnc_create
+desc: Creates a PID controller.
+syntax:
+- call: !Unary
+  - pGain
+  - iGain
+  - dGain
+  - setpoint
+  - min
+  - max
+  - historyLength
+  - errorFunction
+  ret:
+    type: HashMapUnknown
+    desc: a PID controller
+  right: !Array
+  - !Item
+    name: pGain
+    desc: gain for the immediate error
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: iGain
+    desc: gain for the persistent error over time
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: dGain
+    desc: gain for the error rate over time
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: setpoint
+    desc: initial setpoint for the controller
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: min
+    desc: the minimum value the controller can return
+    type: Number
+    optional: true
+    default: '-1e30'
+  - !Item
+    name: max
+    desc: the maximum value the controller can return
+    type: Number
+    optional: true
+    default: '1e30'
+  - !Item
+    name: historyLength
+    desc: how many past errors are stored and used to calculate the derivative/integral
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: errorFunction
+    desc: the function which calculates the error which the controller operators <CODE>
+    type: Anything
+    optional: true
+    default: FUNC(error_linear)
+examples:
+- private _pid = [1, 0.05, 0.2, 5, 0, 10, 15, CBA_pid_fnc_error_linear] call CBA_pid_fnc_create;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/pid/fnc_create.sqf

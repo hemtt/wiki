@@ -1,0 +1,27 @@
+name: BIS_fnc_displayLoading
+desc: '[[Loading Screens]] init.'
+syntax:
+- call: !Unary
+  - onLoad
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: onLoad
+    desc: params provided by onLoad [[User Interface Event Handlers|UI Event Handler]]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: id
+    desc: id of loading screen. Used only for debugging
+    type: Number
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>([_this, 2302] call (uiNamespace getVariable 'BIS_fnc_displayLoading')</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_displayLoading

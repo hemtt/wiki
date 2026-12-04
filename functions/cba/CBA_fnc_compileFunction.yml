@@ -1,0 +1,23 @@
+name: CBA_fnc_compileFunction
+desc: |-
+  Compiles a function into mission namespace and into ui namespace for caching purposes.
+  Recompiling can be enabled by inserting the CBA_cache_disable.pbo from the optionals folder.
+syntax:
+- call: !Unary
+  - funcFile
+  - funcName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: funcFile
+    desc: _funcFile - Path to function sqf file
+    type: String
+  - !Item
+    name: funcName
+    desc: _funcName - Final function name
+    type: String
+examples:
+- '[_funcFile, _funcName] call CBA_fnc_compileFunction;'
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/xeh/fnc_compileFunction.sqf

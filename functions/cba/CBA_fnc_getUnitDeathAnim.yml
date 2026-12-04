@@ -1,0 +1,17 @@
+name: CBA_fnc_getUnitDeathAnim
+desc: Get death animation for a unit.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: the name of the animation.
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit to get the death animation for.
+    type: Object
+examples:
+- _anim = player call CBA_fnc_getUnitDeathAnim;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getUnitDeathAnim.sqf

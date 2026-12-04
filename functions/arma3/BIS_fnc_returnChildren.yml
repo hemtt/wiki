@@ -1,0 +1,36 @@
+name: BIS_fnc_returnChildren
+desc: Returns all subclasses within given class.
+syntax:
+- call: !Unary
+  - config
+  - depth
+  - allTiers
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: of [[Config]]s
+  right: !Array
+  - !Item
+    name: config
+    desc: class which is searched
+    type: Config
+  - !Item
+    name: depth
+    desc: depth, (0 = return only subclasses, 1 = return subclasses of subclasses, and so on...
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: allTiers
+    desc: '[[false]] to return only the last one, [[true]] to return all'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Configs
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[configFile >> "CfgFunctions", 2] call BIS_fnc_returnChildren; // returns config paths of all functions</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_returnChildren

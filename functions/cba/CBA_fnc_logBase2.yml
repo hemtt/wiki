@@ -1,0 +1,24 @@
+name: CBA_fnc_logBase2
+desc: |-
+  Returns the Base-2 (binary) logarithm of the specified number.
+
+  * This function converts all inputs into positive numbers.
+  * This function returns a non-negative number (with the exception of negative infinity for an input of 0).
+syntax:
+- call: !Unary
+  - num
+  ret:
+    type: Number
+    desc: Binary logarithm of _num
+  right: !Array
+  - !Item
+    name: num
+    desc: a number
+    type: Number
+examples:
+- |-
+  8 call CBA_fnc_logBase2; // returns 3
+
+  -7.62 call CBA_fnc_logBase2; // returns 2.93
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/bitwise/fnc_logBase2.sqf

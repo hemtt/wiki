@@ -1,0 +1,17 @@
+name: acre_api_fnc_getRadioChannel
+desc: Returns the channel number of the currently active channel on the provided radio ID.
+syntax:
+- call: !Unary
+  - radioId
+  ret:
+    type: Number
+    desc: Channel number, 1-N depending on the radio
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+examples:
+- _currentChannel = ["ACRE_PRC152_ID_123"] call acre_api_fnc_getRadioChannel;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getRadioChannel.sqf

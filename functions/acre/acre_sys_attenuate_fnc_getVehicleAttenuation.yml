@@ -1,0 +1,17 @@
+name: acre_sys_attenuate_fnc_getVehicleAttenuation
+desc: Calculates the attenuation of a unit being heard externally from the vehicle.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Number
+    desc: Attenuation
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[unit] call acre_sys_attenuate_fnc_getVehicleAttenuation'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_attenuate/fnc_getVehicleAttenuation.sqf

@@ -1,0 +1,16 @@
+name: ace_repair_fnc_normalizeHitPoints
+desc: Used to normalize dependant hitpoints. May overwrite some global variables that are named like hitpoints or "Total" though...
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Local Vehicle
+    type: Object
+examples:
+- '[vehicle] call ace_repair_fnc_normalizeHitPoints'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/repair/functions/fnc_normalizeHitPoints.sqf

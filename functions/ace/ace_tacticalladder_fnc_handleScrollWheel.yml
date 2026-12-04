@@ -1,0 +1,17 @@
+name: ace_tacticalladder_fnc_handleScrollWheel
+desc: Handles lengthening and tilting of the ladder
+syntax:
+- call: !Unary
+  - scroll
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: scroll
+    desc: Amount scrolled
+    type: Number
+examples:
+- '[1] call ace_tacticalladder_fnc_handleScrollWheel;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/tacticalladder/functions/fnc_handleScrollWheel.sqf

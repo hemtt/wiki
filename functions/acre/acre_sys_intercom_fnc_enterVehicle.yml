@@ -1,0 +1,21 @@
+name: acre_sys_intercom_fnc_enterVehicle
+desc: Handles entering a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit entering a vehicle
+    type: Object
+examples:
+- '[cursorTarget, player] call acre_sys_intercom_fnc_enterVehicle'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_enterVehicle.sqf

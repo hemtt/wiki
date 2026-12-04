@@ -1,0 +1,29 @@
+name: ace_hellfire_fnc_getAttackProfileSettings
+desc: Gets attack profile parameters for first run of hellfire attack profile function
+syntax:
+- call: !Unary
+  - seekerTargetPos
+  - args
+  - attackProfileStateParams
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: seekerTargetPos
+    desc: Seeker Target PosASL
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: attackProfileStateParams
+    desc: Attack Profile State
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[], [], []] call ace_hellfire_fnc_getAttackProfileSettings;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hellfire/functions/fnc_getAttackProfileSettings.sqf

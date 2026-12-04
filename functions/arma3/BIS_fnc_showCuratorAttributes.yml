@@ -1,0 +1,31 @@
+name: BIS_fnc_showCuratorAttributes
+desc: Show attributes window of an entity. When no attributes are available, no window is opened.
+syntax:
+- call: !Unary
+  - target
+  ret:
+    type: Boolean
+    desc: '[[true]] if windows was opened'
+  right: !Array
+  - !Item
+    name: target
+    desc: (Waypoint) or [[String]] - entity whose attributes should be shown
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[BIS_vehicle] call BIS_fnc_showCuratorAttributes;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_showCuratorAttributes

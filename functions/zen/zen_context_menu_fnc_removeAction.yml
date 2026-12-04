@@ -1,0 +1,18 @@
+name: zen_context_menu_fnc_removeAction
+desc: Removes the action with the given path from the ZEN context menu.
+syntax:
+- call: !Unary
+  - actionPath
+  ret:
+    type: Boolean
+    desc: Removed
+  right: !Array
+  - !Item
+    name: actionPath
+    desc: Action Path
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[_actionPath] call zen_context_menu_fnc_removeAction'
+public: true
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/context_menu/functions/fnc_removeAction.sqf

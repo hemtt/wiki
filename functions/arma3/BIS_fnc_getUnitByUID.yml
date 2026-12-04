@@ -1,0 +1,19 @@
+name: BIS_fnc_getUnitByUID
+desc: Returns player-controlled unit (if any) according to the provided [[getPlayerUID|player UID]].
+syntax:
+- call: !Unary playerUID
+  ret:
+    type: Object
+    desc: the unit controlled by ''playerUID'' player
+  right: !Item
+    name: playerUID
+    desc: see [[getPlayerUID]]
+    type: String
+groups:
+- Multiplayer
+since:
+  arma3: '1.00'
+examples:
+- <sqf>private _unitPlayedByUID550055 = "550055" call BIS_fnc_getUnitByUID;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getUnitByUID

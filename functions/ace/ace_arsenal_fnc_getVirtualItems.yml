@@ -1,0 +1,17 @@
+name: ace_arsenal_fnc_getVirtualItems
+desc: Gets list of virtual items available to the object.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: HashMapUnknown
+    desc: Virtual Items
+  right: !Array
+  - !Item
+    name: object
+    desc: Target
+    type: Object
+examples:
+- cursorObject call ace_arsenal_fnc_getVirtualItems
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_getVirtualItems.sqf

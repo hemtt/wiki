@@ -1,0 +1,41 @@
+name: ace_common_fnc_statusEffect_addType
+desc: Adds a status effect that will be handled.
+syntax:
+- call: !Unary
+  - name
+  - isGlobal
+  - commonReasonsArray
+  - sendJIP
+  - eventName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: name
+    desc: Status Effect Name, this should match a corresponding event name
+    type: String
+  - !Item
+    name: isGlobal
+    desc: Send event globally
+    type: Boolean
+  - !Item
+    name: commonReasonsArray
+    desc: Common Effect Reasons to pre-seed during init
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: sendJIP
+    desc: Send event to JIP (requires sending event globally)
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: eventName
+    desc: Event name <STRING>
+    type: Anything
+    optional: true
+    default: '"ace_common_ "'
+examples:
+- '["setCaptive", true, []] call ace_common_fnc_statusEffect_addType'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_statusEffect_addType.sqf

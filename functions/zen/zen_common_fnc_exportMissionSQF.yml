@@ -1,0 +1,50 @@
+name: zen_common_fnc_exportMissionSQF
+desc: |-
+  Returns SQF code that can be executed to restore the current mission.
+  Players and dead objects are ignored.
+syntax:
+- call: !Unary
+  - position
+  - radius
+  - includeWaypoints
+  - includeMarkers
+  - editableOnly
+  ret:
+    type: String
+    desc: Mission SQF
+  right: !Array
+  - !Item
+    name: position
+    desc: Position
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0, 0, 0]'
+  - !Item
+    name: radius
+    desc: Radius - in meters, -1 for entire mission
+    type: Number
+    optional: true
+    default: '-1'
+  - !Item
+    name: includeWaypoints
+    desc: Include Waypoints
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: includeMarkers
+    desc: Include Markers
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: editableOnly
+    desc: Curator Editable Objects Only
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[] call zen_common_fnc_exportMissionSQF'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_exportMissionSQF.sqf

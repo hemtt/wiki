@@ -1,0 +1,21 @@
+name: ace_spottingscope_fnc_pickup
+desc: Pick up spotting scope
+syntax:
+- call: !Unary
+  - spottingScope
+  - unit
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: spottingScope
+    desc: spotting scope
+    type: Object
+  - !Item
+    name: unit
+    desc: unit
+    type: Object
+examples:
+- '[spotting_scope, player] call ace_spottingscope_fnc_pickup'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spottingscope/functions/fnc_pickup.sqf

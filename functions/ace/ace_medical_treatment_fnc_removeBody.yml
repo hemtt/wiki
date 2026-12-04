@@ -1,0 +1,18 @@
+name: ace_medical_treatment_fnc_removeBody
+desc: |-
+  Removes a body. Ideally it is deleted the next frame.
+  However, player bodies cannot be deleted until they respawn, so it is hidden and deleted later.
+syntax:
+- call: !Unary
+  - body
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: body
+    desc: Body or Bodybag
+    type: Object
+examples:
+- '[cursorObject] call ace_medical_treatment_fnc_removeBody'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_removeBody.sqf

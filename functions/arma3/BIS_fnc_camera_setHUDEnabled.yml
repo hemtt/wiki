@@ -1,0 +1,27 @@
+name: BIS_fnc_camera_setHUDEnabled
+desc: Enables or disables camera HUD.
+syntax:
+- call: !Unary
+  - camera
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: camera
+    desc: the camera
+    type: Object
+  - !Item
+    name: state
+    desc: '[[true]] to enable HUD, [[false]] to disable'
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Camera
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_camera,true] call BIS_fnc_camera_setHUDEnabled;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_camera_setHUDEnabled

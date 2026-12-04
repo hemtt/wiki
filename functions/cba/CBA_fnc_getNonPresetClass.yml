@@ -1,0 +1,26 @@
+name: CBA_fnc_getNonPresetClass
+desc: Get ancestor class of a weapon or container which has no preset attachments/contents.
+syntax:
+- call: !Unary
+  - item
+  - configRoot
+  ret:
+    type: String
+    desc: Ancestor class without preset attachments/contents sub-class on success, "" otherwise
+  right: !Array
+  - !Item
+    name: item
+    desc: Classname of weapon/container
+    type: String
+  - !Item
+    name: configRoot
+    desc: Root config ("CfgWeapons", "CfgVehicles", ...)
+    type: String
+    optional: true
+    default: '"CfgWeapons"'
+examples:
+- |-
+  // Get parent class without preset attachments of a weapon (returns "arifle_mx_f")
+  _ancestorClass = ["arifle_MX_ACO_pointer_F"] call CBA_fnc_getNonPresetClass;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_getNonPresetClass.sqf

@@ -1,0 +1,18 @@
+name: ace_pylons_fnc_onPylonMirror
+desc: |-
+  Called when the "mirror" checkbox on the loadout dialog is checked.
+  Changes the comboboxes and buttons to be mirrored / normal.
+syntax:
+- call: !Unary
+  - checked
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: checked
+    desc: Checked status
+    type: Boolean
+examples:
+- '[false] call ace_pylons_fnc_onPylonMirror'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/pylons/functions/fnc_onPylonMirror.sqf

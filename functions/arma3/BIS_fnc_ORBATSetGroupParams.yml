@@ -1,0 +1,110 @@
+name: BIS_fnc_ORBATSetGroupParams
+desc: Overrides group params from CfgORBAT. See [[ORBAT Viewer]] for a detailed explanation.
+syntax:
+- call: !Unary
+  - target
+  - idType
+  - size
+  - type
+  - side
+  - name
+  - shortName
+  - texture
+  - textSizeCoef
+  - insignia
+  - textColour
+  - commName
+  - commRank
+  - description
+  - assets
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: target
+    desc: path to class in CfgORBAT
+    type: Config
+  - !Item
+    name: idType
+    desc: ID Type (e.g. {{hl|1}} to result in "1st", or a specific string)
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: size
+    desc: size as a class from CfgChainOfCommand > Sizes (e.g., "Platoon")
+    type: String
+  - !Item
+    name: type
+    desc: type as a class from CfgChainOfCommand > Types (e.g., "Infantry")
+    type: String
+  - !Item
+    name: side
+    desc: side as a class from CfgChainOfCommand > Sides (e.g., "West")
+    type: String
+  - !Item
+    name: name
+    desc: 'name. Passed arguments are: %1 - ID, %2 - type, %3 - size)'
+    type: String
+  - !Item
+    name: shortName
+    desc: 'short name. Passed arguments are: %1 - ID, %2 - type, %3 - size)'
+    type: String
+  - !Item
+    name: texture
+    desc: texture. Can be link to a file or a class from CfgMarkers
+    type: String
+  - !Item
+    name: textSizeCoef
+    desc: texture size coeficient. 1 is the default size
+    type: Number
+  - !Item
+    name: insignia
+    desc: insignia displayed in tooltip and in the ORBAT viewer background
+    type: String
+  - !Item
+    name: textColour
+    desc: texture color in format RGBA
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: commName
+    desc: commander name. Can be the name directly or a class from CfgWorlds > GenericNames
+    type: String
+  - !Item
+    name: commRank
+    desc: commander rank
+    type: String
+  - !Item
+    name: description
+    desc: description shown in tooltip
+    type: String
+  - !Item
+    name: assets
+    desc: |-
+      * vehicleClass: [[String]] - vehicle class name
+      * count: [[Number]] - quantity of vehicles
+    type: !ArrayUnsized
+      value: !ArraySized
+      - name: vehicleClass
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: count
+        type: Anything
+        default: null
+        desc: null
+        since: null
+groups:
+- Strategic
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n[\n\tconfigFile >> \"CfgORBAT\" >> \"BIS\" >> \"B_1_A_1\",\n\t1,\n\t\"Platoon\",\n\t\"Infantry\",\n\t\"West\",\n\t\"Name: %1 %2 %3\",\n\t\"Short Name: %1 %2 %3\",\n\t\"b_air\",\n\t3,\n\t\"\\A3\\Air_F_EPB\\Heli_Light_03\\data\\UI\\Heli_Light_03_CA.paa\",\n\t[0,0,0,1],\n\t\"Commander Name\",\n\t\"General\",\n\t\"Description\",\n\t[[\"B_MRAP_01_F\",5]]\n] call BIS_fnc_ORBATSetGroupParams;\n</sqf>"
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ORBATSetGroupParams

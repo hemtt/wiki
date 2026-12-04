@@ -1,0 +1,51 @@
+name: BIS_fnc_objectsGrabber
+desc: "Converts a set of placed objects to an object array ('''as a [[String]]''') for the [[BIS_fnc_objectsMapper|DynO mapper]].<br>\nFormat is the following. First, the header:\n<sqf>\n/*\nGrab data:\nMission: TheMissionName\nWorld: Stratis\nAnchor position: [3781.59, 3289.67]\nArea size: 50\nUsing orientation of objects: yes/no\n*/\n</sqf>\n\nThen, data:\n<sqf>\n[\n\t[\"B_UAV_01_F\",[-5.23706,-0.183594,-0.00126648],167.39,1,0,[0.605018,-0.575293],\"\",\"\",true,false], \n\t[\"C_Offroad_01_F\",[-4.25903,4.62158,0.0630951],224.14,1,0,[0.812812,0.190543],\"\",\"\",true,false]\n]\n</sqf>\n\nor, if object orientation is not used:\n<sqf>\n[\n\t[\"B_UAV_01_F\",[-5.23706,-0.183594,-0.00126648],167.39,1,0,[],\"\",\"\",true,false], \n\t[\"C_Offroad_01_F\",[-4.25903,4.62158,0.0630951],224.14,1,0,[],\"\",\"\",true,false]\n]\n</sqf>"
+syntax:
+- call: !Unary
+  - position
+  - size
+  - objectOrientation
+  ret:
+    type: String
+    desc: |-
+      arrays are in format [classname, relPos, azimuth, fuel, damage, pitchBankResult, vehicleVarName, initCommands, simulationEnabled, isASL]:
+      * classname: [[String]]
+      * relPos: [[Array]]
+      * azimuth: [[Number]]
+      * fuel: [[Number]]
+      * damage: [[Number]]
+      * pitchBankResult: [[Array]] - return from [[BIS_fnc_getPitchBank]] (only if ''objectOrientation'' is true)
+      * vehicleVarName: [[String]]
+      * initCommands: [[String]]
+      * simulationEnabled: [[Boolean]]
+      * isASL: [[Boolean]]
+  right: !Array
+  - !Item
+    name: position
+    desc: 2D or 3D position, center of the "grabbing" area
+    type: Position
+    optional: true
+    default: '[0,0]'
+  - !Item
+    name: size
+    desc: size (radius) of the "grabbing" area
+    type: Number
+    optional: true
+    default: '50'
+  - !Item
+    name: objectOrientation
+    desc: capture object orientation or not. Format [[BIS_fnc_getPitchBank]]
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Object Manipulation
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[getPos player, 20, true] call BIS_fnc_objectsGrabber;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_objectsGrabber

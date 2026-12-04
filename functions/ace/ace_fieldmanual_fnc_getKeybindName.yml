@@ -1,0 +1,22 @@
+name: ace_fieldmanual_fnc_getKeybindName
+desc: Gets keybind name from CBA
+syntax:
+- call: !Unary
+  - addon
+  - keyName
+  ret:
+    type: String
+    desc: Keybind name
+  right: !Array
+  - !Item
+    name: addon
+    desc: Addon
+    type: String
+  - !Item
+    name: keyName
+    desc: Key Name
+    type: String
+examples:
+- '["ACE3 Common", "ace_interact_menu_selfInteractKey"] call ace_fieldmanual_fnc_getKeybindName'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fieldmanual/functions/fnc_getKeybindName.sqf

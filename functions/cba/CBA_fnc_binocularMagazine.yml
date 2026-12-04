@@ -1,0 +1,17 @@
+name: CBA_fnc_binocularMagazine
+desc: Returns the magazine of the units rangefinder.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: Magazine of the units binocular
+  right: !Array
+  - !Item
+    name: unit
+    desc: A unit
+    type: Object
+examples:
+- player call CBA_fnc_binocularMagazine
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_binocularMagazine.sqf

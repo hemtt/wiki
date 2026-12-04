@@ -1,0 +1,17 @@
+name: acre_api_fnc_setCurrentRadioChannelNumber
+desc: Set the channel number that the currently active radio is on.
+syntax:
+- call: !Unary
+  - channelNumber
+  ret:
+    type: Boolean
+    desc: Successful
+  right: !Array
+  - !Item
+    name: channelNumber
+    desc: Channel number
+    type: Number
+examples:
+- _success = [5] call acre_api_fnc_setCurrentRadioChannelNumber;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setCurrentRadioChannelNumber.sqf

@@ -1,0 +1,18 @@
+name: ace_field_rations_fnc_addWaterSourceInteractions
+desc: |-
+  Dynamically adds actions to nearby water sources when interact_menu is opened.
+  Called by the "ace_interactMenuOpened" event.
+syntax:
+- call: !Unary
+  - interactionType
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: interactionType
+    desc: Interact Menu Type (0 - World, 1 - Self)
+    type: Number
+examples:
+- '[0] call ace_field_rations_fnc_addWaterSourceInteractions'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_addWaterSourceInteractions.sqf

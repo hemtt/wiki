@@ -1,0 +1,29 @@
+name: ace_common_fnc_stringToColoredText
+desc: Create a centered, colored text.
+syntax:
+- call: !Unary
+  - string
+  - color
+  ret:
+    type: StructuredText
+    desc: Text
+  right: !Array
+  - !Item
+    name: string
+    desc: Text
+    type: Anything
+  - !Item
+    name: color
+    desc: Color
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '["text", [0, 1, 2]] call ace_common_fnc_stringToColoredText'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_stringToColoredText.sqf

@@ -1,0 +1,17 @@
+name: ace_common_fnc_getWeaponType
+desc: Check what kind of weapon the given class name is.
+syntax:
+- call: !Unary
+  - weapon
+  ret:
+    type: Number
+    desc: Slot index 1 = primary 2 = secondary 3 = handgun -1 = other
+  right: !Array
+  - !Item
+    name: weapon
+    desc: Weapons
+    type: String
+examples:
+- '["gun"] call ace_common_fnc_getWeaponType'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getWeaponType.sqf

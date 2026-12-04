@@ -1,0 +1,15 @@
+name: BIS_fnc_importImageLinks
+desc: "Imports CfgVehicles image links from the Community Wiki ({{Link|https://community.bistudio.com/|https://community.bistudio.com/}}).\n# Run the script. It will copy a text into clipboard\n# Open your [[Special:MyPage/Sandbox|Sandbox]] and paste the text into edit field\n# '''Preview''' the page (do not save it)\n# Copy the resulting text and use it in your scripts\n\nResult is in the following format:\n<sqf>\n_imagesCfgVehicles = [\n\t\"papercar\",\"https://community.bistudio.com/wikidata/images/8/85/Arma3_CfgVehicles_PaperCar.jpg\",\n\t\"firesectortarget\",\"\",\n\t\"building\",\"\",\n\t// etc\n];\n</sqf>\n\n{{Feature|important|Be wary that this function is '''CPU-demanding''' and may lock your computer for 5-10 seconds.}}"
+syntax:
+- call: Nular
+  ret:
+    type: Boolean
+    desc: '[[true]] when done'
+groups:
+- Diagnostic
+since:
+  arma3: '1.08'
+examples:
+- <sqf>call BIS_fnc_importImageLinks;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_importImageLinks

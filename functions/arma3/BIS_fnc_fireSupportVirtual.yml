@@ -1,0 +1,109 @@
+name: BIS_fnc_fireSupportVirtual
+desc: Fires virtual mortar/artillery fire support.
+syntax:
+- call: !Unary
+  - target
+  - ammo
+  - radius
+  - rounds
+  - delay
+  - conditionEnd
+  - safezone
+  - alt
+  - speed
+  - sounds
+  ret:
+    type: Boolean
+    desc: '[[true]] if successful'
+  right: !Array
+  - !Item
+    name: target
+    desc: target position, can be object, position or marker name
+    type: !OneOf
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: ammo
+    desc: ammunition to be used (if left empty, {{hl|Sh_82mm_AMOS}} ammunition will be used)
+    type: String
+    optional: true
+    default: '"Sh_82mm_AMOS"'
+  - !Item
+    name: radius
+    desc: radius of target area in meters
+    type: Number
+    optional: true
+    default: '100'
+  - !Item
+    name: rounds
+    desc: number of rounds to be fired
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: delay
+    desc: |-
+      delay between rounds
+      * [[Array]] [min, max]:
+      ** min: [[Number]] - min delay
+      ** max: [[Number]] - max delay
+      * [[Number]] - Precise delay
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: '10'
+  - !Item
+    name: conditionEnd
+    desc: condition to end bombardment before all rounds are fired
+    type: Code
+    optional: true
+    default: <sqf inline>{ false }</sqf>
+  - !Item
+    name: safezone
+    desc: safezone radius - minimal distance from the target position where shells may be directed at
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: alt
+    desc: altitude where the shell will be created
+    type: Number
+    optional: true
+    default: '250'
+  - !Item
+    name: speed
+    desc: descending velocity, in m/s. Default is 150, if you use flare as ammo, set it to lower value (1-5) to let it fall down slowly
+    type: Number
+    optional: true
+    default: '150'
+  - !Item
+    name: sounds
+    desc: sounds to be played on the incoming shell
+    type: !ArrayUnsized
+      value: String
+    optional: true
+    default: '[""]'
+groups:
+- Supports
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_Player, "Sh_82mm_AMOS", 100, 24, 10] spawn BIS_fnc_fireSupportVirtual;</sqf>
+- <sqf>[[3600, 3600, 0], nil, 100, 24, 10] spawn BIS_fnc_fireSupportVirtual;</sqf>
+- <sqf>[BIS_Player, nil, 100, 24, 10, {dayTime > 20}, 50] spawn BIS_fnc_fireSupportVirtual;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_fireSupportVirtual

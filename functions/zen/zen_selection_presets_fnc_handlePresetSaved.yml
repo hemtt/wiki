@@ -1,0 +1,21 @@
+name: zen_selection_presets_fnc_handlePresetSaved
+desc: Handles saving a selection preset.
+syntax:
+- call: !Unary
+  - ''
+  - key
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Curator (not used)
+    type: Object
+  - !Item
+    name: key
+    desc: Preset Key
+    type: Number
+examples:
+- '[_curator, 1] call zen_selection_presets_fnc_handlePresetSaved'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_handlePresetSaved.sqf

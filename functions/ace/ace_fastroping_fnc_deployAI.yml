@@ -1,0 +1,30 @@
+name: ace_fastroping_fnc_deployAI
+desc: Automatically deploy a helicopter filled with AI units.
+syntax:
+- call: !Unary
+  - vehicle
+  - deploySpecial
+  - createDeploymentGroup
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: The helicopter
+    type: Object
+  - !Item
+    name: deploySpecial
+    desc: Deploy special roles (gunners, copilot)
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: createDeploymentGroup
+    desc: Create deployment group
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[_vehicle] call ace_fastroping_fnc_deployAI'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fastroping/functions/fnc_deployAI.sqf

@@ -1,0 +1,27 @@
+name: ace_medical_treatment_fnc_getStitchTime
+desc: Calculates the Surgical Kit treatment time based on the amount of stitchable wounds.
+syntax:
+- call: !Unary
+  - ''
+  - patient
+  - bodyPart
+  ret:
+    type: Number
+    desc: Treatment Time
+  right: !Array
+  - !Item
+    name: ''
+    desc: Medic (not used)
+    type: Object
+  - !Item
+    name: patient
+    desc: Patient
+    type: Object
+  - !Item
+    name: bodyPart
+    desc: Body Part
+    type: String
+examples:
+- '[player, cursorObject, "head"] call ace_medical_treatment_fnc_getStitchTime'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_getStitchTime.sqf

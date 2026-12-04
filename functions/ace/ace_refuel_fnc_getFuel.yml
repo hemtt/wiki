@@ -1,0 +1,17 @@
+name: ace_refuel_fnc_getFuel
+desc: Get the remaining fuel amount.
+syntax:
+- call: !Unary
+  - source
+  ret:
+    type: Number
+    desc: Fuel left (in liters)
+  right: !Array
+  - !Item
+    name: source
+    desc: Fuel Source
+    type: Object
+examples:
+- cursorObject call ace_refuel_fnc_getFuel
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/refuel/functions/fnc_getFuel.sqf

@@ -1,0 +1,42 @@
+name: ace_spike_fnc_seeker
+desc: 'Seeker Type: Spike Optical'
+syntax:
+- call: !Unary
+  - ''
+  - args
+  - seekerStateParams
+  - ''
+  - timestep
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Missile Aim PosASL
+  right: !Array
+  - !Item
+    name: ''
+    desc: Seeker Target PosASL, always [0, 0, 0] (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: args
+    desc: Guidance Arg Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: seekerStateParams
+    desc: Seeker State
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Last Known Pos State (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: timestep
+    desc: Timestep (not used)
+    type: Number
+examples:
+- '[[], [], []] call ace_spike_fnc_seeker'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spike/functions/fnc_seeker.sqf

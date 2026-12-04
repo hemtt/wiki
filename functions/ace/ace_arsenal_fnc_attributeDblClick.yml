@@ -1,0 +1,21 @@
+name: ace_arsenal_fnc_attributeDblClick
+desc: Handles double clicking a row in 3DEN's ace arsenal attribute listbox.
+syntax:
+- call: !Unary
+  - listbox
+  - currentRow
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: listbox
+    desc: Listbox
+    type: Control
+  - !Item
+    name: currentRow
+    desc: Row index
+    type: Number
+examples:
+- '[CONTROL, 0] call ace_arsenal_fnc_attributeDblClick'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_attributeDblClick.sqf

@@ -1,0 +1,41 @@
+name: ace_missile_clgp_fnc_copperhead_onfired
+desc: 'Copperhead: Missile Guidance''s On fired - set attack profile settings'
+syntax:
+- call: !Unary
+  - firedEH
+  - launchParams
+  - ''
+  - ''
+  - stateParams
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: firedEH
+    desc: Fired EH arguments
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: launchParams
+    desc: Launch Parameters
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Flight Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Seeker Parameters (not used)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: stateParams
+    desc: State Parameters
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[] call ace_missile_clgp_fnc_copperhead_onfired'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_clgp/functions/fnc_copperhead_onfired.sqf

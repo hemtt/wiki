@@ -1,0 +1,22 @@
+name: ace_dragging_fnc_carryObjectPFH
+desc: PFH for carrying an object.
+syntax:
+- call: !Unary
+  - args
+  - idPFH
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: 'Arguments - 0: Unit <OBJECT> - 1: Target <OBJECT> - 2: Start time <NUMBER>'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: idPFH
+    desc: PFEH Id
+    type: Number
+examples:
+- '[[player, cursorTarget, CBA_missionTime], _idPFH] call ace_dragging_fnc_carryObjectPFH;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/dragging/functions/fnc_carryObjectPFH.sqf

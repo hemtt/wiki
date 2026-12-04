@@ -1,0 +1,23 @@
+name: ace_common_fnc_getVehicleIcon
+desc: Function used to get the vehicle icon for provided object (cached for repeat use)
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: String
+    desc: Icon of vehicle
+  right: !Array
+  - !Item
+    name: object
+    desc: Object to get icon of
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+examples:
+- '["B_Soldier_F"] call ace_common_fnc_getVehicleIcon;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getVehicleIcon.sqf

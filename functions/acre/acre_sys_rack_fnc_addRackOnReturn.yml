@@ -1,0 +1,21 @@
+name: acre_sys_rack_fnc_addRackOnReturn
+desc: Handles setting up the rack once a unique ID has been returned by the server
+syntax:
+- call: !Unary
+  - vehicle
+  - rackId
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: rackId
+    desc: Rack ID
+    type: String
+examples:
+- '[vehicle2,"ACRE_VRC110_ID_1"] call acre_sys_rack_fnc_addRackOnReturn'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_addRackOnReturn.sqf

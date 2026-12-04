@@ -1,0 +1,17 @@
+name: ace_ai_fnc_unGarrison
+desc: Used to un-garrison units.
+syntax:
+- call: !Unary
+  - units
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: units
+    desc: Units to un-garrison
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[unit1, unit2, unit3] call ace_ai_fnc_unGarrison'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/ai/functions/fnc_unGarrison.sqf

@@ -1,0 +1,16 @@
+name: ace_advanced_fatigue_fnc_removeDutyFactor
+desc: Removes a duty factor.
+syntax:
+- call: !Unary
+  - id
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: id
+    desc: Factor ID
+    type: String
+examples:
+- '["ID"] call ace_advanced_fatigue_fnc_removeDutyFactor'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_fatigue/functions/fnc_removeDutyFactor.sqf

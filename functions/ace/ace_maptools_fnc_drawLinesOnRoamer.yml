@@ -1,0 +1,21 @@
+name: ace_maptools_fnc_drawLinesOnRoamer
+desc: Prevents the cursor from entering the roamer when drawing lines and records the positions
+syntax:
+- call: !Unary
+  - mapCtrl
+  - roamerWidth
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mapCtrl
+    desc: Map control
+    type: Control
+  - !Item
+    name: roamerWidth
+    desc: Roamer Width
+    type: Number
+examples:
+- '[CONTROL, 300] call ace_maptools_fnc_drawLinesOnRoamer'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/maptools/functions/fnc_drawLinesOnRoamer.sqf

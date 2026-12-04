@@ -1,0 +1,26 @@
+name: ace_arsenal_fnc_fillLeftPanel
+desc: Fills left panel.
+syntax:
+- call: !Unary
+  - display
+  - control
+  - animate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Arsenal display
+    type: Display
+  - !Item
+    name: control
+    desc: Tab control
+    type: Control
+  - !Item
+    name: animate
+    desc: Animate panel refresh
+    type: Boolean
+    optional: true
+    default: 'true'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_fillLeftPanel.sqf

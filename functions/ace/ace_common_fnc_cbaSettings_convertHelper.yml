@@ -1,0 +1,16 @@
+name: ace_common_fnc_cbaSettings_convertHelper
+desc: 'Dev function: Converts ace_settings to code, outputs to clipboard'
+syntax:
+- call: !Unary
+  - addon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: addon
+    desc: Addon
+    type: String
+examples:
+- '["ace_weaponselect"] call ace_common_fnc_cbaSettings_convertHelper'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_cbaSettings_convertHelper.sqf

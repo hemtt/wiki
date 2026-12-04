@@ -1,0 +1,21 @@
+name: acre_sys_intercom_fnc_vic3ffcsOnIntercomKnobPress
+desc: Handles turning the intercom knob.
+syntax:
+- call: !Unary
+  - ''
+  - key
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: IDC (unused)
+    type: Number
+  - !Item
+    name: key
+    desc: 'Key direction. O: left, 1: right'
+    type: Number
+examples:
+- '[idc, 0] call acre_sys_intercom_fnc_vic3ffcsOnIntercomKnobPress'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/vic3/fnc_vic3ffcsOnIntercomKnobPress.sqf

@@ -1,0 +1,21 @@
+name: BIS_fnc_EXP_camp_playTimelineVideo
+desc: Plays a video with [[BIS_fnc_EXP_camp_setCinematicMode]] enabled.
+syntax:
+- call: !Unary
+  - videoPath
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: videoPath
+    desc: path to video
+    type: String
+groups:
+- Campaign
+effect_loc: Local
+since:
+  arma3: '1.62'
+examples:
+- <sqf>"someVideoPath" call BIS_fnc_EXP_camp_playTimelineVideo;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_playTimelineVideo

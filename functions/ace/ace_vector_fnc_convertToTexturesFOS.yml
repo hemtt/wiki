@@ -1,0 +1,24 @@
+name: ace_vector_fnc_convertToTexturesFOS
+desc: converts rangefinder distance into array of textures for the vectors scripted info control
+syntax:
+- call: !Unary
+  - number
+  - coordinate
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array
+  right: !Array
+  - !Item
+    name: number
+    desc: Array
+    type: !ArrayUnsized
+      value: Number
+  - !Item
+    name: coordinate
+    desc: Number
+    type: Number
+examples:
+- '[[5], 0] call ace_vector_fnc_convertToTexturesFOS'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/vector/functions/fnc_convertToTexturesFOS.sqf

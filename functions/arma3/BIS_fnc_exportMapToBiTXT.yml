@@ -1,0 +1,41 @@
+name: BIS_fnc_exportMapToBiTXT
+desc: |-
+  Returns terrain height map to BiTXT (Universal Bistudio TXT) format, which can be imported to [[Object Builder]]. Output is also [[copyToClipboard|copied to clipboard]].
+  {{Feature|important|
+  Be wary that '''this function is CPU-demanding''' and may lock your computer for minutes!}}
+syntax:
+- call: !Unary
+  - resolution
+  - size
+  - zCoeff
+  ret:
+    type: String
+    desc: height map, same data as in the clipboard
+  right: !Array
+  - !Item
+    name: resolution
+    desc: object resolution, i.e, number of points per side
+    type: Number
+    optional: true
+    default: '64'
+  - !Item
+    name: size
+    desc: object size in metres
+    type: Number
+    optional: true
+    default: '10'
+  - !Item
+    name: zCoeff
+    desc: vertical coefficient. All Z coordinates will be multiplied by this number to highlight hills and mountains
+    type: Number
+    optional: true
+    default: '2'
+groups:
+- Diagnostic
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[10, 10, 1] call BIS_fnc_exportMapToBiTXT;</sqf>
+- <sqf>call BIS_fnc_exportMapToBiTXT;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_exportMapToBiTXT

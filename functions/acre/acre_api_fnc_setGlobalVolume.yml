@@ -1,0 +1,17 @@
+name: acre_api_fnc_setGlobalVolume
+desc: Sets the global volume of the output from ACRE. 1 is normal, 0 is silent
+syntax:
+- call: !Unary
+  - volume
+  ret:
+    type: Number
+    desc: Volume
+  right: !Array
+  - !Item
+    name: volume
+    desc: Volume between 0 and 1
+    type: Number
+examples:
+- '[0.05] call acre_api_fnc_setGlobalVolume;'
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setGlobalVolume.sqf

@@ -1,0 +1,19 @@
+name: BIS_fnc_radioChannelIDToChannelNum
+desc: Converts radio channel id, used in [[radioChannelAdd]], [[radioChannelSetLabel]], etc to chat channel number, used in [[currentChannel]], [[enableChannel]], etc.
+syntax:
+- call: !Unary radioChannelID
+  ret:
+    type: Number
+    desc: channel number (6..15, 26..65)
+  right: !Item
+    name: radioChannelID
+    desc: radio channel id (1..50)
+    type: Number
+groups:
+- Radio
+since:
+  arma3: '2.22'
+examples:
+- <sqf>11 call BIS_fnc_radioChannelIDToChannelNum; //26</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_radioChannelIDToChannelNum

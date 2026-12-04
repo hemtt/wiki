@@ -1,0 +1,45 @@
+name: CBA_fnc_filter
+desc: |-
+  Filter each element of an array via a function.
+
+  Data passed to the function on each iteration,
+  * _x - Element of _array.
+syntax:
+- call: !Unary
+  - array
+  - filter
+  - inPlace
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Filtered array
+  right: !Array
+  - !Item
+    name: array
+    desc: Array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: filter
+    desc: Function to filter each element
+    type: Code
+  - !Item
+    name: inPlace
+    desc: 'true: alter array, false: copy array'
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- |-
+  // Filter to create a new array.
+  _original = [1, 2, 3];
+  _filtered = [_original, {_x + 1}] call CBA_fnc_filter;
+  // _original ==> [1, 2, 3]
+  // _filtered ==> [2, 3, 4]
+
+  // Filter original array in place.
+  _original = [1, 2, 3];
+  [_original, {_x * 10}, true] call CBA_fnc_filter;
+  // _original ==> [10, 20, 30]
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/arrays/fnc_filter.sqf

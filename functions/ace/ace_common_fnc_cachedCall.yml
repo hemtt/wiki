@@ -1,0 +1,51 @@
+name: ace_common_fnc_cachedCall
+desc: Returns the result of the function and caches it up to a given time or event
+syntax:
+- call: !Unary
+  - params
+  - function
+  - namespace
+  - uid
+  - duration
+  - events
+  ret:
+    type: Anything
+    desc: Result of the function
+  right: !Array
+  - !Item
+    name: params
+    desc: Parameters
+    type: Anything
+  - !Item
+    name: function
+    desc: Function
+    type: Code
+  - !Item
+    name: namespace
+    desc: Namespace (any type that supports setVariable) to store the cache on
+    type: Anything
+  - !Item
+    name: uid
+    desc: Cache uid
+    type: String
+  - !Item
+    name: duration
+    desc: Max duration of the cache
+    type: Number
+  - !Item
+    name: events
+    desc: Events that clear the cache
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since: null
+    optional: true
+    default: '[]'
+examples:
+- '[[array], {dothings}, NAMESPACE, "UID", 5, "clear"] call ace_common_fnc_cachedCall'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_cachedCall.sqf

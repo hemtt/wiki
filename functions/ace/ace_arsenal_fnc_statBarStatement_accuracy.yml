@@ -1,0 +1,21 @@
+name: ace_arsenal_fnc_statBarStatement_accuracy
+desc: Accuracy bar statement.
+syntax:
+- call: !Unary
+  - config
+  - args
+  ret:
+    type: Number
+    desc: Accuracy
+  right: !Array
+  - !Item
+    name: config
+    desc: Item config path
+    type: Config
+  - !Item
+    name: args
+    desc: 'Args - 0: Stat limits <ARRAY of NUMBERs> - 1: Bar limits <ARRAY of NUMBERs>'
+    type: !ArrayUnsized
+      value: Anything
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_statBarStatement_accuracy.sqf

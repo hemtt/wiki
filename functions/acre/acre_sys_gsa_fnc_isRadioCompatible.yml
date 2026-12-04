@@ -1,0 +1,22 @@
+name: acre_sys_gsa_fnc_isRadioCompatible
+desc: Checks if a radio is compatible with the ground spike antenna.
+syntax:
+- call: !Unary
+  - gsa
+  - radioId
+  ret:
+    type: Boolean
+    desc: Compatible
+  right: !Array
+  - !Item
+    name: gsa
+    desc: Ground spike antenna
+    type: Object
+  - !Item
+    name: radioId
+    desc: Unique Radio ID
+    type: String
+examples:
+- '[cursorTarget, "acre_prc152_id_1"] call acre_sys_gsa_fnc_isRadioCompatible'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_gsa/fnc_isRadioCompatible.sqf

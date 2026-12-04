@@ -1,0 +1,23 @@
+name: BIS_fnc_getObjectBBD
+desc: Get object [[boundingBoxReal]] max values and store them with [[setVariable]] ["BIS_EGSpectator_objectBBD", [maxWidth, maxLength, maxHeight]] for later calls.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: to format [maxWidth, maxLength, maxHeight]
+  right: !Array
+  - !Item
+    name: object
+    desc: object to measure
+    type: Object
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player] call BIS_fnc_getObjectBBD;</sqf>
+- <sqf>[vehicle player] call BIS_fnc_getObjectBBD;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getObjectBBD

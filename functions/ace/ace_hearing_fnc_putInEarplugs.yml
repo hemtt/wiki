@@ -1,0 +1,23 @@
+name: ace_hearing_fnc_putInEarplugs
+desc: Puts in earplugs.
+syntax:
+- call: !Unary
+  - unit
+  - displayHint
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: displayHint
+    desc: Display hint
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '[player, false] call ace_hearing_fnc_putInEarplugs'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_putInEarplugs.sqf

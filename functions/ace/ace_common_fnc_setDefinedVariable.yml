@@ -1,0 +1,33 @@
+name: ace_common_fnc_setDefinedVariable
+desc: setVariable value
+syntax:
+- call: !Unary
+  - unit
+  - variable
+  - value
+  - global
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: variable
+    desc: variableName
+    type: String
+  - !Item
+    name: value
+    desc: value
+    type: Anything
+  - !Item
+    name: global
+    desc: Global
+    type: Boolean
+    optional: true
+    default: public flag registered via defineVariable, else false
+examples:
+- '[bob, "var", 5] call ace_common_fnc_setDefinedVariable'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setDefinedVariable.sqf

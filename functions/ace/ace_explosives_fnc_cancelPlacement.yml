@@ -1,0 +1,21 @@
+name: ace_explosives_fnc_cancelPlacement
+desc: Cancels explosives placement.
+syntax:
+- call: !Unary
+  - ''
+  - key
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unit (not used)
+    type: Object
+  - !Item
+    name: key
+    desc: Key
+    type: Number
+examples:
+- '[player, 1] call ace_explosives_fnc_cancelPlacement'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_cancelPlacement.sqf

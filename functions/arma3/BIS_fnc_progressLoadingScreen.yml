@@ -1,0 +1,24 @@
+name: BIS_fnc_progressLoadingScreen
+desc: |-
+  Progress scripted loading screen. The value will be preserved even when a new screen is opened.
+  {{Feature|arma3|The loading screen can be force-ended with the {{Link|Arma 3: Cheats#ENDLOAD|ENDLOAD cheat code}}.}}
+syntax:
+- call: !Unary
+  - progress
+  ret:
+    type: Number
+    desc: progress
+  right: !Array
+  - !Item
+    name: progress
+    desc: progress in range from 0 to 1
+    type: Number
+groups:
+- GUI
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>private _IDD = _prog = [0.75] call BIS_fnc_progressLoadingScreen;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_progressLoadingScreen

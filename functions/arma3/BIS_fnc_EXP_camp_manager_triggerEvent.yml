@@ -1,0 +1,34 @@
+name: BIS_fnc_EXP_camp_manager_triggerEvent
+desc: |-
+  Fires the scripted event that belongs to an Apex campaign mission state, on the machine where it is called, with [[BIS_fnc_callScriptedEventHandler]] on [[missionNamespace]]:
+  * "Waiting" - "BIS_coop_campaign_ss_missionWaiting"
+  * "Intro" - "BIS_coop_campaign_ss_missionIntro"
+  * "Loadout" - "BIS_coop_campaign_ss_missionLoadout"
+  * "Started" - "BIS_coop_campaign_ss_missionStarted"
+  Any other state shows an error. The function does not change the mission state (see [[BIS_fnc_EXP_camp_manager_setState]]).
+
+  The function is meant for internal use. It is called by [[BIS_fnc_EXP_camp_manager]] (on state changes), [[BIS_fnc_EXP_camp_manager_setState]] and the campaign's state scripts, e.g. for players joining a mission in progress. The campaign's shared init script and the missions add the handlers with [[BIS_fnc_addScriptedEventHandler]].
+syntax:
+- call: !Unary
+  - state
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: state
+    desc: 'the mission state: "Waiting", "Intro", "Loadout" or "Started"'
+    type: String
+    optional: true
+    default: '"Waiting"'
+groups:
+- CampaignManager
+since:
+  arma3: '1.62'
+examples:
+- |-
+  <sqf>
+  [missionNamespace, "BIS_coop_campaign_ss_missionStarted", { systemChat "Mission started"; }] call BIS_fnc_addScriptedEventHandler;
+  ["Started"] call BIS_fnc_EXP_camp_manager_triggerEvent; // shows "Mission started"
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_EXP_camp_manager_triggerEvent

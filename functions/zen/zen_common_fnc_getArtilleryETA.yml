@@ -1,0 +1,39 @@
+name: zen_common_fnc_getArtilleryETA
+desc: |-
+  Returns ETA to the target in seconds for the given artillery or VLS unit based on
+  the target position and magazine, -1 is returned if position can't be hit.
+syntax:
+- call: !Unary
+  - vehicle
+  - position
+  - magazine
+  ret:
+    type: Number
+    desc: ETA (in seconds)
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: position
+    desc: Position - in AGL format, or a Map Grid when STRING
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+examples:
+- '[_vehicle, _position, _magazine] call zen_common_fnc_getArtilleryETA'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/common/functions/fnc_getArtilleryETA.sqf

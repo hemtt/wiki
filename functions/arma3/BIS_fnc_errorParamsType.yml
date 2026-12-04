@@ -1,0 +1,74 @@
+name: BIS_fnc_errorParamsType
+desc: Displays a parameter type error message (using [[BIS_fnc_error]]) explaining the problem.
+syntax:
+- call: !Unary
+  - value
+  - method
+  - expected
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: value
+    desc: value received.
+    type: Anything
+    optional: true
+    default: nil
+  - !Item
+    name: method
+    desc: (Optional, default "") validation method
+    type: !StringEnum
+    - value: isEqualType
+      desc: null
+      since: null
+    - value: isEqualTypeArray
+      desc: null
+      since: null
+    - value: isEqualTypeAll
+      desc: null
+      since: null
+    - value: isEqualTypeAny
+      desc: null
+      since: null
+    - value: isEqualTypeParams
+      desc: null
+      since: null
+  - !Item
+    name: '''expected'''
+    desc: expected type.
+    type: Anything
+    optional: true
+    default: nil
+groups:
+- Diagnostic
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  // show error and abort if input is not of type ARRAY:
+  if !(_this isEqualType []) exitWith { [_this, "isEqualType", []] call BIS_fnc_errorParamsType; };
+  </sqf>
+- |-
+  <sqf>
+  // show error and abort if array input is not in format [SCALAR, STRING, BOOL]:
+  if !(_this isEqualTypeArray [0, "", true]) exitWith { [_this, "isEqualTypeArray", [0, "", true]] call BIS_fnc_errorParamsType; };
+  </sqf>
+- |-
+  <sqf>
+  // show error and abort if array input is not in format [BOOL, BOOL, BOOL, ...]:
+  if !(_this isEqualTypeAll true) exitWith { [_this, "isEqualTypeAll", true] call BIS_fnc_errorParamsType; };
+  </sqf>
+- |-
+  <sqf>
+  // show error and abort if input is neither ARRAY nor OBJECT:
+  if !(_this isEqualTypeAny [[], objNull]) exitWith { [_this, "isEqualTypeAny", [[], objNull]] call BIS_fnc_errorParamsType; };
+  </sqf>
+- |-
+  <sqf>
+  // show error and abort if input is neither of type ARRAY nor array in format [SCALAR, ARRAY, <ANYTHING>, OBJECT]:
+  if !(_this isEqualTypeParams [0, [], nil, objNull]) exitWith { [_this, "isEqualTypeParams", [0, [], nil, objNull]] call BIS_fnc_errorParamsType; };
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_errorParamsType

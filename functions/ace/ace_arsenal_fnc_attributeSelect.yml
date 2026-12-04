@@ -1,0 +1,21 @@
+name: ace_arsenal_fnc_attributeSelect
+desc: Handles adding/removing an item from 3DEN's ace arsenal attribute list.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - addItem
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Attribute controls group
+    type: Control
+  - !Item
+    name: addItem
+    desc: Add (true) or remove (false) item
+    type: Boolean
+examples:
+- '[CONTROL, true] call ace_arsenal_fnc_attributeSelect'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_attributeSelect.sqf

@@ -1,0 +1,28 @@
+name: BIS_fnc_errorMsg
+desc: |-
+  Display error window.
+  {{Feature|arma3|Broken in {{arma3}}. Use [[BIS_fnc_error]] instead}}
+syntax:
+- call: !Unary
+  - message
+  - otherParameters
+  ret:
+    type: ScriptHandle
+  right: !Array
+  - !Item
+    name: message
+    type: String
+  - !Item
+    name: otherParameters
+    desc: to format [[format]] command
+    type: Anything
+groups:
+- Broken Functions
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>["This is an error message"] call BIS_fnc_errorMsg;</sqf>
+- '<sqf>["This is an error message: player is: %1", player] call BIS_fnc_errorMsg;</sqf>'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_errorMsg

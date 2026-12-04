@@ -1,0 +1,21 @@
+name: CBA_fnc_currentMagazineIndex
+desc: Finds out the magazine ID of the currently loaded magazine of given unit.
+syntax:
+- call: !Unary
+  - unit
+  - turret
+  ret:
+    type: String
+    desc: Magazine ID
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to check
+    type: Object
+  - !Item
+    name: turret
+    desc: What turret should be examined.
+    type: !ArrayUnsized
+      value: Anything
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_currentMagazineIndex.sqf

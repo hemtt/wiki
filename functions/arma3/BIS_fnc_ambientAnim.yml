@@ -1,0 +1,103 @@
+name: BIS_fnc_ambientAnim
+desc: |-
+  Play set of ambient animations on given unit. If the unit should react to combat, use [[BIS_fnc_ambientAnimCombat]] instead.
+  {{Feature|informative|Animations can be cancelled using <sqf inline>_unit call BIS_fnc_ambientAnim__terminate</sqf>.}}
+syntax:
+- call: !Unary
+  - unit
+  - animationSet
+  - equipmentLevel
+  - snapTo
+  - interpolate
+  - attachToLogic
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit that will play the animations
+    type: Object
+  - !Item
+    name: animationSet
+    desc: |-
+      the animation set to play. Possible values:
+      * STAND1
+      * STAND2
+      * STAND_U1
+      * STAND_U2
+      * STAND_U3
+      * WATCH
+      * WATCH2
+      * GUARD
+      * LISTEN_BRIEFING
+      * LEAN_ON_TABLE
+      * LEAN
+      * SIT_AT_TABLE
+      * SIT1
+      * SIT
+      * SIT3
+      * SIT_U1
+      * SIT_U2
+      * SIT_U3
+      * SIT_HIGH1
+      * SIT_HIGH
+      * SIT_LOW
+      * SIT_LOW_U
+      * SIT_SAD1
+      * SIT_SAD2
+      * KNEEL
+      * REPAIR_VEH_PRONE
+      * REPAIR_VEH_KNEEL
+      * REPAIR_VEH_STAND
+      * PRONE_INJURED_U1
+      * PRONE_INJURED_U2
+      * PRONE_INJURED
+      * KNEEL_TREAT
+      * KNEEL_TREAT2
+      * BRIEFING
+      * BRIEFING_POINT_LEFT
+      * BRIEFING_POINT_RIGHT
+      * BRIEFING_POINT_TABLE
+    type: String
+  - !Item
+    name: equipmentLevel
+    desc: |-
+      the equipment level of the unit. Possible values:
+      * NONE
+      * LIGHT
+      * MEDIUM
+      * FULL
+      * ASIS
+      * RANDOM
+    type: String
+  - !Item
+    name: snapTo
+    desc: the object where the unit will be snapped to
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: interpolate
+    desc: should try to interpolate into the ambient animation. Works only for some default stances
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: attachToLogic
+    desc: '[[true]] to [[attachTo|attach]] the unit to the created logic object, forcing it in one position'
+    type: Boolean
+    optional: true
+    default: 'true'
+groups:
+- Ambient
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[player, "STAND1", "ASIS"] call BIS_fnc_ambientAnim;</sqf>
+- |-
+  <sqf>
+  // will search for a chair within 2 meters around the unit and will place the unit on it
+  [_unit, "SIT", "NONE"] call BIS_fnc_ambientAnim;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_ambientAnim

@@ -1,0 +1,30 @@
+name: BIS_fnc_dbValueIndex
+desc: Returns indexes leading to given value.
+syntax:
+- call: !Unary
+  - database
+  - path
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: List of indexes
+  right: !Array
+  - !Item
+    name: database
+    desc: Database array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: Path leading to value entry
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbValueIndex

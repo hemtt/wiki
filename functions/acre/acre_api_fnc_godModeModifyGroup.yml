@@ -1,0 +1,49 @@
+name: acre_api_fnc_godModeModifyGroup
+desc: Modifies who can hear a message from God Mode.
+syntax:
+- call: !Unary
+  - units
+  - group
+  - action
+  ret:
+    type: Boolean
+    desc: Group modified successfully
+  right: !Array
+  - !Item
+    name: units
+    desc: Unit or UID or array of either or code returning array of units
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    optional: true
+    default: '[]'
+  - !Item
+    name: group
+    desc: Group to effect (0-based index)
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: action
+    desc: Action. 0 for set, 1 for add and 2 for subtract
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- |-
+  [[unit1, unit2], 0, 1] call acre_api_fnc_godModeModifyGroup
+  [["76561198040512062", "76561198046921073"], 0, 1] call acre_api_fnc_godModeModifyGroup
+  [{allUnits select {alive _x}}, 0, 1] call acre_api_fnc_godModeModifyGroup
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_godModeModifyGroup.sqf

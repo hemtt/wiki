@@ -1,0 +1,26 @@
+name: ace_medical_treatment_fnc_isMedic
+desc: |-
+  Checks if the unit is a medic of the given level.
+  Medic Levels: 0 - None, 1 - Medic, 2 - Doctor
+syntax:
+- call: !Unary
+  - unit
+  - medicN
+  ret:
+    type: Boolean
+    desc: Is Medic
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: medicN
+    desc: Medic Level
+    type: Number
+    optional: true
+    default: '1'
+examples:
+- '[player] call ace_medical_treatment_fnc_isMedic'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_treatment/functions/fnc_isMedic.sqf

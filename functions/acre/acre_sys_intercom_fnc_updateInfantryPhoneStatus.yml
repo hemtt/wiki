@@ -1,0 +1,47 @@
+name: acre_sys_intercom_fnc_updateInfantryPhoneStatus
+desc: Updates the status of the infantry phone of a vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  - unit
+  - action
+  - intercomNetwork
+  - givingUnit
+  - position
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle with intercom
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit using the infantry phone
+    type: Object
+  - !Item
+    name: action
+    desc: Type of action
+    type: Number
+  - !Item
+    name: intercomNetwork
+    desc: Intercom network
+    type: Number
+  - !Item
+    name: givingUnit
+    desc: Unit giving the infantry phone
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: position
+    desc: Relative position of the infantry phone interaction on the vehicle
+    type: Position
+    optional: true
+    default: '[0, 0, 0]'
+examples:
+- |-
+  [cursorTarget, player, 1, 0] call acre_sys_intercom_fnc_updateInfantryPhoneStatus
+  [cursorTarget, infantryUnit, 1, 0, player] call acre_sys_intercom_fnc_updateInfantryPhoneStatus
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_updateInfantryPhoneStatus.sqf

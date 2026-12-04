@@ -1,0 +1,15 @@
+name: ace_common_fnc_getLocalUnits
+desc: |-
+  Gets localUnits array filtering out nullObjects.
+  If you can handle null objects you can use the array `ace_common_localUnits` directly.
+  Should be equivalent to `allUnits select {local _x}`
+syntax:
+- call: Nular
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of local Units
+examples:
+- '[] call ace_common_fnc_getLocalUnits'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getLocalUnits.sqf

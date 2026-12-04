@@ -1,0 +1,21 @@
+name: ace_field_rations_fnc_handleRespawn
+desc: Handles the respawning of a unit by resetting necessary variables.
+syntax:
+- call: !Unary
+  - unit
+  - corpse
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: corpse
+    desc: Corpse
+    type: Object
+examples:
+- '[newUnit, oldUnit] call ace_field_rations_fnc_handleRespawn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/field_rations/functions/fnc_handleRespawn.sqf

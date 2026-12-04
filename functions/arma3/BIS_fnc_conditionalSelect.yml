@@ -1,0 +1,36 @@
+name: BIS_fnc_conditionalSelect
+desc: |-
+  This returns a sub-array of elements that satisfy a specific condition '''in the order they have been passed'''.
+  {{Feature|arma3|Since {{arma3}} v1.55, use <sqf inline>array select condition</sqf> instead.}}
+
+  In the condition, the currently tested element is assigned to the variable "[[Magic Variables#x|_x]]".
+  The original array is '''not''' modified.
+syntax:
+- call: !Unary
+  - items
+  - condition
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+  right: !Array
+  - !Item
+    name: items
+    desc: array to check
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: condition
+    desc: selection code
+    type: Code
+groups:
+- Arrays
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[[10, 0, 8, 2, 6, 4], { _x > 5 }] call BIS_fnc_conditionalSelect; // will return [10,8,6]</sqf>
+- <sqf>[[10, true, 8, player], { typeName _x == "STRING" }] call BIS_fnc_conditionalSelect; // will return []</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_conditionalSelect

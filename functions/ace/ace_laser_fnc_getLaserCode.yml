@@ -1,0 +1,17 @@
+name: ace_laser_fnc_getLaserCode
+desc: Gets the laser code of a laser source.
+syntax:
+- call: !Unary
+  - laserSource
+  ret:
+    type: Number
+    desc: Laser code
+  right: !Array
+  - !Item
+    name: laserSource
+    desc: Laser source
+    type: Object
+examples:
+- player call ace_laser_fnc_getLaserCode;
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/laser/functions/fnc_getLaserCode.sqf

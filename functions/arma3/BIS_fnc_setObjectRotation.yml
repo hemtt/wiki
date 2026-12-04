@@ -1,0 +1,26 @@
+name: BIS_fnc_setObjectRotation
+desc: Set object rotation.
+syntax:
+- call: !Unary
+  - object
+  - rotation
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: object to manipulate
+    type: Object
+  - !Item
+    name: rotation
+    desc: 'vector in format:'
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[cursorObject, [100,100,100]] call BIS_fnc_setObjectRotation;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setObjectRotation

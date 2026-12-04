@@ -1,0 +1,46 @@
+name: BIS_fnc_interpolateVector
+desc: |-
+  Interpolates vector to target, scaled by distance.
+  Starts very fast and smoothes out.
+syntax:
+- call: !Unary
+  - currentValue
+  - targetValue
+  - delta
+  - interpSpeed
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: the interpolated value
+  right: !Array
+  - !Item
+    name: currentValue
+    desc: the current value
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: targetValue
+    desc: the target value
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: delta
+    desc: the delta time
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: interpSpeed
+    desc: the interpolation speed
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Interpolation
+- Vectors
+since:
+  arma3: '1.78'
+examples:
+- <sqf>[[1,1,1], [20,20,20], 0.2, 0.1] call BIS_fnc_interpolateVector;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_interpolateVector

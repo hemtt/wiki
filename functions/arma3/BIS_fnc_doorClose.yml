@@ -1,0 +1,52 @@
+name: BIS_fnc_doorClose
+desc: Close a door with an animated doorhandle.
+syntax:
+- call: !Unary
+  - building
+  - doorAnimation
+  - handleDownAnimation
+  - doorHandleUpAnimation
+  - animationPhase
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: building
+    desc: building
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: doorAnimation
+    desc: name of the door animation
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: handleDownAnimation
+    desc: animation source of handle down
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: doorHandleUpAnimation
+    desc: animation source of handle up
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: animationPhase
+    desc: value from 0-1
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Scripts
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[building, "doorAnimation", "animationUp", "animationDown", 1] call BIS_fnc_doorClose;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_doorClose

@@ -1,0 +1,40 @@
+name: acre_sys_prc343_fnc_setState
+desc: Sets the a key pair content into the radioData hash.
+syntax:
+- call: !Unary
+  - ''
+  - ''
+  - eventData
+  - radioData
+  - ''
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ''
+    desc: Radio ID (Unused)
+    type: String
+  - !Item
+    name: ''
+    desc: 'Event: "setState" (Unused)'
+    type: String
+  - !Item
+    name: eventData
+    desc: Event data key pair ["Key", value]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: radioData
+    desc: Radio data
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: ''
+    desc: Remote (Unused)
+    type: Boolean
+examples:
+- |-
+  ["ACRE_PRC343_ID_1", "setState", ["volume", 0.8], _radioData, false] call acre_sys_prc343_fnc_setState
+  ["ACRE_PRC343_ID_1", "setState", ["currentChannel", 1], _radioData, false] call acre_sys_prc343_fnc_setState
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_prc343/radio/fnc_setState.sqf

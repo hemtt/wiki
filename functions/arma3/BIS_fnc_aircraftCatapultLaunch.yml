@@ -1,0 +1,28 @@
+name: BIS_fnc_aircraftCatapultLaunch
+desc: 'Accelerates an aircraft off the aircraft carrier. For this to work the aircraft must be properly configured in config. See [[Arma 3: Aircraft Systems]] for information about needed config changes.'
+syntax:
+- call: !Unary
+  - aircraft
+  - direction
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aircraft
+    desc: the aircraft that should be launched
+    type: Object
+  - !Item
+    name: direction
+    desc: direction to launch the aircraft off to
+    type: Number
+    optional: true
+    default: <sqf inline>direction _aircraft</sqf>
+groups:
+- Aircraft Carrier
+argument_loc: Local
+since:
+  arma3: '1.68'
+examples:
+- <sqf>[_plane] call BIS_fnc_aircraftCatapultLaunch;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_aircraftCatapultLaunch

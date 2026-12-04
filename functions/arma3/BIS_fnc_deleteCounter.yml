@@ -1,0 +1,38 @@
+name: BIS_fnc_deleteCounter
+desc: Delete the provided counter added by [[BIS_fnc_counter]].
+syntax:
+- call: !Unary
+  - varName
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: varName
+    desc: default namespace is [[missionNamespace]]
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArraySized
+      - name: varName
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: namespace
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      desc: null
+      since: null
+groups:
+- Systems
+argument_loc: Global
+effect_loc: Local
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[["TAG_Score", player]] call BIS_fnc_deleteCounter;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_deleteCounter

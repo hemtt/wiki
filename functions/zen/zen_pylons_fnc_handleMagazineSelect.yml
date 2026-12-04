@@ -1,0 +1,21 @@
+name: zen_pylons_fnc_handleMagazineSelect
+desc: Handles selecting a magazine in the pylon combo boxes.
+syntax:
+- call: !Unary
+  - ctrlCombo
+  - selectedIndex
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: ctrlCombo
+    desc: Pylon Combo
+    type: Control
+  - !Item
+    name: selectedIndex
+    desc: Selected Index
+    type: Number
+examples:
+- '[CONTROL, 0] call zen_pylons_fnc_handleMagazineSelect'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/pylons/functions/fnc_handleMagazineSelect.sqf

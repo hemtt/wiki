@@ -1,0 +1,22 @@
+name: ace_common_fnc_getNumberMagazinesIn
+desc: Count magazines of unit.
+syntax:
+- call: !Unary
+  - unit
+  - magazine
+  ret:
+    type: Number
+    desc: Magazine amount
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+examples:
+- '[bob, "magazine"] call ace_common_fnc_getNumberMagazinesIn'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getNumberMagazinesIn.sqf

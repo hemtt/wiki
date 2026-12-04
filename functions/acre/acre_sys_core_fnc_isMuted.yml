@@ -1,0 +1,17 @@
+name: acre_sys_core_fnc_isMuted
+desc: This function determines is used to check if the unit should be muted on TeamSpeak or not.
+syntax:
+- call: !Unary
+  - player
+  ret:
+    type: Boolean
+    desc: should the unit be muted
+  right: !Array
+  - !Item
+    name: player
+    desc: unit
+    type: Object
+examples:
+- '[acre_player] call acre_sys_core_fnc_isMuted'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_core/fnc_isMuted.sqf

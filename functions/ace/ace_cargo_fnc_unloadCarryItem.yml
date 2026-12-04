@@ -1,0 +1,21 @@
+name: ace_cargo_fnc_unloadCarryItem
+desc: Dragging integration. Unloader starts carrying unloaded object.
+syntax:
+- call: !Unary
+  - unloader
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unloader
+    desc: Unit doing the unloading
+    type: Object
+  - !Item
+    name: object
+    desc: Unloaded item
+    type: Object
+examples:
+- '[player, cursorObject] call ace_cargo_fnc_unloadCarryItem'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/cargo/functions/fnc_unloadCarryItem.sqf

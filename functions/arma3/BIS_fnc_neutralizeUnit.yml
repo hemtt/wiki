@@ -1,0 +1,24 @@
+name: BIS_fnc_neutralizeUnit
+desc: |-
+  Neutralize an object by intrinsic means:
+  * soldiers are blown up by mine
+  *  vehicles are shelled by artillery
+  *  air units are hit by AA missile
+  *  underwater units are simply killed.
+
+  {{Feature|informative|[[allowDamage]] will '''not''' prevent the unit getting killed.}}
+syntax:
+- call: !Unary object
+  ret:
+    type: Boolean
+  right: !Item
+    name: object
+    type: Object
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- <sqf>cursorTarget call BIS_fnc_neutralizeUnit;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_neutralizeUnit

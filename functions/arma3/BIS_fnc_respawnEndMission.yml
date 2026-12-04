@@ -1,0 +1,26 @@
+name: BIS_fnc_respawnEndMission
+desc: |-
+  End a mission if all players are dead ''and'' there are no more respawn tickets (if any).
+  * '''Standard syntax''' is for when [[Description.ext#respawn|Respawn]] is "NONE", "BIRD", "GROUP" or "SIDE"
+  * '''Alternative syntax''' is for when [[Description.ext#respawn|Respawn]] is "INSTANT" or "BASE"
+    {{Feature|important|Only works in Multiplayer!}}
+syntax:
+- call: Nular
+  ret:
+    type: Nothing
+    desc: the script doesn't end
+- call: !Unary unit
+  ret:
+    type: Nothing
+  right: !Item
+    name: unit
+    type: Object
+groups:
+- Respawn
+since:
+  arma3: '1.00'
+examples:
+- <sqf>call BIS_fnc_respawnEndMission;</sqf>
+- <sqf>player call BIS_fnc_respawnEndMission;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_respawnEndMission

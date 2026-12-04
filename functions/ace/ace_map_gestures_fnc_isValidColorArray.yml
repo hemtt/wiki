@@ -1,0 +1,18 @@
+name: ace_map_gestures_fnc_isValidColorArray
+desc: Validate if an array is in the propper color format.
+syntax:
+- call: !Unary
+  - colorArray
+  ret:
+    type: Boolean
+    desc: Is valid Color Array
+  right: !Array
+  - !Item
+    name: colorArray
+    desc: Color Array
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[[1, 0.2, 1, 0.5]] call ace_map_gestures_fnc_isValidColorArray'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/map_gestures/functions/fnc_isValidColorArray.sqf

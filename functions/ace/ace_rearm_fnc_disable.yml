@@ -1,0 +1,25 @@
+name: ace_rearm_fnc_disable
+desc: Disables being able to rearm a vehicle's turrets. [Global Effects]
+syntax:
+- call: !Unary
+  - vehicle
+  - disable
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+  - !Item
+    name: disable
+    desc: Disable
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- |-
+  [tank] call ace_rearm_fnc_disable
+  [tank, false] call ace_rearm_fnc_disable
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/rearm/functions/fnc_disable.sqf

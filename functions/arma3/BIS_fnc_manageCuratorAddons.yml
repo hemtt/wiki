@@ -1,0 +1,43 @@
+name: BIS_fnc_manageCuratorAddons
+desc: Set which vision modes curator can access.
+syntax:
+- call: !Unary
+  - curators
+  - classes
+  - condition
+  - text
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: curators
+    desc: curator(s)
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Object
+      desc: null
+      since: null
+  - !Item
+    name: classes
+    desc: CfgPatches classes
+    type: !ArrayUnsized
+      value: String
+  - !Item
+    name: condition
+    desc: unlock condition, must return [[true]]
+    type: Code
+  - !Item
+    name: text
+    desc: notification text
+    type: String
+groups:
+- Curator
+since:
+  arma3: '1.16'
+examples:
+- <sqf>[BIS_curator,["A3_Air_F_Heli"],{count allPlayers > 15},"Helicopters unlocked!"] call BIS_fnc_manageCuratorAddons;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_manageCuratorAddons

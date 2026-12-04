@@ -1,0 +1,21 @@
+name: ace_markers_fnc_onSliderMouseButtonUpScale
+desc: Scale slider clicked handler. Resets slider pos to 1 on RMB button up.
+syntax:
+- call: !Unary
+  - aceScaleSlider
+  - button
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: aceScaleSlider
+    desc: Slider (idc 1420) is expected
+    type: Control
+  - !Item
+    name: button
+    desc: Button released (0 - Left mouse btn, 1 - Right mouse btn)
+    type: Number
+examples:
+- '[Slider, 1] call ace_markers_fnc_onSliderMouseButtonUpScale'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_onSliderMouseButtonUpScale.sqf

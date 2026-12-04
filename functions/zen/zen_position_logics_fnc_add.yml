@@ -1,0 +1,24 @@
+name: zen_position_logics_fnc_add
+desc: |-
+  Adds the given logic to its corresponding position logic list.
+  Initializes the position logic by applying its name, adding it to
+  all curators, and handling its cleanup if it is deleted.
+syntax:
+- call: !Unary
+  - logic
+  - name
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: logic
+    desc: Logic
+    type: Object
+  - !Item
+    name: name
+    desc: Name
+    type: String
+examples:
+- '[_logic, _name] call zen_position_logics_fnc_add'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/position_logics/functions/fnc_add.sqf

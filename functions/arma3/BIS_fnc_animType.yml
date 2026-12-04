@@ -1,0 +1,23 @@
+name: BIS_fnc_animType
+desc: Function that returns a categorized array using a single string with the animation name.
+syntax:
+- call: !Unary param
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: sorted arrays within an array with details about animation.
+  right: !Item
+    name: param
+    desc: animation name.
+    type: String
+groups:
+- Object Manipulation
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- |-
+  <sqf>animType = ["AmovPsitMstpSrasWrflDnon"] call BIS_fnc_animType;
+  // Returns [["Action","Move"],["Pose","Sit"],["Movement","Stop"],["Stance","Raised"],["Hand item","Rifle"],["Direction","Not specified"]]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_animType

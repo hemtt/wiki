@@ -1,0 +1,17 @@
+name: ace_common_fnc_numberToString
+desc: Converts a number to a string without losing as much precision as str or format.
+syntax:
+- call: !Unary
+  - number
+  ret:
+    type: String
+    desc: The number as string
+  right: !Array
+  - !Item
+    name: number
+    desc: A number
+    type: Number
+examples:
+- '[5] call ace_common_fnc_numberToString'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_numberToString.sqf

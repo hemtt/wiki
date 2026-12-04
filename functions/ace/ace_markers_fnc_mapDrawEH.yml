@@ -1,0 +1,16 @@
+name: ace_markers_fnc_mapDrawEH
+desc: Draws the current temp marker.  Allows rotation and scale.
+syntax:
+- call: !Unary
+  - theMap
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: theMap
+    desc: TheMap
+    type: Control
+examples:
+- '[theMapControl] call ace_markers_fnc_mapDrawEH;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/markers/functions/fnc_mapDrawEH.sqf

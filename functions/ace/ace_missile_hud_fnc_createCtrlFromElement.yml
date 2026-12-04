@@ -1,0 +1,28 @@
+name: ace_missile_hud_fnc_createCtrlFromElement
+desc: Create a UI control to be added to the display.
+syntax:
+- call: !Unary
+  - display
+  - line
+  - element
+  ret:
+    type: Control
+    desc: Control
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: line
+    desc: Line
+    type: Control
+  - !Item
+    name: element
+    desc: Element
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[findDisplay 46, ["TEXT", "Hello, world!", [1, 1, 0]]] call ace_missile_hud_fnc_createCtrlFromElement'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missile_hud/functions/fnc_createCtrlFromElement.sqf

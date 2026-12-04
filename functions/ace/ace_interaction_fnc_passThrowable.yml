@@ -1,0 +1,33 @@
+name: ace_interaction_fnc_passThrowable
+desc: Pass throwable to another unit.
+syntax:
+- call: !Unary
+  - player
+  - target
+  - throwable
+  - animate
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: player
+    desc: Unit that passes the throwable
+    type: Object
+  - !Item
+    name: target
+    desc: Unit to pass the throwable to
+    type: Object
+  - !Item
+    name: throwable
+    desc: Throwable classname
+    type: String
+  - !Item
+    name: animate
+    desc: Play passing animation
+    type: Boolean
+    optional: true
+    default: 'true'
+examples:
+- '[player, cursorObject, "HandGrenade"] call ace_interaction_fnc_passThrowable'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_passThrowable.sqf

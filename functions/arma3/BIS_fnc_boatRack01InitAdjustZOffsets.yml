@@ -1,0 +1,24 @@
+name: BIS_fnc_boatRack01InitAdjustZOffsets
+desc: |-
+  Part of the boat recovery system: adjusts the boat rack's cargo bay to a boat that is already loaded on it at mission start.
+  It waits until the rack's simulation is enabled, then, if the rack carries a boat ([[getVehicleCargo]]), calls [[BIS_fnc_boatRack01AdjustZOffset]] with the first one.
+  The function is spawned by [[BIS_fnc_boatRack01Init]]; it is meant for internal use. It does nothing in the Eden Editor or when the boat rack is [[objNull]].
+syntax:
+- call: !Unary
+  - boatRack
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: boatRack
+    desc: the boat rack
+    type: Object
+groups:
+- Boat Recovery
+since:
+  arma3: '1.84'
+examples:
+- <sqf>[myBoatRack] spawn BIS_fnc_boatRack01InitAdjustZOffsets;</sqf>
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_boatRack01InitAdjustZOffsets

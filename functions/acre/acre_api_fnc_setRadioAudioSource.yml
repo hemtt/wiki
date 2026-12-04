@@ -1,0 +1,27 @@
+name: acre_api_fnc_setRadioAudioSource
+desc: |-
+  Sets the audio source on the provided radio ID.
+  Possible Values for ACRE_PRC148: ["INTAUDIO", "TOPAUDIO", "TOPSIDETON", "SIDEAUDIO", "SIDESIDETON"]
+  Possible Values for ACRE_PRC152: ["INTAUDIO", "TOPAUDIO"]
+  Possible Values for ACRE_SEM52SL: ["INTSPEAKER", "HEADSET"]
+  Possible Values for ACRE_SEM70: ["INTSPEAKER", "HEADSET"]
+syntax:
+- call: !Unary
+  - radioId
+  - audioSource
+  ret:
+    type: Boolean
+    desc: Success
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Radio ID
+    type: String
+  - !Item
+    name: audioSource
+    desc: Audio Source
+    type: String
+examples:
+- _success = ["ACRE_PRC148_ID_123", "INTAUDIO"] call acre_api_fnc_setRadioAudioSource
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_setRadioAudioSource.sqf

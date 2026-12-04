@@ -1,0 +1,36 @@
+name: acre_sys_intercom_fnc_getRackRxTxCapabilities
+desc: |-
+  Returns the configuration (No use, TX Ony, RX only or TX/RX) for the given unit of a rack that is connected to intercom. This function
+  gives back the maximum RX/TX capability of a rack in case several intercoms are connected to the same rack;
+syntax:
+- call: !Unary
+  - radioId
+  - vehicle
+  - unit
+  - rackId
+  ret:
+    type: Number
+    desc: 'Radio functionality: -1 (Rack disabled), 0 (Not Monitoring), 1 (Receive only), 2 (Transmit only) and 3 (Receive and Transmit)'
+  right: !Array
+  - !Item
+    name: radioId
+    desc: Unique radio ID
+    type: String
+  - !Item
+    name: vehicle
+    desc: Vehicle where the radio rack is
+    type: Object
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: rackId
+    desc: Unique rack ID <STRING>
+    type: Anything
+    optional: true
+    default: '""'
+examples:
+- '["acre_vrc110_id_1", vehicle acre_player, acre_player] call acre_sys_intercom_fnc_getRackRxTxCapabilities'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_getRackRxTxCapabilities.sqf

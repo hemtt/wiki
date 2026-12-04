@@ -1,0 +1,16 @@
+name: CBA_pid_fnc_reset
+desc: Reset a PID controller's history.
+syntax:
+- call: !Unary
+  - pid
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: pid
+    desc: the controller
+    type: HashMapUnknown
+examples:
+- _pid call CBA_pid_fnc_reset;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/pid/fnc_reset.sqf

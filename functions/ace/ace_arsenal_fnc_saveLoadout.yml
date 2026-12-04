@@ -1,0 +1,30 @@
+name: ace_arsenal_fnc_saveLoadout
+desc: Saves a given loadout to the client's profile.
+syntax:
+- call: !Unary
+  - name
+  - loadout
+  - replaceExisting
+  ret:
+    type: Boolean
+    desc: True if loadout was saved, otherwise false
+  right: !Array
+  - !Item
+    name: name
+    desc: Name of loadout
+    type: String
+  - !Item
+    name: loadout
+    desc: CBA extended loadout or getUnitLoadout array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: replaceExisting
+    desc: Replace existing loadout
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- '["Current Loadout", getUnitLoadout ACE_player] call ace_arsenal_fnc_saveLoadout'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/arsenal/functions/fnc_saveLoadout.sqf

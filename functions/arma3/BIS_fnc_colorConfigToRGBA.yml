@@ -1,0 +1,19 @@
+name: BIS_fnc_colorConfigToRGBA
+desc: Converts config color format to RGBA array of numbers.
+syntax:
+- call: !Unary configColor
+  ret:
+    type: ArrayColorRgba
+  right: !Item
+    name: configColor
+    desc: config color
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Arrays
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["0.5 + 0.25",0,0,1] call BIS_fnc_colorConfigToRGBA; // returns [0.75,0,0,1]</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_colorConfigToRGBA

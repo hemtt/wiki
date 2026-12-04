@@ -1,0 +1,17 @@
+name: acre_sys_rack_fnc_getMountedRadio
+desc: Returns the stashed radio in a vehicle. This may be an un-intialized radio or an initialized radio e.g. "ACRE_PRC152" or "ACRE_PRC152_ID_1"
+syntax:
+- call: !Unary
+  - rackId
+  ret:
+    type: String
+    desc: Radio classname or ID, "" if nothing is stashed
+  right: !Array
+  - !Item
+    name: rackId
+    desc: Rack ID
+    type: String
+examples:
+- '["ACRE_VRC110_ID_1"] call acre_sys_rack_fnc_getMountedRadio'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_rack/fnc_getMountedRadio.sqf

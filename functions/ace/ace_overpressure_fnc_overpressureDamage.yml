@@ -1,0 +1,45 @@
+name: ace_overpressure_fnc_overpressureDamage
+desc: |-
+  Calculate and apply backblast damage to potentially affected local units
+  Handles the "overpressure" event.
+syntax:
+- call: !Unary
+  - firer
+  - posASL
+  - direction
+  - weapon
+  - magazine
+  - ammo
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: firer
+    desc: Unit that fired
+    type: Object
+  - !Item
+    name: posASL
+    desc: Pos ASL of the projectile
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: direction
+    desc: Direction of the projectile (reversed for launcher backblast)
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: weapon
+    desc: Weapon fired
+    type: String
+  - !Item
+    name: magazine
+    desc: Magazine
+    type: String
+  - !Item
+    name: ammo
+    desc: Ammo
+    type: String
+examples:
+- '[tank, [1727.57,5786.15,7.24899], [-0.982474,-0.185998,-0.0122501], "cannon_125mm", "24Rnd_125mm_APFSDS_T_Green", "Sh_125mm_APFSDS_T_Green"] call ace_overpressure_fnc_overpressureDamage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/overpressure/functions/fnc_overpressureDamage.sqf

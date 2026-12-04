@@ -1,0 +1,57 @@
+name: BIS_fnc_eventTimeline
+desc: Universal system for playing sequential events defined by time. {{Feature|informative|''codeInterrupt'' and ''codeEnd'' are [[call]]ed while the code in the timeline is [[spawn]]ed.}}
+syntax:
+- call: !Unary
+  - timeline
+  - index
+  - music
+  - codeInterrupt
+  - codeEnd
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: timeline
+    desc: timeline in format [[1.0, {code}], [2.0, {code}], [2.3, {code}], [4.7, {code}]]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: index
+    desc: index of the event to play
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: music
+    desc: music to be played which will provide the sync time for the timeline
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: codeInterrupt
+    type: Code
+    optional: true
+  - !Item
+    name: codeEnd
+    desc: '[[Code]] or [[Array]] of codes to be executed once the timeline is finished. The codes are [[call]]ed one after the other.'
+    type: !OneOf
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+    - type: Code
+      desc: null
+      since: null
+    optional: true
+    default: nil
+groups:
+- Timeline
+- Systems
+effect_loc: Local
+since:
+  arma3: '1.78'
+examples:
+- "<sqf>\nprivate _timeline =\n[\n\t[0.0, { hint \"Start of the Timeline\" }],\n\t[1.0, { hint \"Event 1\" }],\n\t[3.0, { hint \"End of the timeline\" }]\n];\n\n[_timeline, 0, \"\", { hint \"Interrupted\" }, { hint \"Timeline done\" }] spawn BIS_fnc_eventTimeline;\n</sqf>"
+public: true
+scheduled: true
+source: https://community.bistudio.com/wiki/BIS_fnc_eventTimeline

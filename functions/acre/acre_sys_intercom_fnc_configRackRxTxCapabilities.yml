@@ -1,0 +1,16 @@
+name: acre_sys_intercom_fnc_configRackRxTxCapabilities
+desc: Configures the initial state (No use, TX Ony, RX only or TX/RX) of a rack that is connected to the intercom.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Unit
+    type: Object
+examples:
+- '[vehicle player] call acre_sys_intercom_fnc_configRackRxTxCapabilities'
+public: false
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/sys_intercom/fnc_configRackRxTxCapabilities.sqf

@@ -1,0 +1,16 @@
+name: ace_chemlights_fnc_initIR
+desc: Spawn IR marker for dummy IR physX object.
+syntax:
+- call: !Unary
+  - dummy
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: dummy
+    desc: Dummy IR physX
+    type: Object
+examples:
+- '[_object] call ace_chemlights_fnc_initIR;'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/chemlights/functions/fnc_initIR.sqf

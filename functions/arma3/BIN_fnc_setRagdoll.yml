@@ -1,0 +1,34 @@
+name: BIN_fnc_setRagdoll
+desc: |-
+  Set the provided unit in ragdoll state (pushed by an invisible object).
+  {{Feature|informative|{{GVI|arma3|2.18}} [[addForce]] can be used in vanilla {{arma3}}.}}
+
+  {{Feature|arma3contact}}
+syntax:
+- call: !Unary
+  - unit
+  - force
+  - selectionPos
+  ret:
+    type: String
+    desc: event ID from [[BIS_fnc_addStackedEventHandler]]
+  right: !Array
+  - !Item
+    name: unit
+    desc: the unit to ragdoll
+    type: Object
+  - !Item
+    name: force
+    desc: force applied to the colliding object
+    type: Vector3d
+  - !Item
+    name: selectionPos
+    type: String
+groups:
+- Object Manipulation
+since:
+  arma3: '1.94'
+examples:
+- <sqf>[player, [0, 100, 0]] call BIN_fnc_setRagdoll;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_setRagdoll

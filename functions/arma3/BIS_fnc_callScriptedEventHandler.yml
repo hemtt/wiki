@@ -1,0 +1,61 @@
+name: BIS_fnc_callScriptedEventHandler
+desc: 'Calls all the codes assigned to scripted event handler with given name. Since {{GVI|arma3|1.68}} the code receives current EH id in the special variable: {{hl|_thisScriptedEventHandler}}'
+syntax:
+- call: !Unary
+  - namespace
+  - name
+  - arguments
+  - returnResults
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: array with EH results or empty array
+  right: !Array
+  - !Item
+    name: namespace
+    desc: namespace in which handler is saved
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Location
+      desc: null
+      since: null
+    - type: Boolean
+      desc: null
+      since: null
+    - type: Control
+      desc: null
+      since: null
+    - type: Display
+      desc: null
+      since: null
+  - !Item
+    name: name
+    desc: handler name
+    type: String
+  - !Item
+    name: arguments
+    desc: array of arguments passed to the EH code
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: returnResults
+    desc: if [[true]] EH will place results from each code execution into an array using EH id as index
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Event Handlers
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[missionNamespace, "event", [player, 123]] call BIS_fnc_callScriptedEventHandler;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_callScriptedEventHandler

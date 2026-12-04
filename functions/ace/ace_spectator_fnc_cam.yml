@@ -1,0 +1,16 @@
+name: ace_spectator_fnc_cam
+desc: Handles camera initialisation and destruction
+syntax:
+- call: !Unary
+  - init
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: init
+    desc: Init/Terminate
+    type: Boolean
+examples:
+- '[true] call ace_spectator_fnc_cam'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/spectator/functions/fnc_cam.sqf

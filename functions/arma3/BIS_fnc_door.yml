@@ -1,0 +1,32 @@
+name: BIS_fnc_door
+desc: Changes animation phase of given door.
+syntax:
+- call: !Unary
+  - building
+  - doorIndex
+  - animationPhase
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: building
+    desc: building
+    type: Object
+  - !Item
+    name: doorIndex
+    desc: index of the door used in "bis_disabled_Door_%1", "Door_%1_sound_source", "Door_%1_noSound_source", "Door_%1_locked_source"
+    type: Number
+  - !Item
+    name: animationPhase
+    desc: phase of the animation, see [[animateSource]] for more information
+    type: Number
+groups:
+- Scripts
+argument_loc: Global
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[_building, 5, 1] call BIS_fnc_door;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_door

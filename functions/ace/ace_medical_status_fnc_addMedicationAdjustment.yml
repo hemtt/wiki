@@ -1,0 +1,51 @@
+name: ace_medical_status_fnc_addMedicationAdjustment
+desc: Adds a medication and it's effects
+syntax:
+- call: !Unary
+  - unit
+  - medication
+  - timeToMaxEffect
+  - maxTimeInSystem
+  - hrAdjust
+  - painAdjust
+  - flowAdjust
+  - dose
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: The Unit
+    type: Object
+  - !Item
+    name: medication
+    desc: Medication
+    type: String
+  - !Item
+    name: timeToMaxEffect
+    desc: Time in system for the adjustment to reach its peak
+    type: Number
+  - !Item
+    name: maxTimeInSystem
+    desc: Duration the adjustment will have an effect
+    type: Number
+  - !Item
+    name: hrAdjust
+    desc: Heart Rate Adjust
+    type: Number
+  - !Item
+    name: painAdjust
+    desc: Pain Suppress Adjust
+    type: Number
+  - !Item
+    name: flowAdjust
+    desc: Flow Adjust
+    type: Number
+  - !Item
+    name: dose
+    desc: Dose of medication
+    type: Number
+examples:
+- '[player, "Morphine", 120, 60, -10, 0.8, -10, 1] call ace_medical_status_fnc_addMedicationAdjustment'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_status/functions/fnc_addMedicationAdjustment.sqf

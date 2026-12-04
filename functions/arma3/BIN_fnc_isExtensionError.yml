@@ -1,0 +1,42 @@
+name: BIN_fnc_isExtensionError
+desc: |-
+  Checks the output of the array syntax of [[callExtension]] for an error. If an error is found, it is reported with [[BIS_fnc_error]] and the function returns [[true]].
+  * If the error code (third element) is above 0, the engine reported an error; the reported message depends on the code:
+  ** 101 - "SYNTAX_ERROR_WRONG_PARAMS_SIZE"
+  ** 102 - "SYNTAX_ERROR_WRONG_PARAMS_TYPE"
+  ** 201 - "PARAMS_ERROR_TOO_MANY_ARGS"
+  ** 301 - "EXECUTION_WARNING_TAKES_TOO_LONG"
+  ** any other code - "UNKNOWN_ERROR"
+  * Otherwise, if the return code (second element) is negative, the extension itself reported an error and its output string is used as the error message ("Generic Error" if the string is empty).
+  If the input is not an array of format [[[String]], [[Number]], [[Number]]], the function returns [[false]] without reporting anything.
+
+  Contact functions use it after every call to their extensions, e.g. [[BIN_fnc_addObjectsToArea]] and [[BIN_fnc_getObjectBoundingBarrel]] (extension "biext_collisions") or [[BIN_fnc_preInitEM]] and [[BIN_fnc_deleteAntenna]] (extension "biext_txscan"). It works with the output of any extension and can be used in scripts as well.
+
+  {{Feature|arma3contact}}
+syntax:
+- call: !Unary extensionOutput
+  ret:
+    type: Boolean
+    desc: '[[true]] if an error was detected (and reported), otherwise [[false]]'
+  right: !Item
+    name: extensionOutput
+    desc: |-
+      output of <sqf inline>extensionName callExtension [function, arguments]</sqf>, format [result, returnCode, errorCode]:
+      * result: [[String]] - output of the extension; on error it should contain the error description
+      * returnCode: [[Number]] - return code set by the extension; a negative value means an error
+      * errorCode: [[Number]] - error code set by the engine; a value above 0 means an error
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Diagnostic
+since:
+  arma3: '1.94'
+examples:
+- |-
+  <sqf>
+  private _result = "biext_collisions" callExtension ["addObjectsToArea", _args];
+  if (_result call BIN_fnc_isExtensionError) exitWith { [0] }; // the error has already been reported
+  parseSimpleArray (_result select 0);
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIN_fnc_isExtensionError

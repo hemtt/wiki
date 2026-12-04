@@ -1,0 +1,23 @@
+name: ace_reloadlaunchers_fnc_getLoadableMissiles
+desc: Return all magazine types from reloader's inventory that are compatible with the given launcher.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Reloable magazines
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit wanting to execute the reload
+    type: Object
+  - !Item
+    name: weapon
+    desc: Launcher name
+    type: String
+examples:
+- '[player, "launch_RPG32_F"] call ace_reloadlaunchers_fnc_getLoadableMissiles'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/reloadlaunchers/functions/fnc_getLoadableMissiles.sqf

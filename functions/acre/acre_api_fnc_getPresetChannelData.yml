@@ -1,0 +1,30 @@
+name: acre_api_fnc_getPresetChannelData
+desc: |-
+  Returns the full ACRE2 channel Hash data of the specified preset name for the specified radio.
+  The channel number must be a valid channel for that type of radio.
+syntax:
+- call: !Unary
+  - radioClass
+  - presetName
+  - channelReference
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Hash containing all the channel preset information
+  right: !Array
+  - !Item
+    name: radioClass
+    desc: Base radio class
+    type: String
+  - !Item
+    name: presetName
+    desc: Preset name
+    type: String
+  - !Item
+    name: channelReference
+    desc: Channel number
+    type: Number
+examples:
+- _presetData = ["ACRE_PRC152", "default", 4] call acre_api_fnc_getPresetChannelData;
+public: true
+source: https://github.com/idi-systems/acre2/blob/c920bac1a0e22235dcec98cbaa26a91ba0ba8bef/addons/api/fnc_getPresetChannelData.sqf

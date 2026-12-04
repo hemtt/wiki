@@ -1,0 +1,60 @@
+name: CBA_fnc_uniqueUnitItems
+desc: Retrieves a unique list of items in the units inventory.
+syntax:
+- call: !Unary
+  - unit
+  - weaponItems
+  - backpack
+  - vest
+  - uniform
+  - assignedItems
+  - magazines
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Array of item classnames
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit to retrieve the items from
+    type: Object
+  - !Item
+    name: weaponItems
+    desc: Include weapons, attachments, loaded magazines
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: backpack
+    desc: Include items in backpack
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: vest
+    desc: Include items in vest
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: uniform
+    desc: Include items in uniform
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: assignedItems
+    desc: Include assigned items
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: magazines
+    desc: Include not loaded magazines
+    type: Boolean
+    optional: true
+    default: 'false'
+examples:
+- _allItems = [player, true, false] call CBA_fnc_uniqueUnitItems
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/common/fnc_uniqueUnitItems.sqf

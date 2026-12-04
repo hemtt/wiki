@@ -1,0 +1,21 @@
+name: zen_dialog_fnc_gui_checkbox
+desc: Initializes the CHECKBOX content control.
+syntax:
+- call: !Unary
+  - controlsGroup
+  - defaultValue
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: controlsGroup
+    desc: Controls Group
+    type: Control
+  - !Item
+    name: defaultValue
+    desc: Default Value
+    type: Boolean
+examples:
+- '[CONTROL, true] call zen_dialog_fnc_gui_checkbox'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/dialog/functions/fnc_gui_checkbox.sqf

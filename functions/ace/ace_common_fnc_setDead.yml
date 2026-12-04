@@ -1,0 +1,37 @@
+name: ace_common_fnc_setDead
+desc: Kills a unit without changing visual appearance.
+syntax:
+- call: !Unary
+  - unit
+  - reason
+  - source
+  - instigator
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: reason
+    desc: Reason for death (only used if ace_medical is loaded)
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: source
+    desc: Killer (vehicle that killed unit)
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: instigator
+    desc: Instigator (unit who pulled trigger)
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[cursorObject, "", player, player] call ace_common_fnc_setDead;'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_setDead.sqf

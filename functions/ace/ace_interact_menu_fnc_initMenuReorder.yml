@@ -1,0 +1,16 @@
+name: ace_interact_menu_fnc_initMenuReorder
+desc: Initializes "More" and "Move to Root" settings and menu.
+syntax:
+- call: !Unary
+  - class
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: class
+    desc: Class name
+    type: String
+examples:
+- '[typeOf player] call ace_interact_menu_fnc_initMenuReorder'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interact_menu/functions/fnc_initMenuReorder.sqf

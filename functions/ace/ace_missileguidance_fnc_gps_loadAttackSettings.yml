@@ -1,0 +1,16 @@
+name: ace_missileguidance_fnc_gps_loadAttackSettings
+desc: Saves all textboxes to whatever settings say for PB mode
+syntax:
+- call: !Unary
+  - mode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: mode
+    desc: Current PB mode
+    type: Number
+examples:
+- '[] call ace_missileguidance_fnc_gps_loadAttackSettings'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/missileguidance/functions/fnc_gps_loadAttackSettings.sqf

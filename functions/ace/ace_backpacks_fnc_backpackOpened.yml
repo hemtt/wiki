@@ -1,0 +1,21 @@
+name: ace_backpacks_fnc_backpackOpened
+desc: Someone opened your backpack. Play sound and camshake. Execute locally.
+syntax:
+- call: !Unary
+  - target
+  - backpack
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: target
+    desc: Who accessed your inventory?
+    type: Object
+  - !Item
+    name: backpack
+    desc: The backpack object
+    type: Object
+examples:
+- '[bob, backpack] call ace_backpacks_fnc_backpackOpened'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/backpacks/functions/fnc_backpackOpened.sqf

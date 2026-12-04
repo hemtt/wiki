@@ -1,0 +1,21 @@
+name: ace_medical_fnc_deserializeState
+desc: Deserializes the medical state of a unit and applies it.
+syntax:
+- call: !Unary
+  - unit
+  - json
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: json
+    desc: State as JSON
+    type: String
+examples:
+- '[player, _json] call ace_medical_fnc_deserializeState'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical/functions/fnc_deserializeState.sqf

@@ -1,0 +1,29 @@
+name: BIS_fnc_dbValueRemove
+desc: Remove value from Scripted Database.
+syntax:
+- call: !Unary
+  - database
+  - path
+  ret:
+    type: Boolean
+    desc: True if the value was removed
+  right: !Array
+  - !Item
+    name: database
+    desc: Databse array
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: path
+    desc: Path to the value to remove
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- Database
+since:
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_dbValueRemove

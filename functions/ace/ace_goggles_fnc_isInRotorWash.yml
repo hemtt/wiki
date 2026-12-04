@@ -1,0 +1,26 @@
+name: ace_goggles_fnc_isInRotorWash
+desc: Checks for nearby running helicopters (within 15m)
+syntax:
+- call: !Unary
+  - unit
+  - radius
+  ret:
+    type: Number
+    desc: 'Array <ARRAY>: - 0: In rotorwash <BOOL> - 1: Amount of rotor wash.'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: radius
+    desc: Radius to check for helicopter
+    type: Number
+    optional: true
+    default: '15'
+examples:
+- |-
+  if ([ace_player, 10] call ace_goggles_fnc_isInRotorWash select 0) then { hint "Rotor wash"; };
+  if ([ace_player] call ace_goggles_fnc_isInRotorWash select 0) then { hint "Rotor wash"; };
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/goggles/functions/fnc_isInRotorWash.sqf

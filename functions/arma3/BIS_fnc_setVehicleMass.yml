@@ -1,0 +1,54 @@
+name: BIS_fnc_setVehicleMass
+desc: Set mass relative to the default vehicle mass (default mass being vehicle mass on first execution of this function).
+syntax:
+- call: !Unary
+  - vehicle
+  - animationInformation
+  - massDifference
+  ret:
+    type: Boolean
+    desc: success state
+  right: !Array
+  - !Item
+    name: vehicle
+    type: Object
+  - !Item
+    name: animationInformation
+    desc: |-
+      (Optional, default <sqf inline>[]</sqf>)
+      * [[Boolean]] - [[true]] to take current animations mass in consideration, [[false]] to set "raw" mass
+      * [[Array]] - animation sources and phases to format ["animationSource1", 1, "animationSource2", 0, ...]
+    type: !OneOf
+    - type: Boolean
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: massDifference
+    desc: value to add to the mass (can be negative)
+    type: Number
+    optional: true
+    default: '0'
+groups:
+- Object Manipulation
+argument_loc: Local
+effect_loc: Global
+since:
+  arma3: '1.00'
+examples:
+- "<sqf>\n// default behaviour, change the mass according to the current phase of the animation sources\nresult = [this]\t\t\tcall BIS_fnc_setVehicleMass;\nresult = [this, [], 0]\tcall BIS_fnc_setVehicleMass;\n</sqf>"
+- |-
+  <sqf>
+  // doesn't care about the current phase of animations, it will change the mass for the given sources
+  result = [this, ["source1", 1, "source2", 0]] call BIS_fnc_initVehicle;
+  </sqf>
+- |-
+  <sqf>
+  // will do the same as the first example, then subtract 150 to the mass
+  result = [this, [], -150] call BIS_fnc_initVehicle;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_setVehicleMass

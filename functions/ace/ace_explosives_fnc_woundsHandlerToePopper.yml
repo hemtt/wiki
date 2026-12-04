@@ -1,0 +1,24 @@
+name: ace_explosives_fnc_woundsHandlerToePopper
+desc: Wound handler for the toe-popper ammo; only does damage to legs
+syntax:
+- call: !Unary
+  - ''
+  - array
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Arguments with damage filtered to legs
+  right: !Array
+  - !Item
+    name: ''
+    desc: Unit (not used)
+    type: Object
+  - !Item
+    name: array
+    desc: Damage
+    type: !ArrayUnsized
+      value: Anything
+examples:
+- '[player, []] call ace_explosives_fnc_woundsHandlerToePopper'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_woundsHandlerToePopper.sqf

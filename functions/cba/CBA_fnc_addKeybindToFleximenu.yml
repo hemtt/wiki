@@ -1,0 +1,63 @@
+name: CBA_fnc_addKeybindToFleximenu
+desc: Adds or updates the keybind handler for a defined Fleximenu and creates that Fleximenu.
+syntax:
+- call: !Unary
+  - modName
+  - actionName
+  - displayName
+  - fleximenuDef
+  - defaultKeybind
+  - holdKey
+  - holdDelay
+  - overwrite
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Returns the current keybind for the Fleximenu
+  right: !Array
+  - !Item
+    name: modName
+    desc: Name of the registering mod
+    type: String
+  - !Item
+    name: actionName
+    desc: Name of the action to register
+    type: String
+  - !Item
+    name: displayName
+    desc: Pretty name, or an array of strings for the pretty name and a tool tip
+    type: String
+  - !Item
+    name: fleximenuDef
+    desc: 'Parameter array for CBA_fnc_flexiMenu_Add, but with the keybind set to [] Optional:'
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: defaultKeybind
+    desc: Default keybind [DIK code, [shift?, ctrl?, alt?]]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: holdKey
+    desc: Will the key fire every frame while down
+    type: Boolean
+    optional: true
+    default: 'true'
+  - !Item
+    name: holdDelay
+    desc: How long after keydown will the key event fire, in seconds.
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: overwrite
+    desc: Overwrite existing keybind data?
+    type: Boolean
+    optional: true
+    default: 'False'
+examples:
+- |-
+  ["Your Mod", "Your_Action_Key", ["Your Action","ToolTip"], ["player", [], -100, "_this call my_menu_code_array"], [15, [true, true, true]]] call cba_fnc_addKeybindToFleximenu;
+  ["Your Mod", "Your_Action_Key", "Your Action", ["player", [], -100, "_this call my_menu_code_array"], [15, [true, true, true]]] call cba_fnc_addKeybindToFleximenu;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/keybinding/fnc_addKeybindToFleximenu.sqf

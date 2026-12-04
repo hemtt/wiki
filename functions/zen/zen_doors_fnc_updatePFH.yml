@@ -1,0 +1,38 @@
+name: zen_doors_fnc_updatePFH
+desc: Handles updating the visuals and positions of the door buttons.
+syntax:
+- call: !Unary
+  - args
+  - pfhID
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: args
+    desc: Arguments
+    type: !ArraySized
+    - name: element0
+      type: Object
+      default: null
+      desc: Building
+      since: null
+    - name: element1
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Door Positions
+      since: null
+    - name: element2
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Controls
+      since: null
+  - !Item
+    name: pfhID
+    desc: PFH Handle
+    type: Number
+examples:
+- '[[building, doorPositions, controls], 1] call zen_doors_fnc_updatePFH'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/doors/functions/fnc_updatePFH.sqf

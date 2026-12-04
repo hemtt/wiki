@@ -1,0 +1,16 @@
+name: ace_fcs_fnc_vehicleInit
+desc: Checks if a vehicle is equipped with an FCS and if so, adds the fired event handler. Execute on server.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[car] call ace_fcs_fnc_vehicleInit'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/fcs/functions/fnc_vehicleInit.sqf

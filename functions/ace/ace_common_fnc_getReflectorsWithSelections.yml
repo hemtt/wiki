@@ -1,0 +1,18 @@
+name: ace_common_fnc_getReflectorsWithSelections
+desc: Returns all lighting hitpoints of any vehicle.
+syntax:
+- call: !Unary
+  - vehicle
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: '0: Light Hitpoints <ARRAY> 1: Selections'
+  right: !Array
+  - !Item
+    name: vehicle
+    desc: Vehicle
+    type: Object
+examples:
+- '[car] call ace_common_fnc_getReflectorsWithSelections'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_getReflectorsWithSelections.sqf

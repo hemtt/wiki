@@ -1,0 +1,17 @@
+name: ace_hearing_fnc_canPutOnEHP
+desc: Checks if the unit can put on electronic hearing protection.
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: Boolean
+    desc: Can put on electronic hearing protection
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_hearing_fnc_canPutOnEHP'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/hearing/functions/fnc_canPutOnEHP.sqf

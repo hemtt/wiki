@@ -1,0 +1,27 @@
+name: ace_weather_fnc_calculateOxygenDensity
+desc: Calculates the oxygen density
+syntax:
+- call: !Unary
+  - temperature
+  - pressure
+  - relativeHumidity
+  ret:
+    type: Number
+    desc: Density of oxygen - kg * m^(-3)
+  right: !Array
+  - !Item
+    name: temperature
+    desc: Temperature - °C
+    type: Number
+  - !Item
+    name: pressure
+    desc: Pressure - hPa
+    type: Number
+  - !Item
+    name: relativeHumidity
+    desc: Relative humidity - value between 0.0 and 1.0
+    type: Number
+examples:
+- '[0, 1020, 0.5] call ace_weather_fnc_calculateOxygenDensity'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weather/functions/fnc_calculateOxygenDensity.sqf

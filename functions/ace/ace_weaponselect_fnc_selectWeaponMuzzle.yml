@@ -1,0 +1,21 @@
+name: ace_weaponselect_fnc_selectWeaponMuzzle
+desc: The player will select the specified weapon and change to the first additional muzzle. E.g. the grenade launcher of a assault rifle.
+syntax:
+- call: !Unary
+  - unit
+  - weapon
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: weapon
+    desc: Weapon
+    type: String
+examples:
+- '[player, currentWeapon player] call ace_weaponselect_fnc_selectWeaponMuzzle'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/weaponselect/functions/fnc_selectWeaponMuzzle.sqf

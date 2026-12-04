@@ -1,0 +1,47 @@
+name: BIS_fnc_distance2D
+desc: |-
+  Returns the distance between two [[Object|objects]] or [[Position|positions]].
+  {{Feature|arma3|Use [[distance2D]] instead.}}
+syntax:
+- call: !Unary
+  - param1
+  - param2
+  ret:
+    type: Number
+    desc: distance in meters or 1e10 if distance cannot be calculated
+  right: !Array
+  - !Item
+    name: param1
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+  - !Item
+    name: param2
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Position
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+groups:
+- Geometry
+since:
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>[player, rescueHelicopter] call BIS_fnc_distance2D;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_distance2D

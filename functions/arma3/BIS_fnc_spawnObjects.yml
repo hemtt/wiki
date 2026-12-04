@@ -1,0 +1,81 @@
+name: BIS_fnc_spawnObjects
+desc: Create a stack of objects at given position or on top of given object (eg. table).
+syntax:
+- call: !Unary
+  - position
+  - className
+  - count
+  - offsetMatrix
+  - offsetDir
+  - dirNoise
+  - enableSimulation
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: of created [[Object]]s
+  right: !Array
+  - !Item
+    name: position
+    desc: |-
+      as [referenceObject, placement]
+      * referenceObject: [[Object]]
+      * placement: [[String]] - can be:
+      ** "BOTTOM" = at the bottom of the object
+      ** "TOP" = top of the objects boundingbox
+      ** "GROUND" = sitting just on the ground
+      ** "ROADWAY" = sitting just on the ground
+    type: !OneOf
+    - type: Position3dASL
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: Anything
+      desc: null
+      since: null
+  - !Item
+    name: className
+    desc: class of the object(s) to spawn; all will use the same class
+    type: String
+  - !Item
+    name: count
+    desc: how many objects will be spawned
+    type: Number
+    optional: true
+    default: '1'
+  - !Item
+    name: offsetMatrix
+    desc: starting spawning position offset
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0, 0, 0]'
+  - !Item
+    name: offsetDir
+    desc: starting spawning direction offset
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: dirNoise
+    desc: spawned object direction delta from the starting direction, defined as code returning dir delta value
+    type: Code
+    optional: true
+    default: '{ 0 }'
+  - !Item
+    name: enableSimulation
+    desc: shall the simulation of the spawned objects be enabled or not
+    type: Boolean
+    optional: true
+    default: 'false'
+groups:
+- Object Manipulation
+since:
+  arma3: '1.00'
+examples:
+- |-
+  <sqf>
+  private _randomPos = [(random 0.2) -0.1, (random 0.2) -0.1, 0];
+  _objects = [[_table, "TOP"], "Box_NATO_Wps_F", 3, _randomPos, (random 20) - 10] call BIS_fnc_spawnObjects;
+  </sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_spawnObjects

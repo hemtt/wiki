@@ -1,0 +1,55 @@
+name: ace_slideshow_fnc_createSlideshow
+desc: Prepares necessary variables and default image.
+syntax:
+- call: !Unary
+  - objects
+  - controllers
+  - images
+  - names
+  - duration
+  - setName
+  - selection
+  ret:
+    type: Number
+    desc: Slideshow ID
+  right: !Array
+  - !Item
+    name: objects
+    desc: Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: controllers
+    desc: Controller Objects
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: images
+    desc: Image Paths
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: names
+    desc: Action Names
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: duration
+    desc: Slide Duration, 0 disables automatic transitions
+    type: Number
+  - !Item
+    name: setName
+    desc: Set Name
+    type: String
+    optional: true
+    default: localized "Slides"
+  - !Item
+    name: selection
+    desc: Texture Selection
+    type: Number
+    optional: true
+    default: '0'
+examples:
+- '[[object1, object2, object3], [controller1], ["images\image1.paa", "images\image2.paa"], ["Action1", "Action2"], 5, "My Slides"] call ace_slideshow_fnc_createSlideshow'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/slideshow/functions/fnc_createSlideshow.sqf

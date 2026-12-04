@@ -1,0 +1,41 @@
+name: BIS_fnc_scriptedWaypointType
+desc: "Return CfgWaypoints type of scripted waypoint.\n\tReturns empty string/config when waypoint is not scripted\n\tReturns \"Custom\"/CfgWaypoints root when waypoint is using custom script."
+syntax:
+- call: !Unary
+  - waypoint
+  - type
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+    desc: string in format ("category/class") or config in format (CfgWaypoints path)
+  right: !Array
+  - !Item
+    name: waypoint
+    desc: waypoint in question
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: type
+    desc: type of returned value, can by any string and any config
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Config
+      desc: null
+      since: null
+    optional: true
+    default: configFile
+groups:
+- Waypoints
+since:
+  arma3: '1.00'
+examples:
+- <sqf>[BIS_scripted_WP_01,"returnString"] call BIS_fnc_scriptedWaypointType;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_scriptedWaypointType

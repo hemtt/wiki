@@ -1,0 +1,28 @@
+name: BIS_fnc_laptopInit
+desc: |-
+  Adds an [[:Category:Easter Eggs|Easter egg]] to the laptop, that is active only if the mission date is set to '''2001-06-22'''.
+  {{Feature|informative|Best used with the Old Laptop.}}
+syntax:
+- call: !Unary laptop
+  ret:
+    type: !OneOf
+    - type: Nothing
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    desc: (action ID)
+  right: !Item
+    name: laptop
+    type: Object
+groups:
+- Scripts
+argument_loc: Global
+effect_loc: Local
+since:
+  arma3: '1.72'
+examples:
+- <sqf>private _actionId = _myLaptop call BIS_fnc_laptopInit;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_laptopInit

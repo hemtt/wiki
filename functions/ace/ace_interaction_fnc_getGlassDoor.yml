@@ -1,0 +1,33 @@
+name: ace_interaction_fnc_getGlassDoor
+desc: Find glass door.
+syntax:
+- call: !Unary
+  - distance
+  - house
+  - door
+  ret:
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: '0: Door Name'
+  right: !Array
+  - !Item
+    name: distance
+    desc: Distance
+    type: Number
+  - !Item
+    name: house
+    desc: House
+    type: Object
+  - !Item
+    name: door
+    desc: Door name
+    type: String
+examples:
+- '[player, target] call ace_interaction_fnc_getGlassDoor'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/interaction/functions/fnc_getGlassDoor.sqf

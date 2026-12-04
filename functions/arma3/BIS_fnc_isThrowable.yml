@@ -1,0 +1,21 @@
+name: BIS_fnc_isThrowable
+desc: |-
+  Returns true if given magazine is throwable.
+  {{Feature|obsolete|see [[isThrowable]].|arma3|2.18}}
+syntax:
+- call: !Unary magazine
+  ret:
+    type: Boolean
+    desc: '[[true]] if throwable'
+  right: !Item
+    name: magazine
+    desc: magazine class name
+    type: String
+groups:
+- Inventory
+since:
+  arma3: '1.62'
+examples:
+- <sqf>private _isThrowable = "SmokeShellGreen" call BIS_fnc_isThrowable;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_isThrowable

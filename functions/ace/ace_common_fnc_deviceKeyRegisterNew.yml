@@ -1,0 +1,36 @@
+name: ace_common_fnc_deviceKeyRegisterNew
+desc: Finds next valid index for the device array.
+syntax:
+- call: !Unary
+  - displayName
+  - iconImage
+  - conditionCode
+  - toggleCode
+  - closeCode
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: displayName
+    desc: Localized Device Display Name
+    type: String
+  - !Item
+    name: iconImage
+    desc: Image
+    type: String
+  - !Item
+    name: conditionCode
+    desc: Condtion Code (do they have the device)
+    type: Code
+  - !Item
+    name: toggleCode
+    desc: Toggle Code (on home press)
+    type: Code
+  - !Item
+    name: closeCode
+    desc: Close Code (on ctrl-home press)
+    type: Code
+examples:
+- '[(localize "STR_ACE_microdagr_itemName"), QPATHTOF(images\microDAGR_item.paa), _conditionCode, _toggleCode, _closeCode] call ace_common_fnc_deviceKeyRegisterNew'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_deviceKeyRegisterNew.sqf

@@ -1,0 +1,69 @@
+name: ace_medical_engine_fnc_handleDamage
+desc: |-
+  HandleDamage EH where wound events are raised based on incoming damage.
+  Be aware that for each source of damage, the EH can fire multiple times (once for each hitpoint).
+  We store these incoming damages and compare them on last iteration of the event (_context == 2).
+syntax:
+- call: !Unary
+  - unit
+  - selection
+  - damage
+  - shooter
+  - ammo
+  - hitPointIndex
+  - instigator
+  - hitpoint
+  - directHit
+  - context
+  ret:
+    type: !OneOf
+    - type: Number
+      desc: null
+      since: null
+    - type: Nothing
+      desc: null
+      since: null
+    desc: Damage to be inflicted (nil if not local)
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+  - !Item
+    name: selection
+    desc: Selection
+    type: String
+  - !Item
+    name: damage
+    desc: New level of damage
+    type: Number
+  - !Item
+    name: shooter
+    desc: Source of damage
+    type: Object
+  - !Item
+    name: ammo
+    desc: Projectile that caused damage
+    type: String
+  - !Item
+    name: hitPointIndex
+    desc: Hit point index
+    type: Number
+  - !Item
+    name: instigator
+    desc: Person who caused damage
+    type: Object
+  - !Item
+    name: hitpoint
+    desc: Hit point
+    type: String
+  - !Item
+    name: directHit
+    desc: Direct hit
+    type: Boolean
+  - !Item
+    name: context
+    desc: Context
+    type: Number
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/medical_engine/functions/fnc_handleDamage.sqf

@@ -1,0 +1,46 @@
+name: ace_advanced_throwing_fnc_throwFiredXEH
+desc: Throws Fired XEH.
+syntax:
+- call: !Unary
+  - unit
+  - ''
+  - muzzle
+  - ''
+  - ammo
+  - magazine
+  - projectile
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: unit - Object the event handler is assigned to
+    type: Object
+  - !Item
+    name: ''
+    desc: weapon - Fired weapon
+    type: String
+  - !Item
+    name: muzzle
+    desc: muzzle - Muzzle that was used
+    type: String
+  - !Item
+    name: ''
+    desc: mode - Current mode of the fired weapon
+    type: String
+  - !Item
+    name: ammo
+    desc: ammo - Ammo used
+    type: String
+  - !Item
+    name: magazine
+    desc: magazine - magazine name which was used
+    type: String
+  - !Item
+    name: projectile
+    desc: projectile - Object of the projectile that was shot
+    type: Object
+examples:
+- '[unit, "weapon", "muzle", "mode", "ammo", "magazine", projectile] call ace_advanced_throwing_fnc_throwFiredXEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/advanced_throwing/functions/fnc_throwFiredXEH.sqf

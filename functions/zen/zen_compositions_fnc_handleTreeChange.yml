@@ -1,0 +1,26 @@
+name: zen_compositions_fnc_handleTreeChange
+desc: Handles changing the currently active tree.
+syntax:
+- call: !Unary
+  - display
+  - mode
+  - side
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: display
+    desc: Display
+    type: Display
+  - !Item
+    name: mode
+    desc: Mode
+    type: Number
+  - !Item
+    name: side
+    desc: Side
+    type: Number
+examples:
+- '[DISPLAY, 0, 0] call zen_compositions_fnc_handleTreeChange'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/compositions/functions/fnc_handleTreeChange.sqf

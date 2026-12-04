@@ -1,0 +1,63 @@
+name: ace_explosives_fnc_placeExplosive
+desc: Places an explosive at the requested position.
+syntax:
+- call: !Unary
+  - unit
+  - pos
+  - dir
+  - magazineClass
+  - triggerConfig
+  - triggerSpecificVars
+  - setupPlaceholderObject
+  ret:
+    type: Object
+    desc: Placed explosive
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+    optional: true
+    default: objNull
+  - !Item
+    name: pos
+    desc: Position ATL to place explosive
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[0, 0, 0]'
+  - !Item
+    name: dir
+    desc: Rotation
+    type: Number
+    optional: true
+    default: '0'
+  - !Item
+    name: magazineClass
+    desc: Magazine class
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: triggerConfig
+    desc: Config of trigger
+    type: String
+    optional: true
+    default: '""'
+  - !Item
+    name: triggerSpecificVars
+    desc: Variables required for the trigger type
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: setupPlaceholderObject
+    desc: Explosive placeholder
+    type: Object
+    optional: true
+    default: objNull
+examples:
+- '[player, player modelToWorldVisual [0, 0.5, 0.1], 134, "SatchelCharge_Remote_Mag", "Command", []] call ace_explosives_fnc_placeExplosive'
+public: true
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/explosives/functions/fnc_placeExplosive.sqf

@@ -1,0 +1,16 @@
+name: ace_common_fnc_statusEffect_respawnEH
+desc: Handles the Respawn Event Handler to reset effects.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Vehicle that it will be attached to (player or vehicle)
+    type: Object
+examples:
+- '[player, objNull] call ace_common_fnc_statusEffect_respawnEH'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/common/functions/fnc_statusEffect_respawnEH.sqf

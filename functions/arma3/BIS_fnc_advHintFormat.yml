@@ -1,0 +1,47 @@
+name: BIS_fnc_advHintFormat
+desc: Return formatted texts of a CfgHints hint.
+syntax:
+- call: !Unary
+  - topic
+  - hint
+  - subHint
+  - colour
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: |-
+      array in format:
+      *0: [[Config]] - Hint path
+      *1: [[String]] - Display name
+      *2: [[String]] - Display name (short)
+      *3: [[String]] - Description
+      *4: [[String]] - Tip
+      *5: [[String]] - Image
+      *6: [[Number]] - DLC ID
+      *7: [[Boolean]] - [[true]] if hint belongs to non-owned DLC
+  right: !Array
+  - !Item
+    name: topic
+    desc: topic
+    type: String
+  - !Item
+    name: hint
+    desc: hint
+    type: String
+  - !Item
+    name: subHint
+    desc: sub-hint
+    type: String
+  - !Item
+    name: colour
+    desc: custom highlight color
+    type: !ArrayUnsized
+      value: Anything
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- <sqf>["Arma3","Feedback","",[0.5,0.3,0.6,1]] call BIS_fnc_advHintFormat;</sqf>
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_advHintFormat

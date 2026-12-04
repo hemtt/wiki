@@ -1,0 +1,34 @@
+name: BIS_fnc_advHintArg
+desc: Advanced hint arguments preprocess.
+syntax:
+- call: !Unary
+  - arguments
+  - HTMLColour
+  - hintClass
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: arguments
+  right: !Array
+  - !Item
+    name: arguments
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: HTMLColour
+    desc: HTML colour for highlighted text
+    type: String
+  - !Item
+    name: hintClass
+    desc: class of hint (in case of warning or error is used in logged info)
+    type: String
+    optional: true
+    default: '""'
+groups:
+- GUI
+since:
+  arma3: '1.00'
+examples:
+- ''
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_advHintArg

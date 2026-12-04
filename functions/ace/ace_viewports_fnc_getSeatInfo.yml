@@ -1,0 +1,17 @@
+name: ace_viewports_fnc_getSeatInfo
+desc: Adapted from quickmount's addFreeSeatsActions
+syntax:
+- call: !Unary
+  - unit
+  ret:
+    type: String
+    desc: 'Seat info, empty array if not in a vehicle <ARRAY> - 0: Role <STRING> - 1: Cargo index <NUMBER> - 2: Turret path <ARRAY> - 3: Compartment'
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unit
+    type: Object
+examples:
+- '[player] call ace_viewports_fnc_getSeatInfo'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/viewports/functions/fnc_getSeatInfo.sqf

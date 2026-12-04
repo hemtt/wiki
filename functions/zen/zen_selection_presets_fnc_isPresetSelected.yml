@@ -1,0 +1,17 @@
+name: zen_selection_presets_fnc_isPresetSelected
+desc: Checks if the given preset is selected.
+syntax:
+- call: !Unary
+  - key
+  ret:
+    type: Boolean
+    desc: Is Preset Selected
+  right: !Array
+  - !Item
+    name: key
+    desc: Preset Key
+    type: Number
+examples:
+- '[1] call zen_selection_presets_fnc_isPresetSelected'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/b664bc81df3d9bb77f37e9cf525fdb240bcebcbd/addons/selection_presets/functions/fnc_isPresetSelected.sqf

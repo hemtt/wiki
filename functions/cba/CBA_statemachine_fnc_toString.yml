@@ -1,0 +1,27 @@
+name: CBA_statemachine_fnc_toString
+desc: Creates a readable string representation of a state machine.
+syntax:
+- call: !Unary
+  - stateMachine
+  - outputList
+  - outputCode
+  ret:
+    type: String
+    desc: string representation of state machine
+  right: !Array
+  - !Item
+    name: stateMachine
+    desc: a state machine
+    type: Location
+  - !Item
+    name: outputList
+    desc: 'output list over which the state machine runs (Default: false)'
+    type: Boolean
+  - !Item
+    name: outputCode
+    desc: 'output code details such as the onState value (Default: false)'
+    type: Boolean
+examples:
+- _output = [_stateMachine, true] call CBA_statemachine_fnc_toString;
+public: true
+source: https://github.com/CBATeam/CBA_A3/blob/c17fa019995a469a60087249bbab6af9d162f539/addons/statemachine/fnc_toString.sqf

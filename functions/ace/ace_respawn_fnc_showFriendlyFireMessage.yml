@@ -1,0 +1,21 @@
+name: ace_respawn_fnc_showFriendlyFireMessage
+desc: Shows a message in system chat of who killed whom.
+syntax:
+- call: !Unary
+  - unit
+  - killer
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: unit
+    desc: Unitn
+    type: Object
+  - !Item
+    name: killer
+    desc: Killer
+    type: Object
+examples:
+- '[ACE_Player, killer] call ace_respawn_fnc_showFriendlyFireMessage'
+public: false
+source: https://github.com/acemod/ace3/blob/6ced4bef6389de0315bc06ab957b3513691d3a57/addons/respawn/functions/fnc_showFriendlyFireMessage.sqf
