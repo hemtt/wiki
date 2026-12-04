@@ -16,7 +16,7 @@ const PAGE = 100;
     template: `
     <div class="mb-6">
         <h1 class="text-3xl font-bold tracking-tight">{{ title() }}</h1>
-        <p class="mt-1 text-slate-600 dark:text-slate-400">{{ subtitle() }}</p>
+        <p class="mt-1 text-zinc-600 dark:text-zinc-400">{{ subtitle() }}</p>
     </div>
 
     @if (kind() === 'f') {
@@ -35,7 +35,7 @@ const PAGE = 100;
         }
     </div>
     @if (namespace(); as ns) {
-    <p class="mb-4 text-sm text-slate-600 dark:text-slate-400">Added with
+    <p class="mb-4 text-sm text-zinc-600 dark:text-zinc-400">Added with
         @for (c of ns.commands; track c; let last = $last) {
             <a class="link font-mono" [routerLink]="['/commands', c]">{{ c }}</a>@if (!last) {, }
         }
@@ -48,8 +48,8 @@ const PAGE = 100;
             <input type="search" [value]="query()" (input)="set({ q: $any($event.target).value || null })"
                 [placeholder]="'Filter ' + title().toLowerCase() + '…'" class="field w-full" aria-label="Filter" />
             @if (kind() === 'f' && scope() !== 'arma3') {
-            <label class="flex items-center gap-2 text-sm text-slate-700 dark:text-slate-300">
-                <input type="checkbox" [checked]="internal()" (change)="set({ internal: $any($event.target).checked ? '1' : null })" class="accent-orange-500" />
+            <label class="flex items-center gap-2 text-sm text-zinc-700 dark:text-zinc-300">
+                <input type="checkbox" [checked]="internal()" (change)="set({ internal: $any($event.target).checked ? '1' : null })" class="accent-lime-500" />
                 Include internal mod functions
             </label>
             }
@@ -59,7 +59,7 @@ const PAGE = 100;
                 <button type="button" class="facet" [class.facet-active]="!group()" (click)="set({ group: null })">All</button>
                 @for (g of groups(); track g.name) {
                 <button type="button" class="facet" [class.facet-active]="group() === g.name" (click)="set({ group: g.name })">
-                    <span class="truncate">{{ g.name }}</span><span class="text-xs text-slate-400">{{ g.count }}</span>
+                    <span class="truncate">{{ g.name }}</span><span class="text-xs text-zinc-400">{{ g.count }}</span>
                 </button>
                 }
             </div>
@@ -71,23 +71,23 @@ const PAGE = 100;
         </aside>
 
         <section>
-            <p class="mb-2 text-sm text-slate-500">{{ results().length }} {{ results().length === 1 ? 'result' : 'results' }}</p>
-            <ul class="card divide-y divide-slate-200 dark:divide-slate-800">
+            <p class="mb-2 text-sm text-zinc-500">{{ results().length }} {{ results().length === 1 ? 'result' : 'results' }}</p>
+            <ul class="card divide-y divide-zinc-200 dark:divide-zinc-800">
                 @for (entry of shown(); track entry.f) {
                 <li>
-                    <a [routerLink]="link(entry)" class="block px-4 py-3 hover:bg-slate-50 dark:hover:bg-slate-800/50">
+                    <a [routerLink]="link(entry)" class="block px-4 py-3 hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                         <div class="flex flex-wrap items-center gap-2">
-                            <span class="font-mono font-semibold text-slate-900 dark:text-slate-100">{{ entry.n }}</span>
+                            <span class="font-mono font-semibold text-zinc-900 dark:text-zinc-100">{{ entry.n }}</span>
                             @if (kind() !== 'c') { <app-kind-badge [entry]="entry" /> }
                             @if (entry.x?.includes('i')) { <span class="chip chip-muted">internal</span> }
                             @if (entry.x?.includes('s')) { <span class="chip chip-muted">scheduled</span> }
                             @if (entry.v) { <span class="chip chip-since">{{ since(entry.v) }}</span> }
                         </div>
-                        @if (entry.s) { <p class="mt-1 line-clamp-2 text-sm text-slate-600 dark:text-slate-400">{{ entry.s }}</p> }
+                        @if (entry.s) { <p class="mt-1 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{{ entry.s }}</p> }
                     </a>
                 </li>
                 } @empty {
-                <li class="px-4 py-12 text-center text-slate-500">Nothing matches these filters.</li>
+                <li class="px-4 py-12 text-center text-zinc-500">Nothing matches these filters.</li>
                 }
             </ul>
             @if (shown().length < results().length) {

@@ -15,40 +15,40 @@ const POPULAR = ['setPosASL', 'addAction', 'remoteExec', 'createVehicle', 'getPo
     @if (data.index(); as index) {
     <section class="py-8 text-center">
         <h1 class="text-4xl font-bold tracking-tight sm:text-5xl">The Arma 3 scripting reference</h1>
-        <p class="mx-auto mt-4 max-w-2xl text-lg text-slate-600 dark:text-slate-400">
+        <p class="mx-auto mt-4 max-w-2xl text-lg text-zinc-600 dark:text-zinc-400">
             Every command, function and event handler, with typed syntax, parameters, return values and examples,
             parsed from the BI Community Wiki and the sources of popular mods. This is the data
             <a class="link" href="https://github.com/BrettMayson/HEMTT" target="_blank" rel="noopener">HEMTT</a> lints SQF with.
         </p>
-        <p class="mt-4 text-sm text-slate-500">Press <kbd class="kbd">/</kbd> to search · Arma 3 {{ index.game_version }}</p>
+        <p class="mt-4 text-sm text-zinc-500">Press <kbd class="kbd">/</kbd> to search · Arma 3 {{ index.game_version }}</p>
     </section>
 
     <section class="grid gap-4 md:grid-cols-3">
-        <a routerLink="/commands" class="card group p-6 hover:border-orange-400">
+        <a routerLink="/commands" class="card group p-6 hover:border-lime-500">
             <div class="chip chip-command">Commands</div>
             <div class="mt-4 text-4xl font-bold">{{ index.counts.commands | number }}</div>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Engine scripting commands: nular, unary and binary, with every syntax and locality.</p>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Engine scripting commands: nular, unary and binary, with every syntax and locality.</p>
         </a>
-        <a routerLink="/functions" class="card group p-6 hover:border-orange-400">
+        <a routerLink="/functions" class="card group p-6 hover:border-lime-500">
             <div class="chip chip-function">Functions</div>
             <div class="mt-4 text-4xl font-bold">{{ index.counts.functions | number }}</div>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">BIS_fnc_* from the base game, and the APIs of {{ modNames() }}.</p>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">BIS_fnc_* from the base game, and the APIs of {{ modNames() }}.</p>
         </a>
-        <a routerLink="/events" class="card group p-6 hover:border-orange-400">
+        <a routerLink="/events" class="card group p-6 hover:border-lime-500">
             <div class="chip chip-event">Event Handlers</div>
             <div class="mt-4 text-4xl font-bold">{{ index.counts.events | number }}</div>
-            <p class="mt-2 text-sm text-slate-600 dark:text-slate-400">Object, mission, UI, Eden and more, with the parameters each one receives.</p>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Object, mission, UI, Eden and more, with the parameters each one receives.</p>
         </a>
     </section>
 
     <section class="mt-10 grid gap-8 lg:grid-cols-2">
         <div>
             <h2 class="section-title">Function packages</h2>
-            <ul class="card divide-y divide-slate-200 dark:divide-slate-800">
+            <ul class="card divide-y divide-zinc-200 dark:divide-zinc-800">
                 @for (p of index.packages; track p.id) {
                 <li class="flex items-center justify-between gap-4 px-4 py-3">
-                    <a routerLink="/functions" [queryParams]="{ pkg: p.id }" class="font-semibold hover:text-orange-600">{{ p.name }}</a>
-                    <span class="text-sm text-slate-500">
+                    <a routerLink="/functions" [queryParams]="{ pkg: p.id }" class="font-semibold hover:text-lime-700">{{ p.name }}</a>
+                    <span class="text-sm text-zinc-500">
                         {{ p.count | number }} functions@if (p.public !== undefined) {, {{ p.public | number }} public}
                         @if (p.commit) { · <a class="link font-mono" [href]="p.url + '/tree/' + p.commit" target="_blank" rel="noopener">{{ p.commit.slice(0, 7) }}</a> }
                     </span>
@@ -62,7 +62,7 @@ const POPULAR = ['setPosASL', 'addAction', 'remoteExec', 'createVehicle', 'getPo
                 @for (e of popular(); track e.f) { <a [routerLink]="link(e)" class="pill" [title]="e.s">{{ e.n }}</a> }
             </div>
             <h2 class="section-title mt-8">Use the data</h2>
-            <p class="text-sm text-slate-600 dark:text-slate-400">
+            <p class="text-sm text-zinc-600 dark:text-zinc-400">
                 Everything here is YAML on the <a class="link" href="https://github.com/hemtt/wiki/tree/dist" target="_blank" rel="noopener">dist branch</a>,
                 updated every six hours, and available to Rust through the
                 <a class="link" href="https://crates.io/crates/arma3-wiki" target="_blank" rel="noopener">arma3-wiki</a> crate.

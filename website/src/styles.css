@@ -7,59 +7,67 @@ html {
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 font-sans antialiased dark:bg-slate-950 dark:text-slate-100;
+  @apply bg-zinc-50 text-zinc-900 font-sans antialiased dark:bg-zinc-950 dark:text-zinc-100;
+  font-feature-settings: "cv11", "ss01";
 }
+
+::selection { @apply bg-lime-300 text-zinc-900; }
 
 @layer components {
-  .card { @apply rounded-xl border border-slate-200 bg-white dark:border-slate-800 dark:bg-slate-900; }
-  .link { @apply text-sky-700 hover:underline dark:text-sky-400; }
-  .btn { @apply rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium hover:border-orange-400 dark:border-slate-700 dark:bg-slate-900; }
-  .field { @apply rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-400 dark:border-slate-700 dark:bg-slate-900; }
-  .kbd { @apply rounded border border-slate-300 px-1.5 font-mono text-xs dark:border-slate-600; }
-  .section-title { @apply mb-3 text-lg font-semibold; }
-  .section-label { @apply text-xs font-semibold uppercase tracking-wider text-slate-500; }
+  .card { @apply rounded-lg border border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-900/60; }
+  .link { @apply text-lime-700 underline-offset-2 hover:underline dark:text-lime-400; }
+  .btn { @apply rounded-md border border-zinc-300 bg-white px-4 py-2 text-sm font-medium hover:border-lime-500 dark:border-zinc-700 dark:bg-zinc-900; }
+  .field { @apply rounded-md border border-zinc-300 bg-white px-3 py-2 text-sm focus:border-lime-500 focus:outline-none focus:ring-1 focus:ring-lime-500 dark:border-zinc-700 dark:bg-zinc-900; }
+  .kbd { @apply rounded border border-zinc-300 px-1.5 font-mono text-xs dark:border-zinc-600; }
+  .section-title { @apply mb-3 font-mono text-sm font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400; }
+  .section-label { @apply font-mono text-[0.7rem] font-semibold uppercase tracking-wider text-zinc-500; }
+  .anchor { @apply ml-2 font-mono text-zinc-400 opacity-0 transition hover:text-lime-600 group-hover:opacity-100 dark:hover:text-lime-400; }
 
-  .chip { @apply inline-flex items-center gap-1 whitespace-nowrap rounded-md px-1.5 py-0.5 text-xs font-medium; }
-  .chip-command { @apply bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300; }
-  .chip-function { @apply bg-violet-100 text-violet-800 dark:bg-violet-950 dark:text-violet-300; }
-  .chip-mod { @apply bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-950 dark:text-fuchsia-300; }
-  .chip-event { @apply bg-amber-100 text-amber-800 dark:bg-amber-950 dark:text-amber-300; }
-  .chip-since { @apply bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300; }
-  .chip-muted { @apply bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400; }
-  .chip-global { @apply bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300; }
-  .chip-local { @apply bg-orange-100 text-orange-800 dark:bg-orange-950 dark:text-orange-300; }
-  .chip-server { @apply bg-rose-100 text-rose-800 dark:bg-rose-950 dark:text-rose-300; }
+  .chip { @apply inline-flex items-center gap-1 whitespace-nowrap rounded px-1.5 py-0.5 font-mono text-[0.7rem] font-medium; }
+  .chip-command { @apply bg-teal-100 text-teal-800 dark:bg-teal-400/10 dark:text-teal-300; }
+  .chip-function { @apply bg-amber-100 text-amber-800 dark:bg-amber-400/10 dark:text-amber-300; }
+  .chip-mod { @apply bg-orange-100 text-orange-800 dark:bg-orange-400/10 dark:text-orange-300; }
+  .chip-event { @apply bg-rose-100 text-rose-800 dark:bg-rose-400/10 dark:text-rose-300; }
+  .chip-since { @apply border border-zinc-200 bg-white text-zinc-700 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300; }
+  a.chip-since { @apply hover:border-lime-500 hover:text-lime-700 dark:hover:text-lime-300; }
+  .chip-muted { @apply bg-zinc-100 text-zinc-600 dark:bg-zinc-800 dark:text-zinc-400; }
+  .chip-global { @apply bg-lime-100 text-lime-800 dark:bg-lime-400/10 dark:text-lime-300; }
+  .chip-local { @apply bg-orange-100 text-orange-800 dark:bg-orange-400/10 dark:text-orange-300; }
+  .chip-server { @apply bg-rose-100 text-rose-800 dark:bg-rose-400/10 dark:text-rose-300; }
 
-  .pill { @apply max-w-full break-all rounded-md border border-slate-200 bg-white px-2 py-1 font-mono text-sm hover:border-orange-400 hover:text-orange-700 dark:border-slate-700 dark:bg-slate-900 dark:hover:text-orange-300; }
-  .pill-external { @apply text-slate-500; }
-  .tab { @apply rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-medium hover:border-orange-400 dark:border-slate-800 dark:bg-slate-900; }
-  .tab-active { @apply border-orange-500 bg-orange-50 text-orange-800 dark:bg-orange-950 dark:text-orange-200; }
-  .tab-count { @apply ml-1 text-xs text-slate-500; }
-  .facet { @apply flex w-full items-center justify-between gap-2 rounded-md px-2 py-1 text-left text-sm hover:bg-slate-100 dark:hover:bg-slate-800; }
-  .facet-active { @apply bg-orange-50 font-medium text-orange-800 dark:bg-orange-950 dark:text-orange-200; }
+  .pill { @apply max-w-full break-all rounded border border-zinc-200 bg-white px-2 py-1 font-mono text-sm hover:border-lime-500 hover:text-lime-700 dark:border-zinc-800 dark:bg-zinc-900 dark:hover:text-lime-300; }
+  .pill-external { @apply text-zinc-500; }
+  .tab { @apply rounded-md border border-zinc-200 bg-white px-3 py-1.5 font-mono text-xs font-medium hover:border-lime-500 dark:border-zinc-800 dark:bg-zinc-900; }
+  .tab-active { @apply border-lime-500 bg-lime-50 text-lime-900 dark:bg-lime-400/10 dark:text-lime-200; }
+  .tab-count { @apply ml-1 text-zinc-500; }
+  .facet { @apply flex w-full items-center justify-between gap-2 rounded px-2 py-1 text-left text-sm hover:bg-zinc-100 dark:hover:bg-zinc-800; }
+  .facet-active { @apply bg-lime-50 font-medium text-lime-900 dark:bg-lime-400/10 dark:text-lime-200; }
 
-  .callout { @apply rounded-lg border-l-4 p-4 text-sm; }
-  .callout-info { @apply border-sky-500 bg-sky-50 dark:bg-sky-950/40; }
-  .callout-warn { @apply border-amber-500 bg-amber-50 dark:bg-amber-950/40; }
-  .callout-danger { @apply border-rose-500 bg-rose-50 dark:bg-rose-950/40; }
+  .callout { @apply rounded-md border-l-2 p-4 text-sm; }
+  .callout-info { @apply border-teal-500 bg-teal-50 dark:bg-teal-400/5; }
+  .callout-warn { @apply border-amber-500 bg-amber-50 dark:bg-amber-400/5; }
+  .callout-danger { @apply border-rose-500 bg-rose-50 dark:bg-rose-400/5; }
 
-  .inline-code { @apply rounded bg-slate-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-slate-800; }
+  .inline-code { @apply rounded bg-zinc-100 px-1 py-0.5 font-mono text-[0.85em] dark:bg-zinc-800; }
+  .type-link { @apply font-mono text-[0.9em] text-amber-800 decoration-dotted underline-offset-2 hover:underline dark:text-amber-300; }
   .signature { @apply font-mono text-sm leading-relaxed; }
-  .sig-name { @apply font-semibold text-sky-700 dark:text-sky-400; }
-  .sig-arg { @apply text-slate-700 dark:text-slate-300; }
-  .sig-keyword { @apply text-pink-700 dark:text-pink-400; }
+  .sig-name { @apply font-semibold text-teal-700 dark:text-teal-300; }
+  .sig-arg { @apply text-zinc-700 dark:text-zinc-300; }
+  .sig-keyword { @apply text-rose-600 dark:text-rose-400; }
 
-  .code-block { @apply overflow-x-auto rounded-lg bg-slate-900 p-4 font-mono text-sm leading-relaxed text-slate-100 dark:bg-black/40 dark:ring-1 dark:ring-slate-800; }
-  .tok-comment { @apply italic text-slate-500; }
-  .tok-string { @apply text-emerald-300; }
-  .tok-number { @apply text-amber-300; }
-  .tok-local { @apply text-orange-200; }
-  .tok-macro { @apply text-pink-300; }
-  .tok-command { @apply text-sky-300 hover:underline; }
-  .tok-function { @apply text-violet-300 hover:underline; }
+  .code-block { @apply overflow-x-auto rounded-md border border-zinc-800 bg-zinc-950 p-4 font-mono text-sm leading-relaxed text-zinc-200; }
+  .tok-comment { @apply italic text-zinc-500; }
+  .tok-string { @apply text-lime-300; }
+  .tok-number { @apply text-orange-300; }
+  .tok-local { @apply text-zinc-300; }
+  .tok-macro { @apply text-rose-300; }
+  .tok-word { @apply text-zinc-100; }
+  .tok-command { @apply text-teal-300 hover:underline; }
+  .tok-function { @apply text-amber-300 hover:underline; }
 
-  .prose-wiki { @apply leading-relaxed text-slate-700 dark:text-slate-300; }
+  .prose-wiki { @apply leading-relaxed text-zinc-700 dark:text-zinc-300; }
 }
+
 
 a[target="_blank"]::after {
   content: "";

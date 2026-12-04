@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, shareReplay } from 'rxjs';
-import { Entry, IndexData, Kind, StatusData } from '../models';
+import { Entry, IndexData, Kind, StatusData, TypeCounts, VersionGame } from '../models';
 
 /** Loads `assets/data/index.json` once, and the detail files on demand. */
 @Injectable({ providedIn: 'root' })
@@ -52,12 +52,25 @@ export class DataService {
 
     /** The full data of an entry (cached). */
     detail<T>(entry: Entry): Observable<T> {
-        let cached = this.details.get(entry.f);
+        return this.file<T>(entry.f);
+    }
+
+    /** Any data file, cached. */
+    file<T>(path: string): Observable<T> {
+        let cached = this.details.get(path);
         if (!cached) {
-            cached = this.http.get<T>(`assets/data/${entry.f}`).pipe(shareReplay(1));
-            this.details.set(entry.f, cached);
+            cached = this.http.get<T>(`assets/data/${path}`).pipe(shareReplay(1));
+            this.details.set(path, cached);
         }
         return cached;
+    }
+
+    versions(): Observable<VersionGame[]> {
+        return this.file<VersionGame[]>('versions.json');
+    }
+
+    types(): Observable<TypeCounts> {
+        return this.file<TypeCounts>('types.json');
     }
 
     status(): Observable<StatusData> {

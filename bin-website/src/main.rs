@@ -17,6 +17,7 @@ use arma3_wiki_model::{Command, EventHandlerNamespace, Function, ParsedEventHand
 use serde::Serialize;
 use serde_json::{Value, json};
 
+mod refs;
 mod text;
 
 const DIST: &str = "dist";
@@ -101,6 +102,7 @@ fn main() -> Result<(), String> {
     };
 
     let mut entries = Vec::new();
+    let mut refs = refs::Refs::default();
 
     for (key, command) in &commands {
         let file = format!("c/{}.json", slug(key));
@@ -113,6 +115,7 @@ fn main() -> Result<(), String> {
         detail["event_namespaces"] = json!(namespaces);
         detail["referenced_by"] = related(command.name());
         write(out, &file, &detail)?;
+        refs.add_callable(entries.len(), &detail);
         entries.push(Entry {
             k: "c",
             n: command.name().to_string(),
@@ -132,6 +135,7 @@ fn main() -> Result<(), String> {
         detail["package"] = json!(package);
         detail["referenced_by"] = related(function.name());
         write(out, &file, &detail)?;
+        refs.add_callable(entries.len(), &detail);
         let groups = if function.groups().is_empty() {
             component(function.name()).into_iter().collect()
         } else {
@@ -165,6 +169,7 @@ fn main() -> Result<(), String> {
         detail["namespace"] = json!(namespace.to_string());
         detail["commands"] = json!(namespace.commands());
         write(out, &file, &detail)?;
+        refs.add_event(entries.len(), &detail);
         entries.push(Entry {
             k: "e",
             n: handler.id().to_string(),
@@ -231,8 +236,76 @@ fn main() -> Result<(), String> {
     if let Some(report) = &report {
         write(out, "status.json", &status(report))?;
     }
+    write_versions(out, &refs)?;
+    write_types(out, &refs)?;
     println!("wrote {} entries to {}", entries.len(), out.display());
     Ok(())
+}
+
+/// `versions.json`: games and their versions with counts; `v/<game>/<version>.json`:
+/// what each introduced.
+fn write_versions(out: &Path, refs: &refs::Refs) -> Result<(), String> {
+    let mut games: BTreeMap<&str, Vec<(&str, usize)>> = BTreeMap::new();
+    for ((game, version), items) in &refs.versions {
+        games.entry(game).or_default().push((version, items.len()));
+        write(
+            out,
+            &format!("v/{game}/{}.json", slug(version)),
+            &json!(items),
+        )?;
+    }
+    let order = [
+        "ofp", "ofpe", "arma1", "arma2", "arma2oa", "tkoh", "arma3", "argo",
+    ];
+    let mut list: Vec<Value> = games
+        .into_iter()
+        .map(|(game, mut versions)| {
+            versions.sort_by_key(|v| std::cmp::Reverse(version_key(v.0)));
+            json!({
+                "id": game,
+                "versions": versions
+                    .iter()
+                    .map(|(v, n)| json!({ "v": v, "n": n, "f": format!("v/{game}/{}.json", slug(v)) }))
+                    .collect::<Vec<_>>(),
+            })
+        })
+        .collect();
+    list.sort_by_key(|g| order.iter().position(|o| g["id"] == *o).unwrap_or(99));
+    write(out, "versions.json", &json!(list))
+}
+
+/// `1.08` -> (1, 8), for sorting
+fn version_key(version: &str) -> (u32, u32) {
+    let (major, minor) = version.split_once('.').unwrap_or((version, "0"));
+    (major.parse().unwrap_or(0), minor.parse().unwrap_or(0))
+}
+
+/// `types.json`: counts per type; `t/<type>.json`: the entries that take or return it.
+fn write_types(out: &Path, refs: &refs::Refs) -> Result<(), String> {
+    let ids: BTreeSet<&String> = refs.accepts.keys().chain(refs.returns.keys()).collect();
+    let mut counts = serde_json::Map::new();
+    for id in ids {
+        let accepts: Vec<&usize> = refs
+            .accepts
+            .get(id)
+            .map(|s| s.iter().collect())
+            .unwrap_or_default();
+        let returns: Vec<&usize> = refs
+            .returns
+            .get(id)
+            .map(|s| s.iter().collect())
+            .unwrap_or_default();
+        counts.insert(
+            id.clone(),
+            json!({ "accepts": accepts.len(), "returns": returns.len(), "f": format!("t/{}.json", slug(id)) }),
+        );
+        write(
+            out,
+            &format!("t/{}.json", slug(id)),
+            &json!({ "accepts": accepts, "returns": returns }),
+        )?;
+    }
+    write(out, "types.json", &Value::Object(counts))
 }
 
 /// A file name for any name: `[A-Za-z0-9_-]` kept, every other byte `~XX`.

@@ -12,7 +12,7 @@ import { entryLink } from '../models';
     imports: [DecimalPipe, KeyValuePipe, RouterLink],
     template: `
     <h1 class="text-3xl font-bold tracking-tight">Parser status</h1>
-    <p class="mt-1 text-slate-600 dark:text-slate-400">
+    <p class="mt-1 text-zinc-600 dark:text-zinc-400">
         Results of the last run of the parser. Pages that fail keep their last good version.
         To fix one, see <a class="link" href="https://github.com/hemtt/wiki/blob/main/WIKI_STYLE.md" target="_blank" rel="noopener">WIKI_STYLE.md</a>.
     </p>
@@ -22,10 +22,10 @@ import { entryLink } from '../models';
         <div class="card p-5">
             <div class="section-label">{{ row.label }}</div>
             <div class="mt-2 text-3xl font-bold">{{ row.percent | number: '1.0-1' }}%</div>
-            <div class="mt-2 h-2 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800">
+            <div class="mt-2 h-2 overflow-hidden rounded-full bg-zinc-200 dark:bg-zinc-800">
                 <div class="h-full rounded-full bg-emerald-500" [style.width.%]="row.percent"></div>
             </div>
-            <p class="mt-2 text-sm text-slate-500">{{ row.passed | number }} parsed · {{ row.partial }} partial · {{ row.failed }} failed</p>
+            <p class="mt-2 text-sm text-zinc-500">{{ row.passed | number }} parsed · {{ row.partial }} partial · {{ row.failed }} failed</p>
         </div>
         }
     </div>
@@ -34,7 +34,7 @@ import { entryLink } from '../models';
     @if (group.items.length) {
     <section class="mt-8">
         <h2 class="section-title">{{ group.label }}</h2>
-        <ul class="card divide-y divide-slate-200 dark:divide-slate-800">
+        <ul class="card divide-y divide-zinc-200 dark:divide-zinc-800">
             @for (item of group.items; track item.name) {
             <li class="px-4 py-3 text-sm">
                 @if (link(item.name); as to) { <a [routerLink]="to" class="link font-mono font-semibold">{{ item.name }}</a> }
@@ -56,7 +56,7 @@ import { entryLink } from '../models';
     </section>
     }
     } @else {
-    <p class="mt-6 text-slate-500">Loading…</p>
+    <p class="mt-6 text-zinc-500">Loading…</p>
     }`,
 })
 export class StatusComponent {

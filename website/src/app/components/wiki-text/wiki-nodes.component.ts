@@ -33,7 +33,7 @@ import { entryLink } from 'src/app/models';
             @case ('indent') {<div class="ml-5"><app-wiki-nodes [nodes]="$any(n).c" /></div>}
             @case ('heading') {<div class="mt-3 font-semibold"><app-wiki-nodes [nodes]="$any(n).c" /></div>}
             @case ('callout') {<div class="callout my-3" [class.callout-warn]="$any(n).kind === 'warn'" [class.callout-info]="$any(n).kind === 'info'" [class.callout-danger]="$any(n).kind === 'danger'"><app-wiki-nodes [nodes]="$any(n).c" /></div>}
-            @case ('game') {<span class="chip chip-since align-middle">@if ($any(n).game) {<img [src]="'assets/games/' + $any(n).game.toLowerCase() + '.webp'" alt="" class="h-3.5 w-3.5 object-contain" />}{{ $any(n).version }}</span>}
+            @case ('game') {<a class="chip chip-since align-middle" [routerLink]="['/versions', $any(n).game.toLowerCase(), $any(n).version]">@if ($any(n).game) {<img [src]="'assets/games/' + $any(n).game.toLowerCase() + '.webp'" alt="" class="h-3.5 w-3.5 object-contain" />}{{ $any(n).version }}</a>}
             @case ('kbd') {@for (k of $any(n).keys; track $index) {@if ($index > 0) {+}<kbd class="kbd">{{ k }}</kbd>}}
             @case ('locality') {<span class="chip chip-muted align-middle">{{ $any(n).v }}</span>}
         }

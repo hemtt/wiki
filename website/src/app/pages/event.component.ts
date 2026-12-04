@@ -6,8 +6,7 @@ import { DataService } from '../services/data.service';
 import { EventDetail, entryLink } from '../models';
 import { WikiTextComponent } from '../components/wiki-text/wiki-text.component';
 import { ExamplesComponent } from '../shared/examples.component';
-import { SinceComponent } from '../shared/since.component';
-import { LocalityComponent } from '../shared/locality.component';
+import { EntryMetaComponent } from '../shared/entry-meta.component';
 import { ParamListComponent } from '../shared/param-list.component';
 import { FactComponent } from '../shared/fact.component';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
@@ -16,12 +15,12 @@ import { NotFoundComponent } from './not-found.component';
 @Component({
     selector: 'app-event',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, ExamplesComponent, SinceComponent, LocalityComponent, ParamListComponent, FactComponent, KindBadgeComponent, NotFoundComponent],
+    imports: [RouterLink, WikiTextComponent, ExamplesComponent, EntryMetaComponent, ParamListComponent, FactComponent, KindBadgeComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="event handler" />
     } @else if (handler(); as h) {
-    <nav class="mb-4 text-sm text-slate-500"><a routerLink="/events" class="link">Event Handlers</a> /
+    <nav class="mb-4 text-sm text-zinc-500"><a routerLink="/events" class="link">Event Handlers</a> /
         <a routerLink="/events" [queryParams]="{ ns: h.namespace }" class="link">{{ namespace()?.name }}</a>
     </nav>
     <div class="grid gap-8 lg:grid-cols-[1fr_16rem]">
@@ -31,16 +30,16 @@ import { NotFoundComponent } from './not-found.component';
                     <h1 class="font-mono text-3xl font-bold tracking-tight break-all">{{ h.id }}</h1>
                     <app-kind-badge [entry]="entry()!" />
                 </div>
-                <div class="mt-3 flex flex-wrap gap-2"><app-since [since]="h.since" /><app-locality [argument]="h.argument_loc" [effect]="h.effect_loc" /></div>
+                <app-entry-meta [since]="h.since" [argument]="h.argument_loc" [effect]="h.effect_loc" />
             </header>
 
             <section class="prose-wiki">
-                @if (h.desc) { <app-wiki-text [source]="h.desc"></app-wiki-text> } @else { <p class="text-slate-500">No description.</p> }
+                @if (h.desc) { <app-wiki-text [source]="h.desc"></app-wiki-text> } @else { <p class="text-zinc-500">No description.</p> }
             </section>
 
             <section>
                 <h2 class="section-title">Parameters</h2>
-                <p class="mb-2 text-sm text-slate-500">Passed to the handler's code in <code class="inline-code">_this</code>.</p>
+                <p class="mb-2 text-sm text-zinc-500">Passed to the handler's code in <code class="inline-code">_this</code>.</p>
                 <div class="card px-4"><app-param-list [params]="params()" /></div>
             </section>
 
@@ -57,7 +56,7 @@ import { NotFoundComponent } from './not-found.component';
         </article>
 
         <aside class="lg:sticky lg:top-24 lg:self-start">
-            <div class="card divide-y divide-slate-200 px-4 py-2 dark:divide-slate-800">
+            <div class="card divide-y divide-zinc-200 px-4 py-2 dark:divide-zinc-800">
                 <app-fact label="Added with">
                     <div class="flex flex-col gap-1">
                     @for (c of h.commands; track c) { <a class="link font-mono" [routerLink]="['/commands', c]">{{ c }}</a> }

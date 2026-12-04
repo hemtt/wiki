@@ -7,8 +7,7 @@ import { FunctionDetail, entryLink } from '../models';
 import { WikiTextComponent } from '../components/wiki-text/wiki-text.component';
 import { SyntaxComponent } from '../shared/syntax.component';
 import { ExamplesComponent } from '../shared/examples.component';
-import { SinceComponent } from '../shared/since.component';
-import { LocalityComponent } from '../shared/locality.component';
+import { EntryMetaComponent } from '../shared/entry-meta.component';
 import { EntryLinksComponent } from '../shared/entry-links.component';
 import { FactComponent } from '../shared/fact.component';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
@@ -17,12 +16,12 @@ import { NotFoundComponent } from './not-found.component';
 @Component({
     selector: 'app-function',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, SinceComponent, LocalityComponent, EntryLinksComponent, FactComponent, KindBadgeComponent, NotFoundComponent],
+    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, KindBadgeComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="function" />
     } @else if (fn(); as f) {
-    <nav class="mb-4 text-sm text-slate-500"><a routerLink="/functions" class="link">Functions</a> /
+    <nav class="mb-4 text-sm text-zinc-500"><a routerLink="/functions" class="link">Functions</a> /
         <a routerLink="/functions" [queryParams]="{ pkg: f.package }" class="link">{{ pkg()?.name }}</a>
         @if (group()) { / <a routerLink="/functions" [queryParams]="{ pkg: f.package, group: group() }" class="link">{{ group() }}</a> }
     </nav>
@@ -35,7 +34,7 @@ import { NotFoundComponent } from './not-found.component';
                     @if (!f.public) { <span class="chip chip-muted" title="Not part of the mod's public API">internal</span> }
                     @if (f.scheduled) { <span class="chip chip-muted" title="Must be run with spawn">scheduled</span> }
                 </div>
-                <div class="mt-3 flex flex-wrap gap-2"><app-since [since]="f.since" /><app-locality [argument]="f.argument_loc" [effect]="f.effect_loc" /></div>
+                <app-entry-meta [since]="f.since" [argument]="f.argument_loc" [effect]="f.effect_loc" />
             </header>
 
             @if (!f.public) {
@@ -43,13 +42,13 @@ import { NotFoundComponent } from './not-found.component';
             }
 
             <section class="prose-wiki">
-                @if (f.desc) { <app-wiki-text [source]="f.desc"></app-wiki-text> } @else { <p class="text-slate-500">No description.</p> }
+                @if (f.desc) { <app-wiki-text [source]="f.desc"></app-wiki-text> } @else { <p class="text-zinc-500">No description.</p> }
             </section>
 
             <section>
                 <h2 class="section-title">Syntax</h2>
-                <div class="space-y-4">
-                    @for (s of f.syntax; track $index) { <app-syntax [syntax]="s" [name]="f.name" [function]="true" [scheduled]="!!f.scheduled" /> }
+                <div class="space-y-6">
+                    @for (s of f.syntax; track $index) { <app-syntax [index]="$index + 1" [syntax]="s" [name]="f.name" [function]="true" [scheduled]="!!f.scheduled" /> }
                 </div>
             </section>
 
@@ -71,7 +70,7 @@ import { NotFoundComponent } from './not-found.component';
         </article>
 
         <aside class="lg:sticky lg:top-24 lg:self-start">
-            <div class="card divide-y divide-slate-200 px-4 py-2 dark:divide-slate-800">
+            <div class="card divide-y divide-zinc-200 px-4 py-2 dark:divide-zinc-800">
                 <app-fact label="Package">
                     <a [href]="pkg()?.url" target="_blank" rel="noopener" class="link">{{ pkg()?.name }}</a>
                 </app-fact>

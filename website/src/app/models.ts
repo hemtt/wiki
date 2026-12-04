@@ -128,3 +128,36 @@ export const GAME_SHORT: Record<string, string> = {
     arma3: 'Arma 3',
     argo: 'Argo',
 };
+
+/** `versions.json`: each game's versions, newest first. */
+export interface VersionGame {
+    id: string;
+    versions: { v: string; n: number; f: string }[];
+}
+
+/** One thing a version introduced. */
+export interface VersionItem {
+    /** index of the entry in `index.json` */
+    e: number;
+    what: 'entry' | 'syntax' | 'param' | 'value';
+    detail?: string;
+}
+
+/** `types.json`: how many entries take and return each type. */
+export type TypeCounts = Record<string, { accepts: number; returns: number; f: string }>;
+
+export interface TypeUsage {
+    accepts: number[];
+    returns: number[];
+}
+
+export const GAME_NAME: Record<string, string> = {
+    ofp: 'Operation Flashpoint',
+    ofpe: 'Operation Flashpoint: Elite',
+    arma1: 'ArmA: Armed Assault',
+    arma2: 'Arma 2',
+    arma2oa: 'Arma 2: Operation Arrowhead',
+    tkoh: 'Take On Helicopters',
+    arma3: 'Arma 3',
+    argo: 'Argo',
+};

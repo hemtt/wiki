@@ -4,13 +4,13 @@
 @switch (getType) {
     @case ('ArraySized') {
         <app-type type="ArraySized"></app-type>
-        <div class="ml-1 mt-1 grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 border-l-2 border-slate-200 pl-3 dark:border-slate-700">
+        <div class="ml-1 mt-1 grid grid-cols-[max-content_1fr] gap-x-3 gap-y-1 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
         @for (item of $any(value).ArraySized; track $index) {
-            <div class="font-mono text-xs text-slate-500">{{ $index }} <span class="text-slate-800 dark:text-slate-200">{{ item.name }}</span></div>
+            <div class="font-mono text-xs text-zinc-500">{{ $index }} <span class="text-zinc-800 dark:text-zinc-200">{{ item.name }}</span></div>
             <div class="min-w-0">
                 <app-value [value]="item.type"></app-value>
-                @if (item.default) { <span class="ml-2 text-xs text-slate-500">default <code class="inline-code">{{ item.default }}</code></span> }
-                @if (item.desc) { <div class="text-xs text-slate-600 dark:text-slate-400"><app-wiki-text [source]="item.desc"></app-wiki-text></div> }
+                @if (item.default) { <span class="ml-2 text-xs text-zinc-500">default <code class="inline-code">{{ item.default }}</code></span> }
+                @if (item.desc) { <div class="text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="item.desc"></app-wiki-text></div> }
             </div>
         }
         </div>
@@ -19,42 +19,42 @@
         <app-type type="ArrayUnsized"></app-type> of <app-value [value]="$any(value).ArrayUnsized.value"></app-value>
     }
     @case ('OneOf') {
-        <span class="text-slate-500">one of</span>
-        <ul class="ml-1 mt-1 space-y-1 border-l-2 border-slate-200 pl-3 dark:border-slate-700">
+        <span class="text-zinc-500">one of</span>
+        <ul class="ml-1 mt-1 space-y-1 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
         @for (option of $any(value).OneOf; track $index) {
             <li>
                 <app-value [value]="option.type"></app-value>
-                @if (option.desc) { <div class="text-xs text-slate-600 dark:text-slate-400"><app-wiki-text [source]="option.desc"></app-wiki-text></div> }
+                @if (option.desc) { <div class="text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="option.desc"></app-wiki-text></div> }
             </li>
         }
         </ul>
     }
     @case ('StringEnum') {
-        <app-type type="String"></app-type> <span class="text-slate-500">, one of</span>
-        <ul class="ml-1 mt-1 space-y-1 border-l-2 border-slate-200 pl-3 dark:border-slate-700">
+        <app-type type="String"></app-type> <span class="text-zinc-500">, one of</span>
+        <ul class="ml-1 mt-1 space-y-1 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
         @for (option of $any(value).StringEnum; track $index) {
             <li><code class="inline-code">"{{ option.value }}"</code>
-                @if (option.desc) { <span class="ml-1 text-xs text-slate-600 dark:text-slate-400"><app-wiki-text [source]="option.desc"></app-wiki-text></span> }
+                @if (option.desc) { <span class="ml-1 text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="option.desc"></app-wiki-text></span> }
             </li>
         }
         </ul>
     }
     @case ('NumberEnum') {
-        <app-type type="Number"></app-type> <span class="text-slate-500">, one of</span>
-        <ul class="ml-1 mt-1 space-y-1 border-l-2 border-slate-200 pl-3 dark:border-slate-700">
+        <app-type type="Number"></app-type> <span class="text-zinc-500">, one of</span>
+        <ul class="ml-1 mt-1 space-y-1 border-l-2 border-zinc-200 pl-3 dark:border-zinc-700">
         @for (option of $any(value).NumberEnum; track $index) {
             <li><code class="inline-code">{{ option.value }}</code>
-                @if (option.desc) { <span class="ml-1 text-xs text-slate-600 dark:text-slate-400"><app-wiki-text [source]="option.desc"></app-wiki-text></span> }
+                @if (option.desc) { <span class="ml-1 text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="option.desc"></app-wiki-text></span> }
             </li>
         }
         </ul>
     }
     @case ('NumberRange') {
-        <app-type type="Number"></app-type> <span class="text-slate-500">in range</span>
+        <app-type type="Number"></app-type> <span class="text-zinc-500">in range</span>
         <code class="inline-code">{{ $any(value).NumberRange[0] }}..{{ $any(value).NumberRange[1] }}</code>
     }
     @case ('HashMapKnownKeys') {
-        <app-type type="HashMap"></app-type> <span class="text-slate-500">with keys</span>
+        <app-type type="HashMap"></app-type> <span class="text-zinc-500">with keys</span>
         @for (key of $any(value).HashMapKnownKeys; track key) { <code class="inline-code ml-1">{{ key }}</code> }
     }
     @default {

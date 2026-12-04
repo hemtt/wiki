@@ -14,26 +14,26 @@ import { KindBadgeComponent } from './kind-badge.component';
         <input #input type="search" [value]="query()" (input)="onInput($any($event.target).value)"
             (focus)="open.set(true)" (keydown)="onKey($event)"
             placeholder="Search commands, functions, event handlers…"
-            class="w-full rounded-lg border border-slate-700 bg-slate-800 px-4 py-2 pr-16 text-sm text-slate-100 placeholder-slate-400 focus:border-orange-400 focus:outline-none focus:ring-1 focus:ring-orange-400"
+            class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 pr-16 text-sm text-zinc-100 placeholder-zinc-400 focus:border-lime-500 focus:outline-none focus:ring-1 focus:ring-lime-500"
             aria-label="Search" />
-        <kbd class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-slate-600 px-1.5 text-xs text-slate-400">/</kbd>
+        <kbd class="pointer-events-none absolute right-3 top-1/2 -tranzinc-y-1/2 rounded border border-zinc-600 px-1.5 text-xs text-zinc-400">/</kbd>
         @if (open() && query().trim()) {
-        <div class="absolute left-0 right-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-slate-200 bg-white shadow-2xl dark:border-slate-700 dark:bg-slate-900">
+        <div class="absolute left-0 right-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
             @for (entry of results(); track entry.f; let i = $index) {
             <button type="button" (mousedown)="go(entry)" (mouseenter)="active.set(i)"
                 class="flex w-full items-start gap-3 px-4 py-2.5 text-left"
-                [class.bg-slate-100]="active() === i" [class.dark:bg-slate-800]="active() === i">
+                [class.bg-zinc-100]="active() === i" [class.dark:bg-zinc-800]="active() === i">
                 <app-kind-badge [entry]="entry" class="mt-0.5 shrink-0" />
                 <span class="min-w-0">
-                    <span class="block truncate font-mono text-sm font-semibold text-slate-900 dark:text-slate-100">{{ entry.n }}</span>
-                    <span class="block truncate text-xs text-slate-500">{{ entry.s }}</span>
+                    <span class="block truncate font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">{{ entry.n }}</span>
+                    <span class="block truncate text-xs text-zinc-500">{{ entry.s }}</span>
                 </span>
             </button>
             } @empty {
-            <p class="px-4 py-6 text-center text-sm text-slate-500">Nothing matches “{{ query() }}”.</p>
+            <p class="px-4 py-6 text-center text-sm text-zinc-500">Nothing matches “{{ query() }}”.</p>
             }
             @if (results().length > 0) {
-            <div class="border-t border-slate-200 px-4 py-2 text-xs text-slate-500 dark:border-slate-800">↑↓ to move · Enter to open · Esc to close</div>
+            <div class="border-t border-zinc-200 px-4 py-2 text-xs text-zinc-500 dark:border-zinc-800">↑↓ to move · Enter to open · Esc to close</div>
             }
         </div>
         }

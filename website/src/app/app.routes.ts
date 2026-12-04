@@ -6,6 +6,10 @@ import { FunctionComponent } from './pages/function.component';
 import { EventComponent } from './pages/event.component';
 import { StatusComponent } from './pages/status.component';
 import { NotFoundComponent } from './pages/not-found.component';
+import { VersionsComponent } from './pages/versions.component';
+import { VersionComponent } from './pages/version.component';
+import { TypesComponent } from './pages/types.component';
+import { TypePageComponent } from './pages/type.component';
 
 export const routes: Routes = [
     { path: '', component: HomeComponent, title: 'HEMTT Wiki' },
@@ -15,6 +19,10 @@ export const routes: Routes = [
     { path: 'functions/:package/:name', component: FunctionComponent },
     { path: 'events', component: BrowseComponent, data: { kind: 'e' }, title: 'Event Handlers · HEMTT Wiki' },
     { path: 'events/:namespace/:id', component: EventComponent },
+    { path: 'versions', component: VersionsComponent, title: 'Versions · HEMTT Wiki' },
+    { path: 'versions/:game/:version', component: VersionComponent },
+    { path: 'types', component: TypesComponent, title: 'Data types · HEMTT Wiki' },
+    { path: 'types/:id', component: TypePageComponent },
     { path: 'status', component: StatusComponent, title: 'Parser status · HEMTT Wiki' },
     // links from the old site
     { path: 'command/:key', redirectTo: 'commands/:key' },
