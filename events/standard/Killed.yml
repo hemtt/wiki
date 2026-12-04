@@ -1,0 +1,33 @@
+id: Killed
+desc: Triggered when the unit is killed.
+params:
+- name: unit
+  desc: the object the event handler is assigned to
+  type: Object
+- name: killer
+  desc: the object that killed the unit. Contains the unit itself in case of collisions.
+  type: Object
+- name: instigator
+  desc: the person who pulled the trigger
+  type: Object
+  since:
+    arma3: '1.66'
+- name: useEffects
+  desc: same as ''useEffects'' in [[setDamage]] alt syntax
+  type: Boolean
+  since:
+    arma3: '1.68'
+- name: shot
+  desc: shot that caused damage
+  type: Object
+  since:
+    arma3: '2.22'
+- name: real
+  desc: '[[true]] when the shot was ''real'' where the event handler triggered'
+  type: Boolean
+  since:
+    arma3: '2.22'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Killed\", {\n\tparams [\"_unit\", \"_killer\", \"_instigator\", \"_useEffects\", \"_shot\", \"_real\"];\n}];"
