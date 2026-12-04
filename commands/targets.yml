@@ -13,7 +13,8 @@ syntax:
     - maxAge
     - alternateCenter
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: '''''unitOrGroups targets matching the criteria'
   left: !Item
     name: unitOrGroup
@@ -55,9 +56,10 @@ syntax:
   - !Item
     name: alternateCenter
     desc: alternate (2D or 3D) position used for 2D distance check
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     optional: true
-    default: '''''unitorgroups position'
+    default: '''''unitOrGroups position'
 argument_loc: Global
 effect_loc: Unspecified
 since:
