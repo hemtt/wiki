@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary task
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: (A3 1.28 Returns [[Nothing]] if identity is [[taskNull]])
   right: !Item
     name: task
