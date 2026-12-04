@@ -6,7 +6,9 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: !ArrayUnsized
+        value: Anything
     desc: '[["5MagsType1","10MagsType2"],[5,10]]'
   right: !Item
     name: object
