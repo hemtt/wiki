@@ -10,8 +10,13 @@ syntax:
     type: Location
   right: !Item
     name: position
-    desc: or [[Position#Introduction|Position2D]]
-    type: Position3dAGL
+    type: !OneOf
+    - type: Position3dAGL
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
