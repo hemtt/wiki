@@ -25,35 +25,89 @@ syntax:
     desc: the sound source or [[NetObject]] - when 'isGlobal' is [[true]]
   left: !Item
     name: from
-    desc: |-
-      or [[Array]] of [[Object]]s
-      * [[Object]] - origin of the sound
-      * [[Array]] with [from, to]
-      ** from: [[Object]] - origin of the sound
-      ** to: [[Object]] - (Optional, default [[objNull]]) target
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: origin of the sound
+      since: null
+    - type: !ArraySized
+      - name: from
+        type: Object
+        default: null
+        desc: origin of the sound
+        since: null
+      - name: to
+        type: Object
+        default: objNull
+        desc: target
+        since: null
+      desc: |-
+        * from: [[Object]] - origin of the sound
+        * to: [[Object]] - (Optional, default [[objNull]]) target
+      since: null
   right: !Item
     name: sound
-    desc: |-
-      or [[Array]]
-      * [[String]] - classname of the sound to be played. Defined in [[CfgSounds]] including [[Description.ext]]
-      * [[Array]] with [sound, maxDistance, pitchCoef, isSpeech, offset, simulateSpeedOfSound, playMode, isGlobal]
-      ** sound: [[String]] - classname of the sound to be played. Defined in [[Description.ext#CfgSounds|CfgSounds]] including [[Description.ext]]
-      ** maxDistance: [[Number]] - (Optional, default 100) maximum distance in meters at which the sound can be heard. -1 to use the maxDistance from the sound config
-      ** pitchCoef: [[Number]] - (Optional, default 1) multiplier to the [[CfgSounds]] defined pitch. The final audio pitch is clipped between 0.5 and 2.0
-      ** {{GVI|arma3|1.92|size= 0.75}} isSpeech: [[Boolean]] or {{GVI|arma3|2.04|size= 0.75}} [[Number]] - (Optional, default [[false]])
-      *** 0/[[false]] = play as sound ([[fadeSound]] applies)
-      *** 1/[[true]] = play as speech ([[fadeSpeech]] applies), filters are not applied to it (i.e. house or vehicle interior one)
-      *** 2 = play as sound ([[fadeSound]] applies) without interior/vehicle muffling
-      ** {{GVI|arma3|2.00|size= 0.75}} offset: [[Number]] - (Optional, default 0) offset in seconds; ignored when ''simulateSpeedOfSound'' is used
-      ** {{GVI|arma3|2.18|size= 0.75}} simulateSpeedOfSound: [[Boolean]] - (Optional, default [[false]]) [[true]] to simulate speed of sound (see description note)
-      ** {{GVI|arma3|2.24|size= 0.75}} isInside: [[Boolean]] - (Optional, default [[false]]) [[true]] if the sound is well audible inside the source (only for 'isSpeech' 0/[[false]])
-      ** {{GVI|arma3|2.24|size= 0.75}} playMode: [[Number]] - (Optional, default 0) Could be one of the following:
-      *** 0 - queued sound playback. The same source plays queued sounds in sequence
-      *** 1 - single sound playback. The queue is cleared and a single sound is played instantly
-      *** 2 - multiple sounds playback. The same source can play multiple sounds simultaneously and instantly
-      ** {{GVI|arma3|2.24|size= 0.75}} isGlobal: [[Boolean]] - (Optional, default [[false]]) [[true]] to play the sound on every client currently in game
-    type: String
+    type: !OneOf
+    - type: String
+      desc: classname of the sound to be played. Defined in [[CfgSounds]] including [[Description.ext]]
+      since: null
+    - type: !ArraySized
+      - name: sound
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: maxDistance
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: pitchCoef
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: isSpeech
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: offset
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: simulateSpeedOfSound
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: playMode
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: isGlobal
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      desc: |-
+        * sound: [[String]] - classname of the sound to be played. Defined in [[Description.ext#CfgSounds|CfgSounds]] including [[Description.ext]]
+        * maxDistance: [[Number]] - (Optional, default 100) maximum distance in meters at which the sound can be heard. -1 to use the maxDistance from the sound config
+        * pitchCoef: [[Number]] - (Optional, default 1) multiplier to the [[CfgSounds]] defined pitch. The final audio pitch is clipped between 0.5 and 2.0
+        * {{GVI|arma3|1.92|size= 0.75}} isSpeech: [[Boolean]] or {{GVI|arma3|2.04|size= 0.75}} [[Number]] - (Optional, default [[false]])
+        * * 0/[[false]] = play as sound ([[fadeSound]] applies)
+        * * 1/[[true]] = play as speech ([[fadeSpeech]] applies), filters are not applied to it (i.e. house or vehicle interior one)
+        * * 2 = play as sound ([[fadeSound]] applies) without interior/vehicle muffling
+        * {{GVI|arma3|2.00|size= 0.75}} offset: [[Number]] - (Optional, default 0) offset in seconds; ignored when ''simulateSpeedOfSound'' is used
+        * {{GVI|arma3|2.18|size= 0.75}} simulateSpeedOfSound: [[Boolean]] - (Optional, default [[false]]) [[true]] to simulate speed of sound (see description note)
+        * {{GVI|arma3|2.24|size= 0.75}} isInside: [[Boolean]] - (Optional, default [[false]]) [[true]] if the sound is well audible inside the source (only for 'isSpeech' 0/[[false]])
+        * {{GVI|arma3|2.24|size= 0.75}} playMode: [[Number]] - (Optional, default 0) Could be one of the following:
+        * * 0 - queued sound playback. The same source plays queued sounds in sequence
+        * * 1 - single sound playback. The queue is cleared and a single sound is played instantly
+        * * 2 - multiple sounds playback. The same source can play multiple sounds simultaneously and instantly
+        * {{GVI|arma3|2.24|size= 0.75}} isGlobal: [[Boolean]] - (Optional, default [[false]]) [[true]] to play the sound on every client currently in game
+      since: null
 argument_loc: Global
 effect_loc: Local
 since:
