@@ -21,19 +21,39 @@ syntax:
     type: Nothing
   left: !Item
     name: varspace
-    desc: |-
-      * [[Namespace]]
-      * [[Object]]
-      ** {{Icon|checked}} {{GVI|arma3|2.10|size= 0.75}} {{hl|CfgAmmo}} [[Object]]s (bullets, mines etc)
-      ** {{Icon|unchecked}} {{hl|CfgNonAIVehicles}} [[Object]]s (butterflies, proxies etc - {{hl|EmptyDetector}}s (triggers) work)
-      ** {{Icon|unchecked}} {{hl|#local}} [[Object]]s ({{hl|#lightpoint}}, {{hl|#soundsource}} etc - see [[createVehicleLocal]])
-      * [[Group]]
-      * [[Location]] ({{GVI|arma3|2.10|size= 0.75}} [[createLocation|scripted ones]] only)
-      * {{GVI|arma2|1.00|size= 0.75}} [[Team Member]]
-      * {{GVI|arma2|1.00|size= 0.75}} [[Task]] - ''value'' will actually be set on the [[Task]]'s [[FSM]] if it exists.
-      * {{GVI|arma3|0.50|size= 0.75}} [[Control]]
-      * {{GVI|arma3|0.50|size= 0.75}} [[Display]]
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    desc: variable space in which variable can be set. Can be one of
+    type: !OneOf
+    - type: Namespace
+      desc: null
+      since: null
+    - type: Object
+      desc: |-
+        * {{Icon|checked}} {{GVI|arma3|2.10|size= 0.75}} {{hl|CfgAmmo}} [[Object]]s (bullets, mines etc)
+        * {{Icon|unchecked}} {{hl|CfgNonAIVehicles}} [[Object]]s (butterflies, proxies etc - {{hl|EmptyDetector}}s (triggers) work)
+        * {{Icon|unchecked}} {{hl|#local}} [[Object]]s ({{hl|#lightpoint}}, {{hl|#soundsource}} etc - see [[createVehicleLocal]])
+      since: null
+    - type: Group
+      desc: null
+      since: null
+    - type: Location
+      desc: ({{GVI|arma3|2.10|size= 0.75}} [[createLocation|scripted ones]] only)
+      since: null
+    - type: TeamMember
+      desc: null
+      since:
+        arma2: '1.00'
+    - type: Task
+      desc: '''''value'''' will actually be set on the [[Task]]''s [[FSM]] if it exists.'
+      since:
+        arma2: '1.00'
+    - type: Control
+      desc: null
+      since:
+        arma3: '0.50'
+    - type: Display
+      desc: null
+      since:
+        arma3: '0.50'
   right: !Array
   - !Item
     name: name
