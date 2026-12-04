@@ -5,15 +5,15 @@ groups:
 syntax:
 - call: !Unary display
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Control]]s
+    type: !ArrayUnsized
+      value: Control
   right: !Item
     name: display
     type: Display
 - call: !Unary controlsGroup
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Control]]s
+    type: !ArrayUnsized
+      value: Control
   right: !Item
     name: controlsGroup
     desc: '[[CT_CONTROLS_GROUP]]'
