@@ -5,7 +5,8 @@ groups:
 syntax:
 - call: !Unary vehicleName
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: an array with all units in the vehicle is returned.
   right: !Item
     name: vehicleName
