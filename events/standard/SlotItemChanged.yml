@@ -1,0 +1,26 @@
+id: SlotItemChanged
+desc: 'Triggered when any of the following slots get assigned or unassigned: ''''Items'''' - Map, GPS, Radio, Watch, Compass, Helmet, Goggles, NVG; ''''Weapon'''' - Binoculars; ''''Containers'''' - Uniform, Vest, Backpack.'
+params:
+- name: unit
+  desc: unit EH assigned to.
+  type: Object
+- name: name
+  desc: name of the item/weapon/container (see [[getSlotItemName]]).
+  type: String
+- name: slot
+  desc: slot id (see [[getSlotItemName]]).
+  type: Number
+- name: assigned
+  desc: '[[true]] assign action, [[false]] unassign action.'
+  type: Boolean
+- name: weapon
+  desc: name of weapon in event that slot changed is a weapon attachment slot
+  type: String
+  since:
+    arma3: '2.18'
+since:
+  arma3: '2.14'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SlotItemChanged\", {\n\tparams [\"_unit\", \"_name\", \"_slot\", \"_assigned\", \"_weapon\"];\n}];"
