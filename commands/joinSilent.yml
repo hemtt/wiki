@@ -15,8 +15,13 @@ syntax:
       value: Object
   right: !Item
     name: group
-    desc: or [[Group]]
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
 argument_loc: Global
 effect_loc: Global
 since:
