@@ -1,0 +1,16 @@
+id: CuratorObjectRegistered
+desc: |-
+  Triggered when player enters curator interface. Assign curator cost to every object in the game.
+  This is the primary method that a mission designer can use to limit the objects a curator can place.
+  {{Feature|informative|See {{Link|Curator#Manual Assigning}}.}}
+params:
+- name: curator
+  type: Object
+- name: input
+  desc: 'all [[Arma 3: Assets|CfgVehicles]] classes'
+  type: !ArrayUnsized
+    value: String
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"CuratorObjectRegistered\", {\n\tparams [\"_curator\", \"_input\"];\n}];"
