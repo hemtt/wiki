@@ -113,7 +113,7 @@ fn lines(comment: &str) -> Vec<String> {
         .lines()
         .filter(|l| !l.trim().is_empty())
         .all(|l| l.trim_start().starts_with('*') || l.trim_start().starts_with('-'));
-    comment
+    let lines: Vec<String> = comment
         .lines()
         .filter(|l| !l.trim_start().starts_with("---"))
         .map(|line| {
@@ -124,6 +124,20 @@ fn lines(comment: &str) -> Vec<String> {
             } else {
                 line.to_string()
             }
+        })
+        .collect();
+    // TFAR indents the whole header: remove the indentation all lines share
+    let common = lines
+        .iter()
+        .filter(|l| !l.trim().is_empty())
+        .map(|l| l.len() - l.trim_start().len())
+        .min()
+        .unwrap_or(0);
+    lines
+        .into_iter()
+        .map(|l| {
+            l.get(common..)
+                .map_or_else(|| l.trim_start().to_string(), ToString::to_string)
         })
         .collect()
 }
@@ -140,7 +154,8 @@ fn section(line: &str) -> Option<(&'static str, &str)> {
     let (key, rest) = trimmed.split_once(':')?;
     let kind = match key.trim().to_ascii_lowercase().as_str() {
         "author" | "authors" => "author",
-        "function" => "function",
+        // `Name: TFAR_fnc_x` (TFAR)
+        "function" | "name" => "function",
         "internal function" => "internal",
         "description" => "description",
         "arguments" | "parameters" | "params" => "arguments",
@@ -1116,6 +1131,21 @@ params [["_function", {}, [{}]], ["_delay", 0, [0]], ["_args", []]];
         .expect("parses");
         let params = right(&function);
         assert!(matches!(&item(&params[0]).typ, Value::ArraySized(e) if e.len() == 2));
+    }
+
+    #[test]
+    fn indented_header_with_name() {
+        // TFAR: no ` * ` margin, everything indented, `Name:` gives the function
+        let source = "/*\n  Name: TFAR_fnc_setVolume\n\n  Author: x\n    Sets the volume.\n\n  Arguments:\n    0: Mouse button (0,1) <NUMBER>\n    1: Long-range radio <BOOL>\n\n  Return Value:\n    None\n\n  Public: Yes\n*/\nparams [\"_button\", \"_isLr\"];\n";
+        let (function, header) = parse("tfar_core_fnc_setVolume", source).expect("parses");
+        assert_eq!(function.name(), "TFAR_fnc_setVolume");
+        assert!(function.public());
+        assert_eq!(function.description(), "Sets the volume.");
+        assert_eq!(header.unknown_types, Vec::<String>::new());
+        let params = right(&function);
+        assert_eq!(item(&params[0]).typ, Value::Number);
+        assert_eq!(item(&params[1]).typ, Value::Boolean);
+        assert_eq!(function.syntax()[0].ret().typ, Value::Nothing);
     }
 
     #[test]

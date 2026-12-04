@@ -225,6 +225,14 @@ pub fn parse(m: &Mod, root: &Path, commit: &str) -> ModOutcome {
                 continue;
             }
         };
+        let mut function = function;
+        // a header copied into another file: use the name its path gives
+        if seen.contains_key(&function.name().to_lowercase())
+            && let Some(derived) = function_name(m, Path::new(&relative_str))
+            && !seen.contains_key(&derived.to_lowercase())
+        {
+            function.function.set_name(derived);
+        }
         let key = function.name().to_lowercase();
         if let Some(first) = seen.get(&key) {
             outcome.skipped.push(format!(
