@@ -1,0 +1,32 @@
+id: Suppressed
+desc: |-
+  Triggers when enemy projectile is passing by closer than defined suppression radius ammo value in config.
+  Can be made to trigger for the same side if the side is set as enemy to itself (with [[setFriend]]). For more information see {{Link|Arma 3: Suppression}}.
+params:
+- name: unit
+  desc: unit to which the event is assigned
+  type: Object
+- name: distance
+  desc: distance of the projectile pass-by
+  type: Number
+- name: shooter
+  desc: who (or what) fired - vehicle or drone
+  type: Object
+- name: instigator
+  desc: who pressed the trigger. Instigator is different from the shooter when player is operator of UAV for example
+  type: Object
+- name: ammoObject
+  desc: the ammunition itself
+  type: Object
+- name: ammoClassName
+  desc: the ammunition's classname
+  type: String
+- name: ammoConfig
+  desc: the ammunition's [[CfgAmmo Config Reference|CfgAmmo]] config path
+  type: Config
+since:
+  arma3: '2.02'
+argument_loc: Local
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Suppressed\", {\n\tparams [\"_unit\", \"_distance\", \"_shooter\", \"_instigator\", \"_ammoObject\", \"_ammoClassName\", \"_ammoConfig\"];\n}];"
