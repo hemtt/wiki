@@ -5,8 +5,9 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[String]]s format {{hl|[unitClass, uniformName, vestName, backpackClass]}}
+    type: !ArrayUnsized
+      value: String
+    desc: format {{hl|[unitClass, uniformName, vestName, backpackClass]}}
   right: !Item
     name: unit
     type: Object
