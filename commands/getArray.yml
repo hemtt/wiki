@@ -5,8 +5,8 @@ groups:
 syntax:
 - call: !Unary config
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: of [[Anything]]
+    type: !ArrayUnsized
+      value: Anything
   right: !Item
     name: config
     type: Config
