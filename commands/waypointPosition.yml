@@ -13,8 +13,13 @@ syntax:
   right: !Array
   - !Item
     name: groupOrUnit
-    desc: or [[Object]]
-    type: Group
+    type: !OneOf
+    - type: Group
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
   - !Item
     name: index
     type: Number
