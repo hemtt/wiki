@@ -1,0 +1,21 @@
+id: Take
+desc: |-
+  Triggers when a unit takes an item from a container.
+
+  {{GVI|arma3|2.14|size= 0.75}} This event handler can be added to a container.
+params:
+- name: unit
+  desc: unit who took the item from the container
+  type: Object
+- name: container
+  desc: the container from which the item was taken (vehicle, box, etc.)
+  type: Object
+- name: item
+  desc: the class name of the taken item
+  type: String
+since:
+  arma3: '0.56'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"Take\", {\n\tparams [\"_unit\", \"_container\", \"_item\"];\n}];"
