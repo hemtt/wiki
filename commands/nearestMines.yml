@@ -12,7 +12,8 @@ syntax:
   - sort
   - 2Dmode
   ret:
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
     desc: found mines as array of [[Object]]s
   right: !Array
   - !Item
@@ -31,7 +32,8 @@ syntax:
   - !Item
     name: types
     desc: list of class name of the objects to search for (uses [[isKindOf]] comparison instead of direct class name == comparison). Use an empty array <sqf inline>[]</sqf> to search for all classes
-    type: !Unknown 'Unknown simple type: array'
+    type: !ArrayUnsized
+      value: Anything
   - !Item
     name: radius
     desc: search range
