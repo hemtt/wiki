@@ -5,8 +5,17 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !Unknown 'Unknown simple type: array'
-    desc: with [NVG, TI]
+    type: !ArraySized
+    - name: NVG
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: TI
+      type: Anything
+      default: null
+      desc: null
+      since: null
   right: !Item
     name: vehicle
     type: Object
