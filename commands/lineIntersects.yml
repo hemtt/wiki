@@ -28,17 +28,18 @@ syntax:
     desc: object to ignore. When testing intersections from an object/unit/vehicle, pass that object here to prevent intersections inside of the object
     type: Object
     optional: true
-    default: objnull
+    default: objNull
   - !Item
     name: objIgnore2
     desc: another object to ignore. When testing intersections of a line between two objects, pass the second object here to prevent intersections inside of it being reported
     type: Object
     optional: true
-    default: objnull
+    default: objNull
 - call: !Unary
   - - elementN
   ret:
-    type: !Unknown Exceeded maximum recursion depth while parsing Value
+    type: !ArrayUnsized
+      value: Anything
     desc: '[[true]] if an intersection happens with an object (not with terrain) for the Nth element'
   right: !Array
   - !Array
@@ -58,12 +59,12 @@ syntax:
           since: null
         - name: objIgnore1
           type: Object
-          default: objnull
+          default: objNull
           desc: object to ignore. When testing intersections from an object/unit/vehicle, pass that object here to prevent intersections inside of the object
           since: null
         - name: objIgnore2
           type: Object
-          default: objnull
+          default: objNull
           desc: another object to ignore. When testing intersections of a line between two objects, pass the second object here to prevent intersections inside of it being reported
           since: null
   since:
