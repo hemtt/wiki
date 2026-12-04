@@ -1,0 +1,22 @@
+id: SeatSwitched
+desc: |-
+  Triggered when unit changes seat within vehicle. EH returns both units switching seats.
+  If switching seats with an empty seat, one of the returned units will be [[objNull]].
+  The new position can be obtained with [[assignedVehicleRole]].
+  This EH must be assigned to a vehicle.
+params:
+- name: vehicle
+  desc: vehicle to which the event handler is assigned.
+  type: Object
+- name: unit1
+  desc: unit switching seat.
+  type: Object
+- name: unit2
+  desc: unit switching seat.
+  type: Object
+since:
+  arma3: '1.50'
+argument_loc: Global
+effect_loc: Unspecified
+examples:
+- "this addEventHandler [\"SeatSwitched\", {\n\tparams [\"_vehicle\", \"_unit1\", \"_unit2\"];\n}];"
