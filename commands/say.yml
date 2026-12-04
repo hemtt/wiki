@@ -18,23 +18,52 @@ syntax:
     type: Nothing
   left: !Item
     name: from
-    desc: |-
-      or [[Array]] of [[Object]]s
-      * [[Object]] - the sound source
-      * [[Array]] - format [from, to]:
-      ** from: [[Object]] - sound source
-      ** to: [[Object]] - target
-    type: Object
+    type: !OneOf
+    - type: Object
+      desc: the sound source
+      since: null
+    - type: !ArraySized
+      - name: from
+        type: Object
+        default: null
+        desc: sound source
+        since: null
+      - name: to
+        type: Object
+        default: null
+        desc: target
+        since: null
+      desc: |-
+        * from: [[Object]] - sound source
+        * to: [[Object]] - target
+      since: null
   right: !Item
     name: sound
-    desc: |-
-      or [[Array]]
-      * [[String]] - class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]
-      * [[Array]] - format [sound, maxTitlesDistance, speed]:
-      ** sound: [[String]] - class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]
-      ** maxTitlesDistance: [[Number]] (Optional, default 100) - max. distance in meters at which the sound can be heard
-      ** speed: [[Number]] (Optional, default 1) - pitch of the sound
-    type: String
+    type: !OneOf
+    - type: String
+      desc: class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]
+      since: null
+    - type: !ArraySized
+      - name: sound
+        type: String
+        default: null
+        desc: class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]
+        since: null
+      - name: maxTitlesDistance
+        type: Number
+        default: '100'
+        desc: max. distance in meters at which the sound can be heard
+        since: null
+      - name: speed
+        type: Number
+        default: '1'
+        desc: pitch of the sound
+        since: null
+      desc: |-
+        * sound: [[String]] - class name of the sound to be played. Defined in CfgSounds including [[Description.ext]]
+        * maxTitlesDistance: [[Number]] (Optional, default 100) - max. distance in meters at which the sound can be heard
+        * speed: [[Number]] (Optional, default 1) - pitch of the sound
+      since: null
 argument_loc: Global
 effect_loc: Local
 since:
