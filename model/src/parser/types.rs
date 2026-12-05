@@ -525,7 +525,10 @@ fn lookup(target: &str, text: &str) -> Result<Value, String> {
 pub fn simple(name: &str) -> Option<Value> {
     Some(match name {
         "anything" => Value::Anything,
-        "arrayofedenentities" => Value::ArrayEdenEntities,
+        // the wiki's "Array of Eden Entities" page: an array, not a type of its own
+        "arrayofedenentities" => Value::ArrayUnsized {
+            value: Box::new(Value::EdenEntity),
+        },
         "emptyarray" | "arrayemptyarray" => Value::ArrayEmpty,
         "boolean" | "bool" => Value::Boolean,
         "code" => Value::Code,
@@ -764,6 +767,10 @@ mod tests {
             of(Value::String)
         );
         assert_eq!(prefix("[[Array]] in [[Date]] format").0, Value::ArrayDate);
+        assert_eq!(
+            prefix("[[Array of Eden Entities]]").0,
+            of(Value::EdenEntity)
+        );
         assert_eq!(
             prefix("[[Array]] (in format [[position]])").0,
             Value::Position
