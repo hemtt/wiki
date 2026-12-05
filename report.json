@@ -2687,104 +2687,7 @@
   "partial_commands": [],
   "failed_commands": {},
   "outdated_commands": [
-    "addCuratorSelected",
-    "attachChild",
-    "calculatePath",
-    "camSetTarget",
-    "compatibleWeapons",
-    "createSoundSource",
-    "createSoundSourceLocal",
-    "createUnit",
-    "crew",
-    "ctrlPosition",
-    "ctrlSetProperty",
-    "curatorEditingArea",
-    "currentVisionMode",
-    "diag_activeSQFScripts",
-    "diag_allMissionEventHandlers",
-    "diag_list",
-    "diag_remainsCollector",
-    "diag_stacktrace",
-    "difficultyOption",
-    "drawArrow",
-    "drawIcon3D",
-    "entities",
-    "expectedDestination",
-    "fullCrew",
-    "get3DENMouseOver",
-    "getAllPylonsInfo",
-    "getAudioOptionVolumes",
-    "getCameraViewDirection",
-    "getDLCAssetsUsage",
-    "getDLCAssetsUsageByName",
-    "getDebriefingText",
-    "getGroupIcon",
-    "getHideFrom",
-    "getLightInfo",
-    "getMagazineCargo",
-    "getMissionLayerEntities",
-    "getModelInfo",
-    "getObjectMaterials",
-    "getObjectTextures",
-    "getShotParents",
-    "getTrimOffsetRTD",
-    "getUnitMovesInfo",
-    "getVehicleCargo",
-    "getWeaponCargo",
-    "groupIconsVisible",
-    "handgunItems",
-    "hiddenActions",
-    "inArea",
-    "inAreaArrayIndexes",
-    "isFlatEmpty",
-    "kbReact",
-    "leaderboardGetRows",
-    "libraryCredits",
-    "lineIntersects",
-    "lineIntersectsObjs",
-    "lineIntersectsSurfaces",
-    "lineIntersectsWith",
-    "lnbSetColumnsPos",
-    "lnbSize",
-    "magazineCargo",
-    "magazinesAmmo",
-    "magazinesAmmoFull",
-    "markerPolyline",
-    "missionStart",
-    "modelToWorldVisual",
-    "nearestMines",
-    "nearestObjects",
-    "nearestTerrainObjects",
-    "periscopeElevation",
-    "radioChannelCreate",
-    "radioChannelInfo",
-    "regexFind",
-    "remoteExec",
-    "remoteExecCall",
-    "ropeCreate",
-    "say3D",
-    "screenToWorldDirection",
-    "secondaryWeaponItems",
-    "selectBestPlaces",
-    "setDriveOnPath",
-    "setGroupIcon",
-    "setJointDrivePosition",
-    "setMarkerPolyline",
-    "setOpticsMode",
-    "setPilotCameraRotation",
-    "setTargetSize",
-    "setUnitLoadout",
-    "sliderSpeed",
-    "supportInfo",
-    "targets",
-    "targetsQuery",
-    "taskDestination",
-    "taskMarkerOffset",
-    "vectorCrossProduct",
-    "weaponAccessories",
-    "weaponAccessoriesCargo",
-    "weaponsItems",
-    "weaponsItemsCargo"
+    "all3DENEntities"
   ],
   "removed_commands": [],
   "unknown_types_commands": [],
@@ -10075,7 +9978,11 @@
           },
           {
             "name": "from",
-            "type": "ArrayEdenEntities"
+            "type": {
+              "ArrayUnsized": {
+                "value": "EdenEntity"
+              }
+            }
           }
         ],
         "argument_loc": "Unspecified",
@@ -10789,188 +10696,21 @@
   },
   "failed_event_handlers": {},
   "outdated_event_handlers": {
-    "Standard": [
-      {
-        "id": "HitPart",
-        "desc": "Triggered when the object it was added to gets damaged.\nIt returns the position and component that was hit on the object within a nested array, this is because the model may have more than one selection name for the hit component (i.e. a single piece of geometry can be simultaneously part of multiple, overlapping named selections).\n\nWhile you can add \"HitPart\" handler to a remote unit, the respective [[addEventHandler]] command must be executed on the shooter's PC and will only fire on shooter's PC as well.\nThe event will not fire if the shooter is not local, even if the target itself is local.\nAdditionally, if the unit gets damaged by any means other than ammunition or explosions, such as fall damage and burning, \"HitPart\" will not fire.\nBecause of this, this event handler is most suitable for when the shooter needs feedback on his shooting, such as target practicing or hitmarker creation.\n\nThis EH returns an array of arrays. Each sub-array contains data for the part that was hit as usually multiple parts are hit at the same time (see [[HitPart Sample]]). The structure of the sub-arrays is listed below.",
-        "params": [
-          {
-            "name": "target",
-            "desc": "object that was damaged",
-            "type": "Object"
-          },
-          {
-            "name": "shooter",
-            "desc": "Unit or vehicle that inflicted the damage. If injured by a vehicle collision, the target itself is returned, or [[objNull]] in case of explosions. In case of explosives that were planted by someone (e.g. satchel charges), that unit is returned.",
-            "type": "Object"
-          },
-          {
-            "name": "projectile",
-            "desc": "object that was fired",
-            "type": "Object"
-          },
-          {
-            "name": "position",
-            "desc": "position the bullet impacted",
-            "type": "Position3dASL"
-          },
-          {
-            "name": "velocity",
-            "desc": "3D speed at which the bullet impacted",
-            "type": "Vector3d"
-          },
-          {
-            "name": "selection",
-            "desc": "array of [[String]]s with named selection of the object that were hit, in the FireGeometry LOD",
-            "type": {
-              "ArrayUnsized": {
-                "value": "String"
-              }
-            }
-          },
-          {
-            "name": "ammo",
-            "type": {
-              "OneOf": [
-                {
-                  "type": {
-                    "ArraySized": [
-                      {
-                        "name": "hitValue",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      },
-                      {
-                        "name": "indirectHitValue",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      },
-                      {
-                        "name": "indirectHitRange",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      },
-                      {
-                        "name": "explosiveDamage",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      },
-                      {
-                        "name": "ammoClassName",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      }
-                    ]
-                  },
-                  "desc": "If the damage was directly or indirectly inflicted by a projectile. Hit and damage values are derived from the projectile's [[CfgAmmo Config Reference|CfgAmmo]] class, and do not match the actual damage inflicted, which is usually lower due to armor and other factors.",
-                  "since": null
-                },
-                {
-                  "type": {
-                    "ArraySized": [
-                      {
-                        "name": "impulseValue",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      },
-                      {
-                        "name": "0",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      },
-                      {
-                        "name": "0",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      },
-                      {
-                        "name": "0",
-                        "type": "Anything",
-                        "default": null,
-                        "desc": null,
-                        "since": null
-                      }
-                    ]
-                  },
-                  "desc": "if the damage was inflicted by a vehicle collision",
-                  "since": null
-                }
-              ]
-            }
-          },
-          {
-            "name": "vector",
-            "desc": "Vector that is orthogonal (perpendicular) to the surface struck. For example, if a wall was hit, the vector would be pointing out of the wall at a 90 degree angle.",
-            "type": "Vector3d"
-          },
-          {
-            "name": "radius",
-            "desc": "radius (size) of component hit",
-            "type": "Number"
-          },
-          {
-            "name": "surfaceType",
-            "desc": "surface type struck",
-            "type": "String"
-          },
-          {
-            "name": "isDirect",
-            "desc": "[[true]] if object was directly hit, [[false]] if it was hit by indirect / splash damage",
-            "type": "Boolean"
-          },
-          {
-            "name": "instigator",
-            "desc": "shot instigator",
-            "type": "Object",
-            "since": {
-              "arma3": "2.18"
-            }
-          }
-        ],
-        "argument_loc": "Global",
-        "effect_loc": "Unspecified",
-        "examples": [
-          "this addEventHandler [\"HitPart\", {\n\t{\n\t\t_x params [\n\t\t\t\"_target\", \"_shooter\", \"_projectile\", \"_position\", \"_velocity\",\n\t\t\t\"_selection\", \"_ammo\", \"_vector\", \"_radius\", \"_surfaceType\",\n\t\t\t\"_isDirect\", \"_instigator\"\n\t\t];\n\t} forEach _this;\n}];"
-        ]
-      }
-    ],
     "Eden": [
       {
-        "id": "OnEntityMenu",
-        "desc": "When [[Eden Editor: Entity Context Menu|Entity Context Menu]] is opened.",
+        "id": "OnConnectingStart",
+        "desc": "When [[Eden Editor: Connecting|Connecting]] operation is initiated.",
         "params": [
           {
-            "name": "position",
-            "desc": "[[Position]] where user clicked to open the menu.\n* Entity position when clicked on an entity.\n* Empty array when clicked on something that doesn't have position (i.e. abstract folder in Edit list like BLUFOR, Trigger, etc.)",
-            "type": "Position"
+            "name": "class",
+            "desc": "connection config class",
+            "type": "Config"
           },
           {
-            "name": "entity",
-            "desc": "* Nil when clicked on empty space",
-            "type": "EdenEntity"
-          },
-          {
-            "name": "listPath",
-            "desc": "UI tree path when clicked on entity in the entity list.\n* Nil when clicked in the scene (we cannot use empty array, because that's a path to root item)",
+            "name": "from",
             "type": {
               "ArrayUnsized": {
-                "value": "Anything"
+                "value": "EdenEntity"
               }
             }
           }
@@ -10978,7 +10718,7 @@
         "argument_loc": "Unspecified",
         "effect_loc": "Unspecified",
         "examples": [
-          "add3DENEventHandler [\"OnEntityMenu\", {\n\tparams [\"_position\", \"_entity\", \"_listPath\"];\n}];"
+          "add3DENEventHandler [\"OnConnectingStart\", {\n\tparams [\"_class\", \"_from\"];\n}];"
         ]
       }
     ]
@@ -17384,163 +17124,7 @@
   ],
   "failed_functions": {},
   "outdated_functions": [
-    "arma3/BIN_fnc_isExtensionError",
-    "arma3/BIS_fnc_3DENGrid",
-    "arma3/BIS_fnc_3DENShowMessage",
-    "arma3/BIS_fnc_3DENTutorial",
-    "arma3/BIS_fnc_EGSpectator",
-    "arma3/BIS_fnc_EXP_camp_IFF",
-    "arma3/BIS_fnc_EXP_camp_SITREP",
-    "arma3/BIS_fnc_EXP_camp_checkpoint",
-    "arma3/BIS_fnc_EXP_camp_playSubtitles",
-    "arma3/BIS_fnc_GUIbackground",
-    "arma3/BIS_fnc_HUDLimits",
-    "arma3/BIS_fnc_MP",
-    "arma3/BIS_fnc_ORBATAddGroupOverlay",
-    "arma3/BIS_fnc_ORBATOpen",
-    "arma3/BIS_fnc_ORBATSetGroupParams",
-    "arma3/BIS_fnc_ORBATTooltip",
-    "arma3/BIS_fnc_PIP",
-    "arma3/BIS_fnc_VRDrawBorder",
-    "arma3/BIS_fnc_VRDrawGrid",
-    "arma3/BIS_fnc_addCuratorAreaFromTrigger",
-    "arma3/BIS_fnc_addRespawnInventory",
-    "arma3/BIS_fnc_addRespawnPosition",
-    "arma3/BIS_fnc_adjustSimpleObject",
-    "arma3/BIS_fnc_advHint",
-    "arma3/BIS_fnc_advHintFormat",
-    "arma3/BIS_fnc_allSynchronizedObjects",
-    "arma3/BIS_fnc_animatedBriefing",
-    "arma3/BIS_fnc_assignPlayerRole",
-    "arma3/BIS_fnc_berpVector",
-    "arma3/BIS_fnc_bitflagsToArray",
-    "arma3/BIS_fnc_bleedTickets",
-    "arma3/BIS_fnc_boatRack01ActionAdd",
-    "arma3/BIS_fnc_boundingBoxDimensions",
-    "arma3/BIS_fnc_calculateDateTime",
-    "arma3/BIS_fnc_camera_getFocus",
-    "arma3/BIS_fnc_camera_setFocus",
-    "arma3/BIS_fnc_cargoTurretIndex",
-    "arma3/BIS_fnc_colorRGBAtoTexture",
-    "arma3/BIS_fnc_compatibleMagazines",
-    "arma3/BIS_fnc_configExtremes",
-    "arma3/BIS_fnc_configViewer",
-    "arma3/BIS_fnc_consolidateArray",
-    "arma3/BIS_fnc_createMenu",
-    "arma3/BIS_fnc_createTooltip",
-    "arma3/BIS_fnc_crows",
-    "arma3/BIS_fnc_curatorAutomatic",
-    "arma3/BIS_fnc_curatorWaypointPlaced",
-    "arma3/BIS_fnc_decodeFlags",
-    "arma3/BIS_fnc_destroyCity",
-    "arma3/BIS_fnc_diagMissionWeapons",
-    "arma3/BIS_fnc_diagPreview",
-    "arma3/BIS_fnc_displayColorGet",
-    "arma3/BIS_fnc_drawAO",
-    "arma3/BIS_fnc_drawArrow",
-    "arma3/BIS_fnc_dynamicText",
-    "arma3/BIS_fnc_encodeFlags",
-    "arma3/BIS_fnc_endMission",
-    "arma3/BIS_fnc_enemySides",
-    "arma3/BIS_fnc_establishingShot",
-    "arma3/BIS_fnc_eventTimeline",
-    "arma3/BIS_fnc_exportFunctionsToWiki",
-    "arma3/BIS_fnc_findExtreme",
-    "arma3/BIS_fnc_findSafePos",
-    "arma3/BIS_fnc_finishCuratorChallenge",
-    "arma3/BIS_fnc_fire",
-    "arma3/BIS_fnc_fireSupport",
-    "arma3/BIS_fnc_fireSupportCluster",
-    "arma3/BIS_fnc_fireSupportVirtual",
-    "arma3/BIS_fnc_flies",
-    "arma3/BIS_fnc_functionMeta",
-    "arma3/BIS_fnc_geometricMean",
-    "arma3/BIS_fnc_getArea",
-    "arma3/BIS_fnc_getCfg",
-    "arma3/BIS_fnc_getMarkers",
-    "arma3/BIS_fnc_getObjectBBD",
-    "arma3/BIS_fnc_getRespawnPositions",
-    "arma3/BIS_fnc_greatestNum",
-    "arma3/BIS_fnc_groupVehicles",
-    "arma3/BIS_fnc_inAngleSector",
-    "arma3/BIS_fnc_inTrigger",
-    "arma3/BIS_fnc_initInspectable",
-    "arma3/BIS_fnc_initVehicle",
-    "arma3/BIS_fnc_initVehicleCrew",
-    "arma3/BIS_fnc_initVehicleKart",
-    "arma3/BIS_fnc_isInsideArea",
-    "arma3/BIS_fnc_kbTell",
-    "arma3/BIS_fnc_limitAmmunition",
-    "arma3/BIS_fnc_limitWeaponItems",
-    "arma3/BIS_fnc_listCuratorPlayers",
-    "arma3/BIS_fnc_liveFeedSetSource",
-    "arma3/BIS_fnc_loadInventory",
-    "arma3/BIS_fnc_loadVehicle",
-    "arma3/BIS_fnc_locations",
-    "arma3/BIS_fnc_lookAtArray",
-    "arma3/BIS_fnc_lowestNum",
-    "arma3/BIS_fnc_markerParams",
-    "arma3/BIS_fnc_markerPath",
-    "arma3/BIS_fnc_maxDiffArray",
-    "arma3/BIS_fnc_missionSelector",
-    "arma3/BIS_fnc_moduleRank",
-    "arma3/BIS_fnc_moveMarker",
-    "arma3/BIS_fnc_moveToRespawnPosition",
-    "arma3/BIS_fnc_nearestHelipad",
-    "arma3/BIS_fnc_nearestRoad",
-    "arma3/BIS_fnc_objectInventoryAnimatedClose",
-    "arma3/BIS_fnc_objectInventoryAnimatedOpen",
-    "arma3/BIS_fnc_objectsMapper",
-    "arma3/BIS_fnc_onEnd",
-    "arma3/BIS_fnc_packStaticWeapon",
-    "arma3/BIS_fnc_paramDaytime",
-    "arma3/BIS_fnc_position",
-    "arma3/BIS_fnc_randomPos",
-    "arma3/BIS_fnc_randomPosIntersection",
-    "arma3/BIS_fnc_randomPosTrigger",
-    "arma3/BIS_fnc_resizeMarker",
-    "arma3/BIS_fnc_returnChildren",
-    "arma3/BIS_fnc_returnVehicleTurrets",
-    "arma3/BIS_fnc_rotateVector3D",
-    "arma3/BIS_fnc_saveGame",
-    "arma3/BIS_fnc_saveInventory",
-    "arma3/BIS_fnc_saveVehicle",
-    "arma3/BIS_fnc_sceneAreaClearance",
-    "arma3/BIS_fnc_sceneCreateSceneTrigger",
-    "arma3/BIS_fnc_sceneIntruderDetector",
-    "arma3/BIS_fnc_sceneMiscStuff",
-    "arma3/BIS_fnc_sceneRotate",
-    "arma3/BIS_fnc_sceneSetAnimationsForGroup",
-    "arma3/BIS_fnc_sceneSetBehaviour",
-    "arma3/BIS_fnc_sceneSetPosFormation",
-    "arma3/BIS_fnc_scriptedWaypointType",
-    "arma3/BIS_fnc_selectRandomWeighted",
-    "arma3/BIS_fnc_setMissionStatusSlot",
-    "arma3/BIS_fnc_setObjectRotation",
-    "arma3/BIS_fnc_setTask",
-    "arma3/BIS_fnc_shakeCuratorCamera",
-    "arma3/BIS_fnc_shakeMap",
-    "arma3/BIS_fnc_showCuratorAttributes",
-    "arma3/BIS_fnc_showTime",
-    "arma3/BIS_fnc_simpleMoveMarker",
-    "arma3/BIS_fnc_spawnGroup",
-    "arma3/BIS_fnc_spawnVehicle",
-    "arma3/BIS_fnc_strategicMapOpen",
-    "arma3/BIS_fnc_sunriseSunsetTime",
-    "arma3/BIS_fnc_taskCreate",
-    "arma3/BIS_fnc_taskDescription",
-    "arma3/BIS_fnc_taskDestination",
-    "arma3/BIS_fnc_taskSetDestination",
-    "arma3/BIS_fnc_tasksUnit",
-    "arma3/BIS_fnc_textTiles",
-    "arma3/BIS_fnc_unitHeadgear",
-    "arma3/BIS_fnc_unitPlay",
-    "arma3/BIS_fnc_unitPlaySimple",
-    "arma3/BIS_fnc_unpackStaticWeapon",
-    "arma3/BIS_fnc_updatePlayerArray",
-    "arma3/BIS_fnc_vectorDirAndUpRelative",
-    "arma3/BIS_fnc_vehicleRoles",
-    "arma3/BIS_fnc_zoomOnArea"
+    "arma3/BIS_fnc_spawnObjects"
   ],
   "removed_functions": [],
   "mod_commits": {
