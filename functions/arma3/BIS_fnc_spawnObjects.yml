@@ -16,20 +16,33 @@ syntax:
   right: !Array
   - !Item
     name: position
-    desc: |-
-      as [referenceObject, placement]
-      * referenceObject: [[Object]]
-      * placement: [[String]] - can be:
-      ** "BOTTOM" = at the bottom of the object
-      ** "TOP" = top of the objects boundingbox
-      ** "GROUND" = sitting just on the ground
-      ** "ROADWAY" = sitting just on the ground
     type: !OneOf
     - type: Position3dASL
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: referenceObject
+        type: Object
+        default: null
+        desc: null
+        since: null
+      - name: placement
+        type: !StringEnum
+        - value: BOTTOM
+          desc: at the bottom of the object
+          since: null
+        - value: TOP
+          desc: top of the objects boundingbox
+          since: null
+        - value: GROUND
+          desc: sitting just on the ground
+          since: null
+        - value: ROADWAY
+          desc: sitting just on the ground
+          since: null
+        default: null
+        desc: 'can be:'
+        since: null
       desc: null
       since: null
   - !Item
@@ -45,8 +58,7 @@ syntax:
   - !Item
     name: offsetMatrix
     desc: starting spawning position offset
-    type: !ArrayUnsized
-      value: Anything
+    type: Vector3d
     optional: true
     default: '[0, 0, 0]'
   - !Item
