@@ -57,6 +57,16 @@ impl GitHub {
         command!(["push", "--quiet", "origin", "dist"]);
     }
 
+    /// Whether `dir` of `dist/` has changes to commit (files the report does
+    /// not track, such as `config/`).
+    pub fn has_changes(dir: &str) -> bool {
+        Command::new("git")
+            .current_dir("dist/")
+            .args(["status", "--porcelain", "--", dir])
+            .output()
+            .is_ok_and(|out| !out.stdout.is_empty())
+    }
+
     pub fn version_commit() {
         if std::env::var("CI").is_err() {
             println!("Local, Skipping commit for version");

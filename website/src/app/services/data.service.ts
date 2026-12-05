@@ -3,7 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { Observable, shareReplay } from 'rxjs';
 import { ConfigIndexEntry, Entry, IndexData, Kind, StatusData, StringKey, StringsIndex, TypeCounts, VersionGame } from '../models';
 import { ConfigReference } from 'src/bindings/ConfigReference';
-import { map } from 'rxjs';
+import { catchError, map, of } from 'rxjs';
 
 /** Loads `assets/data/index.json` once, and the detail files on demand. */
 @Injectable({ providedIn: 'root' })
@@ -87,7 +87,8 @@ export class DataService {
 
     /** The config references: root classes and their property counts. */
     configIndex(): Observable<ConfigIndexEntry[]> {
-        return this.file<ConfigIndexEntry[]>('config/index.json');
+        // missing until the dist branch has config references: none, not an error
+        return this.file<ConfigIndexEntry[]>('config/index.json').pipe(catchError(() => of([])));
     }
 
     /** One config reference (`CfgVehicles`) with every property. */

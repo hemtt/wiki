@@ -86,6 +86,11 @@ async fn main() {
         GitHub::commit_dir(dir, &commit_message(dir, updated, removed));
     }
 
+    // The config references are not in the report: commit whatever changed
+    if GitHub::has_changes("config") {
+        GitHub::commit_dir("config", "config: update references");
+    }
+
     // Commit report.json with updated version and outdated commands
     GitHub::report_commit();
 
