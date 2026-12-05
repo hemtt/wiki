@@ -6,8 +6,32 @@ syntax:
 - call: Nular
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
+      value: !ArraySized
+      - name: ''
+        type: !ArraySized
+        - name: scriptName
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: fileName
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: isRunning
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        - name: currentLine
+          type: Anything
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since: null
     desc: |-
       to format [[scriptName, fileName, isRunning, currentLine], ...]:
       * scriptName: [[String]] - Returns:

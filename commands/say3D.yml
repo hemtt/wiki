@@ -52,45 +52,66 @@ syntax:
       since: null
     - type: !ArraySized
       - name: sound
-        type: Anything
+        type: String
         default: null
-        desc: null
+        desc: classname of the sound to be played. Defined in [[Description.ext#CfgSounds|CfgSounds]] including [[Description.ext]]
         since: null
       - name: maxDistance
-        type: Anything
-        default: null
-        desc: null
+        type: Number
+        default: '100'
+        desc: maximum distance in meters at which the sound can be heard. -1 to use the maxDistance from the sound config
         since: null
       - name: pitchCoef
-        type: Anything
-        default: null
-        desc: null
+        type: Number
+        default: '1'
+        desc: multiplier to the [[CfgSounds]] defined pitch. The final audio pitch is clipped between 0.5 and 2.0
         since: null
       - name: isSpeech
-        type: Anything
-        default: null
+        type: !OneOf
+        - type: Boolean
+          desc: null
+          since: null
+        - type: Number
+          desc: null
+          since:
+            arma3: '2.04'
+        default: 'false'
         desc: null
-        since: null
+        since:
+          arma3: '1.92'
       - name: offset
-        type: Anything
-        default: null
-        desc: null
-        since: null
+        type: Number
+        default: '0'
+        desc: offset in seconds; ignored when ''simulateSpeedOfSound'' is used
+        since:
+          arma3: '2.00'
       - name: simulateSpeedOfSound
-        type: Anything
-        default: null
-        desc: null
-        since: null
+        type: Boolean
+        default: 'false'
+        desc: '[[true]] to simulate speed of sound (see description note)'
+        since:
+          arma3: '2.18'
       - name: playMode
-        type: Anything
-        default: null
-        desc: null
-        since: null
+        type: !NumberEnum
+        - value: 0
+          desc: queued sound playback. The same source plays queued sounds in sequence
+          since: null
+        - value: 1
+          desc: single sound playback. The queue is cleared and a single sound is played instantly
+          since: null
+        - value: 2
+          desc: multiple sounds playback. The same source can play multiple sounds simultaneously and instantly
+          since: null
+        default: '0'
+        desc: 'Could be one of the following:'
+        since:
+          arma3: '2.24'
       - name: isGlobal
-        type: Anything
-        default: null
-        desc: null
-        since: null
+        type: Boolean
+        default: 'false'
+        desc: '[[true]] to play the sound on every client currently in game'
+        since:
+          arma3: '2.24'
       desc: |-
         * sound: [[String]] - classname of the sound to be played. Defined in [[Description.ext#CfgSounds|CfgSounds]] including [[Description.ext]]
         * maxDistance: [[Number]] - (Optional, default 100) maximum distance in meters at which the sound can be heard. -1 to use the maxDistance from the sound config

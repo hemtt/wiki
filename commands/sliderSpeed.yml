@@ -5,18 +5,46 @@ groups:
 syntax:
 - call: !Unary idc
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: format [minSpeed, maxSpeed, {{GVI|arma3|2.08|size= 0.75}} step]
+    type: !ArraySized
+    - name: minSpeed
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: maxSpeed
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: step
+      type: Number
+      default: null
+      desc: null
+      since:
+        arma3: '2.08'
   right: !Item
     name: idc
     desc: idc of the control
     type: Number
 - call: !Unary control
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: format [minSpeed, maxSpeed, {{GVI|arma3|2.08|size= 0.75}} step]
+    type: !ArraySized
+    - name: minSpeed
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: maxSpeed
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: step
+      type: Number
+      default: null
+      desc: null
+      since:
+        arma3: '2.08'
   right: !Item
     name: control
     type: Control

@@ -5,8 +5,17 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: visibleOnMap
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: visibleOnHUD
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: '[visibleOnMap, visibleOnHUD]'
 argument_loc: Unspecified
 effect_loc: Unspecified

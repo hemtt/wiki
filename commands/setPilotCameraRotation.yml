@@ -14,8 +14,17 @@ syntax:
   right: !Item
     name: rotation
     desc: '[x,y] - format [yaw (turn), pitch (elevation)]. Values are in radians, positive values are left yaw and down pitch from the center.'
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: x
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Anything
+      default: null
+      desc: null
+      since: null
 argument_loc: Local
 effect_loc: Unspecified
 since:

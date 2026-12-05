@@ -11,9 +11,23 @@ syntax:
     - irTargetSize
     - radarTargetSize
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: with previous [visualTargetSize, irTargetSize, radarTargetSize] values
+    type: !ArraySized
+    - name: visualTargetSize
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: irTargetSize
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: radarTargetSize
+      type: Number
+      default: null
+      desc: null
+      since: null
+    desc: previous values
   left: !Item
     name: vehicle
     desc: a transport vehicle

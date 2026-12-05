@@ -12,17 +12,62 @@ syntax:
 - call: !Unary vehicle
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: |-
-      of weapon items, format [weapon, muzzle, flashlight, optics, [magazine, ammo], [magazine, ammo], bipod]:
-      * weapon: [[String]]
-      * muzzle: [[String]]
-      * flashlight: [[String]]
-      * optics: [[String]]
-      * [primaryMagazine, primaryAmmo]: [[Array]] - could be empty
-      * [secondaryMagazine, secondaryAmmo]: [[Array]] - could be empty
-      * bipod: [[String]]
+      value: !ArraySized
+      - name: weapon
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: muzzle
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: flashlight
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: optics
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: primaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: secondaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: bipod
+        type: String
+        default: null
+        desc: null
+        since: null
   right: !Item
     name: vehicle
     desc: unit or vehicle
@@ -32,9 +77,82 @@ syntax:
   - extended
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: (see above) in format [weapon, muzzle, flashlight, optics, [magazine, ammo, muzzle, maxammo], [magazine, ammo, muzzle, maxammo], bipod]
+      value: !ArraySized
+      - name: weapon
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: muzzle
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: flashlight
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: optics
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: primaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        - name: muzzle
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: maxAmmo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: secondaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        - name: muzzle
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: maxAmmo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: bipod
+        type: String
+        default: null
+        desc: null
+        since: null
   right: !Array
   - !Item
     name: vehicle

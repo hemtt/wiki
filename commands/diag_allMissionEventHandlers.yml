@@ -7,7 +7,13 @@ syntax:
 - call: Nular
   ret:
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: Number
+        desc: null
+        since: null
     desc: in format ["EH1name", EH1count, "EH2name", EH2count, ...]
 argument_loc: Unspecified
 effect_loc: Local

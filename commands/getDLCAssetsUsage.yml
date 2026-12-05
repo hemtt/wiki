@@ -6,8 +6,28 @@ syntax:
 - call: Nular
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: array of DLC usage information, containing DLC items in format:<br>
+      value: !ArraySized
+      - name: name
+        type: String
+        default: null
+        desc: DLC name
+        since: null
+      - name: dlcAppId
+        type: Number
+        default: null
+        desc: DLC app ID
+        since: null
+      - name: sessionTime
+        type: Number
+        default: null
+        desc: usage time in this session
+        since: null
+      - name: totalTime
+        type: Number
+        default: null
+        desc: total usage time
+        since: null
+    desc: DLC usage information
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

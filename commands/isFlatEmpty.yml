@@ -25,9 +25,14 @@ syntax:
     - shoreLine
     - ignoreObject
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: empty array [] if check failed or [[Position#PositionASL|PositionASL]] if succeded. Resulting position will be original [[Position#PositionAGL|PositionAGL]] + [[getTerrainHeightASL]]
+    type: !OneOf
+    - type: Position3dASL
+      desc: null
+      since: null
+    - type: ArrayEmpty
+      desc: null
+      since: null
+    desc: '{{hl|[]}} if the check failed, otherwise the position. Resulting position will be original [[Position#PositionAGL|PositionAGL]] + [[getTerrainHeightASL]]'
   left: !Item
     name: position
     type: Position3dAGL

@@ -9,9 +9,18 @@ syntax:
     desc: world vector
   right: !Item
     name: screen
-    desc: screen position [x,y] (see [[SafeZone]] for more info)
-    type: !ArrayUnsized
-      value: Anything
+    desc: screen position (see [[SafeZone]] for more info)
+    type: !ArraySized
+    - name: x
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Number
+      default: null
+      desc: null
+      since: null
 - call: !Binary
   - camera
   - position
@@ -24,9 +33,18 @@ syntax:
     type: Object
   right: !Item
     name: position
-    desc: screen position [x,y] (see [[SafeZone]] for more info)
-    type: !ArrayUnsized
-      value: Anything
+    desc: screen position (see [[SafeZone]] for more info)
+    type: !ArraySized
+    - name: x
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Number
+      default: null
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

@@ -5,15 +5,35 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      array in format [modelName, modelPath, hasSkeleton, placingPoint, mass]
-      * modelName: [[String]] - For example "car.p3d"
-      * modelPath: [[String]] - Full path to model. For example: "a3\data\models\car.p3d"
-      * hasSkeleton: [[Boolean]] - Returns whether the model has a skeleton (which usually means it's also animated)
-      * {{GVI|arma3|2.08}} placingPoint: [[Vector3D]] - Placing point of the model in model coordinates. Placing point is always in format [0,0,z].
-      * {{GVI|arma3|2.18}} mass: [[Number]] - Mass defined in the p3d model
+    type: !ArraySized
+    - name: modelName
+      type: String
+      default: null
+      desc: For example "car.p3d"
+      since: null
+    - name: modelPath
+      type: String
+      default: null
+      desc: 'Full path to model. For example: "a3\data\models\car.p3d"'
+      since: null
+    - name: hasSkeleton
+      type: Boolean
+      default: null
+      desc: Returns whether the model has a skeleton (which usually means it's also animated)
+      since: null
+    - name: placingPoint
+      type: Vector3d
+      default: null
+      desc: Placing point of the model in model coordinates. Placing point is always in format [0,0,z].
+      since:
+        arma3: '2.08'
+    - name: mass
+      type: Number
+      default: null
+      desc: Mass defined in the p3d model
+      since:
+        arma3: '2.18'
+    desc: array in format [modelName, modelPath, hasSkeleton, placingPoint, mass]
   right: !Item
     name: object
     type: Object

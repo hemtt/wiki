@@ -39,18 +39,27 @@ syntax:
     type: String
   - !Item
     name: color
-    desc: |-
-      of two [[Color|Color (RGBA)]]
-      * [[Color|Color (RGBA)]] - icon color
-      * {{GVI|arma3|2.04|size= 0.75}} [[Array]] of two [[Array]]s format [[Color|Color (RGBA)]] - Icon and text color
     type: !OneOf
     - type: ArrayColorRgba
-      desc: null
+      desc: icon color
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: null
-      since: null
+    - type: !ArraySized
+      - name: iconColor
+        type: ArrayColorRgba
+        default: null
+        desc: null
+        since: null
+      - name: textColor
+        type: ArrayColorRgba
+        default: null
+        desc: null
+        since: null
+      desc: |-
+        icon and text color
+        * iconColor: [[Color|Color (RGBA)]]
+        * textColor: [[Color|Color (RGBA)]]
+      since:
+        arma3: '2.04'
   - !Item
     name: position
     desc: icon position

@@ -5,16 +5,40 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      [effects, music, radio, von, UI, map]
-      * effects: [[Number]] - fx volume factor
-      * music: [[Number]] - music volume factor
-      * radio: [[Number]] - speech volume factor
-      * von: [[Number]] - Voice over Network (VoN) volume factor
-      * {{GVI|arma3|2.10|size= 0.75}} UI: [[Number]] - UI volume factor
-      * {{GVI|arma3|2.12|size= 0.75}} map: [[Number]] - map volume factor
+    type: !ArraySized
+    - name: effects
+      type: Number
+      default: null
+      desc: fx volume factor
+      since: null
+    - name: music
+      type: Number
+      default: null
+      desc: music volume factor
+      since: null
+    - name: radio
+      type: Number
+      default: null
+      desc: speech volume factor
+      since: null
+    - name: von
+      type: Number
+      default: null
+      desc: Voice over Network (VoN) volume factor
+      since: null
+    - name: UI
+      type: Number
+      default: null
+      desc: UI volume factor
+      since:
+        arma3: '2.10'
+    - name: map
+      type: Number
+      default: null
+      desc: map volume factor
+      since:
+        arma3: '2.12'
+    desc: '[effects, music, radio, von, UI, map]'
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

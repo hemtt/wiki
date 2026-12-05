@@ -24,9 +24,15 @@ syntax:
     type: Object
   right: !Item
     name: sels
-    desc: array of index(es) and/or selection(s). If array is empty [] - default object textures are returned (see example 3)
+    desc: indexes and/or selections. If array is empty [] - default object textures are returned (see example 3)
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: Number
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
   since:
     arma3: '2.20'
 argument_loc: Global

@@ -8,9 +8,21 @@ syntax:
     type: Nothing
   right: !Item
     name: items
-    desc: items to add; items can be an [[Object]], [[Group]], [[Waypoint]], or [[String]] (marker)
+    desc: items to add (a string is a marker)
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Group
+        desc: null
+        since: null
+      - type: Waypoint
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

@@ -6,8 +6,22 @@ syntax:
 - call: !Unary boardName
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: 'format: [[player1Name, score, rank], [player2Name, score, rank], [player3Name, score, rank] ...]'
+      value: !ArraySized
+      - name: playerName
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: score
+        type: Number
+        default: null
+        desc: null
+        since: null
+      - name: rank
+        type: Number
+        default: null
+        desc: null
+        since: null
   right: !Item
     name: boardName
     type: String

@@ -10,18 +10,15 @@ syntax:
   ret:
     type: !ArraySized
     - name: elevation
-      type: Anything
+      type: Number
       default: null
-      desc: null
+      desc: current periscope elevation value. -1 in case of an invalid turret
       since: null
     - name: isLocked
-      type: Anything
+      type: Boolean
       default: null
-      desc: null
+      desc: whether or not user override is blocked
       since: null
-    desc: |-
-      * elevation: [[Number]] - current periscope elevation value. -1 in case of an invalid turret
-      * isLocked: [[Boolean]] - whether or not user override is blocked
   left: !Item
     name: vehicle
     desc: vehicle with periscope tech

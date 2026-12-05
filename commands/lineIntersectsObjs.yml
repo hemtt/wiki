@@ -64,8 +64,9 @@ syntax:
   - - elementN
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: each result is an [[Array]] of intersecting objects for the Nth element
+      value: !ArrayUnsized
+        value: Object
+    desc: one result per element, the intersecting objects for the Nth element
   right: !Array
   - !Array
     - !Infinite
@@ -98,7 +99,25 @@ syntax:
           desc: '[[true]]: furthest object first, closest object last; [[false]]: unsorted'
           since: null
         - name: flags
-          type: Number
+          type: !NumberEnum
+          - value: 1
+            desc: CF_ONLY_WATER
+            since: null
+          - value: 2
+            desc: CF_NEAREST_CONTACT
+            since: null
+          - value: 4
+            desc: CF_ONLY_STATIC
+            since: null
+          - value: 8
+            desc: CF_ONLY_DYNAMIC
+            since: null
+          - value: 16
+            desc: CF_FIRST_CONTACT
+            since: null
+          - value: 32
+            desc: CF_ALL_OBJECTS (Usable only with CF_FIRST_CONTACT and it will check one contact per object)
+            since: null
           default: null
           desc: null
           since: null

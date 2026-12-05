@@ -6,10 +6,20 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: '[["5MagsType1","10MagsType2"],[5,10]]'
+    type: !ArraySized
+    - name: classes
+      type: !ArrayUnsized
+        value: String
+      default: null
+      desc: magazine class names
+      since: null
+    - name: counts
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: magazine counts
+      since: null
+    desc: e.g. {{hl|[["5MagsType1","10MagsType2"],[5,10]]}}
   right: !Item
     name: object
     desc: vehicle or ammo box

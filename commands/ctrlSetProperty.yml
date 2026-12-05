@@ -13,19 +13,16 @@ syntax:
     type: Control
   right: !Item
     name: property
-    desc: |-
-      * name: [[String]] - Name of the property, case insensitive
-      * value: [[Anything]]- Value depends on the property
     type: !ArraySized
     - name: name
-      type: Anything
+      type: String
       default: null
-      desc: null
+      desc: Name of the property, case insensitive
       since: null
     - name: value
       type: Anything
       default: null
-      desc: null
+      desc: Value depends on the property
       since: null
 - call: !Binary
   - control

@@ -6,14 +6,27 @@ syntax:
 - call: Nular
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: |-
-      in format:
-      * _functionName: [[String]] - function name
-      * _lineNumber: [[Number]] - line number
-      * _scopeName: [[String]] - scope name
-      * _variablesHashmap: [[HashMap]] - all local variables
+      value: !ArraySized
+      - name: _functionName
+        type: String
+        default: null
+        desc: function name
+        since: null
+      - name: _lineNumber
+        type: Number
+        default: null
+        desc: line number
+        since: null
+      - name: _scopeName
+        type: String
+        default: null
+        desc: scope name
+        since: null
+      - name: _variablesHashmap
+        type: HashMapUnknown
+        default: null
+        desc: all local variables
+        since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

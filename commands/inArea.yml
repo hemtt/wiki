@@ -64,13 +64,18 @@ syntax:
   right: !Array
   - !Item
     name: center
-    desc: center of the area in format [[Position#Introduction|Position2D]], [[Position#Introduction|Position3D]] (must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D), [[Object]] or [[Group]]
+    desc: center of the area (must be [[Position#PositionAGL|PositionAGL]] if area is checked in 3D)
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
       desc: null
       since: null
     - type: Object
+      desc: null
+      since: null
+    - type: Group
       desc: null
       since: null
   - !Item

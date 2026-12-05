@@ -11,8 +11,17 @@ syntax:
   - sourcesCount
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: 'with [[position: [[Position#Introduction|Position2D]], expressionResult: [[Number]]], ...]'
+      value: !ArraySized
+      - name: position
+        type: Position2d
+        default: null
+        desc: null
+        since: null
+      - name: expressionResult
+        type: Number
+        default: null
+        desc: null
+        since: null
   right: !Array
   - !Item
     name: position

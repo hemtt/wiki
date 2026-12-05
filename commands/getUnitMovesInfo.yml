@@ -7,19 +7,52 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      format:
-      * 0 - moveProgress: [[Number]] - move progress in range 0-1
-      * 1 - moveTime: [[Number]] - move elapsed time ({{hl|move progress * move duration}})
-      * 2 - moveDuration: [[Number]] - move duration in seconds
-      * 3 - moveFactor: [[Number]] - move blend factor
-      * 4 - rtmStep: [[Vector3D]] - rtm step (how many meters the unit will move after finishing the animation)
-      * 5 - gestureProgress: [[Number]] - gesture progress in range 0-1
-      * 6 - gestureTime: [[Number]] - gesture elapsed time ({{hl|gesture progress * gesture duration}})
-      * 7 - gestureDuration: [[Number]] - gesture duration in seconds
-      * 8 - gestureFactor: [[Number]] - gesture blend factor
+    type: !ArraySized
+    - name: moveProgress
+      type: Number
+      default: null
+      desc: move progress in range 0-1
+      since: null
+    - name: moveTime
+      type: Number
+      default: null
+      desc: move elapsed time ({{hl|move progress * move duration}})
+      since: null
+    - name: moveDuration
+      type: Number
+      default: null
+      desc: move duration in seconds
+      since: null
+    - name: moveFactor
+      type: Number
+      default: null
+      desc: move blend factor
+      since: null
+    - name: rtmStep
+      type: Vector3d
+      default: null
+      desc: rtm step (how many meters the unit will move after finishing the animation)
+      since: null
+    - name: gestureProgress
+      type: Number
+      default: null
+      desc: gesture progress in range 0-1
+      since: null
+    - name: gestureTime
+      type: Number
+      default: null
+      desc: gesture elapsed time ({{hl|gesture progress * gesture duration}})
+      since: null
+    - name: gestureDuration
+      type: Number
+      default: null
+      desc: gesture duration in seconds
+      since: null
+    - name: gestureFactor
+      type: Number
+      default: null
+      desc: gesture blend factor
+      since: null
   right: !Item
     name: unit
     type: Object

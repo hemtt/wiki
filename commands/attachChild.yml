@@ -47,8 +47,17 @@ syntax:
   - !Item
     name: miscFlags
     desc: '[(collisionEnabled, breakForce)]'
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: (collisionEnabled
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: breakForce)
+      type: Anything
+      default: null
+      desc: null
+      since: null
   - !Item
     name: jointDescription
     desc: this specifies the behavior/limits of the joint.<br>

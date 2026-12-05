@@ -6,13 +6,17 @@ syntax:
 - call: !Unary name
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: |-
-      in format:
-      * [weapon, slot] - for weapon items
-      * [weapon, muzzle] - for weapon magazines (primary muzzle returned as "this")
-      * [weapon, slot] - for weapon slot
+      value: !ArraySized
+      - name: weapon
+        type: String
+        default: null
+        desc: weapon class name
+        since: null
+      - name: slot
+        type: String
+        default: null
+        desc: the slot for weapon items and weapon slots, the muzzle for weapon magazines (primary muzzle returned as "this")
+        since: null
   right: !Item
     name: name
     desc: |-

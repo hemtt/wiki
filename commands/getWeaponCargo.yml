@@ -7,17 +7,19 @@ syntax:
 - call: !Unary object
   ret:
     type: !ArraySized
-    - name: all_types_array
-      type: Anything
+    - name: classes
+      type: !ArrayUnsized
+        value: String
       default: null
-      desc: null
+      desc: weapon class names
       since: null
-    - name: all_counts_array
-      type: Anything
+    - name: counts
+      type: !ArrayUnsized
+        value: Number
       default: null
-      desc: null
+      desc: weapon counts
       since: null
-    desc: '. Eg: [["a", "b"], [3, 2]]'
+    desc: e.g. {{hl|[["a", "b"], [3, 2]]}}
   right: !Item
     name: object
     desc: object to check

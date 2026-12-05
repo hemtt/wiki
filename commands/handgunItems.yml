@@ -5,8 +5,27 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: silencer
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: laserpointer/flashlight
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: optics
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: bipod
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: '[silencer, laserpointer/flashlight, optics, bipod]'
   right: !Item
     name: unit

@@ -7,8 +7,17 @@ groups:
 syntax:
 - call: !Unary projectile
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: vehicle
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: instigator
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: '[vehicle, instigator] - Where vehicle is the vehicle the shot was fired from, and the instigator is the person who pulled the trigger'
   right: !Item
     name: projectile

@@ -13,7 +13,25 @@ syntax:
       desc: null
       since: null
     - name: planningMode
-      type: String
+      type: !StringEnum
+      - value: DoNotPlan
+        desc: used when not moving
+        since: null
+      - value: DoNotPlanFormation
+        desc: used in formation when simple path testing is used
+        since: null
+      - value: LEADER PLANNED
+        desc: used for formation leader (full path finding used)
+        since: null
+      - value: LEADER DIRECT
+        desc: used for DirectGo (like getin, supply)
+        since: null
+      - value: FORMATION PLANNED
+        desc: used in formation when full path finding is used
+        since: null
+      - value: VEHICLE PLANNED
+        desc: used for vehicle driver
+        since: null
       default: null
       desc: 'can be one of:'
       since: null

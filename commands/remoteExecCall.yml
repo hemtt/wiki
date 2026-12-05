@@ -44,7 +44,7 @@ syntax:
       * [[String]] - interpreted as an [[Identifier]] (variable name); the function / command will be executed where the object or group identified by the variable with the provided name is [[Multiplayer Scripting#Locality|local]]
       * [[Side]] - the order will be executed on machines where the player is on the specified side
       * [[Group]] - the order will be executed on machines where the player is in the specified group (not where said group is local!)
-      * [[Array]] - array of any combination of the types listed above
+      * [[Array]] of [[Number]]s, [[Object]]s, [[String]]s, [[Side]]s or [[Group]]s - any combination of the types listed above
     type: !OneOf
     - type: Number
       desc: null
@@ -62,7 +62,22 @@ syntax:
       desc: null
       since: null
     - type: !ArrayUnsized
-        value: Anything
+        value: !OneOf
+        - type: Number
+          desc: null
+          since: null
+        - type: Object
+          desc: null
+          since: null
+        - type: String
+          desc: null
+          since: null
+        - type: Side
+          desc: null
+          since: null
+        - type: Group
+          desc: null
+          since: null
       desc: null
       since: null
     optional: true

@@ -208,7 +208,28 @@ syntax:
           desc: max results to return. -1 to return every result
           since: null
         - name: LOD1
-          type: String
+          type: !StringEnum
+          - value: FIRE
+            desc: null
+            since: null
+          - value: VIEW
+            desc: null
+            since: null
+          - value: GEOM
+            desc: null
+            since: null
+          - value: IFIRE
+            desc: ("I" stands for Indirect, ''almost'' identical to "FIRE")
+            since: null
+          - value: NONE
+            desc: null
+            since: null
+          - value: PHYSX
+            desc: PhysX geometry LOD
+            since: null
+          - value: ROADWAY
+            desc: only works from the top
+            since: null
           default: '"VIEW"'
           desc: 'primary [[LOD]] to look for intersection. Can be one of:'
           since: null

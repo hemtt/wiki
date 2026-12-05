@@ -59,15 +59,29 @@ syntax:
     desc: indexes of matched positions in positions array
   left: !Item
     name: positions
-    desc: '[[Object]]s and/or [[Position]]s to check (see note in description)'
+    desc: to check (see note in description)
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   right: !Array
   - !Item
     name: centre
-    desc: '[[Position]] [[Object]] or [[Group]] (see note in description)'
-    type: !ArrayUnsized
-      value: Anything
+    desc: (see note in description)
+    type: !OneOf
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: Group
+      desc: null
+      since: null
   - !Item
     name: a
     desc: x axis (x / 2)
@@ -111,9 +125,15 @@ syntax:
     desc: indexes of matched positions in positions array
   left: !Item
     name: positions
-    desc: '[[Object]]s and/or [[Position]]s to check.'
+    desc: to check.
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Position
+        desc: null
+        since: null
   right: !Array
   - !Infinite
     - !Item

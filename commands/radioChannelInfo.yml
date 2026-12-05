@@ -6,9 +6,45 @@ groups:
 syntax:
 - call: !Unary customChannelID
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: with [colour, label, callSign, units, sentenceType, inUse, {{GVI|arma3|2.22|size= 0.75}} callSignVoN] (see [[radioChannelCreate]])
+    type: !ArraySized
+    - name: colour
+      type: ArrayColorRgba
+      default: null
+      desc: null
+      since: null
+    - name: label
+      type: String
+      default: null
+      desc: null
+      since: null
+    - name: callSign
+      type: String
+      default: null
+      desc: null
+      since: null
+    - name: units
+      type: !ArrayUnsized
+        value: Object
+      default: null
+      desc: null
+      since: null
+    - name: sentenceType
+      type: Boolean
+      default: null
+      desc: null
+      since: null
+    - name: inUse
+      type: Boolean
+      default: null
+      desc: null
+      since: null
+    - name: callSignVoN
+      type: String
+      default: null
+      desc: null
+      since:
+        arma3: '2.22'
+    desc: see [[radioChannelCreate]]
   right: !Item
     name: customChannelID
     desc: '[[Channel IDs|custom channel ID]] returned by [[radioChannelCreate]]'
@@ -17,52 +53,43 @@ syntax:
   ret:
     type: !ArrayUnsized
       value: !ArraySized
-      - name: ''
-        type: !ArraySized
-        - name: colour
-          type: Anything
-          default: null
-          desc: null
-          since: null
-        - name: label
-          type: Anything
-          default: null
-          desc: null
-          since: null
-        - name: callSign
-          type: Anything
-          default: null
-          desc: null
-          since: null
-        - name: units
-          type: Anything
-          default: null
-          desc: null
-          since: null
-        - name: sentenceType
-          type: Anything
-          default: null
-          desc: null
-          since: null
-        - name: inUse
-          type: Anything
-          default: null
-          desc: null
-          since: null
-        - name: callSignVoN
-          type: Anything
-          default: null
-          desc: null
-          since: null
+      - name: colour
+        type: ArrayColorRgba
         default: null
         desc: null
         since: null
-      - name: '....'
-        type: Anything
+      - name: label
+        type: String
         default: null
         desc: null
         since: null
-    desc: (see [[radioChannelCreate]])
+      - name: callSign
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: units
+        type: !ArrayUnsized
+          value: Object
+        default: null
+        desc: null
+        since: null
+      - name: sentenceType
+        type: Boolean
+        default: null
+        desc: null
+        since: null
+      - name: inUse
+        type: Boolean
+        default: null
+        desc: null
+        since: null
+      - name: callSignVoN
+        type: String
+        default: null
+        desc: null
+        since: null
+    desc: see [[radioChannelCreate]]
   right: !Item
     name: option
     desc: '[[true]] to return only channels in use, [[false]] to return all available channels'

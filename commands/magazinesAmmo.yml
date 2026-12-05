@@ -7,12 +7,17 @@ syntax:
 - call: !Unary vehicle
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: |-
-      in format:
-      * [[String]]: magazine class name
-      * [[Number]]: magazine ammo count
+      value: !ArraySized
+      - name: magazine
+        type: String
+        default: null
+        desc: magazine class name
+        since: null
+      - name: ammo
+        type: Number
+        default: null
+        desc: magazine ammo count
+        since: null
   right: !Item
     name: vehicle
     desc: unit or vehicle or container. When transport is supplied, the command returns vehicle's magazines not the cargo. When container is supplied, the command behaves identically to [[magazinesAmmoCargo]]
@@ -22,12 +27,17 @@ syntax:
   - includeEmpty
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: |-
-      in format:
-      * [[String]]: magazine class name
-      * [[Number]]: magazine ammo count
+      value: !ArraySized
+      - name: magazine
+        type: String
+        default: null
+        desc: magazine class name
+        since: null
+      - name: ammo
+        type: Number
+        default: null
+        desc: magazine ammo count
+        since: null
   right: !Array
   - !Item
     name: vehicle

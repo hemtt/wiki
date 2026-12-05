@@ -11,11 +11,19 @@ syntax:
     - startOffset
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      of nested arrays. Each lowest level array in format:
-      * 0: [[String]] - match
-      * 1: [[Number]]  - offset of given match relative to ''haystack'' beginning (the provided ''offset'' is ignored)
+      value: !ArrayUnsized
+        value: !ArraySized
+        - name: match
+          type: String
+          default: null
+          desc: match
+          since: null
+        - name: offset
+          type: Number
+          default: null
+          desc: offset of given match relative to ''haystack'' beginning (the provided ''offset'' is ignored)
+          since: null
+    desc: one array per match, with one array per capture group
   left: !Item
     name: haystack
     type: String

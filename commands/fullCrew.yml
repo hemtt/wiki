@@ -11,17 +11,45 @@ groups:
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      list of arrays in format [unit, role, cargoIndex, turretPath, personTurret, assignedUnit, positionName]:
-      * unit: [[Object]]
-      * role: [[String]] - not always lowercase before {{GVI|arma3|2.04|size= 0.75}}
-      * cargoIndex: [[Number]]
-      * turretPath: [[Turret Path]]
-      * personTurret: [[Boolean]]
-      * {{GVI|arma3|2.12|size= 0.75}} assignedUnit: [[Object]] - see ''assignAsXXX'' commands, [[assignAsDriver]] for example
-      * {{GVI|arma3|2.12|size= 0.75}} positionName: [[String]] - un[[localize]]d entry for turret's `gunnerName`, for example "$STR_A3_TURRETS_CARGOTURRET_R2"
+    type: !ArraySized
+    - name: unit
+      type: Object
+      default: null
+      desc: null
+      since: null
+    - name: role
+      type: String
+      default: null
+      desc: not always lowercase before {{GVI|arma3|2.04|size= 0.75}}
+      since: null
+    - name: cargoIndex
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: turretPath
+      type: TurretPath
+      default: null
+      desc: null
+      since: null
+    - name: personTurret
+      type: Boolean
+      default: null
+      desc: null
+      since: null
+    - name: assignedUnit
+      type: Object
+      default: null
+      desc: see ''assignAsXXX'' commands, [[assignAsDriver]] for example
+      since:
+        arma3: '2.12'
+    - name: positionName
+      type: String
+      default: null
+      desc: un[[localize]]d entry for turret's `gunnerName`, for example "$STR_A3_TURRETS_CARGOTURRET_R2"
+      since:
+        arma3: '2.12'
+    desc: 'list of arrays in format [unit, role, cargoIndex, turretPath, personTurret, assignedUnit, positionName]:'
   right: !Item
     name: vehicle
     type: Object
@@ -30,17 +58,45 @@ syntax:
   - type
   - includeEmpty
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      list of arrays in format [unit, role, cargoIndex, turretPath, personTurret, assignedUnit, positionName]:
-      * unit: [[Object]]
-      * role: [[String]] - not always lowercase before {{GVI|arma3|2.04|size= 0.75}}
-      * cargoIndex: [[Number]]
-      * turretPath: [[Turret Path]]
-      * personTurret: [[Boolean]]
-      * {{GVI|arma3|2.12|size= 0.75}} assignedUnit: [[Object]] - see ''assignAsXXX'' commands, [[assignAsDriver]] for example
-      * {{GVI|arma3|2.12|size= 0.75}} positionName: [[String]] - un[[localize]]d entry for turret's `gunnerName`, for example "$STR_A3_TURRETS_CARGOTURRET_R2"
+    type: !ArraySized
+    - name: unit
+      type: Object
+      default: null
+      desc: null
+      since: null
+    - name: role
+      type: String
+      default: null
+      desc: not always lowercase before {{GVI|arma3|2.04|size= 0.75}}
+      since: null
+    - name: cargoIndex
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: turretPath
+      type: TurretPath
+      default: null
+      desc: null
+      since: null
+    - name: personTurret
+      type: Boolean
+      default: null
+      desc: null
+      since: null
+    - name: assignedUnit
+      type: Object
+      default: null
+      desc: see ''assignAsXXX'' commands, [[assignAsDriver]] for example
+      since:
+        arma3: '2.12'
+    - name: positionName
+      type: String
+      default: null
+      desc: un[[localize]]d entry for turret's `gunnerName`, for example "$STR_A3_TURRETS_CARGOTURRET_R2"
+      since:
+        arma3: '2.12'
+    desc: 'list of arrays in format [unit, role, cargoIndex, turretPath, personTurret, assignedUnit, positionName]:'
   right: !Array
   - !Item
     name: vehicle

@@ -5,8 +5,27 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: array1
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: array2
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: (..)
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: arrayN
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: '[array1, array2, (..), arrayN] all under the form [libraryName, credits]'
 argument_loc: Unspecified
 effect_loc: Unspecified

@@ -11,7 +11,62 @@ syntax:
 - call: !Unary vehicle
   ret:
     type: !ArrayUnsized
-      value: Anything
+      value: !ArraySized
+      - name: weapon
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: muzzle
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: flashlight
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: optics
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: primaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: secondaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: bipod
+        type: String
+        default: null
+        desc: null
+        since: null
     desc: see [[weaponsItems]]
   right: !Item
     name: vehicle
@@ -22,8 +77,83 @@ syntax:
   - extended
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: see [[weaponsItems]]
+      value: !ArraySized
+      - name: weapon
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: muzzle
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: flashlight
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: optics
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: primaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        - name: muzzle
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: maxAmmo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: secondaryMagazine
+        type: !ArraySized
+        - name: magazine
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: ammo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        - name: muzzle
+          type: String
+          default: null
+          desc: null
+          since: null
+        - name: maxAmmo
+          type: Number
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: could be empty
+        since: null
+      - name: bipod
+        type: String
+        default: null
+        desc: null
+        since: null
+    desc: see [[weaponsItems]]; the magazines include the muzzle information if ''extended'' is [[true]]
   right: !Array
   - !Item
     name: vehicle

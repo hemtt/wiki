@@ -28,13 +28,12 @@ syntax:
     type: Object
   - !Item
     name: fromPoint
-    desc: position for the rope start, either a memory point [[String]] or relative offset [[Array]]
+    desc: position for the rope start, either a memory point or a relative offset
     type: !OneOf
     - type: String
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position3dRelative
       desc: null
       since: null
   - !Item
@@ -43,13 +42,12 @@ syntax:
     type: Object
   - !Item
     name: toPoint
-    desc: position for the rope end, either a memory point [[String]] or relative offset [[Array]]
+    desc: position for the rope end, either a memory point or a relative offset
     type: !OneOf
     - type: String
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position3dRelative
       desc: null
       since: null
   - !Item
@@ -72,12 +70,11 @@ syntax:
       - type: String
         desc: null
         since: null
-      - type: !ArrayUnsized
-          value: Anything
+      - type: Vector3d
         desc: null
         since: null
       default: null
-      desc: either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+      desc: either a memory point or a relative vector. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
       since: null
     optional: true
     default: '["", [0,0,-1'
@@ -95,12 +92,11 @@ syntax:
       - type: String
         desc: null
         since: null
-      - type: !ArrayUnsized
-          value: Anything
+      - type: Vector3d
         desc: null
         since: null
       default: null
-      desc: either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeEndDownVector}} is calculated from {{hl|toPoint}} towards {{hl|ropeEndDownVector}} memory point
+      desc: either a memory point or a relative vector. If [[String]] is given, then {{hl|ropeEndDownVector}} is calculated from {{hl|toPoint}} towards {{hl|ropeEndDownVector}} memory point
       since: null
     optional: true
     default: '["", [0,0,-1'
@@ -138,13 +134,12 @@ syntax:
     type: Object
   - !Item
     name: fromPoint
-    desc: position for the rope start, either a memory point [[String]] or relative offset [[Array]]
+    desc: position for the rope start, either a memory point or a relative offset
     type: !OneOf
     - type: String
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position3dRelative
       desc: null
       since: null
   - !Item
@@ -165,12 +160,11 @@ syntax:
       - type: String
         desc: null
         since: null
-      - type: !ArrayUnsized
-          value: Anything
+      - type: Vector3d
         desc: null
         since: null
       default: null
-      desc: either a memory point [[String]] or relative vector [[Array]]. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
+      desc: either a memory point or a relative vector. If [[String]] is given, then {{hl|ropeStartDownVector}} is calculated from {{hl|fromPoint}} towards {{hl|ropeStartDownVector}} memory point
       since: null
     optional: true
     default: '["", [0,0,-1'
@@ -184,8 +178,7 @@ syntax:
       desc: type of the rope end (see description)
       since: null
     - name: ropeEndDownVector
-      type: !ArrayUnsized
-        value: Anything
+      type: Vector3d
       default: null
       desc: relative vector
       since: null

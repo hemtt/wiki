@@ -9,9 +9,64 @@ syntax:
 - call: !Unary vehicle
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: in format [Pylon index, Pylon name, Assigned turret, Magazine className, Magazine ammo count, [[currentMagazineDetail|Magazine detail]], {{GVI|arma3|2.20|size= 0.75}} [relativePos, relativeDir, relativeUp], {{GVI|arma3|2.22|size= 0.75}} podObject]
+      value: !ArraySized
+      - name: index
+        type: Number
+        default: null
+        desc: pylon index
+        since: null
+      - name: name
+        type: String
+        default: null
+        desc: pylon name
+        since: null
+      - name: turret
+        type: TurretPath
+        default: null
+        desc: assigned turret
+        since: null
+      - name: magazine
+        type: String
+        default: null
+        desc: magazine class name
+        since: null
+      - name: ammo
+        type: Number
+        default: null
+        desc: magazine ammo count
+        since: null
+      - name: detail
+        type: String
+        default: null
+        desc: magazine detail, see [[currentMagazineDetail]]
+        since: null
+      - name: transform
+        type: !ArraySized
+        - name: relativePos
+          type: Vector3d
+          default: null
+          desc: null
+          since: null
+        - name: relativeDir
+          type: Vector3d
+          default: null
+          desc: null
+          since: null
+        - name: relativeUp
+          type: Vector3d
+          default: null
+          desc: null
+          since: null
+        default: null
+        desc: null
+        since:
+          arma3: '2.20'
+      - name: podObject
+        type: Object
+        default: null
+        desc: null
+        since:
+          arma3: '2.22'
   right: !Item
     name: vehicle
     type: Object

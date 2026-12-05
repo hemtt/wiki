@@ -48,25 +48,44 @@ syntax:
       since: null
     - name: attenuationPars
       type: !ArrayUnsized
-        value: Anything
+        value: Number
       default: null
       desc: getter for [[setLightAttenuation]]
       since: null
     - name: attachedToPars
-      type: !ArrayUnsized
-        value: Anything
+      type: !ArraySized
+      - name: object
+        type: Object
+        default: null
+        desc: null
+        since: null
+      - name: position
+        type: Position
+        default: null
+        desc: null
+        since: null
       default: null
       desc: getter for [[lightAttachObject]], [[lightDetachObject]]
       since: null
     - name: conePars
       type: !ArrayUnsized
-        value: Anything
+        value: Number
       default: null
       desc: getter for [[setLightConePars]]
       since: null
     - name: volumeShapePars
-      type: !ArrayUnsized
-        value: Anything
+      type: !ArraySized
+      - name: shapePath
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: scale
+        type: !ArrayUnsized
+          value: Number
+        default: null
+        desc: null
+        since: null
       default: null
       desc: getter for [[setLightVolumeShape]]
       since: null

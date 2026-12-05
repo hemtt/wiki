@@ -27,14 +27,29 @@ syntax:
   - !Infinite
     - !Item
       name: argumentArrayN
-      desc: |-
-        in format [argumentName, argumentValue, argumentText, argumentSpeech]:
-        * argumentName: [[String]]
-        * argumentValue: [[Code]]
-        * argumentText: [[String]]
-        * argumentSpeech: [[Array]] of [[String]]s - each string is an already defined word in config.
-      type: !ArrayUnsized
-        value: Anything
+      desc: 'in format [argumentName, argumentValue, argumentText, argumentSpeech]:'
+      type: !ArraySized
+      - name: argumentName
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: argumentValue
+        type: Code
+        default: null
+        desc: null
+        since: null
+      - name: argumentText
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: argumentSpeech
+        type: !ArrayUnsized
+          value: String
+        default: null
+        desc: each string is an already defined word in config.
+        since: null
       optional: true
 argument_loc: Global
 effect_loc: Local

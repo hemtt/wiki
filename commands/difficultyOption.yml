@@ -37,8 +37,18 @@ syntax:
 - call: !Unary array
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: array of all options and current values in format [["Option1", value1], ...["OptionN", valueN]]
+      value: !ArraySized
+      - name: option
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: value
+        type: Number
+        default: null
+        desc: null
+        since: null
+    desc: all options and their current values
   right: !Item
     name: array
     desc: any array, could be empty array []

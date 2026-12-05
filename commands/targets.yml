@@ -14,7 +14,7 @@ syntax:
     - alternateCenter
   ret:
     type: !ArrayUnsized
-      value: Anything
+      value: Object
     desc: '''''unitOrGroups targets matching the criteria'
   left: !Item
     name: unitOrGroup
@@ -56,8 +56,13 @@ syntax:
   - !Item
     name: alternateCenter
     desc: alternate (2D or 3D) position used for 2D distance check
-    type: !ArrayUnsized
-      value: Anything
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
     optional: true
     default: '''''unitOrGroups position'
 argument_loc: Global

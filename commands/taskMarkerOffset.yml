@@ -5,8 +5,22 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: x
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: z
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: offset in format [x, y, z]
   right: !Item
     name: unit

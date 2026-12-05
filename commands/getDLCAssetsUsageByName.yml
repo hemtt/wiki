@@ -5,9 +5,17 @@ groups:
 syntax:
 - call: !Unary assetName
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: 'array in format: [sessionTime, totalTime].'
+    type: !ArraySized
+    - name: sessionTime
+      type: Number
+      default: null
+      desc: usage time in this session
+      since: null
+    - name: totalTime
+      type: Number
+      default: null
+      desc: total usage time
+      since: null
   right: !Item
     name: assetName
     type: String

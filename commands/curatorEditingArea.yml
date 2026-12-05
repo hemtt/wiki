@@ -6,9 +6,22 @@ syntax:
 - call: !Unary curator
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: 'in format: [ID, [[Position#PositionAGL|PositionAGL]], radius]'
+      value: !ArraySized
+      - name: id
+        type: Number
+        default: null
+        desc: area ID
+        since: null
+      - name: position
+        type: Position3dAGL
+        default: null
+        desc: area center
+        since: null
+      - name: radius
+        type: Number
+        default: null
+        desc: area radius
+        since: null
   right: !Item
     name: curator
     desc: curator module.

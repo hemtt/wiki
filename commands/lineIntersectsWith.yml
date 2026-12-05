@@ -47,8 +47,9 @@ syntax:
   - - elementN
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: each result is an [[Array]] of intersecting objects for the Nth element
+      value: !ArrayUnsized
+        value: Object
+    desc: one result per element, the intersecting objects for the Nth element
   right: !Array
   - !Array
     - !Infinite

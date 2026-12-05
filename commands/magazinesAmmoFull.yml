@@ -10,24 +10,62 @@ syntax:
 - call: !Unary entity
   ret:
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
-    desc: |-
-      in format:
-      * [[String]]: magazine class name
-      * [[Number]]: magazine ammo count
-      * [[Boolean]]: is magazine loaded
-      * [[Number]]: magazine type:
-      ** -1 = n/a (default if magazine is not loaded)
-      ** 0 - grenade
-      ** 1 - primary weapon mag
-      ** 2 - handgun mag
-      ** 4 - secondary weapon mag
-      ** 4096 - binocular weapon mag
-      ** 65536 - vehicle mag
-      * [[String]]: magazine location: "Vest", "Uniform", "Backpack", "" or [[currentMuzzle]] if the magazine is loaded
-      * {{GVI|arma3|2.08|size= 0.75}} [[Number]]: magazine id, starts with 10000000; use <sqf inline>toFixed 0;</sqf> to see this number in a human readable format
-      * {{GVI|arma3|2.08|size= 0.75}} [[Number]]: magazine creator
+      value: !ArraySized
+      - name: magazine
+        type: String
+        default: null
+        desc: magazine class name
+        since: null
+      - name: ammo
+        type: Number
+        default: null
+        desc: magazine ammo count
+        since: null
+      - name: loaded
+        type: Boolean
+        default: null
+        desc: is magazine loaded
+        since: null
+      - name: type
+        type: !NumberEnum
+        - value: 0
+          desc: grenade
+          since: null
+        - value: 1
+          desc: primary weapon mag
+          since: null
+        - value: 2
+          desc: handgun mag
+          since: null
+        - value: 4
+          desc: secondary weapon mag
+          since: null
+        - value: 4096
+          desc: binocular weapon mag
+          since: null
+        - value: 65536
+          desc: vehicle mag
+          since: null
+        default: null
+        desc: 'magazine type:'
+        since: null
+      - name: location
+        type: String
+        default: null
+        desc: 'magazine location: "Vest", "Uniform", "Backpack", "" or [[currentMuzzle]] if the magazine is loaded'
+        since: null
+      - name: id
+        type: Number
+        default: null
+        desc: magazine id, starts with 10000000; use <sqf inline>toFixed 0;</sqf> to see this number in a human readable format
+        since:
+          arma3: '2.08'
+      - name: creator
+        type: Number
+        default: null
+        desc: magazine creator
+        since:
+          arma3: '2.08'
   right: !Item
     name: entity
     desc: unit or vehicle

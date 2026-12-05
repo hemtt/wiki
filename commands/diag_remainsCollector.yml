@@ -5,48 +5,9 @@ groups:
 syntax:
 - call: !Unary option
   ret:
-    type: !ArraySized
-    - name: disposalPeriod
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: managerMode
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: removeLimit
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: removeMinTime
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: removeMaxTime
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: minPlayerDistance
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: unit1
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: unit2...
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    desc: or [overrideTimeCorpses, overrideTimeWrecks, overrideTimeWeaponholders]
+    type: !ArrayUnsized
+      value: Anything
+    desc: with [disposalPeriod, managerMode, removeLimit, removeMinTime, removeMaxTime, minPlayerDistance, unit1, unit2...] or [overrideTimeCorpses, overrideTimeWrecks, overrideTimeWeaponholders]
   right: !Item
     name: option
     desc: |-
