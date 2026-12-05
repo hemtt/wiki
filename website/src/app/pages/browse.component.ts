@@ -21,9 +21,8 @@ const PAGE = 100;
 
     @if (kind() === 'f') {
     <div class="mb-4 flex flex-wrap gap-2">
-        <button type="button" class="tab" [class.tab-active]="!scope()" (click)="set({ pkg: null, group: null })">All <span class="tab-count">{{ data.index()!.counts.functions }}</span></button>
         @for (p of data.index()!.packages; track p.id) {
-        <button type="button" class="tab" [class.tab-active]="scope() === p.id" (click)="set({ pkg: p.id, group: null })">{{ p.name }} <span class="tab-count">{{ p.count }}</span></button>
+        <button type="button" class="tab" [class.tab-active]="scope() === p.id" (click)="set({ pkg: p.id === 'arma3' ? null : p.id, group: null })">{{ p.name }} <span class="tab-count">{{ p.count }}</span></button>
         }
     </div>
     }
@@ -105,7 +104,10 @@ export class BrowseComponent {
     private params = toSignal(this.route.queryParamMap, { requireSync: true });
     readonly query = computed(() => this.params().get('q') ?? '');
     readonly group = computed(() => this.params().get('group'));
-    readonly scope = computed(() => this.params().get(this.kind() === 'e' ? 'ns' : 'pkg'));
+    /** functions always show one package, Arma 3 by default */
+    readonly scope = computed(() =>
+        this.kind() === 'e' ? this.params().get('ns') : this.kind() === 'f' ? (this.params().get('pkg') ?? 'arma3') : null,
+    );
     readonly internal = computed(() => this.params().get('internal') === '1');
     readonly limit = signal(PAGE);
 
