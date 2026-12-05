@@ -1,0 +1,272 @@
+name: CfgAmmo
+page: CfgAmmo Config Reference
+properties:
+- name: aiAmmoUsageFlags
+  type: Integer
+  desc: '''aiAmmoUsageFlags'' appears to be only a suggestion, AI will collect penalty points for shooting at targets not specified in UsageFlags, but will not stop shooting. The only exception is ''OffensiveInf'', which if not defined, stops AI using ammo on infantry. ''aiAmmoUsageFlagsStrict'' enforces all the flags, and if set, AI will not shoot at targets not defined by flags.'
+- name: airFriction
+  type: Float
+  desc: How much the air friction slows down the projectile (applies to the Y component of model-space velocity). Tiny negative values for bullets and bigger positive values for self-propelled missiles and rockets.
+- name: airLock
+  type: Boolean
+  desc: Declares if ammo can lock on air targets. Also makes AI to decide whether to engage air units with the particular ammo.
+- name: allowAgainstInfantry
+  type: Integer
+  desc: Default 1. If 0, the AI will not (deliberately) employ this weapon against infantry targets. Used to override cost behaviour.
+- name: animated
+  type: Unknown
+- name: audibleFire
+  type: Float
+  desc: How much can AI hear when given weapon is fired.
+- name: autoSeekTarget
+  type: Unknown
+  desc: Self-guided projectiles? Used in anti-tank artillery shells.
+- name: brightness
+  type: Float
+  desc: The intensity of the light source. Used in illuminating flares.
+- name: caliber
+  type: Float
+  desc: Acts as penetration multiplier for the projectile.
+- name: canLock
+  type: Integer
+  desc: Declares if ammo is able to lock (necessary for airLock, irLock and laserLock).
+- name: cartridge
+  type: String
+  desc: 'Points to a CfgVehicles classname of which the model is used as ejected cartridge onn each shot. The model:'
+- name: cmImmunity
+  type: Float
+  desc: Specifies a missile's resistance to countermeasures (such as chaff and flares).
+- name: coefGravity
+  type: Float
+  desc: Undocumented feature. Multiplier for gravity influence (0 = no gravity, 0.5 = half gravity). Unknown if it works for all simulation classes.
+- name: cost
+  type: Integer
+  desc: Cost-gain evaluation is performed to choose an appropriate weapon.
+- name: CraterEffects
+  type: String
+  desc: Declares which crater effect to spawn on hit on ground.
+- name: dangerRadiusBulletClose
+  type: Integer
+  desc: Defines how far in meters the AI gets alerted by the bullet's pass. Default value -1 disables the detection. (works only for bullets, no other projectiles).
+- name: dangerRadiusHit
+  type: Integer
+  desc: Defines how far in meters the AI gets alerted by the projectile's impact or explosion. Default value -1 makes this distance be automatically derived from the hit and indirectHit properties (hit * 0.5 + indirectHit * indirectHitRange * 0.5 - but there's also an energy factor).
+- name: deflecting
+  type: Float
+  desc: Declares if ammo is deflecting and thus its deflection angle.
+- name: deflectionSlowDown
+  type: Float
+  desc: Modifier applied to projectile velocity after a deflection occurred.
+- name: deflectionDirDistribution
+  type: Float
+  desc: Parameter for deflection direction randomization
+- name: effectsFire
+  type: Unknown
+- name: effectsMissile
+  type: Unknown
+- name: effectsSmoke
+  type: Unknown
+- name: explosionEffects
+  type: String
+  desc: Declares which explosion effect to spawn on hit.
+- name: explosionTime
+  type: Integer
+  desc: Declares after how many seconds ammo will explode (e.g. used on timed hand grenades). If set to -1, grenade will act as impact grenade.
+- name: explosive
+  type: Float
+  desc: Declares if ammo is explosive, and if it is, how much of the damage is done using explosion. The rest is assumed to be caused by kinetic impact.
+- name: flareAirFriction
+  type: Float
+  desc: Controls the descent rate of flares as though they are suspended by parachute. Default -0.5.
+- name: fuseDistance
+  type: Float
+  desc: The minimum distance any explosive projectile has to travel, before it becomes armed and thus explodes on impact.
+- name: hit
+  type: Float
+  desc: 'Damage on hit. In OFP total damage is calculated as: Total damage = Hit damage - Indirect damage (while hit value is larger than indirectHit). Note that in Arma 3 damage calculation is different. For bullets with caliber=0 the standard damage is dealt. For bullets with caliber > 0 only a fraction of the "hit" value is dealt when the bullet completely penetrates the firegeometry. The damage behaviour in this case is nonlinear (depending on firegeometry thickness) and currently not possible to predict.'
+- name: HitEffects
+  type: Unknown
+- name: hit...
+  type: Array
+  inferred: true
+  desc: The list of sound effects, themselves defined as sound...[] arrays, to play whenever the specified events occur, with the loudness or intensity of the sound following.
+  examples:
+  - hitBuilding
+  - hitGroundSoft
+- name: hitArmor
+  type: Array
+- name: hitBuilding
+  type: Array
+- name: hitConcrete
+  type: Array
+- name: hitDefault
+  type: Array
+- name: hitFoliage
+  type: Array
+- name: hitGlass
+  type: Array
+- name: hitGlassArmored
+  type: Array
+- name: hitGround
+  type: Array
+  desc: OFP (only)
+- name: hitGroundHard
+  type: Array
+- name: hitGroundSoft
+  type: Array
+- name: hitIron
+  type: Array
+- name: hitMan
+  type: Array
+- name: hitMetal
+  type: Array
+- name: hitMetalplate
+  type: Array
+- name: hitPlastic
+  type: Array
+- name: hitRubber
+  type: Array
+- name: hitWater
+  type: Array
+- name: hitWood
+  type: Array
+- name: indirectHit
+  type: Float
+  desc: Damage in indirectHitRange.
+- name: indirectHitRange
+  type: Float
+  desc: Radius in metres where indirectHit damage is caused. See Arma 3 Damage Description fore detailed description.
+- name: initTime
+  type: Float
+  desc: How long (in seconds) the projectile waits before starting it is motor.
+- name: irLock
+  type: Boolean
+  desc: Declares if ammo can lock on IR-targets.
+- name: laserLock
+  type: Boolean
+  desc: Declares if ammo can lock on laser designator.
+- name: lightColor
+  type: Array
+  desc: Declares color of light (e.g. on flares).
+- name: maneuvrability
+  type: Float
+  desc: Declares maneuvrability of guided missiles.
+- name: manualControl
+  type: Boolean
+  desc: If 1, causes the projectile to be guided towards the firer's crosshairs.
+- name: maxControlRange
+  type: Float
+  desc: Declares in which distance to player ammo can be controlled during flight.
+- name: maxSpeed
+  type: Float
+  desc: Declares the maximum speed (metres per second).
+- name: model
+  type: String
+  desc: Declares path to model. For simulation="shotShell" the model gets displayed, but only up to a limit of somewhere between 390 and 450 m/s initspeed. Unknown if other simulationclasses behave different. The model does not get displayed when tracers are created [via the cfgmagazine token tracersevery=; ]. Models for tracers get hardcode-deformed and scaled based on speed and ammo hit strength.
+- name: mineTrigger
+  type: String
+  desc: is a in CfgMineTriggers defined class
+- name: minRange
+  type: Float
+  desc: Minimum engagement range for the AI.
+- name: minRangeProbab
+  type: Float
+  desc: Probability declaring how high the chance is that the AI will engage a target at minRange using this (current) firing mode.
+- name: midRange
+  type: Float
+  desc: Mid-Range engagement range for AIs using this (current) firing mode.
+- name: midRangeProbab
+  type: Float
+  desc: Probability declaring how high the chance is that the AI will engage a target at midRange.
+- name: maxRange
+  type: Float
+  desc: Maximum range possible for the AI.
+- name: maxRangeProbab
+  type: Float
+  desc: Probability declaring how high the chance is that the AI will engage a target at maxRange (or slightly below).
+- name: proxyShape
+  type: String
+  desc: Declares the model of this weapon used in proxies on vehicles. Note that proxies can be used only with air units.
+- name: penetrationDirDistribution
+  type: String
+  desc: Parameter for penetration direction randomization
+- name: shootDistraction
+  type: Float
+  desc: below 0 means it decreases dynamic error (DCE) which each shot, above 0 increases DCE which each shot, if the parameter is -1, the value will be calculated as 0.01 * (audibleFire^2 + visibleFire^2)
+- name: sideAirFriction
+  type: Float
+  desc: Adjusts the drag of a projectile (applies to the X and Z components of model-space velocity). Lower values decrease drag, higher values increase drag.
+- name: simulation
+  type: String
+  desc: Declares simulation type.
+- name: simulationStep
+  type: Float
+- name: shadow
+  type: Unknown
+- name: sound...
+  type: Array
+- name: soundFly
+  type: Array
+  desc: Especially cool for missiles - sound that the projectile makes while it is in flight
+- name: soundEngine
+  type: Array
+  desc: Sound gets played while the rocket engine is running
+- name: soundHit
+  type: Array
+- name: supersonicCrackNear
+  type: Array
+  desc: Declares sound and volume of the supersonic crack (near the player). Supersonic crack will only occur if ammo is flying with supersonic speed.
+- name: supersonicCrackFar
+  type: Array
+  desc: Declares sound and volume of the supersonic crack (far). Supersonic crack will only occur if ammo is flying with supersonic speed.
+- name: suppressionRadiusBulletClose
+  type: Integer
+  desc: Defines the max. distance in meters at which the AI becomes suppressed by the bullet's pass. Default value -1 disables the suppressive effect (works only for bullets, no other projectiles).
+- name: suppressionRadiusHit
+  type: Integer
+  desc: Defines the max. distance in meters at which the AI becomes suppressed by the projectile's impact or explosion. Default value -1 disables the suppressive effect.
+- name: thrust
+  type: Float
+  desc: Engine power for missiles and rockets. Thrust is acceleration in m/s². Thrust is at 100% for the first 75% of thrustTime. Then it linearly drops.
+- name: thrustTime
+  type: Float
+  desc: Engine burn time for missiles and rockets. See thrust.
+- name: timeToLive
+  type: Integer
+  desc: Time before the ammo vanishes, used as optimization to avoid having to simulate stray bullets.
+- name: tracerColor
+  type: Array
+  desc: Declares tracer colour with "easy" settings (tracers enabled), format is {Red, Green, Blue, Transparency}.
+- name: tracerColorR
+  type: Array
+  desc: Declares tracer colour with "realistic" settings (tracers disabled), format is {Red, Green, Blue, Transparency}.
+- name: trackLead
+  type: Float
+  desc: The amount of lead a guided weapon will use when tracking a target.
+- name: trackOversteer
+  type: Float
+  desc: The factor at which a guided weapon will steer to meet trackLead.
+- name: triggerTime
+  type: Float
+  desc: Used in illumination flares. The time in seconds before the projectile begins emitting light.
+- name: typicalSpeed
+  type: Integer
+  desc: Hit value is valid when projectile moves at this speed. With lower speed, the hit caused by the ammo is lower as well.
+- name: visibleFire
+  type: Float
+  desc: How much does AI see a unit firing this weapon.
+- name: visibleFireTime
+  type: Integer
+  desc: How long is one shot assumed to be noticeable by the AI.
+- name: weaponLockSystem
+  type: Integer
+  desc: For countermeasures, this defines the types of enemy countermeasures that it is effective against.
+- name: weaponType
+  type: String
+  desc: Overrides the engine determination of weapon type based on ammo simulation, for vehicle weapon grouping.
+- name: whistleDist
+  type: Integer
+  desc: The range at which the projectile is audible when moving through the air. Used for mortar shells and artillery shells. Unknown units.
+- name: whistleOnFire
+  type: Integer
+  desc: If 1, the projectile should begin whistling immediately after launch.

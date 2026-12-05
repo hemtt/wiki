@@ -1,0 +1,547 @@
+name: CfgWeapons
+page: CfgWeapons Config Reference
+properties:
+- name: access
+  type: Integer
+  default: '3'
+- name: aiBurstTerminable
+  type: Boolean
+  default: 'false'
+  desc: AI firemode parameter, when true, AI will terminate burst when target is dead or out of sight
+  class: ModeClass
+- name: aiDispersionCoefX
+  type: Float
+  default: '1.0'
+  desc: Dispersion multiplier for AI units (axis X - left to right).
+- name: aiDispersionCoefY
+  type: Float
+  default: '1.0'
+  desc: Dispersion multiplier for AI units (axis Y - top-down).
+- name: aimTransitionSpeed
+  type: Float
+  default: '1.0'
+  desc: Speed for switching between normal mode and iron sights/optics.
+- name: aiRateOfFire
+  type: Float
+  default: '5.0'
+  desc: Delay between shots at given aiRateOfFireDistance.
+  class: ModeClass
+- name: aiRateOfFireDistance
+  type: Integer
+  default: '500'
+  desc: At shorter distance delay (aiRateOfFire) goes linearly to zero.
+  class: ModeClass
+- name: aiRateOfFireDispersion
+  type: Float
+  default: '1'
+  desc: Property that affects the randomness of delay between shots. Value sets the maximum of the range in which a random number influencing the delay between shots is generated. 0 means the delay between shots will be the same (with given actual distance). The bigger the value the longer delay can be generated.
+  class: ModeClass
+- name: allowedslots
+  type: Array of Integer
+  default: '{}'
+  desc: allowedSlots[] is an array of slot numbers where you may put the handweapon. 701 stands for vest, 801 stands for uniform, 901 stands for backpack
+  game: Arma 3
+- name: ammo
+  type: String
+  default: '""'
+  desc: cfgAmmo class that this weapon fires. Moved to cfgMagazines in Arma.
+  class: ModeClass
+  game: OFP
+- name: autoAimEnabled
+  type: Boolean
+  default: 'true'
+  desc: false for all standard weapons.
+- name: autoFire
+  type: Boolean
+  default: 'false'
+  desc: If true, weapon will fire repeatedly all the while you hold the fire button down.
+  class: ModeClass
+- name: autoReload
+  type: Boolean
+  default: 'true'
+  desc: If true weapon will be reloaded automatically once magazine is empty.
+- name: backgroundReload
+  type: Boolean
+  default: 'false'
+  desc: Weapon automatically reloads magazines without player intervention or animation.
+- name: ballisticsComputer
+  type: Boolean
+  default: 'false'
+  desc: 'Weapon attempts to calculate and shift the aim-point to hit a locked target based on range, target movement, own movement, and ballistics of selected ammo type. New updated information for A3: Targeting reference'
+  game: Arma
+- name: burst
+  type: Integer
+  default: '1'
+  desc: Number of shots actually fired each time the weapon is fired.
+  class: ModeClass
+- name: burstRangeMax
+  type: Integer
+  default: '12'
+  desc: Randomized number of shots actually fired each time the weapon is fired. When > 0 number of shots will be randomize in range{burst, burstRangeMax};
+  class: ModeClass
+- name: cameraDir
+  type: String
+  class: MuzzleClass
+- name: canDrop
+  type: Boolean
+  default: 'true'
+  desc: Weapon can/not be dropped from Inventory Menu.
+- name: canLock
+  type: Integer
+  default: '2'
+  desc: Defines if weapon can be locked on the target (white box appears).
+- name: cartridgePos
+  type: String
+  default: '"nabojnicestart"'
+- name: cartridgeVel
+  type: String
+  default: '"nabojniceend"'
+- name: count
+  type: Integer
+  default: '0'
+  desc: Number of shots weapon starts with. Moved to cfgMagazines in Arma.
+  game: OFP
+- name: cursor
+  type: String
+  default: '""'
+  game: Arma
+- name: cursor
+  type: String
+  default: '"w_weapon"'
+  game: OFP
+- name: cursorAim
+  type: String
+  default: '""'
+  game: Arma
+- name: cursorAim
+  type: String
+  default: '"w_lock"'
+  game: OFP
+- name: cursorAimOn
+  type: String
+  default: '""'
+  game: Arma
+- name: cursorSize
+  type: Float
+  default: '1.0'
+  game: Arma
+- name: dexterity
+  type: Float
+  default: '3.1'
+  desc: In-game weapon handling value, lower value = takes more time to traverse a weapon.
+- name: dispersion
+  type: Float
+  default: '0.002'
+  desc: In-game weapon dispersion in radians. Bigger value = more dispersion.
+  class: ModeClass
+- name: displayName
+  type: String
+  default: '""'
+  desc: Name of the MUZZLE. In every muzzle class.
+  class: MuzzleClass
+- name: displayNameMagazine
+  type: String
+  default: '""'
+  desc: displayname of the magazine in gear selection. Replaced in Arma via the cfgMagazines Class.
+  game: OFP
+- name: distanceZoomMax
+  type: Integer
+  default: '400'
+  desc: Zeroing distance at opticsZoomMax.
+- name: distanceZoomMin
+  type: Integer
+  default: '400'
+  desc: Zeroing distance at opticsZoomMin.
+- name: descriptionShort
+  type: String
+  default: '""'
+  desc: A paragraph or two describing the rifle in bottom left panel of in-game gear selection.
+  game: Arma
+- name: drySound
+  type: Array
+  default: '{"",1,1}'
+  desc: Click sound when empty weapon fired.
+- name: enableAttack
+  type: Boolean
+  default: 'true'
+- name: emptySound
+  type: Array
+  default: '{"",1,1}'
+  game: Arma
+- name: ffCount
+  type: Integer
+  default: '1'
+  desc: Force feedback.
+  class: ModeClass
+- name: ffFrequency
+  type: Float
+  default: '1'
+  desc: Force feedback.
+  class: ModeClass
+- name: ffMagnitude
+  type: Float
+  default: '0.0'
+  desc: Force feedback.
+  class: ModeClass
+- name: fireLightDuration
+  type: Float
+  default: '0.05'
+  desc: Duration of light from muzzle flash.
+  game: Arma
+- name: fireLightIntensity
+  type: Float
+  default: '0.012'
+  desc: Intensity of light from muzzle flash.
+  game: Arma
+- name: flash
+  type: String
+  default: '""'
+- name: flashSize
+  type: Float
+  default: '0.0'
+  desc: OFP only?
+  class: ModeClass
+- name: forceOptics
+  type: Integer
+  default: '0'
+  desc: 'Valid values: 0, 1, 2 as per canLock.'
+- name: handAnim
+  type: Array of Integer
+  default: '{}'
+  game: Arma
+- name: initSpeed
+  type: Integer
+  default: '0'
+  desc: Initial speed of shot in meters per second. Also present in cfgMagazines.
+- name: laser
+  type: Boolean
+  default: 'false'
+  desc: If the weapon is a laser designator, this should be true.
+  game: Arma
+- name: libTextDesc
+  type: String
+  game: Arma
+- name: magazineReloadTime
+  type: Float
+  default: '0'
+  desc: Time delay when reloading the weapon (changing magazines).
+  class: MuzzleClass
+- name: magazines
+  type: Array of String
+  default: '{"this"}'
+  desc: Array of magazine classes compatible with this weapon. This same Weapon class in cfgWeapons if not over-ridden.
+  game: OFP
+- name: magazines
+  type: Array of String
+  default: '{}'
+  desc: These are declared here, same as OFP, but defined in cfgMagazines.
+  game: Arma
+- name: maxLeadSpeed
+  type: Integer
+  default: '50'
+  desc: Maximum speed of the target that can be shot with this weapon by AI. Moved to cfgMagazines in Arma.
+  game: OFP
+- name: min/mid/maxRange...
+  type: Integer
+  desc: Together with range and rangeProbab values, defines probability to use this weapon for AI units at given distance.
+  class: ModeClass
+  game: Arma
+- name: minRange
+  type: Integer
+  default: '1'
+- name: minRangeProbab
+  type: Float
+  default: '0.3'
+- name: midRange
+  type: Integer
+  default: '150'
+- name: midRangeProbab
+  type: Float
+  default: '0.58'
+- name: maxRange
+  type: Integer
+  default: '500'
+- name: maxRangeProbab
+  type: Float
+  default: '0.04'
+- name: magazineType
+  type: Integer
+  default: '0'
+  desc: See Types below.
+  game: OFP
+- name: memoryPointCamera
+  type: String
+  default: '"eye"'
+  desc: MuzzleClass
+  game: Arma
+- name: model
+  type: String
+  default: '"[.p3d]"'
+- name: modelMagazine
+  type: String
+  default: '"[.p3d]"'
+  game: Arma
+- name: modelMagazine
+  type: String
+  default: '"\misc\mag_univ"'
+  game: OFP
+- name: modelOptics
+  type: String
+  default: '"[.p3d]"'
+  desc: Optic model used in game. "-" defines 3d view from the model (point "eye").
+  class: MuzzleClass
+- name: modelSpecial
+  type: String
+  default: '[.p3d]""'
+  desc: Model used when the weapon is loaded. This is typically only used for rocket launchers.
+- name: modes
+  type: Array of String
+  default: '{"this"}'
+  desc: Anything you care to claim as a class xxx.
+- name: multiplier
+  type: Integer
+  default: '1'
+  desc: Ammunition used per shot.
+  class: ModeClass
+- name: muzzleEnd
+  type: String
+  default: '"konec hlavne"'
+- name: muzzlePos
+  type: String
+  default: '"usti hlavne"'
+- name: muzzles
+  type: Array of String
+  default: '{"this"}'
+  desc: Similarly to modes, if not declared, the assumed muzzle is "this".
+- name: nameSound
+  type: String
+  default: '""'
+  desc: Sound classname played when vehicle commander switches to this weapon?
+- name: nameSound
+  type: String
+  default: '"weapon"'
+  game: OFP
+- name: nFovLimit
+  type: Float
+  default: '0.05'
+  desc: Defines when UI indicator switches from WFOV to NFOV. See Titan/Javelin UI
+  game: Arma 2
+- name: optics
+  type: Boolean
+  default: 'true'
+- name: opticsDisablePeripherialVision
+  type: Float
+  default: '0.67'
+  desc: Factor by which peripheral vision is reduced while using this optic. 0 has no effect and 1 disables it completely.
+  game: Arma
+- name: opticsFlare
+  type: Boolean
+  default: 'false'
+  desc: Decides if lens flare should be shown while using this optic.
+- name: opticsPPEffects
+  type: Array of String
+  default: '{"OpticsCHAbera5", "OpticsBlur5"}'
+  desc: Post-process effects applied while using this optic.
+  game: Arma
+- name: opticsZoomInit
+  type: Float
+  default: '0.75'
+  desc: Optics field of view at default zoom in radians.
+  class: MuzzleClass
+- name: opticsZoomMax
+  type: Float
+  default: '1.1'
+  desc: FOV in radians. This and opticsZoomMin are counterintuitively named. opticsZoomMax is the maximum FOV, which actually makes it the minimum zoom.
+  class: MuzzleClass
+- name: opticsZoomMin
+  type: Float
+  default: '0.375'
+  class: MuzzleClass
+- name: picture
+  type: String
+  default: '"[\][.pac]"'
+  desc: Defines weapon and magazine. See below.
+- name: primary
+  type: Integer
+  default: '10'
+- name: recoil
+  type: String
+  default: '"Empty"'
+  desc: Selects recoil defined in cfgRecoils class. Arma differs substantially in Recoil ability; much more of them, and very different names.
+  class: ModeClass
+- name: recoilProne
+  type: String
+  default: '""'
+  desc: When prone, recoil can be set to slower values.
+  class: ModeClass
+  game: Arma
+- name: reloadAction
+  type: String
+  default: '""'
+  desc: Enumerated list.
+  game: Arma
+- name: reloadAction
+  type: String
+  default: '"ManActReloadMagazine"'
+  game: OFP
+- name: reloadMagazineSound
+  type: Array
+  default: '{"",1,1}'
+  desc: Sound played while changing magazines.
+  class: MuzzleClass
+- name: reloadSound
+  type: Array
+  default: '{"",1,1}'
+  desc: Sound played after each shot.
+- name: reloadTime
+  type: Float
+  default: '1.0'
+  desc: Delay (in seconds) between each individual shot.
+  class: ModeClass
+- name: requiredOpticType
+  type: Integer
+  default: '-1'
+  desc: Required opticType for AI to be able to use this fire mode. It is mainly use to increase maximum engagement distance of AI depending on the optics it has mount on its rifle
+  class: ModeClass
+- name: scope
+  type: Integer
+  default: '0'
+  desc: OFP had no scope token. Instead, it used scopeWeapon and scopeMagazine to distinguish who was what and when used.
+  game: Arma
+- name: scopeWeapon
+  type: Integer
+  default: '0'
+  game: OFP
+- name: scopeMagazine
+  type: Integer
+  default: '0'
+  desc: Used as couplets instead of scope.
+  game: OFP
+- name: selectionFireAnim
+  type: String
+  default: '"zasleh"'
+  desc: This defines the selection name for muzzleflash proxy. In czech the word "zasleh" is muzzleflash.
+  game: Arma
+- name: shortNameMagazine
+  type: String
+  default: '""'
+  desc: The descriptive magazine paragraph. Replaced in Arma by descriptionShort in the cfgMagazines Class.
+  game: OFP
+- name: shotFromTurret
+  type: Boolean
+  default: 'false'
+  desc: If true, it disables the muzzle flash completely ("zasleh" animation), and only smoke puffs are used. It also disables the lighting effects when firing the weapon at night. It only works with weapons defined as vehicle weapons. This value also dictates whether to use the legacy turret gunBeg/gunEnd settings (when shotFromTurret = 1), or the memoryPointGun[] array for tracer paths (when shotFromTurret = 0).
+  game: OFP
+- name: showAimCursorInternal
+  type: Boolean
+  default: 'true'
+  game: Arma
+- name: showEmpty
+  type: Boolean
+  default: 'true'
+  desc: Weapon config. Default 1. Renders magazine proxy when gun is in its holster.
+- name: showSwitchAction
+  type: Boolean
+  default: 'false'
+  desc: Show an option to switch to this weapon in the action menu.
+  game: Arma
+- name: showToPlayer
+  type: Boolean
+  default: 'true'
+  desc: Some modes defined for AI usage (e.g. burst modes for full auto weapons) can be hidden from player with this parameter.
+  class: ModeClass
+- name: simulation
+  type: String
+  default: '"Weapon"'
+  game: Arma
+- name: sound
+  type: Array
+  default: '{"",1,1}'
+  desc: There are several sound types. Most are relevant to the weapon overall and specified in the main body, whilst sound[]= is specific to each mode.
+  class: ModeClass
+- name: soundBurst
+  type: Boolean
+  default: 'true'
+  desc: When set to false, the single shot sound can be used with burst mode - it will be played several times.
+  class: ModeClass
+  game: Arma
+- name: soundContinuous
+  type: Boolean
+  default: 'false'
+  desc: If true, the sound for the next shot won't start before previous one ends. Thus you can prevent sound overlapping.
+  class: ModeClass
+- name: soundBegin
+  type: Array
+  default: '{"begin1", 0.33, "begin2", 0.33, "begin3", 0.34}'
+  desc: The weapon's "firing" sound. An array of sounds and probabilities.
+  class: ModeClass
+  game: Arma
+- name: soundBullet
+  type: Array
+  default: '{"emptySound",1}'
+  desc: The sound made when spent cases hit the ground
+  class: ModeClass
+  game: Arma
+- name: soundEnd
+  type: Array
+  default: '{"sound",1}'
+  class: ModeClass
+  game: Arma
+- name: soundLoop
+  type: Array
+  default: '{"sound",1}'
+  desc: Note that there is extensive use of soundloops in Arma. Most weapons elaborate on this basic, essentially OFP, structure with begin 1, 2, 3 loops etc.
+  class: ModeClass
+  game: Arma
+- name: soundFly
+  type: Array
+- name: soundServo
+  type: Array
+- name: Type
+  type: Integer
+  default: WeaponHardMounted
+  desc: See WeaponHardMounted
+  game: Arma
+- name: UiPicture
+  type: String
+  default: '"[\][.pac]"'
+  desc: Image used in the commander's interface to indicate weapon loadout of a unit.
+  game: Arma
+- name: uiPicture
+  type: String
+  inferred: true
+  default: '"ivojak"'
+  game: OFP
+- name: uiModel
+  type: String
+  default: '"[.p3d]"'
+  desc: Works only with watch & compass items (simulationWatch/simulationWatch). Replaces model which is visible in inventory with custom one.
+- name: useAction
+  type: Boolean
+  default: 'false'
+  desc: Allows this mode to be activated with the action menu
+  class: ModeClass
+- name: useActionTitle
+  type: String
+  default: '""'
+  desc: Action title if useAction is true
+  class: ModeClass
+- name: useAsBinocular
+  type: Boolean
+  default: 'false'
+- name: value
+  type: Integer
+  default: '2'
+  game: Arma
+- name: valueMagazine
+  type: Integer
+  default: '2'
+  game: OFP
+- name: valueWeapon
+  type: Integer
+  default: '2'
+  game: OFP
+- name: weaponType
+  type: Integer
+  default: WeaponHardMounted
+  game: OFP
