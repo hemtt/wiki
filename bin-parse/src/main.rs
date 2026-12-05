@@ -9,6 +9,7 @@ mod version;
 
 use arma3_wiki_model::EventHandler;
 use arma3_wiki_parse::{
+    config,
     events::{self, EventOutcome},
     mods::{self, ModOutcome},
     pipeline::{self, Outcome, Status},
@@ -138,6 +139,20 @@ enum Cmd {
         #[arg(long)]
         skipped: bool,
     },
+    /// Parse the config reference pages (`CfgVehicles`, `CfgWeapons`, ...): summary,
+    /// or the given properties
+    Config {
+        /// Properties to show (`name` or `CfgVehicles/name`), as YAML
+        names: Vec<String>,
+        #[arg(long)]
+        offline: bool,
+        /// Don't write dist/config
+        #[arg(long)]
+        dry_run: bool,
+        /// List the properties with no documented type
+        #[arg(long)]
+        untyped: bool,
+    },
     /// Save pages as regression fixtures: bin-parse/tests/fixtures/<key>.{wiki,yml}
     Fixture {
         #[arg(required = true)]
@@ -209,6 +224,12 @@ async fn main() {
             )
             .await
         }
+        Cmd::Config {
+            names,
+            offline,
+            dry_run,
+            untyped,
+        } => config_references(&names, offline, dry_run || !names.is_empty(), untyped).await,
         Cmd::Mods {
             packages,
             names,
@@ -291,6 +312,7 @@ async fn sync(pages: &[String], force: bool) -> Result<Vec<String>, String> {
                 .await?,
         );
         titles.extend(events::titles());
+        titles.extend(config::titles());
         titles
     } else {
         pages
@@ -422,6 +444,13 @@ async fn run(offline: bool) -> Result<(), String> {
         report.add_removed_event_handler(path_id);
     }
     summarize_events(&event_outcomes);
+
+    for reference in parse_config(offline).await? {
+        if config::write_dist(&reference)? {
+            eprintln!("updated {}", config::dist_path(&reference.name).display());
+        }
+        summarize_config(&reference);
+    }
 
     let mod_outcomes = mods::parse_all(&[], offline)?;
     for m in &mod_outcomes {
@@ -759,6 +788,75 @@ async fn fixture(pages: &[String], offline: bool) -> Result<(), String> {
             fs_err::write(dir.join(format!("{file}.yml")), yaml).map_err(|e| e.to_string())?;
         }
         println!("{} ({})", dir.join(&file).display(), outcome.status());
+    }
+    Ok(())
+}
+
+/// Sync (unless offline) and parse the config reference pages.
+async fn parse_config(offline: bool) -> Result<Vec<arma3_wiki_model::ConfigReference>, String> {
+    let mut cache = Cache::open()?;
+    if !offline {
+        let stats = cache.sync(&Wiki::new()?, &config::titles(), false).await?;
+        report_sync(&stats);
+    }
+    config::parse_all(&cache)
+}
+
+fn summarize_config(reference: &arma3_wiki_model::ConfigReference) {
+    let (total, documented, inferred, unknown) = config::stats(reference);
+    eprintln!(
+        "{:<14} {total:>4} properties: {} typed, {} from the example, {} untyped",
+        reference.name,
+        style(documented).green(),
+        style(inferred).yellow(),
+        style(unknown).red()
+    );
+}
+
+async fn config_references(
+    names: &[String],
+    offline: bool,
+    dry_run: bool,
+    untyped: bool,
+) -> Result<(), String> {
+    let references = parse_config(offline).await?;
+    for name in names {
+        let (root, property) = name
+            .split_once('/')
+            .map_or((None, name.as_str()), |(r, p)| (Some(r), p));
+        let mut found = false;
+        for reference in references
+            .iter()
+            .filter(|r| root.is_none_or(|root| r.name.eq_ignore_ascii_case(root)))
+        {
+            for p in reference.lookup(property) {
+                found = true;
+                println!(
+                    "{} ({})",
+                    style(format!("{}/{}", reference.name, p.name)).bold(),
+                    reference.page
+                );
+                print!("{}", serde_yaml::to_string(p).map_err(|e| e.to_string())?);
+            }
+        }
+        if !found {
+            println!("{} no property `{name}`", style("warning:").yellow());
+        }
+    }
+    for reference in &references {
+        if untyped {
+            for p in reference
+                .properties
+                .iter()
+                .filter(|p| p.typ == arma3_wiki_model::ConfigType::Unknown)
+            {
+                println!("{}/{}", reference.name, p.name);
+            }
+        }
+        if !dry_run && config::write_dist(reference)? {
+            eprintln!("updated {}", config::dist_path(&reference.name).display());
+        }
+        summarize_config(reference);
     }
     Ok(())
 }

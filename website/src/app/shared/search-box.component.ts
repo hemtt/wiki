@@ -16,7 +16,7 @@ import { KindBadgeComponent } from './kind-badge.component';
             placeholder="Search commands, functions, event handlers…"
             class="w-full rounded-lg border border-zinc-700 bg-zinc-800 px-4 py-2 pr-16 text-sm text-zinc-100 placeholder-zinc-400 focus:border-lime-500 focus:outline-none focus:ring-1 focus:ring-lime-500"
             aria-label="Search" />
-        <kbd class="pointer-events-none absolute right-3 top-1/2 -tranzinc-y-1/2 rounded border border-zinc-600 px-1.5 text-xs text-zinc-400">/</kbd>
+        <kbd class="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 rounded border border-zinc-600 px-1.5 text-xs text-zinc-400">/</kbd>
         @if (open() && query().trim()) {
         <div class="absolute left-0 right-0 top-full z-50 mt-2 max-h-[70vh] overflow-y-auto rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-700 dark:bg-zinc-900">
             @for (entry of results(); track entry.f; let i = $index) {

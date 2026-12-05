@@ -12,6 +12,7 @@ import { TypesComponent } from './pages/types.component';
 import { TypePageComponent } from './pages/type.component';
 import { StringsComponent } from './pages/strings.component';
 import { StringComponent } from './pages/string.component';
+import { ConfigComponent } from './pages/config.component';
 
 export const routes: Routes = [
     { path: '', component: HomeComponent, title: 'HEMTT Wiki' },
@@ -27,6 +28,8 @@ export const routes: Routes = [
     { path: 'types/:id', component: TypePageComponent },
     { path: 'strings', component: StringsComponent, title: 'Strings · HEMTT Wiki' },
     { path: 'strings/:id', component: StringComponent },
+    { path: 'config', component: ConfigComponent, title: 'Config reference · HEMTT Wiki' },
+    { path: 'config/:root', component: ConfigComponent, title: 'Config reference · HEMTT Wiki' },
     { path: 'status', component: StatusComponent, title: 'Parser status · HEMTT Wiki' },
     // links from the old site
     { path: 'command/:key', redirectTo: 'commands/:key' },

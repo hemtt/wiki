@@ -2,6 +2,7 @@ use crate::Since;
 
 pub mod call;
 pub mod command;
+pub mod config;
 pub mod event_handler;
 pub mod fixups;
 pub mod function_header;

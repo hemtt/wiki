@@ -5,6 +5,7 @@
 //!   summary, for search and the lists; plus counts, packages and namespaces
 //! - `c/<slug>.json`, `f/<package>/<slug>.json`, `e/<namespace>/<slug>.json`:
 //!   one entry each, with links to related entries
+//! - `config/index.json`, `config/<root>.json`: the config references
 //! - `status.json`: the last parse report, summarized
 
 use std::{
@@ -13,7 +14,9 @@ use std::{
 };
 
 use arma3_wiki_github::report::Report;
-use arma3_wiki_model::{Command, EventHandlerNamespace, Function, ParsedEventHandler, Stringtable};
+use arma3_wiki_model::{
+    Command, ConfigReference, EventHandlerNamespace, Function, ParsedEventHandler, Stringtable,
+};
 use serde::Serialize;
 use serde_json::{Value, json};
 
@@ -217,6 +220,7 @@ fn main() -> Result<(), String> {
         .duration_since(std::time::UNIX_EPOCH)
         .map_or_default(|d| d.as_secs());
     let strings = write_strings(dist, out)?;
+    let config = write_config(dist, out)?;
     let index = json!({
         "generated": generated,
         "game_version": game_version,
@@ -225,6 +229,7 @@ fn main() -> Result<(), String> {
             "functions": functions.len(),
             "events": events.len(),
             "strings": strings,
+            "config": config,
         },
         "packages": packages,
         "namespaces": namespaces,
@@ -296,6 +301,39 @@ fn write_types(out: &Path, refs: &refs::Refs) -> Result<(), String> {
         )?;
     }
     write(out, "types.json", &Value::Object(counts))
+}
+
+/// `config/index.json`: the references with their property counts;
+/// `config/<root>.json`: one reference. Returns how many properties there are.
+fn write_config(dist: &Path, out: &Path) -> Result<usize, String> {
+    let mut references: Vec<ConfigReference> = yaml_files(&dist.join("config"))
+        .iter()
+        .map(|path| read(path))
+        .collect::<Result<_, _>>()?;
+    if references.is_empty() {
+        return Ok(0);
+    }
+    // the order of the pages, not the alphabet: CfgVehicles first
+    let order = |name: &str| {
+        arma3_wiki_model::parser::config::PAGES
+            .iter()
+            .position(|p| p.root == name)
+            .unwrap_or(usize::MAX)
+    };
+    references.sort_by_key(|r| order(&r.name));
+    let index: Vec<Value> = references
+        .iter()
+        .map(|r| json!({ "name": r.name, "page": r.page, "count": r.properties.len() }))
+        .collect();
+    write(out, "config/index.json", &Value::Array(index))?;
+    for reference in &references {
+        write(
+            out,
+            &format!("config/{}.json", reference.name),
+            &serde_json::to_value(reference).map_err(|e| e.to_string())?,
+        )?;
+    }
+    Ok(references.iter().map(|r| r.properties.len()).sum())
 }
 
 const STRING_BUCKETS: u32 = 256;

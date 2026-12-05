@@ -23,7 +23,7 @@ const POPULAR = ['setPosASL', 'addAction', 'remoteExec', 'createVehicle', 'getPo
         <p class="mt-4 text-sm text-zinc-500">Press <kbd class="kbd">/</kbd> to search · Arma 3 {{ index.game_version }}</p>
     </section>
 
-    <section class="grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+    <section class="grid grid-cols-[repeat(auto-fit,minmax(14rem,1fr))] gap-4">
         <a routerLink="/commands" class="card group p-6 hover:border-lime-500">
             <div class="chip chip-command">Commands</div>
             <div class="mt-4 text-4xl font-bold">{{ index.counts.commands | number }}</div>
@@ -44,6 +44,13 @@ const POPULAR = ['setPosASL', 'addAction', 'remoteExec', 'createVehicle', 'getPo
             <div class="chip chip-muted">Strings</div>
             <div class="mt-4 text-4xl font-bold">{{ index.counts.strings | number }}</div>
             <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Localized STR_ keys of the game, in every language it ships.</p>
+        </a>
+        }
+        @if (index.counts.config) {
+        <a routerLink="/config" class="card group p-6 hover:border-lime-500">
+            <div class="chip chip-muted">Config</div>
+            <div class="mt-4 text-4xl font-bold">{{ index.counts.config | number }}</div>
+            <p class="mt-2 text-sm text-zinc-600 dark:text-zinc-400">Properties of CfgVehicles, CfgWeapons, CfgAmmo and CfgMagazines classes, with their types, and a checker.</p>
         </a>
         }
     </section>

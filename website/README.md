@@ -26,10 +26,14 @@ npm run build:prod   # ../dist-website
 - `src/app/services/data.service.ts`: loads `index.json` (every entry, for
   search and lists) and the detail files on demand; resolves names to pages
 - `src/app/pages/`: home, browse (one list for each kind, filters in the URL),
-  command, function, event handler, parser status
+  command, function, event handler, config reference (with a checker), parser
+  status
+- `src/app/util/config.ts`: the config checker: a small config parser and the
+  same type rules as `ConfigType::accepts` in the model crate
 - `src/app/shared/`: syntax, parameter lists, examples, SQF code blocks (with
   links to commands and functions), badges
 - `src/app/components/wiki-text/`: renders wikitext (via `wikiparser-node`):
   `wiki-tree.ts` turns the parser's flat output into a tree, including the
   common templates (`Feature`, `GVI`, `Link`, `hl`, `Controls`, ...)
-- `src/bindings/`: TypeScript types of the Rust model
+- `src/bindings/`: TypeScript types of the Rust model (`model/bindings/`,
+  written by `cargo test -p arma3-wiki-model`)

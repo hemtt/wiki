@@ -1,7 +1,8 @@
 # Rust Client
 
 Reads the parsed data from the `dist` branch of this repository: commands,
-event handlers, and script functions of the base game and of mods.
+event handlers, script functions of the base game and of mods, and config
+references.
 
 ## Usage
 
@@ -39,7 +40,21 @@ let pfh = wiki.functions().get_in("cba", "CBA_fnc_addPerFrameHandler");
 if let Some(key) = wiki.stringtables().get("STR_A3_radio_b") {
     println!("{:?} from {:?}", key.english(), wiki.stringtables().source(&key.id));
 }
+
+// Config references: the properties of the classes in CfgVehicles,
+// CfgWeapons, CfgAmmo and CfgMagazines, for completion and type checks
+let names = wiki.config().complete("CfgVehicles", "scope"); // scope, scopeCurator, ...
+for property in wiki.config().lookup("CfgVehicles", "driverAction") {
+    // `...Action`: String
+    println!("{}: {}", property.name, property.typ);
+}
+use arma3_wiki::model::{ConfigType, ConfigValue};
+assert!(!ConfigType::Integer.accepts(&ConfigValue::String("abc")));
 ```
+
+Config references come from the BI wiki's config reference pages. Those are
+old and loose about types, so `ConfigType::accepts` is lenient (an `Integer`
+takes any number; an array type checks only that the value is an array).
 
 A function's `syntax()` uses the same model as a command's: the call is
 `Call::Unary` with the arguments passed to the function (`[a, b] call fnc`)

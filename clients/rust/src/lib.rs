@@ -6,6 +6,7 @@ use std::{fs::File, io::Write, path::PathBuf, time::SystemTime};
 use arma3_wiki_model::BRANCH;
 use arma3_wiki_model::{Command, EventHandlerNamespace, Function, ParsedEventHandler, Version};
 use commands::Commands;
+use config::ConfigReferences;
 use functions::Functions;
 #[cfg(feature = "remote")]
 use git2::Repository;
@@ -13,6 +14,7 @@ use git2::Repository;
 pub use arma3_wiki_model as model;
 
 pub mod commands;
+pub mod config;
 pub mod functions;
 // fs-err is only a dependency of the `remote` feature
 #[allow(clippy::disallowed_methods)]
@@ -35,6 +37,7 @@ pub struct Wiki {
     commands: Commands,
     event_handlers: HashMap<EventHandlerNamespace, Vec<ParsedEventHandler>>,
     functions: Functions,
+    config: ConfigReferences,
     /// `stringtables/` of the checkout, read on first use
     stringtables_dir: Option<std::path::PathBuf>,
     stringtables: std::sync::OnceLock<stringtables::Stringtables>,
@@ -63,6 +66,13 @@ impl Wiki {
     #[must_use]
     pub const fn functions(&self) -> &Functions {
         &self.functions
+    }
+
+    /// The config references: the properties of the classes in `CfgVehicles`,
+    /// `CfgWeapons`, `CfgAmmo` and `CfgMagazines`, with their types.
+    #[must_use]
+    pub const fn config(&self) -> &ConfigReferences {
+        &self.config
     }
 
     /// The game's localized strings (`STR_...`). Read from the checkout of the
@@ -257,6 +267,21 @@ impl Wiki {
                 }
             }
         }
+        // older checkouts have no config references
+        let mut config = ConfigReferences::default();
+        if let Ok(entries) = fs_err::read_dir(appdata.join("config")) {
+            for entry in entries.flatten() {
+                let path = entry.path();
+                if path
+                    .extension()
+                    .is_some_and(|e| e.eq_ignore_ascii_case("yml"))
+                    && let Ok(file) = fs_err::File::open(&path)
+                    && let Ok(reference) = serde_yaml::from_reader(file)
+                {
+                    config.insert(reference);
+                }
+            }
+        }
         Ok(Self {
             version: Version::parse(
                 fs_err::read_to_string(appdata.join("version.txt"))
@@ -267,6 +292,7 @@ impl Wiki {
             commands: Commands::new(commands),
             event_handlers,
             functions,
+            config,
             stringtables_dir: Some(appdata.join("stringtables")),
             stringtables: std::sync::OnceLock::new(),
             updated,
@@ -283,6 +309,7 @@ impl Wiki {
         let mut commands = HashMap::new();
         let mut event_handlers = HashMap::new();
         let mut functions = Functions::default();
+        let mut config = ConfigReferences::default();
         for entry in assets::Asset::iter() {
             let path = entry.as_ref();
             if path.starts_with("commands/")
@@ -319,6 +346,12 @@ impl Wiki {
                     )
                     .expect("Failed to parse function");
                     functions.insert(parts[1], function);
+                }
+            } else if path.starts_with("config/") {
+                if let Some(reference) = assets::Asset::get(path)
+                    .and_then(|a| serde_yaml::from_slice(a.data.as_ref()).ok())
+                {
+                    config.insert(reference);
                 }
             } else if path.starts_with("events/") {
                 let parts: Vec<&str> = path.split('/').collect();
@@ -357,6 +390,7 @@ impl Wiki {
             commands: Commands::new(commands),
             event_handlers,
             functions,
+            config,
             stringtables_dir: None,
             stringtables: std::sync::OnceLock::new(),
             updated: false,

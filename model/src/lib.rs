@@ -1,6 +1,7 @@
 mod branch;
 mod call;
 mod command;
+mod config;
 mod event_handler;
 mod function;
 mod locality;
@@ -20,6 +21,7 @@ pub const BRANCH: &str = "dist";
 pub use branch::Branch;
 pub use call::{Arg, Call};
 pub use command::Command;
+pub use config::{ConfigProperty, ConfigReference, ConfigType, ConfigValue};
 pub use event_handler::{EventHandler, EventHandlerNamespace, ParsedEventHandler};
 pub use function::Function;
 pub use locality::Locality;

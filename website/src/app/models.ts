@@ -47,7 +47,7 @@ export interface Namespace {
 export interface IndexData {
     generated: number;
     game_version: string;
-    counts: { commands: number; functions: number; events: number; strings?: number };
+    counts: { commands: number; functions: number; events: number; strings?: number; config?: number };
     packages: Package[];
     namespaces: Namespace[];
     entries: Entry[];
@@ -86,6 +86,13 @@ export interface EventDetail {
     examples?: string[];
     namespace: string;
     commands: string[];
+}
+
+/** A line of `config/index.json`. */
+export interface ConfigIndexEntry {
+    name: string;
+    page: string;
+    count: number;
 }
 
 export interface StatusData {

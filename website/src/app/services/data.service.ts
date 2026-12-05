@@ -1,7 +1,8 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, shareReplay } from 'rxjs';
-import { Entry, IndexData, Kind, StatusData, StringKey, StringsIndex, TypeCounts, VersionGame } from '../models';
+import { ConfigIndexEntry, Entry, IndexData, Kind, StatusData, StringKey, StringsIndex, TypeCounts, VersionGame } from '../models';
+import { ConfigReference } from 'src/bindings/ConfigReference';
 import { map } from 'rxjs';
 
 /** Loads `assets/data/index.json` once, and the detail files on demand. */
@@ -82,6 +83,16 @@ export class DataService {
     /** One stringtable key with every language. */
     stringKey(id: string, bucket: number): Observable<StringKey | undefined> {
         return this.file<Record<string, StringKey>>(`strings/b/${bucket}.json`).pipe(map((b) => b[id.toLowerCase()]));
+    }
+
+    /** The config references: root classes and their property counts. */
+    configIndex(): Observable<ConfigIndexEntry[]> {
+        return this.file<ConfigIndexEntry[]>('config/index.json');
+    }
+
+    /** One config reference (`CfgVehicles`) with every property. */
+    configReference(root: string): Observable<ConfigReference> {
+        return this.file<ConfigReference>(`config/${root}.json`);
     }
 
     status(): Observable<StatusData> {
