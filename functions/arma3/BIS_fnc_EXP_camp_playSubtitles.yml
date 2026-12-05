@@ -12,25 +12,21 @@ syntax:
   - !Infinite
     - !Item
       name: subtitleDetailN
-      desc: |-
-        * speaker: [[String]] - speaker's name
-        * text: [[String]] - subtitle
-        * timing: [[Number]] - time at which the subtitle is played
       type: !ArraySized
       - name: speaker
-        type: Anything
+        type: String
         default: null
-        desc: null
+        desc: speaker's name
         since: null
       - name: text
-        type: Anything
+        type: String
         default: null
-        desc: null
+        desc: subtitle
         since: null
       - name: timing
-        type: Anything
+        type: Number
         default: null
-        desc: null
+        desc: time at which the subtitle is played
         since: null
 groups:
 - GUI

@@ -9,8 +9,17 @@ syntax:
   - propertyTypes
   - propertyDefaults
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: minValues
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: maxValues
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: '[minValues, maxValues] where minValues and maxValues are arrays respective to the properties array.'
   right: !Array
   - !Item

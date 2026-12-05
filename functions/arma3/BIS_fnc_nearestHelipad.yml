@@ -7,13 +7,22 @@ syntax:
   - random
   - types
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      in format:
-      * 0: [[Position]] - Position of the selected location
-      * 1: [[Object]] - Helipad
-      * 2: [[Position]] - Position of the helipad
+    type: !ArraySized
+    - name: locationPosition
+      type: Position
+      default: null
+      desc: position of the selected location
+      since: null
+    - name: helipad
+      type: Object
+      default: null
+      desc: helipad
+      since: null
+    - name: helipadPosition
+      type: Position
+      default: null
+      desc: position of the helipad
+      since: null
   right: !Array
   - !Item
     name: position
@@ -37,7 +46,7 @@ syntax:
     name: types
     desc: location types to be searched for. See [[nearestLocations]] for more information {{Feature|arma3|Default value won't work in {{arma3}}. Only types listed in CfgLocationTypes are supported}}
     type: !ArrayUnsized
-      value: Anything
+      value: String
     optional: true
     default: '["Heliport"]'
 groups:

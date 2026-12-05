@@ -30,9 +30,18 @@ syntax:
   right: !Array
   - !Item
     name: cameraPositions
-    desc: format [cameraTarget, cameraPosition], both [[Position]]s; only used when {{hl|BIS_debugScene}} is [[true]]
-    type: !ArrayUnsized
-      value: Anything
+    desc: only used when {{hl|BIS_debugScene}} is [[true]]
+    type: !ArraySized
+    - name: cameraTarget
+      type: Position
+      default: null
+      desc: null
+      since: null
+    - name: cameraPosition
+      type: Position
+      default: null
+      desc: null
+      since: null
     optional: true
   - !Item
     name: skipInitBlackout

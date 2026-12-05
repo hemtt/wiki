@@ -3,21 +3,19 @@ desc: Sets time of the day to the hour. Minutes will always be zero.
 syntax:
 - call: !Unary datetime
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: ArrayDate
     desc: set date
   right: !Item
     name: datetime
     desc: |-
       day hour. This will set the hour in the same day (unless 23 < ''hour'' < 0).<br>Float numbers are [[floor|floored]]
-      [[dayTime]] format: [year, month, day, hour, minute]
+      [year, month, day, hour, minute]
     type: !OneOf
     - type: Number
       desc: day hour. This will set the hour in the same day (unless 23 < ''hour'' < 0).<br>Float numbers are [[floor|floored]]
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: '[[dayTime]] format: [year, month, day, hour, minute]'
+    - type: ArrayDate
+      desc: '[year, month, day, hour, minute]'
       since: null
 groups:
 - Mission Parameters

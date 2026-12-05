@@ -16,9 +16,17 @@ syntax:
   right: !Array
   - !Item
     name: classes
-    desc: array in format ["hint main class", "hint class"]
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: mainClass
+      type: String
+      default: null
+      desc: hint main class
+      since: null
+    - name: class
+      type: String
+      default: null
+      desc: hint class
+      since: null
   - !Item
     name: duration1
     desc: duration of short hint in seconds

@@ -17,12 +17,26 @@ syntax:
     type: Object
   - !Item
     name: target
-    desc: |-
-      in format:
-      *0: [[Namespace]], [[Group]] or [[Object]] - Where the save will be saved
-      *1: [[String]] - Name of the save
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: namespace
+      type: !OneOf
+      - type: Namespace
+        desc: null
+        since: null
+      - type: Group
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
+      default: null
+      desc: where the save will be saved
+      since: null
+    - name: name
+      type: String
+      default: null
+      desc: name of the save
+      since: null
   - !Item
     name: params
     desc: additional parameters to be saved

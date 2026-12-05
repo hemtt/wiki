@@ -14,9 +14,18 @@ syntax:
     type: String
   - !Item
     name: size
-    desc: array in form of:<br>
-    type: !ArrayUnsized
-      value: Anything
+    desc: ''
+    type: !ArraySized
+    - name: x
+      type: Number
+      default: null
+      desc: size x
+      since: null
+    - name: y
+      type: Number
+      default: null
+      desc: size y
+      since: null
     optional: true
     default: '[1,1]'
   - !Item

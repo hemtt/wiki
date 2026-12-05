@@ -9,7 +9,7 @@ syntax:
   right: !Array
   - !Item
     name: target
-    desc: (Waypoint) or [[String]] - entity whose attributes should be shown
+    desc: entity whose attributes should be shown
     type: !OneOf
     - type: Object
       desc: null
@@ -17,8 +17,10 @@ syntax:
     - type: Group
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Waypoint
+      desc: null
+      since: null
+    - type: String
       desc: null
       since: null
 groups:

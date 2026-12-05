@@ -3,8 +3,42 @@ desc: Returns vehicle roles.
 syntax:
 - call: !Unary vehicle
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: ''
+      type: !ArraySized
+      - name: role
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: path
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArraySized
+      - name: role
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: path
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: …
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: 'to format [[role, path], [role, path], …] like this:'
   right: !Item
     name: vehicle

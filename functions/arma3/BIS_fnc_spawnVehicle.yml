@@ -15,24 +15,21 @@ syntax:
   ret:
     type: !ArraySized
     - name: createdVehicle
-      type: Anything
+      type: Object
       default: null
-      desc: null
+      desc: the created vehicle
       since: null
     - name: crew
-      type: Anything
+      type: !ArrayUnsized
+        value: Object
       default: null
-      desc: null
+      desc: the vehicle's crew members
       since: null
     - name: group
-      type: Anything
+      type: Group
       default: null
-      desc: null
+      desc: created or passed group
       since: null
-    desc: |-
-      * createdVehicle: [[Object]] - the created vehicle
-      * crew: [[Array]] of [[Object]]s - the vehicle's crew members
-      * group: [[Group]] - created or passed group
   right: !Array
   - !Item
     name: position

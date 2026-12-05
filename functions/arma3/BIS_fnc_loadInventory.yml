@@ -17,20 +17,40 @@ syntax:
     desc: |-
       can be one of
       * [[Config]]: config entry of loadout found in either {{hl|CfgVehicles}} or {{hl|CfgRespawnInventory}}
-      * [[Array]] in format [[[Namespace]], [[Group]] or [[Object]], [[String]]] or [[BIS_fnc_saveInventory]]'s output
+      * [[Array]] with [namespace, name] - or [[BIS_fnc_saveInventory]]'s output
+      ** namespace: [[Namespace]], [[Group]] or [[Object]] - where the loadout is stored
+      ** name: [[String]] - loadout name
     type: !OneOf
     - type: Config
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: namespace
+        type: !OneOf
+        - type: Namespace
+          desc: null
+          since: null
+        - type: Group
+          desc: null
+          since: null
+        - type: Object
+          desc: null
+          since: null
+        default: null
+        desc: where the loadout is stored
+        since: null
+      - name: name
+        type: String
+        default: null
+        desc: loadout name
+        since: null
       desc: null
       since: null
   - !Item
     name: ignore
     desc: array of [[String]]s that define what part of the loadout to ignore, e.g ["weapons", "uniform"]
     type: !ArrayUnsized
-      value: Anything
+      value: String
     optional: true
     default: <sqf inline>[]</sqf>
 groups:

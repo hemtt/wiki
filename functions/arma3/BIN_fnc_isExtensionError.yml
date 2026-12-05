@@ -20,13 +20,23 @@ syntax:
     desc: '[[true]] if an error was detected (and reported), otherwise [[false]]'
   right: !Item
     name: extensionOutput
-    desc: |-
-      output of <sqf inline>extensionName callExtension [function, arguments]</sqf>, format [result, returnCode, errorCode]:
-      * result: [[String]] - output of the extension; on error it should contain the error description
-      * returnCode: [[Number]] - return code set by the extension; a negative value means an error
-      * errorCode: [[Number]] - error code set by the engine; a value above 0 means an error
-    type: !ArrayUnsized
-      value: Anything
+    desc: output of <sqf inline>extensionName callExtension [function, arguments]</sqf>
+    type: !ArraySized
+    - name: result
+      type: String
+      default: null
+      desc: output of the extension; on error it should contain the error description
+      since: null
+    - name: returnCode
+      type: Number
+      default: null
+      desc: return code set by the extension; a negative value means an error
+      since: null
+    - name: errorCode
+      type: Number
+      default: null
+      desc: error code set by the engine; a value above 0 means an error
+      since: null
 groups:
 - Diagnostic
 since:

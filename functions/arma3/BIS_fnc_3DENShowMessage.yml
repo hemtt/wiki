@@ -33,7 +33,7 @@ syntax:
     desc: |-
       button's text
       show button or not
-      in format [[[String]] or [[Boolean]], [[Code]]]:
+      [[Array]] with [button, code]
     type: !OneOf
     - type: String
       desc: button's text
@@ -41,16 +41,31 @@ syntax:
     - type: Boolean
       desc: show button or not
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: 'in format [[[String]] or [[Boolean]], [[Code]]]:'
+    - type: !ArraySized
+      - name: button
+        type: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: Boolean
+          desc: null
+          since: null
+        default: null
+        desc: same as above
+        since: null
+      - name: code
+        type: Code
+        default: null
+        desc: code executed when button is pressed
+        since: null
+      desc: null
       since: null
   - !Item
     name: buttonCancel
     desc: |-
       button's text
       show button or not
-      in format [[[String]] or [[Boolean]], [[Code]]]:
+      [[Array]] with [button, code]
     type: !OneOf
     - type: String
       desc: button's text
@@ -58,9 +73,24 @@ syntax:
     - type: Boolean
       desc: show button or not
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: 'in format [[[String]] or [[Boolean]], [[Code]]]:'
+    - type: !ArraySized
+      - name: button
+        type: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: Boolean
+          desc: null
+          since: null
+        default: null
+        desc: same as above
+        since: null
+      - name: code
+        type: Code
+        default: null
+        desc: code executed when button is pressed
+        since: null
+      desc: null
       since: null
   - !Item
     name: icon

@@ -28,26 +28,60 @@ syntax:
     desc: |-
       (Optional, default [0, 0, 1, 1])
       * [[Boolean]] - [[true]] to use ''mission area'' set in the layout options, [[false]] for full screen
-      * [[Array]] - screen space coordinates in format [x, y, w, h]
+      * [[Array]] with [x, y, w, h] - screen space coordinates
+      ** x: [[Number]]
+      ** y: [[Number]]
+      ** w: [[Number]]
+      ** h: [[Number]]
     type: !OneOf
     - type: Boolean
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: x
+        type: Number
+        default: null
+        desc: null
+        since: null
+      - name: y
+        type: Number
+        default: null
+        desc: null
+        since: null
+      - name: w
+        type: Number
+        default: null
+        desc: null
+        since: null
+      - name: h
+        type: Number
+        default: null
+        desc: null
+        since: null
       desc: null
       since: null
   - !Item
     name: tileSize
     desc: |-
       * [[Number]] - tile size in screen space coordinates. Tile will be square
-      * [[Array]] - tile size in screen space coordinates in format [w, h]
+      * [[Array]] with [w, h] - tile size in screen space coordinates
+      ** w: [[Number]]
+      ** h: [[Number]]
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: w
+        type: Number
+        default: null
+        desc: null
+        since: null
+      - name: h
+        type: Number
+        default: null
+        desc: null
+        since: null
       desc: null
       since: null
     optional: true
@@ -62,14 +96,25 @@ syntax:
     name: fadeInOutTime
     desc: |-
       duration of the fade effect in seconds
-      * [[Array]] - format [fadeIn, fadeOut]
+      * [[Array]] with [fadeIn, fadeOut]
+      ** fadeIn: [[Number]]
+      ** fadeOut: [[Number]]
       * [[Number]] - duration of the fadeIn/Out effect
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: fadeIn
+        type: Number
+        default: null
+        desc: null
+        since: null
+      - name: fadeOut
+        type: Number
+        default: null
+        desc: null
+        since: null
       desc: null
       since: null
     optional: true

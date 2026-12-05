@@ -12,14 +12,28 @@ syntax:
   - !Infinite
     - !Item
       name: lineN
-      desc: |-
-        lines to be displayed, format [text, fadeInTime, waitTime, fadeOutTime]:
-        * 0: text: [[String]] - text to be displayed
-        * 1: fadeInTime: [[Number]] - (Optional, default 2) fade-in duration in seconds
-        * 2: waitTime: [[Number]] - (Optional, default 1) how many seconds to wait before showing the next line
-        * 3: fadeOutTime: [[String]] - (Optional, default 2) fade-out duration in seconds. It is only used by the last line. Fades all other lines as well
-      type: !ArrayUnsized
-        value: Anything
+      desc: lines to be displayed
+      type: !ArraySized
+      - name: text
+        type: String
+        default: null
+        desc: text to be displayed
+        since: null
+      - name: fadeInTime
+        type: Number
+        default: '2'
+        desc: fade-in duration in seconds
+        since: null
+      - name: waitTime
+        type: Number
+        default: '1'
+        desc: how many seconds to wait before showing the next line
+        since: null
+      - name: fadeOutTime
+        type: Number
+        default: '2'
+        desc: fade-out duration in seconds. It is only used by the last line. Fades all other lines as well
+        since: null
 groups:
 - Campaign
 - GUI

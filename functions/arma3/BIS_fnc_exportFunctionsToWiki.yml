@@ -14,13 +14,44 @@ syntax:
   right: !Array
   - !Item
     name: filter
-    desc: |-
-      functions filter in format [tags, categories, functions]:
-      * tags: [[String]] or [[Array]] of [[String]]s - CfgFunctions tags (e.g., "A3_Oldman"). Use empty string for all of them
-      * categories: [[String]] or [[Array]] of [[String]]s - categories (e.g., "Debug"). Use empty string for all of them
-      * functions: [[String]] or [[Array]] of [[String]]s - specific function names (e.g., "BIS_fnc_log"). Use empty string for all of them
-    type: !ArrayUnsized
-      value: Anything
+    desc: 'functions filter in format [tags, categories, functions]:'
+    type: !ArraySized
+    - name: tags
+      type: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: String
+        desc: null
+        since: null
+      default: null
+      desc: CfgFunctions tags (e.g., "A3_Oldman"). Use empty string for all of them
+      since: null
+    - name: categories
+      type: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: String
+        desc: null
+        since: null
+      default: null
+      desc: categories (e.g., "Debug"). Use empty string for all of them
+      since: null
+    - name: functions
+      type: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: String
+        desc: null
+        since: null
+      default: null
+      desc: specific function names (e.g., "BIS_fnc_log"). Use empty string for all of them
+      since: null
     optional: true
     default: <sqf inline>[]</sqf>
   - !Item

@@ -6,9 +6,17 @@ syntax:
   - object2
   - visual
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: in format [[[vectorDir]], [[vectorUp]]]
+    type: !ArraySized
+    - name: vectorDir
+      type: Vector3d
+      default: null
+      desc: see [[vectorDir]]
+      since: null
+    - name: vectorUp
+      type: Vector3d
+      default: null
+      desc: see [[vectorUp]]
+      since: null
   right: !Array
   - !Item
     name: object1

@@ -24,12 +24,27 @@ syntax:
       value: Anything
   - !Item
     name: varDone
-    desc: |-
-      variable to set on specified Object once playback has finished in format:
-      * 0: [[Object]], [[Group]] or [[Namespace]] - target
-      * 1: [[String]] - variable name
-    type: !ArrayUnsized
-      value: Anything
+    desc: variable to set on specified Object once playback has finished
+    type: !ArraySized
+    - name: target
+      type: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Group
+        desc: null
+        since: null
+      - type: Namespace
+        desc: null
+        since: null
+      default: null
+      desc: target
+      since: null
+    - name: variable
+      type: String
+      default: null
+      desc: variable name
+      since: null
     optional: true
     default: <sqf inline>[]</sqf>
   - !Item

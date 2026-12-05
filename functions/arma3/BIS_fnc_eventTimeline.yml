@@ -13,8 +13,67 @@ syntax:
   - !Item
     name: timeline
     desc: timeline in format [[1.0, {code}], [2.0, {code}], [2.3, {code}], [4.7, {code}]]
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: ''
+      type: !ArraySized
+      - name: '1.0'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: '{code}'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArraySized
+      - name: '2.0'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: '{code}'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArraySized
+      - name: '2.3'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: '{code}'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
+    - name: ''
+      type: !ArraySized
+      - name: '4.7'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: '{code}'
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
   - !Item
     name: index
     desc: index of the event to play

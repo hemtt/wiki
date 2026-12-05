@@ -5,9 +5,14 @@ syntax:
   - vehicle
   - personOrTurretPath
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: (turret path) or [[Number]] (cargo index)
+    type: !OneOf
+    - type: TurretPath
+      desc: null
+      since: null
+    - type: Number
+      desc: null
+      since: null
+    desc: turret path or cargo index
   right: !Array
   - !Item
     name: vehicle

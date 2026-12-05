@@ -14,12 +14,17 @@ syntax:
     type: Object
   - !Item
     name: input
-    desc: |-
-      array in format:
-      *0: [[String]] - Challenge class name
-      *1: [[Object]] - Curator
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: challenge
+      type: String
+      default: null
+      desc: challenge class name
+      since: null
+    - name: curator
+      type: Object
+      default: null
+      desc: curator
+      since: null
   - !Item
     name: taskState
     desc: task state

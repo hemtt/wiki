@@ -3,8 +3,22 @@ desc: Selects random position within trigger, marker, location area or area defi
 syntax:
 - call: !Unary param
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: x
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: z
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: random position in format [x,y,z]
   right: !Item
     name: param

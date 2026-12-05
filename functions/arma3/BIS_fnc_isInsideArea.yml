@@ -11,19 +11,26 @@ syntax:
   right: !Array
   - !Item
     name: center
-    desc: center [[Position]] of area to check
-    type: !ArrayUnsized
-      value: Anything
+    desc: center of the area to check
+    type: Position
   - !Item
     name: size
-    desc: '[x,y] offsets from center'
-    type: !ArrayUnsized
-      value: Anything
+    desc: offsets from the center
+    type: !ArraySized
+    - name: x
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Number
+      default: null
+      desc: null
+      since: null
   - !Item
     name: position
-    desc: '[[Position]] to check'
-    type: !ArrayUnsized
-      value: Anything
+    desc: position to check
+    type: Position
 groups:
 - Geometry
 since:

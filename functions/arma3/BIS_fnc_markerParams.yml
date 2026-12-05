@@ -3,8 +3,52 @@ desc: Returns marker params in format compatible with [[BIS_fnc_markerCreate]].
 syntax:
 - call: !Unary varName
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: varName
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: pos
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: size
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: colour
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: type
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: brush
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: shape
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: alpha
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: name
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: |-
       marker parameters in format [varName, pos, size, colour, type, brush, shape, alpha, name] where:
       * varName: [[Array]] with [[String]] - variable name

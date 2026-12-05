@@ -25,9 +25,8 @@ syntax:
     - type: String
       desc: Marker to move unit to. Marker size will be used for random placement area and marker direction for unit direction
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: Precise [[Position#PositionAGL|PositionAGL]] to move unit to. [x,y] array will be converted to [x,y,0]
+    - type: Position3dAGL
+      desc: precise position to move unit to. [x,y] array will be converted to [x,y,0]
       since: null
   - !Item
     name: canBeDead

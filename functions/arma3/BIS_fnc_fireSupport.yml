@@ -46,11 +46,20 @@ syntax:
   - !Item
     name: delay
     desc: |-
-      [[Array]]
+      [[Array]] with [min, max]
       Precise delay
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: min
+        type: Number
+        default: null
+        desc: min delay
+        since: null
+      - name: max
+        type: Number
+        default: null
+        desc: max delay
+        since: null
       desc: null
       since: null
     - type: Number

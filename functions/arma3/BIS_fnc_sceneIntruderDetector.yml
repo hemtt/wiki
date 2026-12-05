@@ -10,15 +10,23 @@ syntax:
   - !Item
     name: sceneCenter
     desc: center position of scene
-    type: !ArrayUnsized
-      value: Anything
+    type: Position
     optional: true
     default: position]] [[player
   - !Item
     name: triggerSize
-    desc: trigger size as array in format:<br>
-    type: !ArrayUnsized
-      value: Anything
+    desc: trigger size
+    type: !ArraySized
+    - name: a
+      type: Number
+      default: null
+      desc: size A
+      since: null
+    - name: b
+      type: Number
+      default: null
+      desc: size B
+      since: null
     optional: true
     default: '[60,60]'
 groups:

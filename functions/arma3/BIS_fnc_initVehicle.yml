@@ -20,7 +20,7 @@ syntax:
     name: variant
     desc: |-
       * [[Boolean]] - [[true]] to restore default texture source, [[false]] to skip texture source change
-      * [[Array]] - texture sources with their probability in format <sqf inline>["textureSource1", 0.5, "textureSource2", 0.5]</sqf>
+      * [[Array]] of [[String]]s and [[Number]]s - texture sources, each followed by its probability: <sqf inline>["textureSource1", 0.5, "textureSource2", 0.5]</sqf>
       * [[String]] - variant class name - from <sqf inline>configFile >> "CfgVehicles"</sqf> or <sqf inline>missionConfigFile >> "CfgVehicleTemplates"</sqf> (see [[Description.ext#CfgVehicleTemplates|CfgVehicleTemplates]])
       * [[Number]] - index of the texture source (same as the old system)
     type: !OneOf
@@ -28,7 +28,13 @@ syntax:
       desc: null
       since: null
     - type: !ArrayUnsized
-        value: Anything
+        value: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: Number
+          desc: null
+          since: null
       desc: null
       since: null
     - type: String
@@ -43,14 +49,20 @@ syntax:
     name: animations
     desc: |-
       * [[Boolean]] - [[true]] to restore init phase of every animation sources
-      * [[Array]] - animation sources with their probability in format <sqf inline>["animationSource1", 0.5, "animationSource2", 0.5]</sqf>{{Feature|important|
+      * [[Array]] of [[String]]s and [[Number]]s - animation sources, each followed by its probability: <sqf inline>["animationSource1", 0.5, "animationSource2", 0.5]</sqf>{{Feature|important|
       * [[String]] - variant class name - from <sqf inline>configFile >> "CfgVehicles"</sqf> or <sqf inline>missionConfigFile >> "CfgVehicleTemplates"</sqf> (see [[Description.ext#CfgVehicleTemplates|CfgVehicleTemplates]])
     type: !OneOf
     - type: Boolean
       desc: null
       since: null
     - type: !ArrayUnsized
-        value: Anything
+        value: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: Number
+          desc: null
+          since: null
       desc: null
       since: null
     - type: String

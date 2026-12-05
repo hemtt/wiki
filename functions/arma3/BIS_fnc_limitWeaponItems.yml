@@ -27,50 +27,92 @@ syntax:
     default: '0'
   - !Item
     name: chanceOptics
-    desc: |-
-      in format ["itemClass", chance] - (Optional, default 50) chance to keep optics from 0 to 100%
-      * if ["itemClassname", number] is used, the function will add that attachment if it passes the check. If not, the current attachment will be removed.
+    desc: chance to keep optics from 0 to 100%
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: itemClass
+        type: String
+        default: null
+        desc: attachment to add if the check passes
+        since: null
+      - name: chance
+        type: Number
+        default: null
+        desc: chance from 0 to 100%
+        since: null
       desc: null
       since: null
+    optional: true
+    default: '50'
   - !Item
     name: chanceAttach
-    desc: in format ["itemClass", chance] - (Optional, default 50) chance to keep side attachments from 0 to 100%
+    desc: chance to keep side attachments from 0 to 100%
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: itemClass
+        type: String
+        default: null
+        desc: attachment to add if the check passes
+        since: null
+      - name: chance
+        type: Number
+        default: null
+        desc: chance from 0 to 100%
+        since: null
       desc: null
       since: null
+    optional: true
+    default: '50'
   - !Item
     name: chanceMuzzle
-    desc: in format ["itemClass", chance] - (Optional, default 50) chance to keep muzzle attachment from 0 to 100%
+    desc: chance to keep muzzle attachment from 0 to 100%
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: itemClass
+        type: String
+        default: null
+        desc: attachment to add if the check passes
+        since: null
+      - name: chance
+        type: Number
+        default: null
+        desc: chance from 0 to 100%
+        since: null
       desc: null
       since: null
+    optional: true
+    default: '50'
   - !Item
     name: chanceUnderbarrel
-    desc: in format ["itemClass",chance] - (Optional, default 50) chance to keep underbarrel attachment from 0 to 100%
+    desc: chance to keep underbarrel attachment from 0 to 100%
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: itemClass
+        type: String
+        default: null
+        desc: attachment to add if the check passes
+        since: null
+      - name: chance
+        type: Number
+        default: null
+        desc: chance from 0 to 100%
+        since: null
       desc: null
       since: null
+    optional: true
+    default: '50'
 groups:
 - Inventory
 since:

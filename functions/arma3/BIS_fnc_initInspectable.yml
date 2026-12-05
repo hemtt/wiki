@@ -19,8 +19,22 @@ syntax:
     - type: String
       desc: texture path
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: texture
+        type: String
+        default: null
+        desc: texture path
+        since: null
+      - name: index
+        type: Number
+        default: '0'
+        desc: index on which the texture will be mapped on the object using setObjectTexture. Use -1 to ignore.
+        since: null
+      - name: aspectRatio
+        type: Number
+        default: '-1'
+        desc: texture aspect ratio. 0.5 means width will be 0.5 of the height. -1 means texture default.
+        since: null
       desc: |-
         [texture, index, aspectRatio]:
         * texture: [[String]] - texture path

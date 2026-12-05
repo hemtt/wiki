@@ -24,9 +24,20 @@ syntax:
     - type: String
       desc: Task ID
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: In the format of [task ID, parent task ID]
+    - type: !ArraySized
+      - name: taskId
+        type: String
+        default: null
+        desc: task ID
+        since: null
+      - name: parentTaskId
+        type: String
+        default: null
+        desc: parent task ID
+        since: null
+      desc: |-
+        * taskId: [[String]] - task ID
+        * parentTaskId: [[String]] - parent task ID
       since: null
   - !Item
     name: target
@@ -36,7 +47,7 @@ syntax:
       * [[Object]] - set task of a specific object
       * [[Group]] - set tasks of all objects in the group
       * [[Side]] - set tasks of all objects of the given side
-      * [[Array]] - collection of above types
+      * [[Array]] of [[Object]]s, [[Group]]s or [[Side]]s - collection of above types
     type: !OneOf
     - type: Boolean
       desc: null
@@ -51,15 +62,42 @@ syntax:
       desc: null
       since: null
     - type: !ArrayUnsized
-        value: Anything
+        value: !OneOf
+        - type: Object
+          desc: null
+          since: null
+        - type: Group
+          desc: null
+          since: null
+        - type: Side
+          desc: null
+          since: null
       desc: null
       since: null
   - !Item
     name: description
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
-      desc: Task description in the format ["description", "title", "marker"]
+    - type: !ArraySized
+      - name: description
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: title
+        type: String
+        default: null
+        desc: null
+        since: null
+      - name: marker
+        type: String
+        default: null
+        desc: null
+        since: null
+      desc: |-
+        task description
+        * description: [[String]]
+        * title: [[String]]
+        * marker: [[String]]
       since: null
     - type: String
       desc: '[[Description.ext#CfgTaskDescriptions|CfgTaskDescriptions]] class name, if empty string is used then [[Description.ext#CfgTaskDescriptions|CfgTaskDescriptions]] is searched for a class matching the tasks TaskID'
@@ -67,17 +105,33 @@ syntax:
   - !Item
     name: destination
     desc: |-
-      (Optional) task destination
+      task destination
       * [[Object]]
-      * [[Array]] - either position in format [x,y,z], or [object,precision] as used by setSimpleTaskTarget command
+      * [[Position]]
+      * [[Array]] with [object, precision] - as used by [[setSimpleTaskTarget]]
+      ** object: [[Object]]
+      ** precision: [[Boolean]]
     type: !OneOf
     - type: Object
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position
       desc: null
       since: null
+    - type: !ArraySized
+      - name: object
+        type: Object
+        default: null
+        desc: null
+        since: null
+      - name: precision
+        type: Boolean
+        default: null
+        desc: null
+        since: null
+      desc: null
+      since: null
+    optional: true
   - !Item
     name: state
     desc: |-

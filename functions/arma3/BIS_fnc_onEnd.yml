@@ -16,8 +16,17 @@ syntax:
     - type: Code
       desc: code to be executed
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: code
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: arguments
+        type: Anything
+        default: null
+        desc: null
+        since: null
       desc: code with arguments in format [code, arguments]
       since: null
     - type: Number

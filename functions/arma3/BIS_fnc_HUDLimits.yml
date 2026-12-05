@@ -19,75 +19,68 @@ syntax:
   right: !Array
   - !Item
     name: speedLimit
-    desc: |-
-      * priority: [[Number]]
-      * min: [[Number]]
-      * max: [[Number]]
     type: !ArraySized
     - name: priority
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
     - name: min
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
     - name: max
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
   - !Item
     name: altLimit
-    desc: |-
-      * priority: [[Number]]
-      * min: [[Number]]
-      * max: [[Number]]
     type: !ArraySized
     - name: priority
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
     - name: min
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
     - name: max
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
   - !Item
     name: dirLimit
-    desc: |-
-      * priority: [[Number]]
-      * min: [[Number]] - you can set a "negative" value by adding 360 (e.g using 270 instead of -90)
-      * max: [[Number]]
-      * target: [[Position]] or [[Object]] - (Optional, default [0,0,0]) the direction relative target
     type: !ArraySized
     - name: priority
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
     - name: min
-      type: Anything
+      type: Number
       default: null
-      desc: null
+      desc: you can set a "negative" value by adding 360 (e.g using 270 instead of -90)
       since: null
     - name: max
-      type: Anything
+      type: Number
       default: null
       desc: null
       since: null
     - name: target
-      type: Anything
-      default: null
-      desc: null
+      type: !OneOf
+      - type: Position
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
+      default: '[0,0,0]'
+      desc: the direction relative target
       since: null
 groups:
 - GUI

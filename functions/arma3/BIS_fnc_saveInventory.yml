@@ -17,19 +17,25 @@ syntax:
     type: Object
   - !Item
     name: input
-    desc: |-
-      * target: [[Namespace]], [[Group]] or [[Object]] - target where the loadout is stored
-      * loadoutName: [[String]] - loadout name
     type: !ArraySized
     - name: target
-      type: Anything
+      type: !OneOf
+      - type: Namespace
+        desc: null
+        since: null
+      - type: Group
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
       default: null
-      desc: null
+      desc: target where the loadout is stored
       since: null
     - name: loadoutName
-      type: Anything
+      type: String
       default: null
-      desc: null
+      desc: loadout name
       since: null
   - !Item
     name: params

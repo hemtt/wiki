@@ -22,7 +22,7 @@ syntax:
       * [[Object]] - set task of a specific object
       * [[Group]] - set tasks of all objects in the group
       * [[Side]] - set tasks of all objects of the given side
-      * [[Array]] - collection of above types
+      * [[Array]] of [[Object]]s, [[Group]]s or [[Side]]s - collection of above types
     type: !OneOf
     - type: Boolean
       desc: null
@@ -37,7 +37,16 @@ syntax:
       desc: null
       since: null
     - type: !ArrayUnsized
-        value: Anything
+        value: !OneOf
+        - type: Object
+          desc: null
+          since: null
+        - type: Group
+          desc: null
+          since: null
+        - type: Side
+          desc: null
+          since: null
       desc: null
       since: null
   - !Item
@@ -46,18 +55,59 @@ syntax:
     - type: String
       desc: Task ID
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: In the format of [task ID, parent task ID]
+    - type: !ArraySized
+      - name: taskId
+        type: String
+        default: null
+        desc: task ID
+        since: null
+      - name: parentTaskId
+        type: String
+        default: null
+        desc: parent task ID
+        since: null
+      desc: |-
+        * taskId: [[String]] - task ID
+        * parentTaskId: [[String]] - parent task ID
       since: null
   - !Item
     name: description
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: description
+        type: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: !ArrayUnsized
+            value: Anything
+          desc: null
+          since: null
+        default: null
+        desc: text, or a [[format]] array [ "Text", var1, var2, ... ] where Text will be localized and then formatted per client, see {{Link|#Example 4}}
+        since: null
+      - name: title
+        type: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: !ArrayUnsized
+            value: Anything
+          desc: null
+          since: null
+        default: null
+        desc: like ''description''
+        since: null
+      - name: marker
+        type: String
+        default: null
+        desc: deprecated, functionally does nothing
+        since: null
       desc: |-
-        Task description in the format ["description", "title", "marker"] - "marker" is depreciated, functionally does nothing
-        * Description and Title can also be a [[format]] array [ "Text", var1, var2, ... ] where Text will be localized and then formatted per client, see {{Link|#Example 4}}
+        task description
+        * description: [[String]] or [[Array]] - text, or a [[format]] array [ "Text", var1, var2, ... ] where Text will be localized and then formatted per client, see {{Link|#Example 4}}
+        * title: [[String]] or [[Array]] - like ''description''
+        * marker: [[String]] - deprecated, functionally does nothing
       since: null
     - type: String
       desc: '[[Description.ext#CfgTaskDescriptions|CfgTaskDescriptions]] class name, if empty string is used then [[Description.ext#CfgTaskDescriptions|CfgTaskDescriptions]] is searched for a class matching the tasks TaskID'
@@ -65,20 +115,28 @@ syntax:
   - !Item
     name: destination
     desc: |-
-      (Optional) task destination
-      * [[Object]] - Use [[objNull]] to set no position
-      * [[Array]] - can be one of:
-      ** format [[Position]]
-      ** [target, precision] (as used by [[setSimpleTaskTarget]])
-      *** target: [[Object]]
-      *** precision: [[Boolean]] - [[false]] to use ''owners knowledge of ''target'', [[true]] to force display even if ''target'' is unknown to ''owner''
+      Use [[objNull]] to set no position
+      [[Position]]
+      as used by [[setSimpleTaskTarget]]
     type: !OneOf
     - type: Object
+      desc: Use [[objNull]] to set no position
+      since: null
+    - type: Position
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: null
+    - type: !ArraySized
+      - name: target
+        type: Object
+        default: null
+        desc: null
+        since: null
+      - name: precision
+        type: Boolean
+        default: null
+        desc: '[[false]] to use ''''owners knowledge of ''''target'''', [[true]] to force display even if ''''target'''' is unknown to ''''owner'''''
+        since: null
+      desc: as used by [[setSimpleTaskTarget]]
       since: null
   - !Item
     name: state

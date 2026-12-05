@@ -7,14 +7,12 @@ syntax:
   - '''''areaSize'''''
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: list of particle source objects
+      value: Object
+    desc: particle sources
   right: !Array
   - !Item
     name: position
-    desc: (in format [[position]])
-    type: !ArrayUnsized
-      value: Anything
+    type: Position
   - !Item
     name: interval
     desc: particle refresh time (default is 0.1)

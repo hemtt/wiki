@@ -13,12 +13,18 @@ syntax:
   right: !Array
   - !Item
     name: timeline
-    desc: |-
-      array in format [time, code]:
-      * time: [[Number]] - time the code is executed
-      * code: [[Code]] - code executed when ''time'' is reached
-    type: !ArrayUnsized
-      value: Anything
+    desc: 'array in format [time, code]:'
+    type: !ArraySized
+    - name: time
+      type: Number
+      default: null
+      desc: time the code is executed
+      since: null
+    - name: code
+      type: Code
+      default: null
+      desc: code executed when ''time'' is reached
+      since: null
   - !Item
     name: indexEvent
     desc: index of the event to play
@@ -31,16 +37,16 @@ syntax:
     default: '""'
   - !Item
     name: markersHide
-    desc: array of markers which should be hidden when briefing starts
+    desc: markers which should be hidden when briefing starts
     type: !ArrayUnsized
-      value: Anything
+      value: String
     optional: true
     default: '{{hl|[]}}'
   - !Item
     name: markersShow
-    desc: array of markers which should be shown when the briefing is done
+    desc: markers which should be shown when the briefing is done
     type: !ArrayUnsized
-      value: Anything
+      value: String
     optional: true
     default: '{{hl|[]}}'
   - !Item

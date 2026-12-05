@@ -24,9 +24,17 @@ syntax:
       since: null
   - !Item
     name: input
-    desc: array in form:<br>
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: control
+      type: Control
+      default: null
+      desc: null
+      since: null
+    - name: config
+      type: Config
+      default: null
+      desc: path to control
+      since: null
 groups:
 - Eden Editor
 since:

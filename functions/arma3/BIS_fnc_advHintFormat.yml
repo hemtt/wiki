@@ -7,18 +7,47 @@ syntax:
   - subHint
   - colour
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      array in format:
-      *0: [[Config]] - Hint path
-      *1: [[String]] - Display name
-      *2: [[String]] - Display name (short)
-      *3: [[String]] - Description
-      *4: [[String]] - Tip
-      *5: [[String]] - Image
-      *6: [[Number]] - DLC ID
-      *7: [[Boolean]] - [[true]] if hint belongs to non-owned DLC
+    type: !ArraySized
+    - name: path
+      type: Config
+      default: null
+      desc: hint path
+      since: null
+    - name: displayName
+      type: String
+      default: null
+      desc: display name
+      since: null
+    - name: displayNameShort
+      type: String
+      default: null
+      desc: display name (short)
+      since: null
+    - name: description
+      type: String
+      default: null
+      desc: description
+      since: null
+    - name: tip
+      type: String
+      default: null
+      desc: tip
+      since: null
+    - name: image
+      type: String
+      default: null
+      desc: image
+      since: null
+    - name: dlc
+      type: Number
+      default: null
+      desc: DLC ID
+      since: null
+    - name: notOwned
+      type: Boolean
+      default: null
+      desc: '[[true]] if hint belongs to non-owned DLC'
+      since: null
   right: !Array
   - !Item
     name: topic
@@ -35,8 +64,7 @@ syntax:
   - !Item
     name: colour
     desc: custom highlight color
-    type: !ArrayUnsized
-      value: Anything
+    type: ArrayColorRgba
 groups:
 - GUI
 since:

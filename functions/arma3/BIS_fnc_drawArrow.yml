@@ -11,8 +11,22 @@ syntax:
   - fill
   - map
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: idd
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: idc
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: ehId
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: arrow reference for removal in format [idd, idc, ehId] or empty array [] on removal operation
   right: !Array
   - !Item
@@ -33,14 +47,23 @@ syntax:
     default: '[1,1,1,1]'
   - !Item
     name: pars
-    desc: |-
-      arrow geometry details in format [arrowThickness, arrowHeadLengthCoef, arrowHeadWidthCoef], where:
-      * arrowThickness: [[Number]] - (Optional, default 10) arrow thickness in meters
-      * arrowHeadLengthCoef:  [[Number]] - (Optional, default 1/3) arrow head length compared to the total length of the arrow
-      * arrowHeadWidthCoef:  [[Number]] - (Optional, default 2) arrow head width compared to the arrow thickness
-      * {{GVI|arma3|1.98|size= 0.75}} arrowBaseWidthCoef: [[Number]] - (Optional, default 1) arrow base width compared to the arrow thickness
-    type: !ArrayUnsized
-      value: Anything
+    desc: 'arrow geometry details in format [arrowThickness, arrowHeadLengthCoef, arrowHeadWidthCoef], where:'
+    type: !ArraySized
+    - name: arrowThickness
+      type: Number
+      default: '10'
+      desc: arrow thickness in meters
+      since: null
+    - name: arrowHeadLengthCoef
+      type: Number
+      default: 1/3
+      desc: arrow head length compared to the total length of the arrow
+      since: null
+    - name: arrowHeadWidthCoef
+      type: Number
+      default: '2'
+      desc: arrow head width compared to the arrow thickness
+      since: null
     optional: true
   - !Item
     name: fill

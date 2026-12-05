@@ -7,18 +7,11 @@ syntax:
   - positioning1
   - positioning2
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: 2D Position
+    type: Position2d
   right: !Array
   - !Item
     name: firstCircle
-    desc: |-
-      first circle. Can be a trigger, a marker or an array in form
-      *0: [[Array]] - circleCenter
-      **0: [[Number]] - coordinate X
-      **1: [[Number]] - coordinate Y
-      *1: [[Number]] - radius
+    desc: 'first circle: a trigger, a marker or an array'
     type: !OneOf
     - type: Object
       desc: null
@@ -26,13 +19,22 @@ syntax:
     - type: String
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: circleCenter
+        type: Position2d
+        default: null
+        desc: null
+        since: null
+      - name: radius
+        type: Number
+        default: null
+        desc: null
+        since: null
       desc: null
       since: null
   - !Item
     name: secondCircle
-    desc: second circle. Same as above.
+    desc: second circle, same as above
     type: !OneOf
     - type: Object
       desc: null
@@ -40,8 +42,17 @@ syntax:
     - type: String
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: circleCenter
+        type: Position2d
+        default: null
+        desc: null
+        since: null
+      - name: radius
+        type: Number
+        default: null
+        desc: null
+        since: null
       desc: null
       since: null
   - !Item

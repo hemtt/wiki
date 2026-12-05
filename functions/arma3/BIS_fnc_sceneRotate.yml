@@ -7,15 +7,22 @@ syntax:
   - angle
   - iniPosition
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: array in format [[PositionX,PositionY,PositionZ], Rotation]
+    type: !ArraySized
+    - name: position
+      type: Position
+      default: null
+      desc: null
+      since: null
+    - name: rotation
+      type: Number
+      default: null
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: center
     desc: center position from MOTION BUILDER
-    type: !ArrayUnsized
-      value: Anything
+    type: Position
   - !Item
     name: centerAngle
     desc: rotation of center from MOTION BUILDER
@@ -26,9 +33,8 @@ syntax:
     type: Number
   - !Item
     name: iniPosition
-    desc: inital position
-    type: !ArrayUnsized
-      value: Anything
+    desc: initial position
+    type: Position
 groups:
 - Scenes
 since:

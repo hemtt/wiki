@@ -14,8 +14,17 @@ syntax:
   - !Item
     name: focusValues
     desc: focus values in format [distance, blur]
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: distance
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: blur
+      type: Anything
+      default: null
+      desc: null
+      since: null
     optional: true
     default: '[-1, -1]'
 groups:

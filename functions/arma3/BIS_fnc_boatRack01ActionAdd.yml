@@ -24,14 +24,14 @@ syntax:
   - !Item
     name: boat
     desc: the boat, or the trigger's list of objects ({{hl|thisList}}) to find the boat in
-    type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
-      desc: null
-      since: null
-    - type: Object
-      desc: null
-      since: null
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
     optional: true
     default: objNull
 groups:

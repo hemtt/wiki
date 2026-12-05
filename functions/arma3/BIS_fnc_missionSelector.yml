@@ -24,15 +24,34 @@ syntax:
     default: '[0,0]'
   - !Item
     name: missionsArray
-    desc: |-
-      list of selectable missions and their parameters, to format [pos, text, tooltip, picture, code]:
-      * pos: [[Array]] - where the clickable marker will be placed
-      * text: [[String]] - text that should be displayed next to the icon
-      * tooltip: [[String]] - text to be displayed in the tooltip (on mouse over)
-      * picture: [[String]] - location of the picture to be displayed in the tooltip
-      * code: [[Code]] - code spawned when the icon is clicked
+    desc: list of selectable missions and their parameters
     type: !ArrayUnsized
-      value: Anything
+      value: !ArraySized
+      - name: pos
+        type: Position
+        default: null
+        desc: where the clickable marker will be placed
+        since: null
+      - name: text
+        type: String
+        default: null
+        desc: text that should be displayed next to the icon
+        since: null
+      - name: tooltip
+        type: String
+        default: null
+        desc: text to be displayed in the tooltip (on mouse over)
+        since: null
+      - name: picture
+        type: String
+        default: null
+        desc: location of the picture to be displayed in the tooltip
+        since: null
+      - name: code
+        type: Code
+        default: null
+        desc: code spawned when the icon is clicked
+        since: null
     optional: true
     default: <sqf inline>[]</sqf>
 groups:

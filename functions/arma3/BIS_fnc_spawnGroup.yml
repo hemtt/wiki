@@ -32,7 +32,7 @@ syntax:
     name: toSpawn
     type: !OneOf
     - type: !ArrayUnsized
-        value: Anything
+        value: String
       desc: list of character types (only viable option for the [[civilian]] side as no civilian groups are defined in config)
       since: null
     - type: Number
@@ -50,9 +50,17 @@ syntax:
     default: <sqf inline>[]</sqf>
   - !Item
     name: ranks
-    desc: /[[Number]]s - (Optional, default <sqf inline>[]</sqf>) ranks (see [[BIS_fnc_setRank]]) - must be same size as ''toSpawns array
+    desc: ranks (see [[BIS_fnc_setRank]]) - must be same size as ''toSpawns array
     type: !ArrayUnsized
-      value: String
+      value: !OneOf
+      - type: String
+        desc: null
+        since: null
+      - type: Number
+        desc: null
+        since: null
+    optional: true
+    default: <sqf inline>[]</sqf>
   - !Item
     name: skillRange
     desc: skill range format [min, max]

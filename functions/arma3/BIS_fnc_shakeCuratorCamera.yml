@@ -22,9 +22,18 @@ syntax:
     default: '0.7'
   - !Item
     name: area
-    desc: shake only when camera is in given distance from center. In format:<br>
-    type: !ArrayUnsized
-      value: Anything
+    desc: shake only when camera is in given distance from center
+    type: !ArraySized
+    - name: center
+      type: Position
+      default: null
+      desc: center
+      since: null
+    - name: radius
+      type: Number
+      default: null
+      desc: radius
+      since: null
     optional: true
     default: <sqf inline>[]</sqf>
 groups:

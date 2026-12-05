@@ -23,8 +23,7 @@ syntax:
     - type: Object
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position
       desc: null
       since: null
   - !Item
@@ -75,8 +74,47 @@ syntax:
       ** 0 to draw a flat icon
       ** 1 to draw a shadowed icon
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
+      value: !ArraySized
+      - name: icon
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: color
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: target
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: sizeX
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: sizeY
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: angle
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: text
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: shadow
+        type: Anything
+        default: null
+        desc: null
+        since: null
     optional: true
     default: <sqf inline>[]</sqf>
   - !Item

@@ -3,9 +3,23 @@ desc: 'Return a task''s description. {{Feature|informative| See [[Arma 3: Task F
 syntax:
 - call: !Unary taskName
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: task's description in the format ["description", "title", "marker"]
+    type: !ArraySized
+    - name: description
+      type: String
+      default: null
+      desc: null
+      since: null
+    - name: title
+      type: String
+      default: null
+      desc: null
+      since: null
+    - name: marker
+      type: String
+      default: null
+      desc: null
+      since: null
+    desc: task's description
   right: !Item
     name: taskName
     type: String

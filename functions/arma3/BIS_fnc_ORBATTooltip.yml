@@ -26,8 +26,17 @@ syntax:
   - !Item
     name: position
     desc: mouse position in format [x,y]
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: x
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Anything
+      default: null
+      desc: null
+      since: null
 groups:
 - Strategic
 since:

@@ -8,9 +8,27 @@ syntax:
   right: !Array
   - !Item
     name: position
-    desc: in format:<br>
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: x
+      type: Number
+      default: null
+      desc: position in X
+      since: null
+    - name: y
+      type: Number
+      default: null
+      desc: position in Y
+      since: null
+    - name: w
+      type: Number
+      default: null
+      desc: width
+      since: null
+    - name: h
+      type: Number
+      default: null
+      desc: height
+      since: null
 groups:
 - GUI
 since:

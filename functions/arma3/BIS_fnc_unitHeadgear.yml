@@ -19,7 +19,7 @@ syntax:
     desc: |-
       if [[false]], change nothing to the headgear
       valid Headgear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
-      headgear list with individual probability
+      [[Array]] of [[String]]s and [[Number]]s - headgear classes, each followed by its probability
     type: !OneOf
     - type: Boolean
       desc: if [[false]], change nothing to the headgear
@@ -28,15 +28,21 @@ syntax:
       desc: valid Headgear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
       since: null
     - type: !ArrayUnsized
-        value: Anything
-      desc: headgear list with individual probability
+        value: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: Number
+          desc: null
+          since: null
+      desc: headgear classes, each followed by its probability
       since: null
   - !Item
     name: facewear
     desc: |-
       if [[false]], change nothing to the facewear
       valid facewear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
-      facewear list with individual probability
+      [[Array]] of [[String]]s and [[Number]]s - facewear classes, each followed by its probability
     type: !OneOf
     - type: Boolean
       desc: if [[false]], change nothing to the facewear
@@ -45,8 +51,14 @@ syntax:
       desc: valid facewear class or a valid class from [[Description.ext#CfgUnitTemplates|Description.ext CfgUnitTemplates]]
       since: null
     - type: !ArrayUnsized
-        value: Anything
-      desc: facewear list with individual probability
+        value: !OneOf
+        - type: String
+          desc: null
+          since: null
+        - type: Number
+          desc: null
+          since: null
+      desc: facewear classes, each followed by its probability
       since: null
 groups:
 - Inventory

@@ -37,8 +37,17 @@ syntax:
     name: parameters
     desc: 'sub-arrays in format [config, code] where:'
     type: !ArrayUnsized
-      value: !ArrayUnsized
-        value: Anything
+      value: !ArraySized
+      - name: config
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: code
+        type: Anything
+        default: null
+        desc: null
+        since: null
     optional: true
     default: <sqf inline>[]</sqf>
 groups:

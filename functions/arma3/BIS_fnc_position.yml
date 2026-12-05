@@ -3,20 +3,27 @@ desc: Returns [[Position#PositionAGL|PositionAGL]], unless passed argument is [[
 syntax:
 - call: !Unary argument
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: position in format {{hl|[x, y]}} or {{hl|[x, y ,z]}}
+    type: !OneOf
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
+      desc: null
+      since: null
+    desc: position
   right: !Item
     name: argument
     desc: |-
-      * [[Array]] - Position in format {{hl|[x, y]}} or {{hl|[x, y ,z]}}
+      * [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]] - position
       * [[Object]] - Object
       * [[Group]] - Group, group leader position is used
       * [[Location]] - Location
       * [[String]] - Marker or variable name containing object
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position2d
+      desc: null
+      since: null
+    - type: Position3d
       desc: null
       since: null
     - type: Object

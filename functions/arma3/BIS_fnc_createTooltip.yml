@@ -13,19 +13,17 @@ syntax:
   right: !Array
   - !Item
     name: input
-    desc: |-
-      * config: [[Config]] - group from CfgORBAT
-      * parameters: [[Array]] - group params returned by [[BIS_fnc_ORBATGetGroupParams]]
     type: !ArraySized
     - name: config
-      type: Anything
+      type: Config
       default: null
-      desc: null
+      desc: group from CfgORBAT
       since: null
     - name: parameters
-      type: Anything
+      type: !ArrayUnsized
+        value: Anything
       default: null
-      desc: null
+      desc: group params returned by [[BIS_fnc_ORBATGetGroupParams]]
       since: null
   - !Item
     name: display
@@ -34,8 +32,17 @@ syntax:
   - !Item
     name: mousePos
     desc: mouse position in format [x, y]
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: x
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: y
+      type: Anything
+      default: null
+      desc: null
+      since: null
 groups:
 - GUI
 since:

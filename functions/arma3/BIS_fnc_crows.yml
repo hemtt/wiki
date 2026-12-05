@@ -8,14 +8,22 @@ syntax:
   - '''''height'''''
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: list of spawned crows<br><br>
+      value: Object
+    desc: spawned crows<br><br>
   right: !Array
   - !Item
     name: position
-    desc: (in format [[position]]) or [[Object]] (object position) or [[String]] (marker position)
-    type: !ArrayUnsized
-      value: Anything
+    desc: position, object position or marker position
+    type: !OneOf
+    - type: Position
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
   - !Item
     name: areaSize
     desc: 'area radius - default: 50'

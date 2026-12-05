@@ -24,12 +24,18 @@ syntax:
       value: Anything
   - !Item
     name: varDone
-    desc: |-
-      variable to set on specified Object once playback has finished in format:
-      * 0: [[Object]] - Target object
-      * 1: [[String]] - Variable name
-    type: !ArrayUnsized
-      value: Anything
+    desc: variable to set on specified Object once playback has finished
+    type: !ArraySized
+    - name: object
+      type: Object
+      default: null
+      desc: target object
+      since: null
+    - name: variable
+      type: String
+      default: null
+      desc: variable name
+      since: null
     optional: true
     default: <sqf inline>[]</sqf>
   - !Item

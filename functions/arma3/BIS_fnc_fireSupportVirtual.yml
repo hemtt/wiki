@@ -51,13 +51,22 @@ syntax:
     name: delay
     desc: |-
       delay between rounds
-      * [[Array]] [min, max]:
+      * [[Array]] with [min, max]
       ** min: [[Number]] - min delay
       ** max: [[Number]] - max delay
       * [[Number]] - Precise delay
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: min
+        type: Number
+        default: null
+        desc: min delay
+        since: null
+      - name: max
+        type: Number
+        default: null
+        desc: max delay
+        since: null
       desc: null
       since: null
     - type: Number

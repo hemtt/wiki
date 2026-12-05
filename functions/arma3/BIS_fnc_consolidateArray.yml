@@ -3,8 +3,22 @@ desc: Finds duplicates in the given array of anything and consolidates them into
 syntax:
 - call: !Unary array
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: ''
+      type: !ArraySized
+      - name: value
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      - name: count
+        type: Anything
+        default: null
+        desc: null
+        since: null
+      default: null
+      desc: null
+      since: null
     desc: |-
       array of sub-arrays in format [[value, count],...], where:
       * value: [[Anything]] - consolidated element

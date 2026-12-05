@@ -4,8 +4,17 @@ syntax:
 - call: !Unary input
   ret:
     type: !ArrayUnsized
-      value: Anything
-    desc: array of respawn positions ([[Position]], [[Object]] or [[String]]) - see [[BIS_fnc_addRespawnPosition]])
+      value: !OneOf
+      - type: Position
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+    desc: respawn positions, see [[BIS_fnc_addRespawnPosition]]
   right: !Item
     name: input
     desc: where the respawn positions are saved

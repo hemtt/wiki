@@ -16,29 +16,30 @@ syntax:
   - blacklistPos
   - defaultPos
   ret:
-    type: !ArraySized
-    - name: x
-      type: Anything
-      default: null
+    type: !OneOf
+    - type: Position2d
       desc: null
       since: null
-    - name: y
-      type: Anything
-      default: null
+    - type: Position3d
       desc: null
       since: null
-    desc: on success. When position cannot be found at all, default map center position is returned, which will be in format [x,y,0]
+    desc: '[x,y] on success. When position cannot be found at all, default map center position is returned, which will be in format [x,y,0]'
   right: !Array
   - !Item
     name: center
     desc: |-
-      position in format [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]
+      position
       object which position will be used
       when passing empty array [] or nothing, the world's "safePositionAnchor" entry will be used
     type: !OneOf
-    - type: !ArrayUnsized
-        value: Anything
-      desc: position in format [[Position#Introduction|Position2D]] or [[Position#Introduction|Position3D]]
+    - type: !OneOf
+      - type: Position2d
+        desc: null
+        since: null
+      - type: Position3d
+        desc: null
+        since: null
+      desc: position
       since: null
     - type: Object
       desc: object which position will be used
@@ -96,24 +97,55 @@ syntax:
   - !Item
     name: blacklistPos
     desc: |-
-      list of blacklisted areas in format [area1, area2, area3... areaN]. Can be one of:
+      list of blacklisted areas, each one of:
       * [[Array]] - in format [topLeftCorner, bottomRightCorner] - top and bottom coordinates of blacklisted area
       * [[Object]] - trigger area
       * [[String]] - marker area
       * [[Location]] - location
       * [[Array]] - array in format [center, distance] or [center, a, b, angle, rect] or [center, a, b, angle, rect, height]
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
+      - type: Object
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+      - type: Location
+        desc: null
+        since: null
     optional: true
     default: <sqf inline>[]</sqf>
   - !Item
     name: defaultPos
-    desc: |-
-      default position when no position is found. Array format is [landPosition, seaPosition], where:
-      * landPosition: [[Array]] - in format [x,y] or [x,y,z] - default position on land
-      * seaPosition: [[Array]] - in format [x,y] or [x,y,z] - default position on water
-    type: !ArrayUnsized
-      value: Anything
+    desc: default position when no position is found
+    type: !ArraySized
+    - name: landPosition
+      type: !OneOf
+      - type: Position2d
+        desc: null
+        since: null
+      - type: Position3d
+        desc: null
+        since: null
+      default: null
+      desc: default position on land
+      since: null
+    - name: seaPosition
+      type: !OneOf
+      - type: Position2d
+        desc: null
+        since: null
+      - type: Position3d
+        desc: null
+        since: null
+      default: null
+      desc: default position on water
+      since: null
     optional: true
     default: <sqf inline>[]</sqf>
 groups:

@@ -9,7 +9,7 @@ syntax:
   - agents
   ret:
     type: !ArrayUnsized
-      value: Anything
+      value: Object
     desc: created units
   right: !Array
   - !Item
@@ -17,16 +17,43 @@ syntax:
     type: Object
   - !Item
     name: params
-    desc: |-
-      in format:
-      *0: crewType: [[Object]] or [[String]] - unit or unit type (will be created)
-      *1: role: [[String]] - Can be:
-      **"driver"
-      **"turret"
-      **"cargo"
-      *2: index: [[Number]] or [[Array]] - Cargo index or turret path
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: crewType
+      type: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+      default: null
+      desc: unit or unit type (will be created)
+      since: null
+    - name: role
+      type: !StringEnum
+      - value: driver
+        desc: null
+        since: null
+      - value: turret
+        desc: null
+        since: null
+      - value: cargo
+        desc: null
+        since: null
+      default: null
+      desc: 'can be:'
+      since: null
+    - name: index
+      type: !OneOf
+      - type: Number
+        desc: null
+        since: null
+      - type: TurretPath
+        desc: null
+        since: null
+      default: null
+      desc: cargo index or turret path
+      since: null
   - !Item
     name: deleteCrew
     desc: '[[true]] to delete existing crew'

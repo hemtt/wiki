@@ -3,22 +3,52 @@ desc: Returns function's meta data.
 syntax:
 - call: !Unary functionName
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: |-
-      to format [fileLocation, extension, headerType, preInit, postInit, recompile, game, category, name]:
-      * fileLocation: [[String]]
-      * extension: [[String]] - to format ".extension", e.g ".sqf", ".fsm"
-      * headerType: [[Number]] - one of:
-      ** 0: No Debug - header saves parent script name and current script name into variables
-      ** 1: Save script Map - header additionaly save an array of all parent scripts into variable
-      ** 2: Save and log script map - apart from saving into variable, script map is also logged through debugLog
-      * preInit: [[Boolean]]
-      * postInit: [[Boolean]]
-      * recompile: [[Boolean]]
-      * game: [[String]]
-      * category: [[String]]
-      * name: [[String]] - simple name, without TAG_fnc
+    type: !ArraySized
+    - name: fileLocation
+      type: String
+      default: null
+      desc: null
+      since: null
+    - name: extension
+      type: String
+      default: null
+      desc: to format ".extension", e.g ".sqf", ".fsm"
+      since: null
+    - name: headerType
+      type: Number
+      default: null
+      desc: 'one of:'
+      since: null
+    - name: preInit
+      type: Boolean
+      default: null
+      desc: null
+      since: null
+    - name: postInit
+      type: Boolean
+      default: null
+      desc: null
+      since: null
+    - name: recompile
+      type: Boolean
+      default: null
+      desc: null
+      since: null
+    - name: game
+      type: String
+      default: null
+      desc: null
+      since: null
+    - name: category
+      type: String
+      default: null
+      desc: null
+      since: null
+    - name: name
+      type: String
+      default: null
+      desc: simple name, without TAG_fnc
+      since: null
   right: !Item
     name: functionName
     desc: function name, e.g., "[[BIS_fnc_stalk]]"

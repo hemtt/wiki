@@ -14,9 +14,20 @@ syntax:
     - type: Position
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
-      desc: in the format [object, [x, y, z]]
+    - type: !ArraySized
+      - name: object
+        type: Object
+        default: null
+        desc: null
+        since: null
+      - name: offset
+        type: Position3dRelative
+        default: null
+        desc: null
+        since: null
+      desc: |-
+        * object: [[Object]]
+        * offset: [[Position#PositionRelative|PositionRelative]]
       since: null
 groups:
 - Live Feed

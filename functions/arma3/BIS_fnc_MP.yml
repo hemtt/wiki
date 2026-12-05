@@ -44,8 +44,26 @@ syntax:
       desc: function will be executed only on clients where the player is in the specified group
       since: null
     - type: !ArrayUnsized
-        value: Anything
-      desc: array of targets of types listed above
+        value: !OneOf
+        - type: Object
+          desc: null
+          since: null
+        - type: String
+          desc: null
+          since: null
+        - type: Boolean
+          desc: null
+          since: null
+        - type: Number
+          desc: null
+          since: null
+        - type: Side
+          desc: null
+          since: null
+        - type: Group
+          desc: null
+          since: null
+      desc: targets of the types listed above
       since: null
   - !Item
     name: isPersistent

@@ -31,30 +31,86 @@ syntax:
     type: Position
   - !Item
     name: missions
-    desc: |-
-      list of missions, each [[Array]] in format:
-      * 0: [[Position]] - 2D or 3D position of mission
-      * 1: [[Code]] - Expression executed when user clicks on mission icon
-      * 2: [[String]] - Mission name
-      * 3: [[String]] - Short description
-      * 4: [[String]] - Name of mission's player
-      * 5: [[String]] - Path to overview image
-      * 6: [[Number]] - size multiplier for overview image
-      * 7: [[Array]] - parameters for on-click action. Can be accessed in code with <sqf inline>_this # 9</sqf>
+    desc: list of missions
     type: !ArrayUnsized
-      value: Anything
+      value: !ArraySized
+      - name: position
+        type: Position
+        default: null
+        desc: 2D or 3D position of mission
+        since: null
+      - name: expression
+        type: Code
+        default: null
+        desc: Expression executed when user clicks on mission icon
+        since: null
+      - name: name
+        type: String
+        default: null
+        desc: Mission name
+        since: null
+      - name: description
+        type: String
+        default: null
+        desc: Short description
+        since: null
+      - name: player
+        type: String
+        default: null
+        desc: Name of mission's player
+        since: null
+      - name: image
+        type: String
+        default: null
+        desc: Path to overview image
+        since: null
+      - name: imageSize
+        type: Number
+        default: null
+        desc: size multiplier for overview image
+        since: null
+      - name: parameters
+        type: !ArrayUnsized
+          value: Anything
+        default: null
+        desc: 'parameters for on-click action. Can be accessed in code with <sqf inline>_this # 9</sqf>'
+        since: null
   - !Item
     name: ORBATs
-    desc: |-
-      list of ORBAT, each [[Array]] in format:
-      * 0: [[Array]] format [[Position]] - 2D or 3D position
-      * 1: [[Config]] - preview CfgORBAT group
-      * 2: [[Config]] - topmost displayed CfgORBAT group
-      * 3: [[Array]] of [[String]]s - list of allowed tags
-      * 4: [[String]] - name of mission's player
-      * 5: [[Number]] - maximum number of displayed tiers
+    desc: list of ORBATs
     type: !ArrayUnsized
-      value: Anything
+      value: !ArraySized
+      - name: position
+        type: Position
+        default: null
+        desc: 2D or 3D position
+        since: null
+      - name: preview
+        type: Config
+        default: null
+        desc: preview CfgORBAT group
+        since: null
+      - name: topmost
+        type: Config
+        default: null
+        desc: topmost displayed CfgORBAT group
+        since: null
+      - name: tags
+        type: !ArrayUnsized
+          value: String
+        default: null
+        desc: list of allowed tags
+        since: null
+      - name: player
+        type: String
+        default: null
+        desc: name of mission's player
+        since: null
+      - name: tiers
+        type: Number
+        default: null
+        desc: maximum number of displayed tiers
+        since: null
   - !Item
     name: markers
     desc: list of markers revealed in strategic map (will be hidden when map is closed)
@@ -62,18 +118,49 @@ syntax:
       value: String
   - !Item
     name: images
-    desc: |-
-      list of custom images, each [[Array]] in format:
-      * 0: [[String]] - texture path
-      * 1: [[Array]] format [[Color|Color (RGBA)]]
-      * 2: [[Array]] format [[Position]] - image position
-      * 3: [[Number]] - image width in meters
-      * 4: [[Number]] - image height in meters
-      * 5: [[Number]] - image angle in degrees
-      * 6: [[String]] - text displayed next to the image
-      * 7: [[Boolean]] - [[true]] to show shadow
+    desc: list of custom images
     type: !ArrayUnsized
-      value: Anything
+      value: !ArraySized
+      - name: texture
+        type: String
+        default: null
+        desc: texture path
+        since: null
+      - name: color
+        type: ArrayColorRgba
+        default: null
+        desc: null
+        since: null
+      - name: position
+        type: Position
+        default: null
+        desc: image position
+        since: null
+      - name: width
+        type: Number
+        default: null
+        desc: image width in meters
+        since: null
+      - name: height
+        type: Number
+        default: null
+        desc: image height in meters
+        since: null
+      - name: angle
+        type: Number
+        default: null
+        desc: image angle in degrees
+        since: null
+      - name: text
+        type: String
+        default: null
+        desc: text displayed next to the image
+        since: null
+      - name: shadow
+        type: Boolean
+        default: null
+        desc: '[[true]] to show shadow'
+        since: null
   - !Item
     name: weather
     desc: overcast, from 0 - 1, where 1 means cloudy weather

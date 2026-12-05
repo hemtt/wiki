@@ -14,32 +14,50 @@ syntax:
     type: Object
   - !Item
     name: uniformMags
-    desc: |-
-      amount of magazines in uniform. Array in form:
-      *0:minMags - Minimum amount of magazines in percent (%)
-      *1:maxMags - Maximum amount of magazines in percent (%)
-    type: !ArrayUnsized
-      value: Anything
+    desc: amount of magazines in uniform
+    type: !ArraySized
+    - name: minMags
+      type: Number
+      default: null
+      desc: minimum amount of magazines in percent (%)
+      since: null
+    - name: maxMags
+      type: Number
+      default: null
+      desc: maximum amount of magazines in percent (%)
+      since: null
     optional: true
     default: '[0.4,0.8]'
   - !Item
     name: vestMags
-    desc: |-
-      amount of magazines in vest. Array in form:
-      *0:minMags - Minimum amount of magazines in percent (%)
-      *1:maxMags - Maximum amount of magazines in percent (%)
-    type: !ArrayUnsized
-      value: Anything
+    desc: amount of magazines in vest
+    type: !ArraySized
+    - name: minMags
+      type: Number
+      default: null
+      desc: minimum amount of magazines in percent (%)
+      since: null
+    - name: maxMags
+      type: Number
+      default: null
+      desc: maximum amount of magazines in percent (%)
+      since: null
     optional: true
     default: '[0.4,0.8]'
   - !Item
     name: backpackMags
-    desc: |-
-      amount of magazines in backpack. Array in form:
-      *0:minMags - Minimum amount of magazines in percent (%)
-      *1:maxMags - Maximum amount of magazines in percent (%)
-    type: !ArrayUnsized
-      value: Anything
+    desc: amount of magazines in backpack
+    type: !ArraySized
+    - name: minMags
+      type: Number
+      default: null
+      desc: minimum amount of magazines in percent (%)
+      since: null
+    - name: maxMags
+      type: Number
+      default: null
+      desc: maximum amount of magazines in percent (%)
+      since: null
     optional: true
     default: '[0.4,0.8]'
 groups:

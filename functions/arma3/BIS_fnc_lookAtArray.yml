@@ -13,14 +13,29 @@ syntax:
     type: Boolean
   - !Item
     name: lookAtData
-    desc: |-
-      an array with arrays of look-up-data in form of:
-      *0: [[Object]] - Object to be looked at
-      *1: [[Number]] - How long player has to look at it
-      *2: [[Boolean]] - [[true]] to remove it from array when player looked at it
-      *3: [[Code]] - Code spawned when player looked long enough at the object
+    desc: look-at data
     type: !ArrayUnsized
-      value: Anything
+      value: !ArraySized
+      - name: object
+        type: Object
+        default: null
+        desc: object to be looked at
+        since: null
+      - name: duration
+        type: Number
+        default: null
+        desc: how long player has to look at it
+        since: null
+      - name: remove
+        type: Boolean
+        default: null
+        desc: '[[true]] to remove it from array when player looked at it'
+        since: null
+      - name: code
+        type: Code
+        default: null
+        desc: code spawned when player looked long enough at the object
+        since: null
 groups:
 - Interaction
 since:

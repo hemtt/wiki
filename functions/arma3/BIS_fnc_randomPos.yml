@@ -6,9 +6,14 @@ syntax:
   - blacklist
   - code
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: position candidate in format [x,y,z] or [0,0] if position cannot be found
+    type: !OneOf
+    - type: Position3d
+      desc: null
+      since: null
+    - type: Position2d
+      desc: null
+      since: null
+    desc: position candidate [x,y,z], or [0,0] if position cannot be found
   right: !Array
   - !Item
     name: whitelist
@@ -19,7 +24,20 @@ syntax:
       * [[Array]] - in format [center, radius] or [center, [a, b, angle, rect]]
       * [[Location]] - location
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
+      - type: Location
+        desc: null
+        since: null
   - !Item
     name: blacklist
     desc: |-
@@ -29,7 +47,20 @@ syntax:
       * [[Array]] - in format [center, radius] or [center, [a, b, angle, rect]]
       * [[Location]] - location
     type: !ArrayUnsized
-      value: Anything
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+      - type: !ArrayUnsized
+          value: Anything
+        desc: null
+        since: null
+      - type: Location
+        desc: null
+        since: null
     optional: true
     default: <sqf inline>[]</sqf>
   - !Item

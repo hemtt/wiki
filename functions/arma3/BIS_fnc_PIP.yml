@@ -20,11 +20,44 @@ syntax:
     - type: Object
       desc: existing camera
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: position
+        type: !OneOf
+        - type: Position3d
+          desc: null
+          since: null
+        - type: !ArraySized
+          - name: object
+            type: Object
+            default: null
+            desc: object to follow
+            since: null
+          - name: offset
+            type: Position3dRelative
+            default: null
+            desc: offset from the object
+            since: null
+          desc: null
+          since: null
+        default: null
+        desc: a position, or an object and an offset from it as used by [[attachTo]]
+        since: null
+      - name: target
+        type: !OneOf
+        - type: Object
+          desc: null
+          since: null
+        - type: Position3d
+          desc: null
+          since: null
+        default: null
+        desc: (same as [[camPrepareTarget]])
+        since: null
       desc: |-
         camera params in format [position, target]:
-        * position: [[Array]] in format [[Position#Introduction|Position3D]] or [[attachTo]] [object, position]
+        * position: [[Position#Introduction|Position3D]] or [[Array]] with [object, offset] - a position, or an object and an offset from it as used by [[attachTo]]
+        * * object: [[Object]] - object to follow
+        * * offset: [[Position#PositionRelative|PositionRelative]] - offset from the object
         * target: [[Object]] or [[Array]] in format [[Position#Introduction|Position3D]] (same as [[camPrepareTarget]])
       since: null
   - !Item

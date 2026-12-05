@@ -12,8 +12,17 @@ syntax:
   - !Item
     name: path
     desc: path in format [<categoryClass>,<tutorialClass>], classes are from Cfg3DEN >> Tutorials
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: <categoryClass>
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: <tutorialClass>
+      type: Anything
+      default: null
+      desc: null
+      since: null
   - !Item
     name: index
     desc: index of step at which tutorial starts

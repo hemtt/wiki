@@ -4,8 +4,17 @@ syntax:
 - call: !Unary
   - camera
   ret:
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: distance
+      type: Anything
+      default: null
+      desc: null
+      since: null
+    - name: blur
+      type: Anything
+      default: null
+      desc: null
+      since: null
     desc: array with focus values in format [distance, blur]
   right: !Array
   - !Item

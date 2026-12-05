@@ -7,11 +7,23 @@ syntax:
     - type: Object
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: Position
       desc: null
       since: null
-    desc: either position in format [x,y,z], or [object,precision] as used by [[setSimpleTaskTarget]] command. Returns just [[objNull]] if task was not found
+    - type: !ArraySized
+      - name: object
+        type: Object
+        default: null
+        desc: null
+        since: null
+      - name: precision
+        type: Boolean
+        default: null
+        desc: null
+        since: null
+      desc: null
+      since: null
+    desc: the destination, as used by [[setSimpleTaskTarget]] for [object, precision]. Returns just [[objNull]] if task was not found
   right: !Item
     name: taskName
     type: String

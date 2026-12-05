@@ -13,9 +13,17 @@ syntax:
     type: Object
   - !Item
     name: animationArray
-    desc: an Array in form of:<br>
-    type: !ArrayUnsized
-      value: Anything
+    type: !ArraySized
+    - name: animation
+      type: String
+      default: null
+      desc: animation name
+      since: null
+    - name: phase
+      type: Number
+      default: null
+      desc: animation phase
+      since: null
 groups:
 - Scripts
 argument_loc: Global

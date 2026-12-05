@@ -78,23 +78,34 @@ syntax:
     desc: |-
       (Optional, default <sqf inline>{ true }</sqf>) can be
       * [[Code]] - executed at the start of every sentence (arguments are same as in kbAddTopic event handler)
-      * [[Array]] - code with arguments in format [code, arguments]
+      * [[Array]] with [code, arguments] - code with arguments
+      ** code: [[Code]]
+      ** arguments: [[Anything]]
     type: !OneOf
     - type: Code
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: code
+        type: Code
+        default: null
+        desc: null
+        since: null
+      - name: arguments
+        type: Anything
+        default: null
+        desc: null
+        since: null
       desc: null
       since: null
   - !Item
     name: speakers
     desc: |-
-      replacement units for those defined in .bikb file (in chronological order)
+      [[Array]] of [[Object]]s - replacement units for those defined in .bikb file (in chronological order)
       when true, dummy logics will be created for all actor units which doesn't exist (default: false or value of 'BIS_fnc_kbTell_createDummy' variable)
     type: !OneOf
     - type: !ArrayUnsized
-        value: Anything
+        value: Object
       desc: replacement units for those defined in .bikb file (in chronological order)
       since: null
     - type: Boolean

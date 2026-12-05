@@ -4,9 +4,22 @@ syntax:
 - call: !Unary
   - object
   ret:
-    type: !ArrayUnsized
-      value: Anything
-    desc: to format [maxWidth, maxLength, maxHeight]
+    type: !ArraySized
+    - name: maxWidth
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: maxLength
+      type: Number
+      default: null
+      desc: null
+      since: null
+    - name: maxHeight
+      type: Number
+      default: null
+      desc: null
+      since: null
   right: !Array
   - !Item
     name: object

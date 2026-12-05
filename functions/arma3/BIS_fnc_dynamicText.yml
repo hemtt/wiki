@@ -22,15 +22,24 @@ syntax:
     name: x
     desc: |-
       * [[Number]] - Position in x
-      * [[Array]]
-      ** 0: Position in x
-      ** 1: Width of the control
+      * [[Array]] with [x, w]
+      ** x: [[Number]] - position in x
+      ** w: [[Number]] - width of the control
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: x
+        type: Number
+        default: null
+        desc: position in x
+        since: null
+      - name: w
+        type: Number
+        default: null
+        desc: width of the control
+        since: null
       desc: null
       since: null
     optional: true
@@ -39,15 +48,24 @@ syntax:
     name: y
     desc: |-
       * [[Number]] - Position in y
-      * [[Array]]
-      ** 0: Position in y
-      ** 1: Height of the control
+      * [[Array]] with [y, h]
+      ** y: [[Number]] - position in y
+      ** h: [[Number]] - height of the control
     type: !OneOf
     - type: Number
       desc: null
       since: null
-    - type: !ArrayUnsized
-        value: Anything
+    - type: !ArraySized
+      - name: y
+        type: Number
+        default: null
+        desc: position in y
+        since: null
+      - name: h
+        type: Number
+        default: null
+        desc: height of the control
+        since: null
       desc: null
       since: null
     optional: true

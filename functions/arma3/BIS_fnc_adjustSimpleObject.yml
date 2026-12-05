@@ -52,19 +52,26 @@ syntax:
       default: '0'
     - !Item
       name: animationAdjustments
-      desc: |-
-        animation that need to be animated to given state, in format [animationName, animationState]:
-        * animationName: [[String]] - animation name
-        * animationState: [[Number]] - animation state
+      desc: animations to set to the given state
       type: !ArrayUnsized
-        value: Anything
+        value: !ArraySized
+        - name: animationName
+          type: String
+          default: null
+          desc: animation name
+          since: null
+        - name: animationState
+          type: Number
+          default: null
+          desc: animation state
+          since: null
       optional: true
       default: <sqf inline>[]</sqf>
     - !Item
       name: selectionsToHide
       desc: all listed selections will be hidden
       type: !ArrayUnsized
-        value: Anything
+        value: String
       optional: true
       default: <sqf inline>[]</sqf>
 groups:
