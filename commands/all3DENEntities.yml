@@ -7,7 +7,55 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: ArrayEdenEntities
+    type: !ArraySized
+    - name: objects
+      type: !ArrayUnsized
+        value: Object
+      default: null
+      desc: null
+      since: null
+    - name: groups
+      type: !ArrayUnsized
+        value: Group
+      default: null
+      desc: null
+      since: null
+    - name: triggers
+      type: !ArrayUnsized
+        value: Object
+      default: null
+      desc: null
+      since: null
+    - name: systems
+      type: !ArrayUnsized
+        value: Object
+      default: null
+      desc: null
+      since: null
+    - name: waypoints
+      type: !ArrayUnsized
+        value: Waypoint
+      default: null
+      desc: null
+      since: null
+    - name: markers
+      type: !ArrayUnsized
+        value: String
+      default: null
+      desc: null
+      since: null
+    - name: layers
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: null
+      since: null
+    - name: comments
+      type: !ArrayUnsized
+        value: Number
+      default: null
+      desc: null
+      since: null
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:
