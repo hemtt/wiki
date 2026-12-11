@@ -1,0 +1,16 @@
+name: zen_camera_fnc_handleSettingChanged
+desc: Handles changing a CBA setting.
+syntax:
+- call: !Unary
+  - setting
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: setting
+    desc: Setting
+    type: String
+examples:
+- '[_setting] call zen_camera_fnc_handleSettingChanged'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/f1383b6b894ac0fe8f63d6e27c27d4b8fbba910e/addons/camera/functions/fnc_handleSettingChanged.sqf

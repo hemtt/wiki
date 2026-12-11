@@ -1,0 +1,38 @@
+name: zen_camera_fnc_moveCameraToObject
+desc: |-
+  Moves the curator camera to the given view of an object.
+
+  While the move camera key is held, the camera follows the object and keeps looking at it.
+  The camera's regular movement (e.g., WASD) still works and is applied relative to the object,
+  so the camera can be moved around the object while following it.
+syntax:
+- call: !Unary
+  - object
+  - view
+  ret:
+    type: Nothing
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+  - !Item
+    name: view
+    desc: View
+    type: !ArraySized
+    - name: cameraPositionAsl
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Camera Position ASL
+      since: null
+    - name: targetPositionAsl
+      type: !ArrayUnsized
+        value: Anything
+      default: null
+      desc: Target Position ASL
+      since: null
+examples:
+- '[_object, [[0, 0, 10], [0, 10, 0]]] call zen_camera_fnc_moveCameraToObject'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/f1383b6b894ac0fe8f63d6e27c27d4b8fbba910e/addons/camera/functions/fnc_moveCameraToObject.sqf

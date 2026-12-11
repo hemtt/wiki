@@ -1,0 +1,24 @@
+name: zen_camera_fnc_getCloseView
+desc: |-
+  Returns a close camera view of the given object that frames the whole object,
+  ideally with its editable icon visible below it.
+
+  The view is from behind the object, or from its front when there is clearly more room there
+  (e.g., for units standing against a wall). The camera is pulled in front of walls and ceilings
+  that would block the view.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'View <ARRAY> 0: Camera Position ASL <ARRAY> 1: Target Position ASL'
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- '[_object] call zen_camera_fnc_getCloseView'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/f1383b6b894ac0fe8f63d6e27c27d4b8fbba910e/addons/camera/functions/fnc_getCloseView.sqf

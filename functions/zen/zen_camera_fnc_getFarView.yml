@@ -1,0 +1,21 @@
+name: zen_camera_fnc_getFarView
+desc: |-
+  Returns a far camera view that looks at the given object from above and behind, at a distance
+  based on its size. When something blocks the line of sight, the view swings around the object
+  to the nearest clear angle.
+syntax:
+- call: !Unary
+  - object
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: 'View <ARRAY> 0: Camera Position ASL <ARRAY> 1: Target Position ASL'
+  right: !Array
+  - !Item
+    name: object
+    desc: Object
+    type: Object
+examples:
+- '[_object] call zen_camera_fnc_getFarView'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/f1383b6b894ac0fe8f63d6e27c27d4b8fbba910e/addons/camera/functions/fnc_getFarView.sqf

@@ -1,0 +1,22 @@
+name: zen_camera_fnc_handleKeyUp
+desc: Handles the key up event for the Zeus display.
+syntax:
+- call: !Unary
+  - ''
+  - keyCode
+  ret:
+    type: Boolean
+    desc: Handled
+  right: !Array
+  - !Item
+    name: ''
+    desc: Display (not used)
+    type: Display
+  - !Item
+    name: keyCode
+    desc: Key Code
+    type: Number
+examples:
+- '[DISPLAY, 0] call zen_camera_fnc_handleKeyUp'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/f1383b6b894ac0fe8f63d6e27c27d4b8fbba910e/addons/camera/functions/fnc_handleKeyUp.sqf
