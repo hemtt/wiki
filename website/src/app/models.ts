@@ -175,6 +175,9 @@ export interface StringsIndex {
     keys: [string, string, number, number][];
 }
 
+/** `strings/search.json`: per language, every key's full text in the order of the index's keys; blank where it is the English text. */
+export type StringsSearch = Record<string, string[]>;
+
 /** One key of a `strings/b/<bucket>.json`. */
 export interface StringKey {
     id: string;

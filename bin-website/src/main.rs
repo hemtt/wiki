@@ -338,7 +338,12 @@ fn write_config(dist: &Path, out: &Path) -> Result<usize, String> {
 
 const STRING_BUCKETS: u32 = 256;
 
-/// `strings/index.json`: every key with its English text, source and bucket;
+/// `strings/index.json`: every key with the start of its English text, its
+/// source and its bucket;
+/// `strings/search.json`: per language, the full text of every key in the
+/// order of the index's keys, to search them all at once. A language is kept
+/// apart from the others because alike text compresses better together, and a
+/// text the same as the English one is left blank, as `Original` mostly is;
 /// `strings/b/<bucket>.json`: the keys of a bucket with every language.
 /// Returns how many keys there are.
 fn write_strings(dist: &Path, out: &Path) -> Result<usize, String> {
@@ -349,16 +354,23 @@ fn write_strings(dist: &Path, out: &Path) -> Result<usize, String> {
     tables.sort_by(|a, b| a.source.cmp(&b.source));
     let mut buckets: BTreeMap<u32, serde_json::Map<String, Value>> = BTreeMap::new();
     let mut keys = Vec::new();
+    let languages: BTreeSet<&String> = tables
+        .iter()
+        .flat_map(|t| t.keys.iter().flat_map(|k| k.text.keys()))
+        .collect();
+    let mut search: BTreeMap<&String, Vec<&str>> =
+        languages.iter().map(|l| (*l, Vec::new())).collect();
     for (source_index, table) in tables.iter().enumerate() {
         for key in &table.keys {
             let bucket = fnv1a(&key.id.to_lowercase()) % STRING_BUCKETS;
-            let english: String = key
-                .english()
-                .unwrap_or_default()
-                .chars()
-                .take(140)
-                .collect();
+            let english = preview(key.english().unwrap_or_default());
             keys.push(json!([key.id, english, source_index, bucket]));
+            let english = key.text.get("English").map(String::as_str);
+            for (language, texts) in &mut search {
+                let text = key.text.get(*language).map(String::as_str);
+                let same = language.as_str() != "English" && text == english;
+                texts.push(if same { "" } else { text.unwrap_or_default() });
+            }
             buckets.entry(bucket).or_default().insert(
                 key.id.to_lowercase(),
                 json!({
@@ -385,6 +397,7 @@ fn write_strings(dist: &Path, out: &Path) -> Result<usize, String> {
         "strings/index.json",
         &json!({ "sources": sources, "keys": keys }),
     )?;
+    write(out, "strings/search.json", &json!(search))?;
     for (bucket, map) in buckets {
         write(
             out,
@@ -393,6 +406,11 @@ fn write_strings(dist: &Path, out: &Path) -> Result<usize, String> {
         )?;
     }
     Ok(count)
+}
+
+/// The start of a text, enough to search by and to show in a list.
+fn preview(text: &str) -> String {
+    text.chars().take(140).collect()
 }
 
 /// FNV-1a: a stable bucket for a key id.
