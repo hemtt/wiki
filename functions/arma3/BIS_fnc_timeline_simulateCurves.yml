@@ -22,8 +22,10 @@ syntax:
     type: Object
   - !Item
     name: alpha
-    desc: current position of the timeline, normalised to the range 0..1
-    type: Number
+    desc: current position of the timeline, normalised
+    type: !NumberRange
+    - 0
+    - 1
     optional: true
     default: '0'
   - !Item

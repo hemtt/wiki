@@ -10,8 +10,10 @@ syntax:
   right: !Array
   - !Item
     name: encodedFlags
-    desc: non-decimal number between 0 and 16777215
-    type: Number
+    desc: non-decimal number
+    type: !NumberRange
+    - 0
+    - 16777215
   - !Item
     name: size
     desc: output size. Size -1 means output will not be resized

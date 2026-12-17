@@ -18,8 +18,10 @@ syntax:
     default: all sides
   - !Item
     name: dominanceRatio
-    desc: dominance ratio, values from 0 to 1. Determines how much of a sector a side must hold for bleeding tickets to start
-    type: Number
+    desc: dominance ratio. Determines how much of a sector a side must hold for bleeding tickets to start
+    type: !NumberRange
+    - 0
+    - 1
     optional: true
     default: '0.5'
   - !Item

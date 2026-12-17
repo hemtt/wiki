@@ -163,8 +163,10 @@ syntax:
         since: null
   - !Item
     name: weather
-    desc: overcast, from 0 - 1, where 1 means cloudy weather
-    type: Number
+    desc: overcast, where 1 means cloudy weather
+    type: !NumberRange
+    - 0
+    - 1
   - !Item
     name: night
     desc: '[[true]] for night version of strategic map (darker with blue tone)'

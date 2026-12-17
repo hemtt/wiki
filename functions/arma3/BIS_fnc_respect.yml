@@ -49,8 +49,10 @@ syntax:
   - faction
   - formula
   ret:
-    type: Number
-    desc: new respect value, clamped to -1..1. If ''unit'' has [[Code]] in its "respect_handler" variable, it is [[spawn]]ed with [unit, factionIndex, oldValue, newValue].
+    type: !NumberRange
+    - -1
+    - 1
+    desc: new respect value, clamped to this range. If ''unit'' has [[Code]] in its "respect_handler" variable, it is [[spawn]]ed with [unit, factionIndex, oldValue, newValue].
   right: !Array
   - !Item
     name: '"MODIFY"'

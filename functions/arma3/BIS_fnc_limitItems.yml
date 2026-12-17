@@ -19,50 +19,58 @@ syntax:
     type: Object
   - !Item
     name: chanceNVG
-    desc: chance to keep NVGs in % (range 0..100)
-    type: !NumberEnum
-    - value: 0
-      desc: NVGs are always removed
-      since: null
-    - value: 100
-      desc: NVGs are always kept
-      since: null
+    desc: chance to keep NVGs in % (0 = NVGs are always removed, 100 = NVGs are always kept)
+    type: !NumberRange
+    - 0
+    - 100
     optional: true
     default: '50'
   - !Item
     name: chanceBino
     desc: chance to keep binoculars in %
-    type: Number
+    type: !NumberRange
+    - 0
+    - 100
     optional: true
     default: '50'
   - !Item
     name: chanceGPS
     desc: chance to keep GPS in %
-    type: Number
+    type: !NumberRange
+    - 0
+    - 100
     optional: true
     default: '50'
   - !Item
     name: chanceMap
     desc: chance to keep Map in %
-    type: Number
+    type: !NumberRange
+    - 0
+    - 100
     optional: true
     default: '50'
   - !Item
     name: chanceRadio
     desc: chance to keep radio in %
-    type: Number
+    type: !NumberRange
+    - 0
+    - 100
     optional: true
     default: '50'
   - !Item
     name: chanceCompass
     desc: chance to keep compass in %
-    type: Number
+    type: !NumberRange
+    - 0
+    - 100
     optional: true
     default: '50'
   - !Item
     name: chanceWatch
     desc: chance to keep watch in %
-    type: Number
+    type: !NumberRange
+    - 0
+    - 100
     optional: true
     default: '50'
 groups:

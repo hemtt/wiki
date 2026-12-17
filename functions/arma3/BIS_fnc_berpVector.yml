@@ -23,8 +23,10 @@ syntax:
     default: '[0,0,0]'
   - !Item
     name: delta
-    desc: the delta time in range 0..1
-    type: Number
+    desc: the delta time
+    type: !NumberRange
+    - 0
+    - 1
     optional: true
     default: '0'
 groups:

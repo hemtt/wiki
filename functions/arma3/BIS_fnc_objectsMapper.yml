@@ -28,8 +28,10 @@ syntax:
       value: Anything
   - !Item
     name: badChance
-    desc: chances of object non-creation for each object, in range 0..1
-    type: Number
+    desc: chances of object non-creation for each object
+    type: !NumberRange
+    - 0
+    - 1
     optional: true
     default: '0'
 groups:

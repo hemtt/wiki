@@ -10,8 +10,10 @@ syntax:
   right: !Array
   - !Item
     name: integer
-    desc: any integer from 1 to 26.
-    type: Number
+    desc: any integer
+    type: !NumberRange
+    - 1
+    - 26
   - !Item
     name: short
     desc: '[[true]] for the short version, [[false]] for the long version.'

@@ -23,16 +23,20 @@ syntax:
       type: String
     - !Item
       name: cost
-      desc: the cost you wish to assign to the preceding object. The cost should be between 0 and 1, with 1 representing the entire resource bar of the curator.
-      type: Number
+      desc: the cost you wish to assign to the preceding object. 1 represents the entire resource bar of the curator.
+      type: !NumberRange
+      - 0
+      - 1
     - !Item
       name: className
       desc: the class name of the object you wish to assign a cost to. Any objects not listed in the array won't appear in the curator's unit list.
       type: String
     - !Item
       name: cost
-      desc: the cost you wish to assign to the preceding object. The cost should be between 0 and 1, with 1 representing the entire resource bar of the curator.
-      type: Number
+      desc: the cost you wish to assign to the preceding object. 1 represents the entire resource bar of the curator.
+      type: !NumberRange
+      - 0
+      - 1
 groups:
 - Curator
 since:

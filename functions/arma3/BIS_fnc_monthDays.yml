@@ -14,8 +14,10 @@ syntax:
     type: Number
   - !Item
     name: month
-    desc: a non-decimal number in range 1..12
-    type: Number
+    desc: a non-decimal number
+    type: !NumberRange
+    - 1
+    - 12
 groups:
 - Math
 - Environment

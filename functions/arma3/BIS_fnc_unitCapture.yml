@@ -23,8 +23,10 @@ syntax:
     type: Number
   - !Item
     name: FPS
-    desc: frames recorded per second (default 20). Range is 1..100
-    type: Number
+    desc: frames recorded per second
+    type: !NumberRange
+    - 1
+    - 100
     optional: true
     default: '20'
   - !Item

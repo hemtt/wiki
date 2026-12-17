@@ -4,8 +4,10 @@ syntax:
 - call: !Unary
   - unit
   ret:
-    type: Number
-    desc: threat level in range from 0 to 3
+    type: !NumberRange
+    - 0
+    - 3
+    desc: threat level
   right: !Array
   - !Item
     name: unit

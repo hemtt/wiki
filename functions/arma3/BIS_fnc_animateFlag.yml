@@ -14,8 +14,10 @@ syntax:
     type: Object
   - !Item
     name: phase
-    desc: desired animation phase 0..1 (0 - bottom of the flag pole, 1 - top of the flag pole)
-    type: Number
+    desc: desired animation phase (0 - bottom of the flag pole, 1 - top of the flag pole)
+    type: !NumberRange
+    - 0
+    - 1
   - !Item
     name: instant
     desc: |-

@@ -16,8 +16,9 @@ syntax:
   right: !Array
   - !Item
     name: teamId
-    desc: in range 1..5
-    type: Number
+    type: !NumberRange
+    - 1
+    - 5
   - !Item
     name: getColour
     desc: '[[true]] to get [[Color|Color (RGBA)]], [[false]] to get the ''''localised'''' team name'

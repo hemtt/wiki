@@ -3,8 +3,10 @@ desc: Converts chat channel number, used in [[currentChannel]], [[enableChannel]
 syntax:
 - call: !Unary channelNum
   ret:
-    type: Number
-    desc: radio channel id (1..50)
+    type: !NumberRange
+    - 1
+    - 50
+    desc: radio channel id
   right: !Item
     name: channelNum
     desc: channel number (6..15, 26..65)

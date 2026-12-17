@@ -7,8 +7,10 @@ syntax:
     desc: channel number (6..15, 26..65)
   right: !Item
     name: radioChannelID
-    desc: radio channel id (1..50)
-    type: Number
+    desc: radio channel id
+    type: !NumberRange
+    - 1
+    - 50
 groups:
 - Radio
 since:
