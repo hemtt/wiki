@@ -18,6 +18,8 @@ pub struct Entry {
 /// The files of a PBO.
 pub struct Pbo<R> {
     reader: R,
+    /// Where the game has its files: `a3/language_f`
+    pub prefix: Option<String>,
     pub entries: Vec<Entry>,
 }
 
@@ -47,6 +49,7 @@ impl<R: Read + Seek> Pbo<R> {
     /// If the header can't be read.
     pub fn read(mut reader: R) -> std::io::Result<Self> {
         let mut headers = Vec::new();
+        let mut prefix = None;
         loop {
             let name = cstring(&mut reader)?;
             let mime = u32le(&mut reader)?;
@@ -56,7 +59,16 @@ impl<R: Read + Seek> Pbo<R> {
             let data_size = u32le(&mut reader)?;
             if name.is_empty() && mime == VERS {
                 // header extensions: key/value strings up to an empty one
-                while !cstring(&mut reader)?.is_empty() {}
+                loop {
+                    let key = cstring(&mut reader)?;
+                    if key.is_empty() {
+                        break;
+                    }
+                    let value = cstring(&mut reader)?;
+                    if key.eq_ignore_ascii_case("prefix") && !value.is_empty() {
+                        prefix = Some(value.replace('\\', "/"));
+                    }
+                }
                 continue;
             }
             if name.is_empty() {
@@ -79,7 +91,11 @@ impl<R: Read + Seek> Pbo<R> {
                 entry
             })
             .collect();
-        Ok(Self { reader, entries })
+        Ok(Self {
+            reader,
+            prefix,
+            entries,
+        })
     }
 
     /// The contents of an entry.
@@ -160,6 +176,7 @@ mod tests {
         pbo.extend(header("", 0, 0, 0));
         pbo.extend(b"helloxml");
         let mut pbo = Pbo::read(Cursor::new(pbo)).expect("reads");
+        assert_eq!(pbo.prefix.as_deref(), Some("a3/test"));
         assert_eq!(pbo.entries.len(), 2);
         assert_eq!(pbo.entries[0].name, "a/b.txt");
         let entry = pbo.entries[1].clone();

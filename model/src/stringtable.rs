@@ -5,7 +5,7 @@ use serde::{Deserialize, Serialize};
 /// The localized strings of one game PBO (`dist/stringtables/<file>.yml`).
 #[derive(Clone, Debug, Default, PartialEq, Eq, Serialize, Deserialize)]
 pub struct Stringtable {
-    /// The PBO, relative to the game folder: `Addons/language_f.pbo`.
+    /// Where the PBO is in the game, its prefix: `a3/language_f`.
     pub source: String,
     /// The DLC folder the PBO is in (`Enoch`, `GM`), `None` for the base game.
     #[serde(default, skip_serializing_if = "Option::is_none")]
