@@ -50,9 +50,11 @@ syntax:
     default: <sqf inline>[]</sqf>
   - !Item
     name: ranks
-    desc: /[[Number]]s - (Optional, default <sqf inline>[]</sqf>) ranks (see [[BIS_fnc_setRank]]) - must be same size as ''toSpawns array
+    desc: /[[Number]]s - ranks (see [[BIS_fnc_setRank]]) - must be same size as ''toSpawn''<nowiki/>'s array
     type: !ArrayUnsized
       value: String
+    optional: true
+    default: <sqf inline>[]</sqf>
   - !Item
     name: skillRange
     desc: skill range format [min, max]

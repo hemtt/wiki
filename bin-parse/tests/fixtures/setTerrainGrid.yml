@@ -1,0 +1,38 @@
+name: setTerrainGrid
+desc: Sets the desired [[getTerrainGrid | terrain resolution]] in meters.
+groups:
+- System
+- Environment
+syntax:
+- call: !Unary grid
+  ret:
+    type: Nothing
+  right: !Item
+    name: grid
+    desc: |-
+      for default landscapes the supported resolutions are:
+      * 50 - smoothest, less lag
+      * 25 - default in multiplayer
+      * 12.5 - default in single player
+      * 6.25
+      * 3.125 - bumpiest, higher lag
+    type: Number
+argument_loc: Unspecified
+effect_loc: Local
+since:
+  ofp: '1.75'
+  ofpe: '1.00'
+  arma1: '1.00'
+  arma2: '1.00'
+  arma2oa: '1.50'
+  tkoh: '1.00'
+  arma3: '0.50'
+examples:
+- <sqf>setTerrainGrid 12.5;</sqf>
+see_also:
+- getTerrainGrid
+- setViewDistance
+- viewDistance
+- setDetailMapBlendPars
+- getObjectViewDistance
+- setObjectViewDistance

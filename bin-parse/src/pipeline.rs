@@ -9,7 +9,10 @@ use std::{
 };
 
 use arma3_wiki_api::{Cache, queue, title};
-use arma3_wiki_model::{Command, Function, parser::command::CommandParser};
+use arma3_wiki_model::{
+    Command, Function,
+    parser::{ParseError, command::CommandParser},
+};
 
 pub const DIST_COMMANDS: &str = "dist/commands";
 pub const DIST_FUNCTIONS: &str = "dist/functions";
@@ -49,6 +52,9 @@ pub struct Outcome {
     pub errors: Vec<String>,
     /// Types the parser could not understand (the page is "partial").
     pub unknowns: Vec<String>,
+    /// What the output leaves out, such as a parameter that is not in the
+    /// syntax line (the page is "partial").
+    pub warnings: Vec<String>,
     /// A function page that says the function must be spawned.
     pub scheduled: bool,
 }
@@ -58,7 +64,7 @@ impl Outcome {
     pub const fn status(&self) -> Status {
         if !self.errors.is_empty() || self.command.is_none() {
             Status::Failed
-        } else if self.unknowns.is_empty() {
+        } else if self.unknowns.is_empty() && self.warnings.is_empty() {
             Status::Passed
         } else {
             Status::Partial
@@ -72,6 +78,7 @@ impl Outcome {
             .iter()
             .map(|e| format!("error: {e}"))
             .chain(self.unknowns.iter().map(|u| format!("unknown type: {u}")))
+            .chain(self.warnings.iter().map(|w| format!("warning: {w}")))
             .collect()
     }
 
@@ -142,11 +149,18 @@ pub fn parse(key: &str, content: &str) -> Outcome {
         title::command_name(key)
     };
     let result = quietly(|| catch_unwind(AssertUnwindSafe(|| Command::parse(&name, content))));
+    let mut warnings = Vec::new();
     let (command, errors) = match result {
-        Ok(Ok((command, errors))) => (
-            Some(command),
-            errors.iter().map(ToString::to_string).collect(),
-        ),
+        Ok(Ok((command, problems))) => {
+            let (unused, errors): (Vec<_>, Vec<_>) = problems
+                .into_iter()
+                .partition(|e| matches!(e, ParseError::UnusedParam(_)));
+            warnings = unused.iter().map(ToString::to_string).collect();
+            (
+                Some(command),
+                errors.iter().map(ToString::to_string).collect(),
+            )
+        }
         Ok(Err(e)) => (None, vec![e]),
         Err(panic) => {
             let message = panic
@@ -163,6 +177,7 @@ pub fn parse(key: &str, content: &str) -> Outcome {
         command,
         errors,
         unknowns,
+        warnings,
         scheduled: is_function(key) && is_scheduled(content),
     }
 }

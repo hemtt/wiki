@@ -2,4 +2,8 @@
 import type { Since } from "./Since";
 import type { Value } from "./Value";
 
-export type ArraySizedElement = { default?: string, name: string, type: Value, desc: string | null, since: Since | null, };
+export type ArraySizedElement = { name: string, type: Value, 
+/**
+ * Whether the element can be left out.
+ */
+optional?: boolean, default: string | null, desc: string | null, since: Since | null, };

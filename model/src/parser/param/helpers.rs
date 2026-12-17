@@ -127,6 +127,44 @@ pub fn extract_string_enum_value_with_desc(text: &str) -> Option<(String, Option
     value.map(|v| (v, desc))
 }
 
+/// The number a bullet (`* 0 - description`, `* 0 = description`) lists, and its description.
+/// `None` if it isn't one, or is one the model can't hold (`12.5`).
+pub fn extract_number_enum_value(text: &str) -> Option<(i32, Option<String>)> {
+    let text = text.replace("&nbsp;", " ");
+    let (value, desc) = text
+        .split_once(" - ")
+        .filter(|(value, _)| !value.contains(" = "))
+        .or_else(|| text.split_once(" = "))
+        .map_or((text.as_str(), None), |(value, desc)| (value, Some(desc)));
+    let desc = desc.map(str::trim).filter(|d| !d.is_empty());
+    Some((value.trim().parse().ok()?, desc.map(strip_wiki_markup)))
+}
+
+/// Split a description into its `(Optional, default x)` marker and the rest:
+/// the default, whether it is optional, and the description.
+pub fn split_optional(desc: &str) -> (Option<String>, bool, Option<String>) {
+    let desc = desc.trim();
+    let (default, optional, desc) = if let Some((default, desc)) = try_optional(desc) {
+        (default, true, desc)
+    } else if let Some((before, (default, after))) = desc
+        .to_ascii_lowercase()
+        .find(" - (optional")
+        .and_then(|at| Some((&desc[..at], try_optional(&desc[at + " - ".len()..])?)))
+    {
+        // "of these - (Optional, default 0) where to run": more of the type
+        // comes before the marker
+        let desc = if after.is_empty() {
+            before.to_string()
+        } else {
+            format!("{before} - {after}")
+        };
+        (default, true, desc)
+    } else {
+        (None, false, desc.to_string())
+    };
+    (default, optional, (!desc.is_empty()).then_some(desc))
+}
+
 #[must_use]
 /// Try to determine if the parameter is optional from description
 ///

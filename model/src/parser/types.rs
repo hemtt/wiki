@@ -400,6 +400,7 @@ pub(crate) fn value_from_names(arg: &Arg) -> Value {
                         _ => String::new(),
                     },
                     typ: value_from_names(item),
+                    optional: false,
                     default: None,
                     desc: None,
                     since: None,
@@ -814,6 +815,7 @@ mod tests {
                 ArraySizedElement {
                     name: "x".into(),
                     typ: Value::Anything,
+                    optional: false,
                     default: None,
                     desc: None,
                     since: None
@@ -821,6 +823,7 @@ mod tests {
                 ArraySizedElement {
                     name: "y".into(),
                     typ: Value::Anything,
+                    optional: false,
                     default: None,
                     desc: None,
                     since: None

@@ -17,6 +17,9 @@ pub mod value;
 pub enum ParseError {
     Syntax(String),
     UnknownType(String),
+    /// A `p` line whose name is not in the syntax line. The rest of the page
+    /// is fine, but the parameter is missing from the output.
+    UnusedParam(String),
 }
 
 impl std::fmt::Display for ParseError {
@@ -24,6 +27,7 @@ impl std::fmt::Display for ParseError {
         match self {
             Self::Syntax(s) => write!(f, "Syntax Error: {s}"),
             Self::UnknownType(s) => write!(f, "Unknown Type: `{s}`"),
+            Self::UnusedParam(s) => write!(f, "Param `{s}` is not in the syntax line"),
         }
     }
 }

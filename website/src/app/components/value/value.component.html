@@ -10,6 +10,7 @@
                 @if (item.since) { <app-since class="ml-1 align-middle" [since]="item.since" /> }</div>
             <div class="min-w-0">
                 <app-value [value]="item.type"></app-value>
+                @if (item.optional) { <span class="chip chip-muted ml-2">optional</span> }
                 @if (item.default) { <span class="ml-2 text-xs text-zinc-500">default <code class="inline-code">{{ item.default }}</code></span> }
                 @if (item.desc) { <div class="text-xs text-zinc-600 dark:text-zinc-400"><app-wiki-text [source]="item.desc"></app-wiki-text></div> }
             </div>

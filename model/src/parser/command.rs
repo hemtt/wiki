@@ -86,6 +86,8 @@ impl CommandParser for Command {
                     command.set_multiplayer_note(Some(value.to_string()));
                 }
                 "pr" => {
+                    // the first bullet can be at the start of the value
+                    let value = value.strip_prefix('*').unwrap_or(value);
                     value.split("\n*").for_each(|v| {
                         if !v.trim().is_empty() {
                             command.add_problem_note(v.trim().to_string());
@@ -149,7 +151,9 @@ impl CommandParser for Command {
                             errors
                                 .push(ParseError::Syntax(format!("Invalid call: see [[{other}]]")));
                         }
-                        if let Some(syntax) = Syntax::parse(command.name(), value, &mut blocks)? {
+                        if let Some(syntax) =
+                            Syntax::parse(command.name(), value, &mut blocks, &mut errors)?
+                        {
                             command.add_syntax(syntax);
                         }
                     } else if key.starts_with('x') {
@@ -185,7 +189,10 @@ fn strip_nowiki_marks(command: &Command) -> Result<Command, String> {
     fn walk(value: &mut serde_json::Value) {
         match value {
             serde_json::Value::String(s) if s.contains(NOWIKI_MARK) => {
-                *s = s.replace(NOWIKI_MARK, "");
+                // `''object''<nowiki/>'s`: without it, the quotes are bold markup
+                *s = s
+                    .replace(&format!("'{NOWIKI_MARK}'"), "'<nowiki/>'")
+                    .replace(NOWIKI_MARK, "");
             }
             serde_json::Value::Array(items) => items.iter_mut().for_each(walk),
             serde_json::Value::Object(map) => map.values_mut().for_each(walk),
@@ -197,9 +204,11 @@ fn strip_nowiki_marks(command: &Command) -> Result<Command, String> {
     serde_json::from_value(json).map_err(|e| e.to_string())
 }
 
-/// Separates brackets that `<nowiki>` kept from forming a link (`[<nowiki/>[`).
-/// It is whitespace, so array parsing skips it, and it is removed from the
-/// final output so the text matches the wiki.
+/// Stands for a `<nowiki>` that keeps two characters apart.
+///
+/// Brackets would form a link (`[<nowiki/>[`), and quotes bold
+/// (`''object''<nowiki/>'s`). It is whitespace, so array parsing skips it. In the final output it is
+/// removed between brackets, and `<nowiki/>` again between quotes.
 pub const NOWIKI_MARK: char = '\u{205F}';
 
 /// Remove `<nowiki>` markup while keeping what it escapes from looking like
@@ -222,9 +231,10 @@ fn unescape_nowiki(source: &str) -> String {
         let self_closing = lower[start..tag_end].ends_with("/>");
         rest = &rest[tag_end..];
         if self_closing {
-            // "[<nowiki/>[" -> "[ [", "]<nowiki/>]" -> "] ]"
-            if (out.ends_with('[') && rest.starts_with('['))
-                || (out.ends_with(']') && rest.starts_with(']'))
+            // "[<nowiki/>[" -> "[ [", "]<nowiki/>]" -> "] ]", "''<nowiki/>'" -> "'' '"
+            if ['[', ']', '\'']
+                .iter()
+                .any(|&c| out.ends_with(c) && rest.starts_with(c))
             {
                 out.push(NOWIKI_MARK);
             }
@@ -232,12 +242,18 @@ fn unescape_nowiki(source: &str) -> String {
         }
         let lower = rest.to_ascii_lowercase();
         let close = lower.find("</nowiki>").unwrap_or(rest.len());
+        if out.ends_with('\'') && rest[..close].starts_with('\'') {
+            out.push(NOWIKI_MARK);
+        }
         out.push_str(
             &rest[..close]
                 .replace("[[", &format!("[{NOWIKI_MARK}["))
                 .replace("]]", &format!("]{NOWIKI_MARK}]")),
         );
         rest = rest.get(close + "</nowiki>".len()..).unwrap_or("");
+        if close > 0 && out.ends_with('\'') && rest.starts_with('\'') {
+            out.push(NOWIKI_MARK);
+        }
     }
     out
 }
@@ -448,5 +464,58 @@ mod see_also_tests {
             see_also("[[Category:Scripting Commands]]"),
             Vec::<String>::new()
         );
+    }
+}
+
+#[cfg(test)]
+mod page_tests {
+    use super::{super::ParseError, CommandParser};
+    use crate::{Command, Param};
+
+    fn page(fields: &str) -> (Command, Vec<ParseError>) {
+        Command::parse(
+            "setDamage",
+            &format!("{{{{RV|type=command\n{fields}\n|r1= [[Nothing]]\n}}}}"),
+        )
+        .expect("parses")
+    }
+
+    #[test]
+    fn nowiki_between_quotes() {
+        // addAction, attachTo, insert: bold markup is removed, this isn't bold
+        let (command, errors) = page(
+            "|descr= a ''unit''<nowiki/>'s side
+|s1= [[setDamage]] a
+|p1= '''a''': [[Object]] - ''object''<nowiki/>'s memory point, '''not''' ''b''<nowiki>'</nowiki>s",
+        );
+        assert_eq!(errors, []);
+        assert_eq!(command.description(), "a ''unit''<nowiki/>'s side");
+        let Some(Param::Item(a)) = command.syntax()[0].right() else {
+            panic!("no parameter");
+        };
+        assert_eq!(a.name, "a");
+        assert_eq!(
+            a.desc.as_deref(),
+            Some("''object''<nowiki/>'s memory point, not ''b''<nowiki/>'s")
+        );
+    }
+
+    #[test]
+    fn problem_notes_are_bullets() {
+        // setDir: `|pr= <nowiki/>`, then the bullets
+        let (command, _) =
+            page("|pr= <nowiki/>\n* one\n* two\n|s1= [[setDamage]] a\n|p1= a: [[Object]]");
+        assert_eq!(command.problem_notes(), ["one", "two"]);
+    }
+
+    #[test]
+    fn parameter_missing_from_the_syntax() {
+        let (_, errors) = page(
+            "|s1= object [[setDamage]] [damage]
+|p1= object: [[Object]]
+|p2= damage: [[Number]]
+|p3= shot: [[Object]] - (Optional)",
+        );
+        assert_eq!(errors, [ParseError::UnusedParam("shot".to_string())]);
     }
 }

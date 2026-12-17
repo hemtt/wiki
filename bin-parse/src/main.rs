@@ -82,7 +82,7 @@ enum Cmd {
     Failures {
         #[arg(long)]
         offline: bool,
-        /// Include partial pages (unknown types)
+        /// Include partial pages (unknown types, parameters missing from the syntax line)
         #[arg(long)]
         partial: bool,
         /// Instead, list pages that pass but have vague types (an array of

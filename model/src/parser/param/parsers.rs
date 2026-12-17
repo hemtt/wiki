@@ -1,4 +1,6 @@
-use super::helpers::{extract_string_enum_value_with_desc, strip_wiki_markup, try_optional};
+use super::helpers::{
+    extract_number_enum_value, extract_string_enum_value_with_desc, split_optional, try_optional,
+};
 use crate::{Call, NumberEnumValue, OneOfValue, Param, ParamItem, StringEnumValue, Value};
 
 /// Try parsing a simple line parameter
@@ -18,13 +20,7 @@ pub fn try_simple_line(source: &str) -> Result<Option<ParamItem>, String> {
 
     let (typ, desc) = type_and_description_of(type_and_description);
     let name = name_part.trim().to_string();
-    let (default, optional, desc) = desc.map_or((None, false, None), |desc| {
-        if let Some((default, desc)) = try_optional(&desc) {
-            (default, true, (!desc.is_empty()).then_some(desc))
-        } else {
-            (None, false, Some(desc))
-        }
-    });
+    let (default, optional, desc) = desc.map_or((None, false, None), |desc| split_optional(&desc));
     Ok(Some(ParamItem {
         name,
         desc,
@@ -261,6 +257,9 @@ pub fn try_array_with(source: &str) -> Result<Option<ParamItem>, String> {
 /// Format: name: [[Number]] - description (optional : at end)
 /// * 0 - enum value 0
 /// * 1 - enum value 1
+///
+/// Every bullet must be a number: a list with values missing would say that
+/// valid values are not.
 #[allow(
     clippy::unnecessary_wraps,
     reason = "tried in turn with the other parsers, which can fail"
@@ -287,7 +286,7 @@ pub fn try_number_enum(source: &str) -> Result<Option<ParamItem>, String> {
         return Ok(None);
     };
 
-    let desc = desc_part.trim_end_matches(':').trim().to_string();
+    let (default, optional, desc) = split_optional(desc_part.trim().trim_end_matches(':'));
 
     // Parse enum values from remaining lines (skip empty lines)
     let mut enum_values = Vec::new();
@@ -299,17 +298,15 @@ pub fn try_number_enum(source: &str) -> Result<Option<ParamItem>, String> {
         if line.starts_with('*') && !line.starts_with("**") {
             let line_content = line.trim_start_matches('*').trim();
 
-            // Format: number - description
-            if let Some((num_str, enum_desc)) = line_content.split_once(" - ")
-                && let Ok(value) = num_str.trim().parse::<i32>()
-            {
-                let desc_text = strip_wiki_markup(enum_desc.trim());
-                enum_values.push(NumberEnumValue {
-                    value,
-                    desc: Some(desc_text),
-                    since: None,
-                });
-            }
+            let (since, line_content) = if line_content.starts_with("{{GVI|") {
+                super::super::extract_since(line_content).unwrap_or((None, line_content))
+            } else {
+                (None, line_content)
+            };
+            let Some((value, desc)) = extract_number_enum_value(line_content) else {
+                return Ok(None);
+            };
+            enum_values.push(NumberEnumValue { value, desc, since });
         }
     }
 
@@ -320,9 +317,9 @@ pub fn try_number_enum(source: &str) -> Result<Option<ParamItem>, String> {
     Ok(Some(ParamItem {
         name: name_part.trim().to_string(),
         typ: Value::NumberEnum(enum_values),
-        desc: Some(desc),
-        default: None,
-        optional: false,
+        desc,
+        default,
+        optional,
         since: None,
     }))
 }
@@ -606,7 +603,7 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
     };
 
     // Extract the description
-    let desc = desc_part.trim_end_matches(':').trim().to_string();
+    let (default, optional, desc) = split_optional(desc_part.trim().trim_end_matches(':'));
 
     // Parse types to determine what we're dealing with
     let type_strings: Vec<&str> = types_part.split(" or ").map(str::trim).collect();
@@ -638,7 +635,7 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
 
     // Try to parse the types
     let type1_val = Value::parse_or_unknown(type1_clean, 0)?;
-    let _type2_val = Value::parse_or_unknown(type2_clean, 0)?;
+    let type2_val = Value::parse_or_unknown(type2_clean, 0)?;
 
     // Collect entries from remaining lines
     let mut entries: Vec<(Option<String>, Option<String>, Option<String>)> = Vec::new(); // (val1, val2, description)
@@ -654,7 +651,8 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
             continue;
         }
         if line.starts_with('*') && !line.starts_with("**") {
-            let line_content = line.trim_start_matches('*').trim();
+            let line_content = line.trim_start_matches('*').trim().replace("&nbsp;", " ");
+            let line_content = line_content.trim();
             raw_line_contents.push(line_content.to_string());
 
             // Extract version info if present
@@ -723,10 +721,12 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
     if type1_is_plain {
         // First type is plain (e.g., Boolean, String), check if we have valid enum entries
 
-        // Count how many entries are numeric (potential enum values)
-        let only_description = entries
-            .iter()
-            .all(|(val1, _, _)| val1.as_ref().is_none_or(|v| v.parse::<i32>().is_err()));
+        // The values are an enum if some are whole numbers, unless another is
+        // a number the enum can't hold: it would look like an invalid value
+        let numbers = || entries.iter().filter_map(|(val1, _, _)| val1.as_deref());
+        let only_description = type2_val != Value::Number
+            || !numbers().any(|v| v.parse::<i32>().is_ok())
+            || numbers().any(|v| v.parse::<i32>().is_err() && v.parse::<f64>().is_ok());
 
         if only_description {
             // No numeric enum values found - all remaining lines are just additional description
@@ -747,15 +747,16 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
             // All remaining lines are additional description - preserve original format
             if !original_lines.is_empty() {
                 let extra_text = original_lines.join("\n");
-                let mut combined_desc = desc;
-                combined_desc.push('\n');
-                combined_desc.push_str(&extra_text);
+                let combined_desc = match desc {
+                    Some(desc) => format!("{desc}\n{extra_text}"),
+                    None => extra_text,
+                };
                 return Ok(Some(ParamItem {
                     name: name_part.trim().to_string(),
                     typ: Value::OneOf(one_of_values),
                     desc: Some(combined_desc),
-                    default: None,
-                    optional: false,
+                    default,
+                    optional,
                     since: None,
                 }));
             }
@@ -787,6 +788,9 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
                 since: type2_since,
             });
         }
+    } else if type1_val != Value::Number || type2_val != Value::String {
+        // the pairs below are `number / string`
+        return Ok(None);
     } else {
         // Both types can have enums - create enums for both
 
@@ -802,6 +806,13 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
                     since: None,
                 });
             }
+        }
+
+        // every bullet must be a `number / string` pair, or the enums would
+        // miss values (or the whole second type)
+        if enum1_values.len() != entries.len() || entries.iter().any(|(_, val2, _)| val2.is_none())
+        {
+            return Ok(None);
         }
 
         if !enum1_values.is_empty() {
@@ -846,9 +857,9 @@ pub fn try_multiple_type_enum(source: &str) -> Result<Option<ParamItem>, String>
     Ok(Some(ParamItem {
         name: name_part.trim().to_string(),
         typ: Value::OneOf(one_of_values),
-        desc: Some(desc),
-        default: None,
-        optional: false,
+        desc,
+        default,
+        optional,
         since: None,
     }))
 }
@@ -1119,6 +1130,14 @@ pub fn try_oneof_types(source: &str) -> Result<Option<ParamItem>, String> {
 
     // Extract overall description from the bullet points
     // For complex types (containing " of "), include the type prefix
+    let (default, optional) = crate::parser::types::parse_prefix(first_line)
+        .ok()
+        .flatten()
+        .map_or((None, false), |(_, rest)| {
+            let rest = rest.trim().trim_start_matches(['-', ':', ',']);
+            let (default, optional, _) = split_optional(rest);
+            (default, optional)
+        });
     let overall_desc = if one_of_values.is_empty() {
         None
     } else {
@@ -1145,8 +1164,8 @@ pub fn try_oneof_types(source: &str) -> Result<Option<ParamItem>, String> {
         name: name_part.trim().to_string(),
         typ: Value::OneOf(one_of_values),
         desc: overall_desc,
-        default: None,
-        optional: false,
+        default,
+        optional,
         since: None,
     }))
 }

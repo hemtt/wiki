@@ -8,6 +8,10 @@ pub struct ArraySizedElement {
     pub name: String,
     #[serde(rename = "type")]
     pub typ: Value,
+    /// Whether the element can be left out.
+    #[serde(default)]
+    #[serde(skip_serializing_if = "std::ops::Not::not")]
+    pub optional: bool,
     pub default: Option<String>,
     pub desc: Option<String>,
     pub since: Option<Since>,

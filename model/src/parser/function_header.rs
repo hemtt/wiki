@@ -485,6 +485,7 @@ fn shaped_array(positional: &[&Argument], repeated: Option<&Argument>) -> Value 
                             name_from_description(&e.desc).unwrap_or_else(|| format!("element{i}"))
                         }),
                         typ: e.typ.clone(),
+                        optional: e.optional,
                         default: e.default.clone(),
                         desc: (!e.desc.is_empty()).then(|| e.desc.clone()),
                         since: None,
@@ -591,10 +592,12 @@ fn inline_sized<'a>(text: &'a str, unknown: &mut Vec<String>) -> Option<(Value, 
         .enumerate()
         .map(|(i, part)| {
             let (typ, desc) = take_type(part, unknown);
+            let (optional, default, desc) = take_optional(&desc);
             ArraySizedElement {
                 name: name_from_description(&desc).unwrap_or_else(|| format!("element{i}")),
                 typ,
-                default: None,
+                optional,
+                default,
                 desc: (!desc.is_empty()).then_some(desc),
                 since: None,
             }

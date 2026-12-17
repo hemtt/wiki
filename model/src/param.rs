@@ -88,6 +88,22 @@ impl Param {
                         )
                     })?,
             )),
+            // `[a, b]` documented as a whole, and each of its elements as well:
+            // the elements say more
+            Arg::Array(arg_list)
+                if !arg_list.is_empty()
+                    && arg
+                        .names()
+                        .iter()
+                        .all(|n| pool.iter().any(|p| &p.name == n)) =>
+            {
+                Ok(Self::Array(
+                    arg_list
+                        .iter()
+                        .map(|arg| Self::build_from_arg(arg, pool))
+                        .collect::<Result<Vec<Self>, String>>()?,
+                ))
+            }
             Arg::Array(_) if pool.iter().any(|p| p.name == arg.to_text()) => Ok(Self::Item(
                 pool.iter()
                     .find(|p| p.name == arg.to_text())
@@ -116,74 +132,41 @@ impl Param {
     pub fn as_value(&self) -> Value {
         match self {
             Self::Item(item) => item.typ().clone(),
-            Self::Array(items) => Value::ArraySized(
-                items
-                    .iter()
-                    .map(|item| ArraySizedElement {
-                        name: match item {
-                            Self::Item(param_item) => param_item.name().to_string(),
-                            Self::Array(_) | Self::Infinite(_) => String::new(),
-                        },
-                        typ: item.as_value(),
-                        desc: match item {
-                            Self::Item(param_item) => param_item
-                                .description()
-                                .map(std::string::ToString::to_string),
-                            Self::Array(_) | Self::Infinite(_) => None,
-                        },
-                        default: match item {
-                            Self::Item(param_item) => {
-                                param_item.default().map(std::string::ToString::to_string)
-                            }
-                            Self::Array(_) | Self::Infinite(_) => None,
-                        },
-                        since: match item {
-                            Self::Item(param_item) => param_item.since().cloned(),
-                            Self::Array(_) | Self::Infinite(_) => None,
-                        },
-                    })
-                    .collect(),
-            ),
-            Self::Infinite(items) => {
-                if items.len() == 1 {
-                    // Single item repeating: InfiniteItem case
-                    Value::ArrayUnsized {
-                        value: Box::new(items[0].as_value()),
-                    }
-                } else {
-                    // Multiple items repeating: InfiniteFlat case
-                    Value::ArrayUnsized {
-                        value: Box::new(Value::ArraySized(
-                            items
-                                .iter()
-                                .map(|item| ArraySizedElement {
-                                    name: match item {
-                                        Self::Item(param_item) => param_item.name().to_string(),
-                                        Self::Array(_) | Self::Infinite(_) => String::new(),
-                                    },
-                                    default: match item {
-                                        Self::Item(param_item) => param_item
-                                            .default()
-                                            .map(std::string::ToString::to_string),
-                                        Self::Array(_) | Self::Infinite(_) => None,
-                                    },
-                                    typ: item.as_value(),
-                                    desc: match item {
-                                        Self::Item(param_item) => param_item
-                                            .description()
-                                            .map(std::string::ToString::to_string),
-                                        Self::Array(_) | Self::Infinite(_) => None,
-                                    },
-                                    since: match item {
-                                        Self::Item(param_item) => param_item.since().cloned(),
-                                        Self::Array(_) | Self::Infinite(_) => None,
-                                    },
-                                })
-                                .collect(),
-                        )),
-                    }
-                }
+            Self::Array(items) => {
+                Value::ArraySized(items.iter().map(Self::as_array_element).collect())
             }
+            // a single repeating item: InfiniteItem
+            Self::Infinite(items) if items.len() == 1 => Value::ArrayUnsized {
+                value: Box::new(items[0].as_value()),
+            },
+            // several repeating items: InfiniteFlat
+            Self::Infinite(items) => Value::ArrayUnsized {
+                value: Box::new(Value::ArraySized(
+                    items.iter().map(Self::as_array_element).collect(),
+                )),
+            },
+        }
+    }
+
+    /// This parameter as an element of an array of a fixed shape.
+    fn as_array_element(&self) -> ArraySizedElement {
+        match self {
+            Self::Item(item) => ArraySizedElement {
+                name: item.name.clone(),
+                typ: item.typ.clone(),
+                optional: item.optional,
+                default: item.default.clone(),
+                desc: item.desc.clone(),
+                since: item.since.clone(),
+            },
+            Self::Array(_) | Self::Infinite(_) => ArraySizedElement {
+                name: String::new(),
+                typ: self.as_value(),
+                optional: false,
+                default: None,
+                desc: None,
+                since: None,
+            },
         }
     }
 
@@ -193,6 +176,18 @@ impl Param {
             Self::Array(items) | Self::Infinite(items) => {
                 for item in items {
                     item.collect_unknowns(out);
+                }
+            }
+        }
+    }
+
+    /// The name of every item.
+    pub(crate) fn collect_names<'a>(&'a self, out: &mut Vec<&'a str>) {
+        match self {
+            Self::Item(item) => out.push(&item.name),
+            Self::Array(items) | Self::Infinite(items) => {
+                for item in items {
+                    item.collect_names(out);
                 }
             }
         }

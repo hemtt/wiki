@@ -189,6 +189,7 @@ fn array_with() {
             ArraySizedElement {
                 name: "condition".to_string(),
                 typ: Value::String,
+                optional: false,
                 default: None,
                 desc: None,
                 since: None,
@@ -196,6 +197,7 @@ fn array_with() {
             ArraySizedElement {
                 name: "statement".to_string(),
                 typ: Value::String,
+                optional: false,
                 default: None,
                 desc: None,
                 since: None,
@@ -216,6 +218,7 @@ fn array_with() {
             ArraySizedElement {
                 name: "ambientLife".to_string(),
                 typ: Value::Boolean,
+                optional: false,
                 default: None,
                 desc: None,
                 since: None,
@@ -223,6 +226,7 @@ fn array_with() {
             ArraySizedElement {
                 name: "ambientSound".to_string(),
                 typ: Value::Boolean,
+                optional: false,
                 default: None,
                 desc: None,
                 since: None,
@@ -230,6 +234,7 @@ fn array_with() {
             ArraySizedElement {
                 name: "windyCoef".to_string(),
                 typ: Value::Number,
+                optional: false,
                 default: None,
                 desc: Some("see [[enableEnvironment]]".to_string()),
                 since: Some(Since::arma3("2.12")),
@@ -249,6 +254,7 @@ fn array_with() {
             ArraySizedElement {
                 name: "isMan".to_string(),
                 typ: Value::Boolean,
+                optional: false,
                 default: None,
                 desc: Some("[[true]] if the entity is a man".to_string()),
                 since: None,
@@ -256,6 +262,7 @@ fn array_with() {
             ArraySizedElement {
                 name: "isAnimal".to_string(),
                 typ: Value::Boolean,
+                optional: false,
                 default: None,
                 desc: Some("[[true]] if the entity is an animal".to_string()),
                 since: None,
@@ -279,6 +286,7 @@ fn array_with() {
                 ArraySizedElement {
                     name: "prefix".to_string(),
                     typ: Value::String,
+                    optional: false,
                     default: None,
                     desc: Some("addon prefix".to_string()),
                     since: None,
@@ -286,6 +294,7 @@ fn array_with() {
                 ArraySizedElement {
                     name: "version".to_string(),
                     typ: Value::String,
+                    optional: false,
                     default: None,
                     desc: Some("addon revision version".to_string()),
                     since: None,
@@ -293,6 +302,7 @@ fn array_with() {
                 ArraySizedElement {
                     name: "isPatched".to_string(),
                     typ: Value::Boolean,
+                    optional: false,
                     default: None,
                     desc: Some(
                         "[[true]] if patching is enabled and this addon is being patched"
@@ -303,6 +313,7 @@ fn array_with() {
                 ArraySizedElement {
                     name: "modIndex".to_string(),
                     typ: Value::Number,
+                    optional: false,
                     default: None,
                     desc: Some(
                         "index of mod in [[getLoadedModsInfo]] array. -1 if not found.".to_string()
@@ -312,6 +323,7 @@ fn array_with() {
                 ArraySizedElement {
                     name: "hash".to_string(),
                     typ: Value::String,
+                    optional: false,
                     default: None,
                     desc: Some("hash of the addon PBO file.".to_string()),
                     since: Some(Since::arma3("2.14")),
@@ -368,6 +380,7 @@ fn array_with_default() {
             ArraySizedElement {
                 name: "setIsSanta".to_string(),
                 typ: Value::Boolean,
+                optional: true,
                 default: Some("false".to_string()),
                 desc: Some("Set to [[true]] to make the entity a Santa.".to_string()),
                 since: None,
@@ -375,6 +388,7 @@ fn array_with_default() {
             ArraySizedElement {
                 name: "setIsGhost".to_string(),
                 typ: Value::Boolean,
+                optional: true,
                 default: Some("false".to_string()),
                 desc: Some("Set to [[true]] to make the entity a ghost.".to_string()),
                 since: None,
@@ -402,6 +416,7 @@ fn array_with_nested_array_with() {
                 ArraySizedElement {
                     name: "magazineName".to_string(),
                     typ: Value::String,
+                    optional: false,
                     default: None,
                     desc: None,
                     since: None,
@@ -409,6 +424,7 @@ fn array_with_nested_array_with() {
                 ArraySizedElement {
                     name: "muzzleName".to_string(),
                     typ: Value::String,
+                    optional: false,
                     default: None,
                     desc: None,
                     since: None,
@@ -419,6 +435,7 @@ fn array_with_nested_array_with() {
                         ArraySizedElement {
                             name: "itemWorldID".to_string(),
                             typ: Value::Number,
+                            optional: false,
                             default: None,
                             desc: Some("unique ID of the item in the world".to_string()),
                             since: None,
@@ -426,11 +443,13 @@ fn array_with_nested_array_with() {
                         ArraySizedElement {
                             name: "creatorID".to_string(),
                             typ: Value::Number,
+                            optional: false,
                             default: None,
                             desc: Some("unique ID of the player who created the item".to_string()),
                             since: None,
                         },
                     ]),
+                    optional: false,
                     default: None,
                     desc: None,
                     since: None,
@@ -438,6 +457,7 @@ fn array_with_nested_array_with() {
                 ArraySizedElement {
                     name: "ammoCount".to_string(),
                     typ: Value::Number,
+                    optional: false,
                     default: None,
                     desc: Some("magazine ammo".to_string()),
                     since: None,
@@ -787,10 +807,9 @@ fn multiple_type_enum() {
         ParamItem::parse("test", line).expect("Failed to parse multiple type enum line");
     assert_eq!(errors, vec![]);
     assert_eq!(param_item.name, "isSpeech");
-    assert_eq!(
-        param_item.desc.as_deref(),
-        Some("(Optional, default [[false]])")
-    );
+    assert_eq!(param_item.desc, None);
+    assert!(param_item.optional);
+    assert_eq!(param_item.default.as_deref(), Some("false"));
     assert_eq!(
         param_item.typ,
         Value::OneOf(vec![
@@ -1007,4 +1026,102 @@ fn enum_under_array_element() {
     assert_eq!(elements[1].name, "placement");
     assert!(elements[1].since.is_some());
     assert!(matches!(&elements[1].typ, Value::StringEnum(values) if values.len() == 2));
+}
+
+fn parse_item(line: &str) -> ParamItem {
+    let (item, errors) = ParamItem::parse("test", line).expect("parses");
+    assert_eq!(errors, vec![]);
+    item
+}
+
+#[test]
+fn number_enum_needs_every_value() {
+    // setTerrainGrid: 12.5 does not fit the enum, so it is any number
+    let item = parse_item(
+        "grid: [[Number]] - the supported resolutions are:
+* 50 - smoothest, less lag
+* 12.5 - default in single player
+* 6.25",
+    );
+    assert_eq!(item.typ, Value::Number);
+    assert!(item.desc.is_some_and(|d| d.contains("12.5")));
+
+    // forceUnicode, magazinesAmmoFull: `&nbsp;` to align, ` = `, no description
+    let item = parse_item(
+        "mode: [[Number]] - mode of operation:
+* -1 = resets the flag
+* &nbsp;0 - sets the flag
+* {{GVI|arma3|2.20|size= 0.75}} 1",
+    );
+    let Value::NumberEnum(values) = item.typ else {
+        panic!("not an enum: {:?}", item.typ);
+    };
+    assert_eq!(
+        values,
+        [
+            NumberEnumValue {
+                value: -1,
+                desc: Some("resets the flag".to_string()),
+                since: None,
+            },
+            NumberEnumValue {
+                value: 0,
+                desc: Some("sets the flag".to_string()),
+                since: None,
+            },
+            NumberEnumValue {
+                value: 1,
+                desc: None,
+                since: Some(Since::arma3("2.20")),
+            },
+        ]
+    );
+}
+
+#[test]
+fn optional_before_a_list() {
+    for (line, default, desc) in [
+        (
+            "mode: [[Number]] - (Optional, default 1) what to do, can be:\n* 0 - nothing\n* 1 - add",
+            Some("1"),
+            Some("what to do, can be"),
+        ),
+        ("flags: [[Number]] - (Optional)\n* 1 - WATER", None, None),
+        (
+            "speed: [[Boolean]] or [[Number]] - (Optional, default [[false]])\n* [[Boolean]] - instant\n* [[Number]] - speed",
+            Some("false"),
+            Some("* [[Boolean]] - instant\n* [[Number]] - speed"),
+        ),
+        (
+            "public: [[Boolean]], [[Number]] or [[Array]] of [[Number]]s - (Optional, default [[false]]) can be one of:\n* [[Boolean]] - everyone\n* [[Number]] - one client\n* [[Array]] of [[Number]]s - clients",
+            Some("false"),
+            Some("everyone\none client\n[[Array]] of [[Number]]s - clients"),
+        ),
+        // the type goes on before the marker
+        (
+            "targets: [[Array]] of these - (Optional, default 0) where to run",
+            Some("0"),
+            Some("of these - where to run"),
+        ),
+    ] {
+        let item = parse_item(line);
+        assert!(item.optional, "{line}");
+        assert_eq!(item.default.as_deref(), default, "{line}");
+        assert_eq!(item.desc.as_deref(), desc, "{line}");
+    }
+}
+
+#[test]
+fn two_types_are_not_always_a_pair_of_enums() {
+    // BIS_fnc_exportCfgVehiclesAssetDB: the slash is in the description
+    let item = parse_item(
+        "side: [[Array]] or [[Number]]s - the sides, can be:
+* 0: OPFOR / CSAT
+* 1: BLUFOR / NATO",
+    );
+    let Value::OneOf(options) = item.typ else {
+        panic!("not a choice: {:?}", item.typ);
+    };
+    assert_eq!(options.len(), 2);
+    assert_eq!(options[1].typ, Value::Number);
 }

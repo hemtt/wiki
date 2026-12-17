@@ -39,6 +39,10 @@ parser a one-off format.
   it appears in the syntax line: no links, no `(Optional)`, no bold needed.
 - The type comes straight after `name:`, with no `-` in front of it.
 - The description follows ` - `.
+- Every `p` line's name must be in the syntax line. One that isn't is left out
+  of the output, and the page is reported as partial.
+- When a `[[Number]]` is followed by a list of its values, every bullet is a
+  whole number (`* 0 - description`); otherwise it is read as any number.
 - Optional parameters: `- (Optional, default value) description` (343), or
   `- (Optional) description` when there is no default (81).
 - Return lines start with the type (3139 of 3154). Give each syntax its own

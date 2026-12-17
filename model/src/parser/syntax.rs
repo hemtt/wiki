@@ -2,11 +2,12 @@ use std::collections::HashMap;
 
 use crate::{Call, Locality, OneOfValue, Param, ParamItem, Return, Since, Syntax, Value};
 
-use super::{block_type, debold};
+use super::{ParseError, block_type, debold};
 
 impl Syntax {
     /// One `sN` line with its `p`, `r` and `since` blocks. `None` for a syntax
     /// that is skipped (an assignment form, or `see [[other]]`).
+    /// Parameters the syntax line does not name are added to `errors`.
     ///
     /// # Errors
     /// If the call or a parameter can't be parsed.
@@ -17,6 +18,7 @@ impl Syntax {
         command: &str,
         source: &str,
         blocks: &mut std::iter::Peekable<std::vec::IntoIter<(&str, &str)>>,
+        errors: &mut Vec<ParseError>,
     ) -> Result<Option<Self>, String> {
         let cleaned = clean_syntax_line(source);
         let (source, trailing) = split_trailing(&function_call(&cleaned).unwrap_or(cleaned));
@@ -158,6 +160,10 @@ impl Syntax {
                 Some(Param::from_pool_and_call(&call, true, &param_pool)?),
             )
         };
+        errors.extend(
+            unused_params(&param_pool, &[left.as_ref(), right.as_ref()])
+                .map(|name| ParseError::UnusedParam(name.to_string())),
+        );
         Ok(Some(Self {
             call,
             ret: match ret {
@@ -176,6 +182,22 @@ impl Syntax {
             server_exec,
         }))
     }
+}
+
+/// The documented parameters that are in neither side of the call. An array
+/// documented as a whole (`[a, b]`) is not one of them: its elements are.
+fn unused_params<'a>(
+    pool: &'a [ParamItem],
+    sides: &[Option<&Param>],
+) -> impl Iterator<Item = &'a str> {
+    let mut used = Vec::new();
+    for side in sides.iter().copied().flatten() {
+        side.collect_names(&mut used);
+    }
+    let used: Vec<String> = used.into_iter().map(ToString::to_string).collect();
+    pool.iter()
+        .map(|p| p.name.as_str())
+        .filter(move |name| !name.starts_with('[') && !used.iter().any(|u| u == name))
 }
 
 /// An `rN` line's return type and description.
