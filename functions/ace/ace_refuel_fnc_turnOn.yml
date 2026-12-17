@@ -4,6 +4,7 @@ syntax:
 - call: !Unary
   - unit
   - nozzle
+  - refuelContainer
   ret:
     type: Nothing
   right: !Array
@@ -15,7 +16,11 @@ syntax:
     name: nozzle
     desc: Nozzle
     type: Object
+  - !Item
+    name: refuelContainer
+    desc: Refuel container?
+    type: Boolean
 examples:
 - '[player, cursorObject] call ace_refuel_fnc_turnOn'
 public: false
-source: https://github.com/acemod/ace3/blob/aeaf6adb30d8dbba4b37404d89450d64cfceb7d7/addons/refuel/functions/fnc_turnOn.sqf
+source: https://github.com/acemod/ace3/blob/e3df31757686ffc57166f2d81e0864a43c23a5c8/addons/refuel/functions/fnc_turnOn.sqf
