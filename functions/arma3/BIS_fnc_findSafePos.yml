@@ -47,6 +47,8 @@ syntax:
     - type: Nothing
       desc: when passing empty array [] or nothing, the world's "safePositionAnchor" entry will be used
       since: null
+    optional: true
+    default: <sqf inline>[]</sqf>
   - !Item
     name: minDist
     desc: minimum distance from the center position
@@ -67,7 +69,7 @@ syntax:
     default: '0'
   - !Item
     name: waterMode
-    desc: (Optional, default 0) water mode. Can be one of
+    desc: water mode. Can be one of
     type: !NumberEnum
     - value: 0
       desc: cannot be in water
@@ -78,6 +80,8 @@ syntax:
     - value: 2
       desc: must be in water
       since: null
+    optional: true
+    default: '0'
   - !Item
     name: maxGrad
     desc: 'maximum terrain gradient (hill steepness). A quite small non-zero value could result in failure to find suitable position. Recommended: 0.1+'
@@ -86,7 +90,7 @@ syntax:
     default: '0'
   - !Item
     name: shoreMode
-    desc: (Optional, default 0) shore mode. Can be one of
+    desc: shore mode. Can be one of
     type: !NumberEnum
     - value: 0
       desc: does not have to be at a shore
@@ -94,6 +98,8 @@ syntax:
     - value: 1
       desc: must be at a shore
       since: null
+    optional: true
+    default: '0'
   - !Item
     name: blacklistPos
     desc: |-

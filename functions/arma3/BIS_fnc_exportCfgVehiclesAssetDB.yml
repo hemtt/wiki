@@ -9,20 +9,28 @@ syntax:
   right: !Array
   - !Item
     name: side
-    desc: (Optional, default <sqf inline>[4,5,6,7,8,9]</sqf>) [[side]] selection, can be
+    desc: |-
+      [[side]] selection, can be:
+      * 0: OPFOR / CSAT
+      * 1: BLUFOR / NATO
+      * 2: Independent / Guerrilla
+      * 3: Civilian
+      * 4: Unknown
+      * 5: Enemy
+      * 6: Friendly
+      * 7: Logic
+      * 8: Empty
+      * 9: AmbientLife
     type: !OneOf
-    - type: !StringEnum
-      - value: CSAT
-        desc: null
-        since: null
-      - value: NATO
-        desc: null
-        since: null
-      - value: Guerrilla
-        desc: null
-        since: null
+    - type: !ArrayUnsized
+        value: Anything
       desc: null
       since: null
+    - type: Number
+      desc: null
+      since: null
+    optional: true
+    default: <sqf inline>[4,5,6,7,8,9]</sqf>
   - !Item
     name: category
     desc: |-

@@ -47,14 +47,22 @@ syntax:
     default: 'true'
   - !Item
     name: mode
-    desc: (Optional, default 1) defines what the function will do, can be
+    desc: defines what the function will do, can be
     type: !NumberEnum
     - value: -1
       desc: remove given items
       since: null
+    - value: 0
+      desc: return current content
+      since: null
+    - value: 1
+      desc: add given items
+      since: null
+    optional: true
+    default: '1'
   - !Item
     name: itemType
-    desc: (Optional, default 0) define the item type, can be
+    desc: define the item type, can be
     type: !NumberEnum
     - value: 0
       desc: items
@@ -68,6 +76,8 @@ syntax:
     - value: 3
       desc: backpacks
       since: null
+    optional: true
+    default: '0'
 groups:
 - Inventory
 since:

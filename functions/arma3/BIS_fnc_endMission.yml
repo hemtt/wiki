@@ -16,7 +16,6 @@ syntax:
   - !Item
     name: endName
     desc: |-
-      (Optional, default "end1")
       * [[String]] - end type from <sqf inline>configFile >> "CfgDebriefing"</sqf>. Same as with [[endMission]] and [[failMission]]
       * [[Array]] - in format [endName, ID], will be composed to "endName_ID" string
     type: !OneOf
@@ -36,6 +35,8 @@ syntax:
         since: null
       desc: null
       since: null
+    optional: true
+    default: '"end1"'
   - !Item
     name: isVictory
     desc: '[[true]] for successful end, false for failed end'

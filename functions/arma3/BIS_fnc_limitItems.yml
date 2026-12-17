@@ -19,11 +19,14 @@ syntax:
     type: Object
   - !Item
     name: chanceNVG
-    desc: |-
-      chance to keep NVGs in % (range 0..100)
-      * 0 = NVGs are always removed
-      * 100 = NVGs are always kept
-    type: Number
+    desc: chance to keep NVGs in % (range 0..100)
+    type: !NumberEnum
+    - value: 0
+      desc: NVGs are always removed
+      since: null
+    - value: 100
+      desc: NVGs are always kept
+      since: null
     optional: true
     default: '50'
   - !Item

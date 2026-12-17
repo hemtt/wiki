@@ -25,50 +25,59 @@ syntax:
     type: !ArraySized
     - name: baseClassname
       type: String
+      optional: true
       default: '""'
       desc: Base classname of the rack (Without ID)
       since: null
     - name: rackname
       type: String
+      optional: true
       default: '""'
       desc: Rackname - this is diplayed to the user. Ideally short
       since: null
     - name: rackShortName
       type: String
+      optional: true
       default: '""'
       desc: Rack short name - displayed in GUI information. Max 4 characters
       since: null
     - name: element3
       type: Boolean
+      optional: true
       default: 'false'
       desc: Is mounted radio removable
       since: null
     - name: access
       type: !ArrayUnsized
         value: Anything
+      optional: true
       default: '["inside"]'
       desc: Access - Determines who can use the rack
       since: null
     - name: disabledPositions
       type: !ArrayUnsized
         value: Anything
+      optional: true
       default: '[]'
       desc: Disabled positions - Blacklist rack use positions
       since: null
     - name: baseClassname
       type: String
+      optional: true
       default: '""'
       desc: Base classname of the mounted radio (Without ID). Empty string for no radio
       since: null
     - name: components
       type: !ArrayUnsized
         value: Anything
+      optional: true
       default: '[]'
       desc: Components
       since: null
     - name: connectedIntercoms
       type: !ArrayUnsized
         value: Anything
+      optional: true
       default: '[]'
       desc: Connected intercoms
       since: null

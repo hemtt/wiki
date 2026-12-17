@@ -19,7 +19,6 @@ syntax:
   - !Item
     name: instant
     desc: |-
-      (Optional, default [[false]])
       * [[Boolean]] - when [[true]], animation is instant ("FlagAnimationDone" EH is not called in this case)
       * [[Number]] - animation duration multiplier
     type: !OneOf
@@ -29,6 +28,8 @@ syntax:
     - type: Number
       desc: null
       since: null
+    optional: true
+    default: 'false'
 groups:
 - Object Manipulation
 argument_loc: Global

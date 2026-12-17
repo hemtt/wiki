@@ -11,6 +11,23 @@ syntax:
     name: paramClass
     desc: class name of one of [[Mission Parameters]]
     type: String
+- call: !Unary
+  - paramClass
+  - defaultValue
+  ret:
+    type: Number
+    desc: param value
+  right: !Array
+  - !Item
+    name: paramClass
+    desc: class name of one of [[Mission Parameters]]
+    type: String
+  - !Item
+    name: defaultValue
+    desc: default value to return if ''paramClass'' does not exist
+    type: Number
+    optional: true
+    default: '0'
 groups:
 - Mission Parameters
 since:

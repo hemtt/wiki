@@ -8,6 +8,7 @@ syntax:
   - markersHide
   - markersShow
   - endPosition
+  - codeEnd
   ret:
     type: Nothing
   right: !Array
@@ -55,6 +56,12 @@ syntax:
     type: String
     optional: true
     default: '""'
+  - !Item
+    name: codeEnd
+    desc: code executed when briefing is done
+    type: Code
+    optional: true
+    default: '{{hl|{}}}'
 groups:
 - Systems
 - Briefing

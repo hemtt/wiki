@@ -28,11 +28,13 @@ syntax:
     type: !ArraySized
     - name: explosive
       type: Object
+      optional: true
       default: objNull
       desc: Explosive
       since: null
     - name: fuseTime
       type: Number
+      optional: true
       default: '0'
       desc: Fuse time
       since: null
@@ -49,4 +51,4 @@ examples:
   [player, 100, [cursorObject, 1], "ACE_Clacker"] call ace_explosives_fnc_detonateExplosive; // has to be within range
   [player, -1, [cursorObject, 1], "ACE_Cellphone"] call ace_explosives_fnc_detonateExplosive; // range ignored
 public: true
-source: https://github.com/acemod/ace3/blob/e3df31757686ffc57166f2d81e0864a43c23a5c8/addons/explosives/functions/fnc_detonateExplosive.sqf
+source: https://github.com/acemod/ace3/blob/1ff9e8b08e5c14a03ff553a6979607259e95a632/addons/explosives/functions/fnc_detonateExplosive.sqf

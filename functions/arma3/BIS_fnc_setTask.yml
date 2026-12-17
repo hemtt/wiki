@@ -135,7 +135,7 @@ syntax:
   - !Item
     name: state
     desc: |-
-      (Optional) task state
+      task state
       * [[String]] - can be one of following:
       ** "CREATED"
       ** "ASSIGNED"
@@ -151,6 +151,7 @@ syntax:
     - type: Boolean
       desc: null
       since: null
+    optional: true
   - !Item
     name: priority
     desc: priority. When a current task is completed, system select a next one with the larges priority >{{=}} 0

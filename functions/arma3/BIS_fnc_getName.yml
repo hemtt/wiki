@@ -6,6 +6,8 @@ desc: |-
 syntax:
 - call: !Unary
   - object
+  - forcedWhenDead
+  - maxCharacters
   ret:
     type: String
     desc: unit's name
@@ -14,6 +16,18 @@ syntax:
     name: object
     desc: object whose name should be returned
     type: Object
+  - !Item
+    name: forcedWhenDead
+    desc: forces the function to do [[name]] on the unit if it's dead and has no name saved in the variable. Might have inconsistent results.
+    type: Boolean
+    optional: true
+    default: 'false'
+  - !Item
+    name: maxCharacters
+    desc: the name returned will be limited to this length. -1 for no limit. The name saved to the variable is not limited.
+    type: Number
+    optional: true
+    default: '-1'
 groups:
 - Object Manipulation
 since:

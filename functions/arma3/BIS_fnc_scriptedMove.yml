@@ -10,6 +10,7 @@ syntax:
   - code
   - walkAnim
   - completionRadius
+  - turnSpeedCoef
   - endAnim
   ret:
     type: !OneOf
@@ -64,6 +65,12 @@ syntax:
     type: Number
     optional: true
     default: '0.5'
+  - !Item
+    name: turnSpeedCoef
+    desc: how quickly the unit turns towards next waypoint (fast 0.1 ... 10 slow). The turnSpeedCoef given with individual waypoint position overrides global value
+    type: Number
+    optional: true
+    default: '1.0'
   - !Item
     name: endAnim
     desc: when unit reaches last point, this is the animation to be played immediately. Use "" to let last walkAnim run in full

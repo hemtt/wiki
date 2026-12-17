@@ -57,7 +57,7 @@ syntax:
     default: '""'
   - !Item
     name: targets
-    desc: of these - (Optional, default 0) where to execute; [[true]] means every machine, [[false]] the server only, the other types are passed to [[remoteExec]] as targets
+    desc: of these - where to execute; [[true]] means every machine, [[false]] the server only, the other types are passed to [[remoteExec]] as targets
     type: !OneOf
     - type: Boolean
       desc: null
@@ -81,6 +81,8 @@ syntax:
         value: Anything
       desc: null
       since: null
+    optional: true
+    default: '0'
   - !Item
     name: isPersistent
     desc: '[[true]] to also execute for every [[Multiplayer Scripting#Join In Progress|JIP]] client'

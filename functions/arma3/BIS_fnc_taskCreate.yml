@@ -134,10 +134,11 @@ syntax:
       - name: precision
         type: Boolean
         default: null
-        desc: '[[false]] to use ''''owners knowledge of ''''target'''', [[true]] to force display even if ''''target'''' is unknown to ''''owner'''''
+        desc: '[[false]] to use ''''owner''''<nowiki/>''s knowledge of ''''target'''', [[true]] to force display even if ''''target'''' is unknown to ''''owner'''''
         since: null
       desc: as used by [[setSimpleTaskTarget]]
       since: null
+    optional: true
   - !Item
     name: state
     desc: |-
@@ -154,6 +155,8 @@ syntax:
     - type: Number
       desc: null
       since: null
+    optional: true
+    default: '"CREATED"'
   - !Item
     name: priority
     desc: priority. When the current task is completed, the system selects the one with the largest priority >= 0. To avoid auto assignment of that task, give it a priority of -1.

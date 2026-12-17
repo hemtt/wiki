@@ -26,16 +26,19 @@ syntax:
     type: !ArraySized
     - name: showDeltaChange
       type: Boolean
+      optional: true
       default: 'true'
       desc: Show Delta change
       since: null
     - name: sliderMinValue
       type: Number
+      optional: true
       default: '0'
       desc: Slider Min Value
       since: null
     - name: sliderMaxValue
       type: Number
+      optional: true
       default: '0'
       desc: 'Slider Max Value For Anything else: + 0: Number of structured text lines <NUMBER>'
       since: null
@@ -49,4 +52,4 @@ examples:
   ["multiLine text", {"Line 1 <br/>Line 2"}, [2]] call ace_common_fnc_watchVariable
   ["player names", {allPlayers apply {name _x}}, [5]] call ace_common_fnc_watchVariable // handles any data types
 public: true
-source: https://github.com/acemod/ace3/blob/e3df31757686ffc57166f2d81e0864a43c23a5c8/addons/common/functions/fnc_watchVariable.sqf
+source: https://github.com/acemod/ace3/blob/1ff9e8b08e5c14a03ff553a6979607259e95a632/addons/common/functions/fnc_watchVariable.sqf

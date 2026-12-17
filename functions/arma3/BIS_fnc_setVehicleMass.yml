@@ -15,7 +15,6 @@ syntax:
   - !Item
     name: animationInformation
     desc: |-
-      (Optional, default <sqf inline>[]</sqf>)
       * [[Boolean]] - [[true]] to take current animations mass in consideration, [[false]] to set "raw" mass
       * [[Array]] - animation sources and phases to format ["animationSource1", 1, "animationSource2", 0, ...]
     type: !OneOf
@@ -26,6 +25,8 @@ syntax:
         value: Anything
       desc: null
       since: null
+    optional: true
+    default: <sqf inline>[]</sqf>
   - !Item
     name: massDifference
     desc: value to add to the mass (can be negative)

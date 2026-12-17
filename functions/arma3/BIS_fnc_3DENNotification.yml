@@ -9,6 +9,7 @@ syntax:
   - type
   - duration
   - animate
+  - volume
   ret:
     type: Number
     desc: selected Mode
@@ -41,6 +42,14 @@ syntax:
     type: Boolean
     optional: true
     default: 'true'
+  - !Item
+    name: volume
+    desc: volume adjustment
+    type: Number
+    optional: true
+    default: '1'
+    since:
+      arma3: '2.10'
 groups:
 - Eden Editor
 effect_loc: Local

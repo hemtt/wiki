@@ -49,11 +49,13 @@ syntax:
     type: !ArraySized
     - name: showBar
       type: Boolean
+      optional: true
       default: 'false'
       desc: Show bar
       since: null
     - name: showText
       type: Boolean
+      optional: true
       default: 'false'
       desc: Show text
       since: null
@@ -63,16 +65,19 @@ syntax:
     type: !ArraySized
     - name: barCode
       type: Code
+      optional: true
       default: '{}'
       desc: Bar code
       since: null
     - name: textCode
       type: Code
+      optional: true
       default: '{}'
       desc: Text code
       since: null
     - name: conditionCode
       type: Code
+      optional: true
       default: '{true}'
       desc: Condition code
       since: null
@@ -89,4 +94,4 @@ examples:
       getNumber (_itemCfg >> _statsArray select 0)
   }, {true}]] call ace_arsenal_fnc_addStat
 public: true
-source: https://github.com/acemod/ace3/blob/e3df31757686ffc57166f2d81e0864a43c23a5c8/addons/arsenal/functions/fnc_addStat.sqf
+source: https://github.com/acemod/ace3/blob/1ff9e8b08e5c14a03ff553a6979607259e95a632/addons/arsenal/functions/fnc_addStat.sqf

@@ -73,10 +73,12 @@ syntax:
     - type: Code
       desc: returned value of code
       since: null
+    optional: true
+    default: 'false'
   - !Item
     name: code
     desc: |-
-      (Optional, default <sqf inline>{ true }</sqf>) can be
+      can be
       * [[Code]] - executed at the start of every sentence (arguments are same as in kbAddTopic event handler)
       * [[Array]] with [code, arguments] - code with arguments
       ** code: [[Code]]
@@ -98,6 +100,8 @@ syntax:
         since: null
       desc: null
       since: null
+    optional: true
+    default: <sqf inline>{ true }</sqf>
   - !Item
     name: speakers
     desc: |-
@@ -111,6 +115,8 @@ syntax:
     - type: Boolean
       desc: 'when true, dummy logics will be created for all actor units which doesn''t exist (default: false or value of ''BIS_fnc_kbTell_createDummy'' variable)'
       since: null
+    optional: true
+    default: <sqf inline>[]</sqf>
   - !Item
     name: soundVolume
     desc: music and sound volumes lowering ratio during the conversation, range 0..1 (e.g 0 = no music, 0.25 = a quarter of the current volume, 1 or out of range = no change)

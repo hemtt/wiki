@@ -7,6 +7,9 @@ syntax:
   - length
   - playRate
   - loop
+  - reverse
+  - playOnStart
+  - destroyWhenFinished
   ret:
     type: Nothing
   right: !Array
@@ -38,6 +41,24 @@ syntax:
     type: Boolean
     optional: true
     default: <sqf inline>_timeline getVariable ["Loop", false]</sqf>
+  - !Item
+    name: reverse
+    desc: '[[true]] - reverse, [[false]] - Do not reverse'
+    type: Boolean
+    optional: true
+    default: <sqf inline>_timeline getVariable ["Reverse", false]</sqf>
+  - !Item
+    name: playOnStart
+    desc: '[[true]] - play at scenario start, [[false]] - Do not play at scenario start'
+    type: Boolean
+    optional: true
+    default: <sqf inline>_timeline getVariable ["PlayFromStart", false]</sqf>
+  - !Item
+    name: destroyWhenFinished
+    desc: '[[true]] - Destroy when done, [[false]] - Do not destroy when done'
+    type: Boolean
+    optional: true
+    default: <sqf inline>_timeline getVariable ["DestroyWhenFinished", false]</sqf>
 groups:
 - Timeline
 since:

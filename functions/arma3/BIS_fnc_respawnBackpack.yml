@@ -3,10 +3,21 @@ desc: |-
   Handles respawn camps functionality. Whoever "assembles" a camp from backpack it will receive a new respawn position. When backpack object has 'respawnNearbyPlayers' attribute set to 1, nearby players will receive the respawn position as well.
   {{Feature|important|Only for use with respawn camp event handlers!}}
 syntax:
-- call: !Unary []
+- call: !Unary
+  - mode
+  - arguments
   ret:
     type: Nothing
-  right: !Array []
+  right: !Array
+  - !Item
+    name: mode
+    desc: mode
+    type: String
+  - !Item
+    name: arguments
+    desc: mode arguments
+    type: !ArrayUnsized
+      value: Anything
 groups:
 - Respawn
 since:

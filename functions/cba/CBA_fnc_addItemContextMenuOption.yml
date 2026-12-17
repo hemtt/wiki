@@ -74,11 +74,13 @@ syntax:
     - type: !ArraySized
       - name: conditionEnable
         type: Code
+        optional: true
         default: '{true}'
         desc: Menu option is enabled and executed only if this condition reports 'true'
         since: null
       - name: conditionShow
         type: Code
+        optional: true
         default: '{true}'
         desc: 'Menu option is shown only if this condition reports ''true''. - Passed arguments: params ["_unit", "_container", "_item", "_slot", "_params", "_id"];'
         since: null

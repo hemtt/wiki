@@ -34,22 +34,26 @@ syntax:
     - name: position2d3d
       type: !ArrayUnsized
         value: Anything
+      optional: true
       default: '[0, 0, 0]'
       desc: Position 2D/3D
       since: null
     - name: text
       type: String
+      optional: true
       default: '""'
       desc: Text
       since: null
     - name: markerType
       type: String
+      optional: true
       default: '"mil_dot"'
       desc: Marker Type or Icon Name
       since: null
     - name: color
       type: !ArrayUnsized
         value: Anything
+      optional: true
       default: '[1, 0, 0, 1]'
       desc: Color
       since: null
@@ -85,4 +89,4 @@ examples:
   [getPos player, 0.3, [], 1] call ace_slideshow_fnc_mapImage
   [[5000, 5000], 0.5, [[getpos player, "obj"]], 2, {}] call ace_slideshow_fnc_mapImage
 public: true
-source: https://github.com/acemod/ace3/blob/e3df31757686ffc57166f2d81e0864a43c23a5c8/addons/slideshow/functions/fnc_mapImage.sqf
+source: https://github.com/acemod/ace3/blob/1ff9e8b08e5c14a03ff553a6979607259e95a632/addons/slideshow/functions/fnc_mapImage.sqf

@@ -17,12 +17,17 @@ syntax:
     type: Object
   - !Item
     name: mode
-    desc: |-
-      can be:
-      * 1 = primary weapon
-      * 2 = secondary weapon
-      * 3 = handgun
-    type: Number
+    desc: can be
+    type: !NumberEnum
+    - value: 1
+      desc: primary weapon
+      since: null
+    - value: 2
+      desc: secondary weapon
+      since: null
+    - value: 3
+      desc: handgun
+      since: null
     optional: true
     default: '0'
   - !Item

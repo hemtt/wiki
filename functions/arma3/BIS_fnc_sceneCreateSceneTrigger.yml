@@ -7,6 +7,7 @@ syntax:
   - timeout
   - triggerSize
   - triggerPosition
+  - deleteTrigger
   ret:
     type: Nothing
   right: !Array
@@ -30,6 +31,10 @@ syntax:
     name: triggerPosition
     desc: where to create the trigger
     type: Position
+  - !Item
+    name: deleteTrigger
+    desc: if [[true]], trigger will be deleted
+    type: Boolean
 groups:
 - Scenes
 since:

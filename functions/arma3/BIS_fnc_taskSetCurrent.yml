@@ -7,6 +7,21 @@ syntax:
   right: !Item
     name: taskName
     type: String
+- call: !Unary
+  - taskName
+  - showNotification
+  ret:
+    type: Boolean
+  right: !Array
+  - !Item
+    name: taskName
+    type: String
+  - !Item
+    name: showNotification
+    desc: '[[true]] to show notification, [[false]] to disable it'
+    type: Boolean
+    optional: true
+    default: 'true'
 groups:
 - Tasks
 argument_loc: Global
