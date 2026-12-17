@@ -50,6 +50,28 @@ pub fn normalize(input: &str) -> String {
     to_key(&to_title(input))
 }
 
+/// Characters a key or name may have that a file name can't: `/` anywhere, the
+/// others on Windows, where one such file fails the checkout of the dist branch.
+const FILE_ESCAPES: [(char, &str); 3] = [('/', "%2F"), ('*', "%2A"), (':', "%3A")];
+
+/// The name, without extension, of the `dist/` file of a key or name.
+#[must_use]
+pub fn to_file_stem(key: &str) -> String {
+    FILE_ESCAPES
+        .iter()
+        .fold(key.to_string(), |s, (ch, escape)| s.replace(*ch, escape))
+}
+
+/// The key or name of a `dist/` file, from its name without extension.
+#[must_use]
+pub fn from_file_stem(stem: &str) -> String {
+    FILE_ESCAPES
+        .iter()
+        .fold(stem.to_string(), |s, (ch, escape)| {
+            s.replace(escape, &ch.to_string())
+        })
+}
+
 /// The SQF command a page key documents.
 #[must_use]
 pub fn command_name(key: &str) -> String {
@@ -111,6 +133,20 @@ mod tests {
     fn roundtrip() {
         for title in ["a == b", "a % b", "+", "a && b", "a ^ b", "setDir", "-"] {
             assert_eq!(to_title(&to_key(title)), title);
+        }
+    }
+
+    #[test]
+    fn file_stems() {
+        for (key, stem) in [
+            ("a_*_b", "a_%2A_b"),
+            ("a_:_b", "a_%3A_b"),
+            ("a_/_b", "a_%2F_b"),
+            ("a_%25_b", "a_%25_b"),
+            ("setDir", "setDir"),
+        ] {
+            assert_eq!(to_file_stem(key), stem);
+            assert_eq!(from_file_stem(stem), key);
         }
     }
 

@@ -199,7 +199,7 @@ pub fn dist_dir() -> PathBuf {
 pub fn dist_path(namespace: EventHandlerNamespace, id: &str) -> PathBuf {
     dist_dir()
         .join(namespace.to_string())
-        .join(format!("{}.yml", id.replace('/', "%2F")))
+        .join(format!("{}.yml", title::to_file_stem(id)))
 }
 
 /// Write a parsed handler to `dist/events`. Returns whether the file changed.
@@ -233,7 +233,7 @@ pub fn dist_ids() -> Vec<(EventHandlerNamespace, String)> {
         for entry in dir.flatten() {
             let name = entry.file_name().to_string_lossy().to_string();
             if let Some(id) = name.strip_suffix(".yml") {
-                ids.push((*ns, id.replace("%2F", "/")));
+                ids.push((*ns, title::from_file_stem(id)));
             }
         }
     }

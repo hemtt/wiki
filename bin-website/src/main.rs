@@ -13,6 +13,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
+use arma3_wiki_api::title;
 use arma3_wiki_github::report::Report;
 use arma3_wiki_model::{
     Command, ConfigReference, EventHandlerNamespace, Function, ParsedEventHandler, Stringtable,
@@ -528,7 +529,7 @@ fn load_commands(dist: &Path) -> Result<Vec<(String, Command)>, String> {
         .map(|path| {
             let key = path
                 .file_stem()
-                .map_or_default(|s| s.to_string_lossy().replace("%2F", "/"));
+                .map_or_default(|s| title::from_file_stem(&s.to_string_lossy()));
             Ok((key, read(path)?))
         })
         .collect()

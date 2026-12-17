@@ -18,8 +18,9 @@ export class DataLinksComponent {
 
     readonly yaml = computed(() => {
         const e = this.entry();
-        // file names are the key with `/` escaped; `%` must be escaped again in a URL
-        const file = (name: string) => encodeURIComponent(name.replace(/\//g, '%2F'));
+        // file names are the key with `/`, `*` and `:` escaped; `%` must be escaped again in a URL
+        const file = (name: string) =>
+            encodeURIComponent(name.replace(/\//g, '%2F').replace(/\*/g, '%2A').replace(/:/g, '%3A'));
         switch (e.k) {
             case 'c':
                 return `${DIST}commands/${file(e.i)}.yml`;

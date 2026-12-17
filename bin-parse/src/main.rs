@@ -511,7 +511,7 @@ fn remove_stale_commands(keys: &[String]) -> Result<Vec<String>, String> {
     let mut stale = Vec::new();
     for entry in entries.flatten() {
         let name = entry.file_name().to_string_lossy().to_string();
-        let Some(key) = name.strip_suffix(".yml").map(|k| k.replace("%2F", "/")) else {
+        let Some(key) = name.strip_suffix(".yml").map(title::from_file_stem) else {
             continue;
         };
         existing += 1;

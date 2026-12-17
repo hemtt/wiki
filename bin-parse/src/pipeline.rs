@@ -304,8 +304,8 @@ fn fix_see_other(outcomes: &mut BTreeMap<String, Outcome>) {
 
 #[must_use]
 pub fn dist_path(key: &str) -> PathBuf {
-    // `key` is already URL-encoded: don't encode it again.
-    let file = format!("{}.yml", key.replace('/', "%2F"));
+    // `key` is already URL-encoded: only escape what a file name can't have.
+    let file = format!("{}.yml", title::to_file_stem(key));
     if is_function(key) {
         Path::new(DIST_FUNCTIONS).join(ARMA3_PACKAGE).join(file)
     } else {

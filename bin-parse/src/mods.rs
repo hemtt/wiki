@@ -7,6 +7,7 @@ use std::{
     process::Command,
 };
 
+use arma3_wiki_api::title;
 use arma3_wiki_model::{Function, parser::function_header};
 
 use crate::pipeline::{DIST_FUNCTIONS, Status};
@@ -304,7 +305,7 @@ pub fn parse_all(packages: &[String], offline: bool) -> Result<Vec<ModOutcome>, 
 pub fn dist_path(package: &str, name: &str) -> PathBuf {
     Path::new(DIST_FUNCTIONS)
         .join(package)
-        .join(format!("{}.yml", name.replace('/', "%2F")))
+        .join(format!("{}.yml", title::to_file_stem(name)))
 }
 
 /// Write a function to `dist/functions`. Returns whether the file changed.
@@ -335,7 +336,7 @@ pub fn dist_names(package: &str) -> Vec<String> {
         .flatten()
         .filter_map(|e| {
             let name = e.file_name().to_string_lossy().to_string();
-            name.strip_suffix(".yml").map(|n| n.replace("%2F", "/"))
+            name.strip_suffix(".yml").map(title::from_file_stem)
         })
         .collect();
     names.sort();
