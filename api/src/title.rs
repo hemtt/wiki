@@ -72,7 +72,11 @@ pub fn command_name(key: &str) -> String {
         "a_less_b" => "<",
         "a_or_b" => "||",
         "config_greater_greater_name" => ">>",
-        _ => return to_title(key),
+        // MediaWiki shows `diag_log` as "diag log": the key has the real name
+        _ => {
+            return urlencoding::decode(key)
+                .map_or_else(|_| key.to_string(), std::borrow::Cow::into_owned);
+        }
     }
     .to_string()
 }
@@ -90,6 +94,17 @@ mod tests {
         assert_eq!(to_key("! a"), "!_a");
         assert_eq!(to_key("a greater= b"), "a_greater%3D_b");
         assert_eq!(to_key("setDir"), "setDir");
+    }
+
+    #[test]
+    fn command_names() {
+        assert_eq!(command_name("a_%3D%3D_b"), "==");
+        assert_eq!(command_name("setDir"), "setDir");
+        assert_eq!(command_name("diag_log"), "diag_log");
+        assert_eq!(
+            command_name("buldozer_IsEnabledRoadDiag"),
+            "buldozer_IsEnabledRoadDiag"
+        );
     }
 
     #[test]
