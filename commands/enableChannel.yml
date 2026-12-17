@@ -70,6 +70,8 @@ syntax:
   - channelID
   - - chat
     - VoN
+    - enableMapMarkers
+    - enableMapDrawing
   ret:
     type: Nothing
   left: !Item
@@ -85,6 +87,22 @@ syntax:
     name: VoN
     desc: '[[true]] to enable voice chat'
     type: Boolean
+  - !Item
+    name: enableMapMarkers
+    desc: '[[true]] to enable map marker placement'
+    type: Boolean
+    optional: true
+    default: 'true'
+    since:
+      arma3: '2.22'
+  - !Item
+    name: enableMapDrawing
+    desc: '[[true]] to enable drawing on the map'
+    type: Boolean
+    optional: true
+    default: 'true'
+    since:
+      arma3: '2.22'
   since:
     arma3: '1.60'
 argument_loc: Unspecified

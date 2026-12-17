@@ -36,8 +36,9 @@ syntax:
         - name: expectedDataTypes
           type: !ArrayUnsized
             value: Anything
+          optional: true
           default: null
-          desc: 'of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.'
+          desc: 'of direct [[:Category: Data Types|Data Types]] - checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.'
           since: null
         - name: expectedArrayCount
           type: !OneOf
@@ -48,6 +49,7 @@ syntax:
               value: Anything
             desc: null
             since: null
+          optional: true
           default: null
           desc: a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.
           since: null
@@ -89,8 +91,9 @@ syntax:
         - name: expectedDataTypes
           type: !ArrayUnsized
             value: Anything
+          optional: true
           default: null
-          desc: 'of direct [[:Category: Data Types|Data Types]] - (Optional) checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.'
+          desc: 'of direct [[:Category: Data Types|Data Types]] - checks if passed value is one of listed Data Types. If not, default value is used instead. Empty array [] means every data type is accepted.'
           since: null
         - name: expectedArrayCount
           type: !OneOf
@@ -101,6 +104,7 @@ syntax:
               value: Anything
             desc: null
             since: null
+          optional: true
           default: null
           desc: a single size or array of sizes. If passed input value is an array, checks that it has a certain number of elements. If not, default value is used instead. Empty array [] means any size is accepted.
           since: null

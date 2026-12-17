@@ -40,7 +40,6 @@ syntax:
     optional: true
   - !Item
     name: flags
-    desc: (Optional)
     type: !NumberEnum
     - value: 1
       desc: CF_ONLY_WATER
@@ -60,6 +59,7 @@ syntax:
     - value: 32
       desc: CF_ALL_OBJECTS (Usable only with CF_FIRST_CONTACT and it will check one contact per object)
       since: null
+    optional: true
 - call: !Unary
   - - elementN
   ret:
@@ -85,16 +85,19 @@ syntax:
           since: null
         - name: ignoreObj1
           type: Object
+          optional: true
           default: null
           desc: object to ignore
           since: null
         - name: ignoreObj2
           type: Object
+          optional: true
           default: null
           desc: object to ignore
           since: null
         - name: sortByDistance
           type: Boolean
+          optional: true
           default: null
           desc: '[[true]]: furthest object first, closest object last; [[false]]: unsorted'
           since: null
@@ -118,6 +121,7 @@ syntax:
           - value: 32
             desc: CF_ALL_OBJECTS (Usable only with CF_FIRST_CONTACT and it will check one contact per object)
             since: null
+          optional: true
           default: null
           desc: null
           since: null

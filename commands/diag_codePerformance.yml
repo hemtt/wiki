@@ -1,4 +1,4 @@
-name: diag codePerformance
+name: diag_codePerformance
 desc: |-
   Attempts to run given code with given arguments given number of cycles in unscheduled environment and returns average time it took to run the code as well as actual number of executions performed.
   The command will return as soon as possible if the tested code is slow and the duration of the command exceeds 1 second.
@@ -12,6 +12,7 @@ syntax:
   - code
   - arguments
   - cycles
+  - ignoreTimeLimit
   ret:
     type: !ArraySized
     - name: duration
@@ -41,6 +42,14 @@ syntax:
     type: Number
     optional: true
     default: '100000'
+  - !Item
+    name: ignoreTimeLimit
+    desc: ignore the 1 second timelimit, and always run the provided number of cycles (except in multiplayer)
+    type: Boolean
+    optional: true
+    default: 'false'
+    since:
+      arma3: '2.14'
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

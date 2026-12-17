@@ -24,6 +24,7 @@ syntax:
     - killer
     - instigator
     - allowResurrection
+    - shot
   ret:
     type: Nothing
   left: !Item
@@ -74,6 +75,14 @@ syntax:
     type: Boolean
     optional: true
     default: 'false'
+    since:
+      arma3: '2.22'
+  - !Item
+    name: shot
+    desc: shot that caused the damage.
+    type: Object
+    optional: true
+    default: objNull
     since:
       arma3: '2.22'
   since:

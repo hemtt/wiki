@@ -10,8 +10,20 @@ syntax:
     type: Anything
   left: !Item
     name: construct
-    desc: ([[while]]), [[With Type]] ([[with]]), [[For Type]] ([[for]]), [[Switch Type]] ([[switch]])
-    type: WhileType
+    desc: from [[while]], [[with]], [[for]] or [[switch]]
+    type: !OneOf
+    - type: WhileType
+      desc: null
+      since: null
+    - type: WithType
+      desc: null
+      since: null
+    - type: ForType
+      desc: null
+      since: null
+    - type: SwitchType
+      desc: null
+      since: null
   right: !Item
     name: code
     type: Code

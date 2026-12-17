@@ -27,34 +27,29 @@ syntax:
   left: !Item
     name: map
     type: Control
-  right: !Item
-    name: '[objects,editorType,condition,scope,subordinatesAlso]'
-    type: !ArraySized
-    - name: objects
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: editorType
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: condition
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: scope
-      type: Anything
-      default: null
-      desc: null
-      since: null
-    - name: subordinatesAlso
-      type: Anything
-      default: null
-      desc: null
-      since: null
+  right: !Array
+  - !Item
+    name: objects
+    type: !ArrayUnsized
+      value: !OneOf
+      - type: Object
+        desc: null
+        since: null
+      - type: String
+        desc: null
+        since: null
+  - !Item
+    name: editorType
+    type: String
+  - !Item
+    name: condition
+    type: String
+  - !Item
+    name: scope
+    type: String
+  - !Item
+    name: subordinatesAlso
+    type: Boolean
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

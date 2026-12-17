@@ -22,8 +22,17 @@ syntax:
   right: !Array
   - !Item
     name: center
-    desc: ([[Position#PositionASL|PositionASL]] if ''radius'' is negative!) or [[Object]]
-    type: Position3dAGL
+    desc: center of the waypoint placement; [[Position#PositionASL|PositionASL]] must be used if ''radius'' is negative!
+    type: !OneOf
+    - type: Position3dAGL
+      desc: null
+      since: null
+    - type: Position3dASL
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since: null
   - !Item
     name: radius
     desc: random waypoint placement within ''radius'' from ''center''; {{GVI|arma3|1.90|size= 0.75}} -1 can be used for exact waypoint placement

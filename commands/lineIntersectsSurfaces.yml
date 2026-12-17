@@ -189,21 +189,25 @@ syntax:
           since: null
         - name: ignoreObj1
           type: Object
+          optional: true
           default: objNull
           desc: first object to ignore
           since: null
         - name: ignoreObj2
           type: Object
+          optional: true
           default: objNull
           desc: second object to ignore
           since: null
         - name: sortMode
           type: Boolean
+          optional: true
           default: 'true'
           desc: '[[true]]: closest to furthest, [[false]]: furthest to closest'
           since: null
         - name: maxResults
           type: Number
+          optional: true
           default: '1'
           desc: max results to return. -1 to return every result
           since: null
@@ -230,16 +234,19 @@ syntax:
           - value: ROADWAY
             desc: only works from the top
             since: null
+          optional: true
           default: '"VIEW"'
           desc: 'primary [[LOD]] to look for intersection. Can be one of:'
           since: null
         - name: LOD2
           type: String
+          optional: true
           default: '"FIRE"'
           desc: secondary [[LOD]] to look for intersection. See ''LOD1'' for possible values
           since: null
         - name: returnUnique
           type: Boolean
+          optional: true
           default: 'true'
           desc: when [[false]], all intersections in the same object are included, otherwise only the first one
           since: null

@@ -9,8 +9,14 @@ groups:
 syntax:
 - call: !Unary parameters
   ret:
-    type: Nothing
-    desc: since {{GVI|arma3|2.20}} [[Object]]
+    type: !OneOf
+    - type: Nothing
+      desc: null
+      since: null
+    - type: Object
+      desc: null
+      since:
+        arma3: '2.20'
   right: !Item
     name: parameters
     type: ParticleArray
