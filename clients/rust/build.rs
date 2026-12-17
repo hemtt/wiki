@@ -1,9 +1,12 @@
-use rand::{Rng, distr::Alphanumeric, rng};
+use std::path::Path;
 
 use arma3_wiki_model::BRANCH;
+use git2::{Repository, ResetType, build::CheckoutBuilder};
+use rand::{Rng, distr::Alphanumeric, rng};
+
+const URL: &str = "https://github.com/hemtt/wiki";
 
 pub fn main() {
-    use git2::Repository;
     let mut tmp = std::env::temp_dir().join("arma3-wiki");
     if std::env::var("CI").is_ok() {
         if !tmp.exists() {
@@ -16,48 +19,13 @@ pub fn main() {
             .collect();
         tmp.push(random);
     }
-    let repo = Repository::open(&tmp).unwrap_or_else(|_| {
-        git2::build::RepoBuilder::new()
-            .branch(BRANCH)
-            .clone("https://github.com/hemtt/wiki", &tmp)
-            .map_err(|e| format!("Failed to clone repository: {e}"))
-            .expect("Failed to clone repository")
-    });
-    repo.find_remote("origin")
-        .and_then(|mut r| r.fetch(&[BRANCH], None, None))
-        .map_err(|e| format!("Failed to fetch remote: {e}"))
-        .expect("Failed to fetch remote");
-    let fetch_head = repo
-        .find_reference("FETCH_HEAD")
-        .map_err(|e| format!("Failed to find FETCH_HEAD: {e}"))
-        .expect("Failed to find FETCH_HEAD");
-    let commit = repo
-        .reference_to_annotated_commit(&fetch_head)
-        .map_err(|e| format!("Failed to find FETCH_HEAD: {e}"))
-        .expect("Failed to find FETCH_HEAD");
-    let analysis = repo
-        .merge_analysis(&[&commit])
-        .map_err(|e| format!("Failed to analyze merge: {e}"))
-        .expect("Failed to analyze merge");
-    if !analysis.0.is_up_to_date() && analysis.0.is_fast_forward() {
-        let mut reference = repo
-            .find_reference(format!("refs/heads/{BRANCH}").as_str())
-            .map_err(|e| format!("Failed to find reference: {e}"))
-            .expect("Failed to find reference");
-        reference
-            .set_target(commit.id(), "Fast-Forward")
-            .map_err(|e| format!("Failed to set reference: {e}"))
-            .expect("Failed to set reference");
-        repo.set_head(format!("refs/heads/{BRANCH}").as_str())
-            .map_err(|e| format!("Failed to set HEAD: {e}"))
-            .expect("Failed to set HEAD");
-        repo.checkout_head(Some(git2::build::CheckoutBuilder::default().force()))
-            .map_err(|e| format!("Failed to checkout HEAD: {e}"))
-            .expect("Failed to checkout HEAD");
-    }
+    let repo = open(&tmp).unwrap_or_else(|| clone(&tmp));
+    update(&repo)
+        .map_err(|e| format!("Failed to update repository: {e}"))
+        .expect("Failed to update repository");
     let dst = {
         let target_dir = std::env::var("OUT_DIR").expect("OUT_DIR not set");
-        std::path::Path::new(&target_dir).join("arma3-wiki")
+        Path::new(&target_dir).join("arma3-wiki")
     };
     let _ = fs_err::remove_dir_all(&dst);
     fs_extra::dir::copy(
@@ -70,4 +38,40 @@ pub fn main() {
         // we sometimes don't have permission? so don't unwrap
         let _ = fs_err::remove_dir_all(tmp);
     }
+}
+
+/// The clone of an earlier build, unless it is of another repository: older
+/// versions of this crate cloned `acemod/arma3-wiki` to the same place, and its
+/// data can't be read by this version.
+fn open(path: &Path) -> Option<Repository> {
+    let repo = Repository::open(path).ok()?;
+    let is_ours = repo
+        .find_remote("origin")
+        .is_ok_and(|remote| remote.url().is_ok_and(|url| url == URL));
+    is_ours.then_some(repo)
+}
+
+fn clone(path: &Path) -> Repository {
+    if path.exists() {
+        fs_err::remove_dir_all(path).expect("Failed to remove the old clone");
+    }
+    git2::build::RepoBuilder::new()
+        .branch(BRANCH)
+        .clone(URL, path)
+        .map_err(|e| format!("Failed to clone repository: {e}"))
+        .expect("Failed to clone repository")
+}
+
+/// Match the remote, also when its history was rewritten
+fn update(repo: &Repository) -> Result<(), git2::Error> {
+    repo.find_remote("origin")?.fetch(&[BRANCH], None, None)?;
+    let commit = repo.find_reference("FETCH_HEAD")?.peel_to_commit()?;
+    if repo.head().and_then(|head| head.peel_to_commit())?.id() != commit.id() {
+        repo.reset(
+            commit.as_object(),
+            ResetType::Hard,
+            Some(CheckoutBuilder::default().force()),
+        )?;
+    }
+    Ok(())
 }
