@@ -8,8 +8,10 @@ syntax:
     type: Nothing
   right: !Item
     name: humidity
-    desc: surface humidity in the range 0..1
-    type: Number
+    desc: surface humidity
+    type: !NumberRange
+    - 0
+    - 1
 argument_loc: Unspecified
 effect_loc: Local
 since:

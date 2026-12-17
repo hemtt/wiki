@@ -27,8 +27,16 @@ syntax:
       since: null
   - !Item
     name: locationType
-    desc: of a location class name. If "" is supplied, any nearest location is returned. Since Arma 3 2.14 locationType could be an [[Array]] of location types. See [[Location#Location Types|Location Types]]
-    type: String
+    desc: location class name, or several of them. If "" is supplied, any nearest location is returned. See [[Location#Location Types|Location Types]]
+    type: !OneOf
+    - type: String
+      desc: null
+      since: null
+    - type: !ArrayUnsized
+        value: String
+      desc: null
+      since:
+        arma3: '2.14'
   - !Item
     name: maxDistance
     desc: max search radius. Default - unlimited range.

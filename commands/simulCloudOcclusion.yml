@@ -10,8 +10,10 @@ syntax:
   - pos2
   ret:
     type: !OneOf
-    - type: Number
-      desc: (0 - no clouds, 1 - full clouds)
+    - type: !NumberRange
+      - 0
+      - 1
+      desc: 0 = no clouds, 1 = full clouds
       since: null
     - type: Nothing
       desc: If arguments are incorrect

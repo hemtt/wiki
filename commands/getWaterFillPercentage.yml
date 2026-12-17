@@ -5,8 +5,10 @@ groups:
 syntax:
 - call: !Unary obj
   ret:
-    type: Number
-    desc: water level in range 0..1 (empty to full)
+    type: !NumberRange
+    - 0
+    - 1
+    desc: water level (empty to full)
   right: !Item
     name: obj
     desc: object to manipulate

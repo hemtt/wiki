@@ -7,8 +7,10 @@ groups:
 syntax:
 - call: !Unary object
   ret:
-    type: Number
-    desc: the returned number in range (healthy) 0..1 (dead).
+    type: !NumberRange
+    - 0
+    - 1
+    desc: 0 = healthy, 1 = dead
   right: !Item
     name: object
     type: Object

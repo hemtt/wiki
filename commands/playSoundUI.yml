@@ -11,8 +11,10 @@ syntax:
   - offset
   - loop
   ret:
-    type: Number
-    desc: id of the sound (0..65535) since {{GVI|arma3|2.12|size= 0.75}} (was [[Nothing]] before that)
+    type: !NumberRange
+    - 0
+    - 65535
+    desc: id of the sound since {{GVI|arma3|2.12|size= 0.75}} (was [[Nothing]] before that)
   right: !Array
   - !Item
     name: sound
@@ -20,8 +22,10 @@ syntax:
     type: String
   - !Item
     name: volume
-    desc: sound volume clamped in range 0..5
-    type: Number
+    desc: sound volume, clamped to this range
+    type: !NumberRange
+    - 0
+    - 5
     optional: true
     default: '1'
   - !Item

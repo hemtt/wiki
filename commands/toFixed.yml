@@ -20,8 +20,10 @@ syntax:
     type: Number
   right: !Item
     name: decimals
-    desc: number of decimals to display (range 0-20)
-    type: Number
+    desc: number of decimals to display
+    type: !NumberRange
+    - 0
+    - 20
 - call: !Unary decimals
   ret:
     type: Nothing

@@ -53,14 +53,18 @@ syntax:
     type: String
   - !Item
     name: time
-    desc: normalized time, in range 0..1, where 0 = beginning of the animation, and 1 = end of the animation
-    type: Number
+    desc: normalized time, where 0 = beginning of the animation, and 1 = end of the animation
+    type: !NumberRange
+    - 0
+    - 1
     optional: true
     default: '0'
   - !Item
     name: blendFactor
-    desc: how much to blend the current animation with the new animation, in range 0..1, where 0 = current animation, and 1 = new animation. When 1 is used, the switching is instant (not smooth), similar to the first syntax.
-    type: Number
+    desc: how much to blend the current animation with the new animation, where 0 = current animation, and 1 = new animation. When 1 is used, the switching is instant (not smooth), similar to the first syntax.
+    type: !NumberRange
+    - 0
+    - 1
     optional: true
     default: '1'
   - !Item

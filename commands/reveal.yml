@@ -49,8 +49,10 @@ syntax:
     type: Object
   - !Item
     name: accuracy
-    desc: knowledge value, clamped to 0..4 range
-    type: Number
+    desc: knowledge value, clamped to this range
+    type: !NumberRange
+    - 0
+    - 4
   since:
     arma2oa: '1.60'
 argument_loc: Global

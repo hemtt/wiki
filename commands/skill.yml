@@ -11,7 +11,9 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: Number
+    type: !NumberRange
+    - 0
+    - 1
   right: !Item
     name: unit
     type: Object
@@ -19,7 +21,9 @@ syntax:
   - unit
   - skillName
   ret:
-    type: Number
+    type: !NumberRange
+    - 0
+    - 1
   left: !Item
     name: unit
     type: Object

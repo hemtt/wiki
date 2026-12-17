@@ -21,8 +21,10 @@ syntax:
   right: !Array
   - !Item
     name: n
-    desc: number of sides 3..720
-    type: Number
+    desc: number of sides
+    type: !NumberRange
+    - 3
+    - 720
   - !Item
     name: centre
     desc: ellipse's centre

@@ -5,9 +5,29 @@ groups:
 syntax:
 - call: Nular
   ret:
-    type: !ArrayUnsized
-      value: Number
-    desc: 'in [[setFog]] format: [fogValue, fogDecay, fogBase]'
+    type: !ArraySized
+    - name: fogValue
+      type: !NumberRange
+      - 0
+      - 1
+      default: null
+      desc: fog density at ''fogBase'' level
+      since: null
+    - name: fogDecay
+      type: !NumberRange
+      - -1
+      - 1
+      default: null
+      desc: decay of fog density with altitude
+      since: null
+    - name: fogBase
+      type: !NumberRange
+      - -5000
+      - 5000
+      default: null
+      desc: base altitude ([[Position#PositionASL|ASL]]) of fog (in meters)
+      since: null
+    desc: same format as [[setFog]]
 argument_loc: Unspecified
 effect_loc: Unspecified
 since:

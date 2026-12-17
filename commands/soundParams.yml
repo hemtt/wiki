@@ -13,9 +13,11 @@ syntax:
         desc: the path to the played sound file
         since: null
       - name: curPos
-        type: Number
+        type: !NumberRange
+        - 0
+        - 1
         default: null
-        desc: current play position in 0...1 range
+        desc: current play position
         since: null
       - name: length
         type: Number
@@ -47,7 +49,7 @@ syntax:
       desc: |-
         when ''sound'' is not -1:
         * path: [[String]] - the path to the played sound file
-        * curPos: [[Number]] - current play position in 0...1 range
+        * curPos: [[Number]] in range 0..1 - current play position
         * length: [[Number]] - total sound duration in seconds
         * time: [[Number]] - time passed since the start of playback
         * volume: [[Number]] - playback volume

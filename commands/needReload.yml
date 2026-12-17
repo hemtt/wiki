@@ -5,8 +5,10 @@ groups:
 syntax:
 - call: !Unary entity
   ret:
-    type: Number
-    desc: 'range: 0-1, 0: full mag, 1: empty mag'
+    type: !NumberRange
+    - 0
+    - 1
+    desc: '0: full mag, 1: empty mag'
   right: !Item
     name: entity
     desc: unit or vehicle
@@ -15,8 +17,10 @@ syntax:
   - entity
   - muzzle
   ret:
-    type: Number
-    desc: 'range: 0-1, 0: full mag, 1: empty mag'
+    type: !NumberRange
+    - 0
+    - 1
+    desc: '0: full mag, 1: empty mag'
   left: !Item
     name: entity
     desc: unit or vehicle

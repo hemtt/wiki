@@ -19,8 +19,10 @@ syntax:
     type: Object
   - !Item
     name: speed
-    desc: animation speed in m/s with which to lengthen or shorten the rope, in range 0.01..20
-    type: Number
+    desc: animation speed in m/s with which to lengthen or shorten the rope
+    type: !NumberRange
+    - 0
+    - 20
   - !Item
     name: length
     desc: 'the amount of length change in meters, in range: 0.1..100'

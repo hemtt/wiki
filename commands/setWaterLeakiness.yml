@@ -14,8 +14,10 @@ syntax:
     type: Object
   right: !Item
     name: leakiness
-    desc: in range 0..1 where 0 is waterproof and 1 is full leak
-    type: Number
+    desc: 0 is waterproof and 1 is full leak
+    type: !NumberRange
+    - 0
+    - 1
 argument_loc: Local
 effect_loc: Global
 since:

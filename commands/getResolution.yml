@@ -69,9 +69,11 @@ syntax:
       since:
         arma3: '1.94'
     - name: textureQuality
-      type: Number
+      type: !NumberRange
+      - 0
+      - 1
       default: null
-      desc: current texture quality set in user preferences in 0..1 range, where 0 is lowest, 1 is highest
+      desc: current texture quality set in user preferences, where 0 is lowest, 1 is highest
       since:
         arma3: '2.10'
 argument_loc: Unspecified

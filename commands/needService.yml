@@ -7,21 +7,27 @@ syntax:
   ret:
     type: !ArraySized
     - name: repair
-      type: Anything
+      type: !NumberRange
+      - 0
+      - 1
       default: null
       desc: null
       since: null
     - name: refuel
-      type: Anything
+      type: !NumberRange
+      - 0
+      - 1
       default: null
       desc: null
       since: null
     - name: rearm
-      type: Anything
+      type: !NumberRange
+      - 0
+      - 1
       default: null
       desc: null
       since: null
-    desc: '. Values are in range 0..1: 0: no need, 1: maximum need'
+    desc: '0: no need, 1: maximum need'
   right: !Item
     name: vehicle
     type: Object

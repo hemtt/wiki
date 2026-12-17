@@ -24,8 +24,10 @@ syntax:
     type: String
   - !Item
     name: damage
-    desc: damage value ranging 0..1, 0 being fully functional, 1 being destroyed
-    type: Number
+    desc: damage value, 0 being fully functional, 1 being destroyed
+    type: !NumberRange
+    - 0
+    - 1
   - !Item
     name: useEffects
     desc: '[[false]] to skip destruction effects'

@@ -8,8 +8,10 @@ syntax:
 - call: !Unary pos
   ret:
     type: !OneOf
-    - type: Number
-      desc: density (0-1)
+    - type: !NumberRange
+      - 0
+      - 1
+      desc: density
       since: null
     - type: Nothing
       desc: If arguments are incorrect

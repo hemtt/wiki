@@ -9,9 +9,11 @@ syntax:
   ret:
     type: !ArraySized
     - name: moveProgress
-      type: Number
+      type: !NumberRange
+      - 0
+      - 1
       default: null
-      desc: move progress in range 0-1
+      desc: move progress
       since: null
     - name: moveTime
       type: Number
@@ -34,9 +36,11 @@ syntax:
       desc: rtm step (how many meters the unit will move after finishing the animation)
       since: null
     - name: gestureProgress
-      type: Number
+      type: !NumberRange
+      - 0
+      - 1
       default: null
-      desc: gesture progress in range 0-1
+      desc: gesture progress
       since: null
     - name: gestureTime
       type: Number

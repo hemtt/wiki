@@ -32,8 +32,10 @@ syntax:
   - who
   - target
   ret:
-    type: Number
-    desc: in range of 0..4, where 4 is maximum knowledge.
+    type: !NumberRange
+    - 0
+    - 4
+    desc: 4 is maximum knowledge.
   left: !Item
     name: who
     desc: if a unit, unit's [[group]] is considered; if a vehicle, vehicle commander's [[group]] is used.

@@ -17,11 +17,13 @@ syntax:
   - !Item
     name: value
     desc: |-
-      throttle level, range 0..1
+      throttle level
       * throttle 0: fully closed
       * throttle ~0.15: average flight idle
       * throttle 1: full
-    type: Number
+    type: !NumberRange
+    - 0
+    - 1
   - !Item
     name: engineIndex
     desc: |-

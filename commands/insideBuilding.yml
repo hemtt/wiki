@@ -12,8 +12,10 @@ groups:
 syntax:
 - call: !Unary man
   ret:
-    type: Number
-    desc: in range 0..1, where 0 is outside, 1 is inside
+    type: !NumberRange
+    - 0
+    - 1
+    desc: 0 is outside, 1 is inside
   right: !Item
     name: man
     desc: entity of class Man

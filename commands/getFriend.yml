@@ -7,8 +7,9 @@ syntax:
   - side1
   - side2
   ret:
-    type: Number
-    desc: decimal value between 0.0 to 1.0
+    type: !NumberRange
+    - 0
+    - 1
   left: !Item
     name: side1
     type: Side

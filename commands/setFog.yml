@@ -17,8 +17,10 @@ syntax:
     type: Number
   right: !Item
     name: fog
-    desc: fog density in range 0..1
-    type: Number
+    desc: fog density
+    type: !NumberRange
+    - 0
+    - 1
 - call: !Binary
   - time
   - - fogValue
@@ -33,16 +35,22 @@ syntax:
   right: !Array
   - !Item
     name: fogValue
-    desc: normal [[fog]] value that represents fog density at ''fogBase'' level, in range 0..1
-    type: Number
+    desc: normal [[fog]] value that represents fog density at ''fogBase'' level
+    type: !NumberRange
+    - 0
+    - 1
   - !Item
     name: fogDecay
-    desc: decay of fog density with altitude, in range -1..1; a negative value means a "ceiling" fog
-    type: Number
+    desc: decay of fog density with altitude; a negative value means a "ceiling" fog
+    type: !NumberRange
+    - -1
+    - 1
   - !Item
     name: fogBase
-    desc: base altitude ([[Position#PositionASL|ASL]]) of fog (in meters), in range -5000..5000
-    type: Number
+    desc: base altitude ([[Position#PositionASL|ASL]]) of fog (in meters)
+    type: !NumberRange
+    - -5000
+    - 5000
   since:
     arma3: '0.50'
 argument_loc: Unspecified

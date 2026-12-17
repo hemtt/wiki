@@ -24,8 +24,10 @@ syntax:
     type: Number
   right: !Item
     name: volume
-    desc: speech volume in range 0..1
-    type: Number
+    desc: speech volume
+    type: !NumberRange
+    - 0
+    - 1
 argument_loc: Unspecified
 effect_loc: Local
 since:

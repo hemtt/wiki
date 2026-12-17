@@ -43,8 +43,10 @@ syntax:
     type: String
   - !Item
     name: damage
-    desc: level of damage, in range 0..1
-    type: Number
+    desc: level of damage
+    type: !NumberRange
+    - 0
+    - 1
   - !Item
     name: useEffects
     desc: '[[false]] to skip destruction effects'

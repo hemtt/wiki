@@ -10,7 +10,9 @@ syntax:
   - vehicle
   - hitPartIndex
   ret:
-    type: Number
+    type: !NumberRange
+    - 0
+    - 1
     desc: before {{GVI|arma3|1.94|size= 0.75}}, [[Nothing]] was returned when an invalid ''selection'' was provided (now returns {{hl|0}})
   left: !Item
     name: vehicle

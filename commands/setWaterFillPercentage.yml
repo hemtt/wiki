@@ -14,8 +14,10 @@ syntax:
     type: Object
   right: !Item
     name: level
-    desc: water level in range 0..1 (empty to full)
-    type: Number
+    desc: water level (empty to full)
+    type: !NumberRange
+    - 0
+    - 1
 argument_loc: Local
 effect_loc: Local
 since:

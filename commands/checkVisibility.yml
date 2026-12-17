@@ -27,8 +27,10 @@ syntax:
   - - beg
     - end
   ret:
-    type: Number
-    desc: how much end position is visible to start position in range 0..1, where 1 is fully visible.
+    type: !NumberRange
+    - 0
+    - 1
+    desc: how much end position is visible to start position, where 1 is fully visible.
   left: !Array
   - !Item
     name: ignore

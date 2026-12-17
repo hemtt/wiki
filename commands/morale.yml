@@ -5,8 +5,9 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: Number
-    desc: in range -1..+1
+    type: !NumberRange
+    - -1
+    - 1
   right: !Item
     name: unit
     type: Object

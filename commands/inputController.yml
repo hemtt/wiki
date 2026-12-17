@@ -32,8 +32,10 @@ groups:
 syntax:
 - call: !Unary input
   ret:
-    type: Number
-    desc: value of the controller input 0...1. When input is -1, return is 1 if controller is available, 0 - if controller is unavailable
+    type: !NumberRange
+    - 0
+    - 1
+    desc: value of the controller input. When input is -1, return is 1 if controller is available, 0 - if controller is unavailable
   right: !Item
     name: input
     desc: controller input 0...31 (see description) or -1 for controller detection.

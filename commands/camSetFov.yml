@@ -19,8 +19,10 @@ syntax:
     type: Object
   right: !Item
     name: level
-    desc: zoom level, range 0.01 to 8.5 (see description above)
-    type: Number
+    desc: zoom level (see description above)
+    type: !NumberRange
+    - 0
+    - 9
 argument_loc: Local
 effect_loc: Local
 since:

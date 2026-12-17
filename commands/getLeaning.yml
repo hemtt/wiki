@@ -5,8 +5,10 @@ groups:
 syntax:
 - call: !Unary unit
   ret:
-    type: Number
-    desc: leaning factor from -1 to 1
+    type: !NumberRange
+    - -1
+    - 1
+    desc: leaning factor
   right: !Item
     name: unit
     type: Object

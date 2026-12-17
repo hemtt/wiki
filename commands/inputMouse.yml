@@ -24,8 +24,10 @@ syntax:
     desc: the state of the button
   right: !Item
     name: button
-    desc: 'button number 0..7: 0-LMB, 1-RMB, 2-MMB'
-    type: Number
+    desc: 'button number: 0-LMB, 1-RMB, 2-MMB'
+    type: !NumberRange
+    - 0
+    - 7
 - call: !Unary combocode
   ret:
     type: Boolean

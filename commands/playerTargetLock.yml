@@ -12,9 +12,11 @@ syntax:
       desc: the locked object
       since: null
     - name: lockValue
-      type: Number
+      type: !NumberRange
+      - 0
+      - 1
       default: null
-      desc: in range 0..1 where 1 is fully locked
+      desc: 1 is fully locked
       since: null
     - name: config
       type: Config

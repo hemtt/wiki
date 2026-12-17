@@ -15,8 +15,10 @@ syntax:
     type: Object
   right: !Item
     name: damage
-    desc: range 0..1, 0 = pristine/healthy condition, 1 = entirely destroyed/killed
-    type: Number
+    desc: 0 = pristine/healthy condition, 1 = entirely destroyed/killed
+    type: !NumberRange
+    - 0
+    - 1
 - call: !Binary
   - object
   - - damage
@@ -33,8 +35,10 @@ syntax:
   right: !Array
   - !Item
     name: damage
-    desc: range 0..1, 0 = pristine/healthy condition, 1 = entirely destroyed/killed
-    type: Number
+    desc: 0 = pristine/healthy condition, 1 = entirely destroyed/killed
+    type: !NumberRange
+    - 0
+    - 1
   - !Item
     name: useEffects
     desc: '[[false]] to skip destruction effects'

@@ -27,8 +27,10 @@ syntax:
     type: String
   - !Item
     name: reloadTime
-    desc: 'in range 0..1 where 0: reload complete, 1: reload started'
-    type: Number
+    desc: '0: reload complete, 1: reload started'
+    type: !NumberRange
+    - 0
+    - 1
 argument_loc: Local
 effect_loc: Local
 since:
