@@ -40,6 +40,9 @@ let pfh = wiki.functions().get_in("cba", "CBA_fnc_addPerFrameHandler");
 if let Some(key) = wiki.stringtables().get("STR_A3_radio_b") {
     println!("{:?} from {:?}", key.english(), wiki.stringtables().source(&key.id));
 }
+// Translations are only parsed for the keys you get: search with `ids()`,
+// `iter()` parses all of them
+let radio = wiki.stringtables().ids().filter(|id| id.starts_with("str_a3_radio_"));
 
 // Config references: the properties of the classes in CfgVehicles,
 // CfgWeapons, CfgAmmo and CfgMagazines, for completion and type checks
