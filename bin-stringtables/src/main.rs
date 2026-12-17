@@ -9,7 +9,7 @@ use std::{
     path::{Path, PathBuf},
 };
 
-use arma3_wiki_model::Stringtable;
+use arma3_wiki_model::{Stringtable, StringtableKey};
 use clap::Parser;
 
 mod pbo;
@@ -51,11 +51,11 @@ fn run(cli: &Cli) -> Result<(), String> {
     let mut total = 0;
     for path in &pbos {
         let relative = path.strip_prefix(&cli.arma3).unwrap_or(path);
-        let source = relative.to_string_lossy().replace('\\', "/");
-        let keys = match read_pbo(path) {
-            Ok(keys) => keys,
+        let pbo = relative.to_string_lossy().replace('\\', "/");
+        let (prefix, keys) = match read_pbo(path) {
+            Ok(read) => read,
             Err(e) => {
-                eprintln!("warning: {source}: {e}");
+                eprintln!("warning: {pbo}: {e}");
                 continue;
             }
         };
@@ -64,14 +64,14 @@ fn run(cli: &Cli) -> Result<(), String> {
         }
         let table = Stringtable {
             dlc: dlc(relative),
-            source: source.clone(),
+            source: prefix.unwrap_or_else(|| pbo.clone()),
             keys,
         };
         total += table.keys.len();
-        let file = file_name(&source);
+        let file = file_name(&pbo);
         let yaml = serde_yaml::to_string(&table).map_err(|e| e.to_string())?;
         fs_err::write(cli.out.join(&file), yaml).map_err(|e| e.to_string())?;
-        eprintln!("{source}: {} keys", table.keys.len());
+        eprintln!("{pbo}: {} keys", table.keys.len());
         written.insert(file);
     }
     // a PBO that no longer has a stringtable
@@ -114,8 +114,8 @@ fn find_pbos(dir: &Path, out: &mut Vec<PathBuf>) {
     }
 }
 
-/// The keys of every `stringtable.xml` in a PBO.
-fn read_pbo(path: &Path) -> Result<Vec<arma3_wiki_model::StringtableKey>, String> {
+/// The prefix of a PBO, and the keys of every `stringtable.xml` in it.
+fn read_pbo(path: &Path) -> Result<(Option<String>, Vec<StringtableKey>), String> {
     let file = std::io::BufReader::new(fs_err::File::open(path).map_err(|e| e.to_string())?);
     let mut pbo = pbo::Pbo::read(file).map_err(|e| format!("bad header: {e}"))?;
     let tables: Vec<pbo::Entry> = pbo
@@ -130,7 +130,7 @@ fn read_pbo(path: &Path) -> Result<Vec<arma3_wiki_model::StringtableKey>, String
         let content = String::from_utf8_lossy(&bytes);
         keys.extend(xml::parse(&content).map_err(|e| format!("{}: {e}", entry.name))?);
     }
-    Ok(keys)
+    Ok((pbo.prefix, keys))
 }
 
 /// The folder of a PBO outside the base game's `Addons/` and `Dta/`:
@@ -146,7 +146,7 @@ fn dlc(relative: &Path) -> Option<String> {
 }
 
 /// `Enoch/Addons/language_enoch.pbo` -> `enoch.addons.language_enoch.yml`
-fn file_name(source: &str) -> String {
-    let stem = source.strip_suffix(".pbo").unwrap_or(source);
+fn file_name(pbo: &str) -> String {
+    let stem = pbo.strip_suffix(".pbo").unwrap_or(pbo);
     format!("{}.yml", stem.to_ascii_lowercase().replace('/', "."))
 }

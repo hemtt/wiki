@@ -114,7 +114,7 @@ impl Stringtables {
         self.entry(id).is_some()
     }
 
-    /// The PBO a key is in: `Addons/language_f.pbo`.
+    /// The PBO a key is in, by its prefix: `a3/language_f`.
     #[must_use]
     pub fn source(&self, id: &str) -> Option<&str> {
         self.entry(id).map(|entry| entry.source.as_ref())

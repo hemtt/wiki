@@ -27,7 +27,7 @@ const PAGE = 100;
                 <button type="button" class="facet" [class.facet-active]="source() === null" (click)="set({ source: null })">All <span class="text-xs text-zinc-400">{{ idx.keys.length | number }}</span></button>
                 @for (s of idx.sources; track s.source; let i = $index) {
                 <button type="button" class="facet" [class.facet-active]="source() === i" (click)="set({ source: '' + i })" [title]="s.source">
-                    <span class="truncate font-mono text-xs">{{ short(s.source) }}</span><span class="text-xs text-zinc-400">{{ s.count | number }}</span>
+                    <span class="truncate font-mono text-xs">{{ short(s.source, s.dlc) }}</span><span class="text-xs text-zinc-400">{{ s.count | number }}</span>
                 </button>
                 }
             </div>
@@ -97,11 +97,10 @@ export class StringsComponent {
         return response.hits.map(({ i, match }) => ({ id: keys[i][0], text: keys[i][1], match }));
     });
 
-    /** `Addons/language_f.pbo` -> `language_f`, with the DLC folder */
-    short(source: string): string {
-        const parts = source.replace(/\.pbo$/i, '').split('/');
-        const file = parts[parts.length - 1];
-        return parts[0].toLowerCase() === 'addons' || parts[0].toLowerCase() === 'dta' ? file : `${parts[0]}: ${file}`;
+    /** `a3/language_f` -> `language_f`, with the DLC folder */
+    short(source: string, dlc?: string | null): string {
+        const name = source.replace(/\.pbo$/i, '').split('/').pop() ?? source;
+        return dlc ? `${dlc}: ${name}` : name;
     }
 
     set(changes: Record<string, string | null>) {
