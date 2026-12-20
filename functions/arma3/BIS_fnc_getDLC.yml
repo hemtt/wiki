@@ -1,0 +1,22 @@
+name: BIS_fnc_getDLC
+desc: Returns DLC of given item config.
+syntax:
+- call: !Unary
+  - config
+  ret:
+    type: String
+    desc: DLC classname or empty string if not found
+  right: !Array
+  - !Item
+    name: config
+    type: Config
+groups:
+- Configs
+since:
+  arma3: '2.22'
+examples:
+- <sqf>[configOf player] call BIS_fnc_getDLC;</sqf>
+see_also:
+- 'Category:Command Group: DLC'
+public: true
+source: https://community.bistudio.com/wiki/BIS_fnc_getDLC
