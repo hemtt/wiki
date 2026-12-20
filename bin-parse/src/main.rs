@@ -254,10 +254,10 @@ async fn main() {
 }
 
 /// The keys of every command and function page.
-async fn command_keys(cache: &Cache, wiki: Option<&Wiki>) -> Result<Vec<String>, String> {
+async fn command_keys(cache: &mut Cache, wiki: Option<&Wiki>) -> Result<Vec<String>, String> {
     let broken: Vec<&str> = include_str!("broken.txt").lines().map(str::trim).collect();
-    let mut titles = cache.category(wiki, COMMANDS_CATEGORY, false).await?;
-    titles.extend(cache.category(wiki, FUNCTIONS_CATEGORY, false).await?);
+    let mut titles = cache.category(wiki, COMMANDS_CATEGORY).await?;
+    titles.extend(cache.category(wiki, FUNCTIONS_CATEGORY).await?);
     Ok(titles
         .iter()
         .map(|t| title::to_key(t))
@@ -271,7 +271,7 @@ async fn prepare(pages: &[String], offline: bool) -> Result<(Cache, Vec<String>)
     let mut cache = Cache::open()?;
     let wiki = if offline { None } else { Some(Wiki::new()?) };
     let keys = if pages.is_empty() {
-        command_keys(&cache, wiki.as_ref()).await?
+        command_keys(&mut cache, wiki.as_ref()).await?
     } else {
         pages.iter().map(|p| title::normalize(p)).collect()
     };
@@ -305,12 +305,8 @@ async fn sync(pages: &[String], force: bool) -> Result<Vec<String>, String> {
     let mut cache = Cache::open()?;
     let wiki = Wiki::new()?;
     let titles: Vec<String> = if pages.is_empty() {
-        let mut titles = cache.category(Some(&wiki), COMMANDS_CATEGORY, true).await?;
-        titles.extend(
-            cache
-                .category(Some(&wiki), FUNCTIONS_CATEGORY, true)
-                .await?,
-        );
+        let mut titles = cache.category(Some(&wiki), COMMANDS_CATEGORY).await?;
+        titles.extend(cache.category(Some(&wiki), FUNCTIONS_CATEGORY).await?);
         titles.extend(events::titles());
         titles.extend(config::titles());
         titles

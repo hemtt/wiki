@@ -1,15 +1,11 @@
 use std::{
-    collections::BTreeMap,
+    collections::{BTreeMap, HashMap},
     path::{Path, PathBuf},
-    time::{Duration, SystemTime},
 };
 
 use serde::{Deserialize, Serialize};
 
 use crate::{Page, Result, Wiki, title};
-
-/// How long a cached category listing is trusted before it is fetched again.
-const CATEGORY_TTL: Duration = Duration::from_hours(6);
 
 /// A persistent copy of wiki pages.
 ///
@@ -20,6 +16,9 @@ const CATEGORY_TTL: Duration = Duration::from_hours(6);
 pub struct Cache {
     dir: PathBuf,
     index: BTreeMap<String, Meta>,
+    /// Title -> latest revision id, as seen in the categories listed from the
+    /// wiki by this process. `sync` doesn't have to check these again.
+    latest: HashMap<String, u64>,
     dirty: bool,
 }
 
@@ -48,7 +47,6 @@ pub struct SyncStats {
 
 #[derive(Serialize, Deserialize)]
 struct CategoryListing {
-    fetched: u64,
     titles: Vec<String>,
 }
 
@@ -84,6 +82,7 @@ impl Cache {
         Ok(Self {
             dir,
             index,
+            latest: HashMap::new(),
             dirty: false,
         })
     }
@@ -152,42 +151,31 @@ impl Cache {
         Ok(())
     }
 
-    /// The titles in a category, from the cache if fresh (or `offline`),
-    /// otherwise from the wiki.
+    /// The titles in a category, from the wiki, or from the cache if `wiki` is
+    /// `None`.
+    ///
+    /// Listing from the wiki also records the latest revision of every page, so
+    /// a following [`Self::sync`] of them only makes requests for the changed ones.
     ///
     /// # Errors
-    /// On network errors, or if `offline` and nothing is cached.
-    pub async fn category(
-        &self,
-        wiki: Option<&Wiki>,
-        category: &str,
-        refresh: bool,
-    ) -> Result<Vec<String>> {
+    /// On network errors, or if offline and nothing is cached.
+    pub async fn category(&mut self, wiki: Option<&Wiki>, category: &str) -> Result<Vec<String>> {
         let path = self
             .dir
             .join("categories")
             .join(format!("{}.json", file_name(&title::to_key(category))));
-        let now = SystemTime::now()
-            .duration_since(SystemTime::UNIX_EPOCH)
-            .unwrap_or_default()
-            .as_secs();
-        if let Ok(content) = fs_err::read_to_string(&path)
-            && let Ok(listing) = serde_json::from_str::<CategoryListing>(&content)
-            && (wiki.is_none() || (!refresh && now - listing.fetched < CATEGORY_TTL.as_secs()))
-        {
-            return Ok(listing.titles);
-        }
         let Some(wiki) = wiki else {
-            return Err(format!(
-                "{category} is not cached; run without --offline first"
-            ));
+            return fs_err::read_to_string(&path)
+                .ok()
+                .and_then(|content| serde_json::from_str::<CategoryListing>(&content).ok())
+                .map(|listing| listing.titles)
+                .ok_or_else(|| format!("{category} is not cached; run without --offline first"));
         };
-        let mut titles = wiki.category_members(category).await?;
+        let members = wiki.category_members(category).await?;
+        let mut titles: Vec<String> = members.keys().cloned().collect();
         titles.sort();
-        let listing = CategoryListing {
-            fetched: now,
-            titles,
-        };
+        self.latest.extend(members);
+        let listing = CategoryListing { titles };
         fs_err::write(
             &path,
             serde_json::to_string_pretty(&listing).map_err(|e| e.to_string())?,
@@ -196,8 +184,8 @@ impl Cache {
         Ok(listing.titles)
     }
 
-    /// Bring the given pages up to date: one revision check per 50 pages, then
-    /// download only those whose revision changed (or every page if `force`).
+    /// Bring the given pages up to date: one revision check per 50 pages
+    /// (none for those just listed by [`Self::category`]), then download only those whose revision changed (or every page if `force`).
     ///
     /// # Errors
     /// On network errors.
@@ -210,7 +198,13 @@ impl Cache {
         let stale: Vec<String> = if force {
             titles.clone()
         } else {
-            let latest = wiki.latest_revids(&titles).await?;
+            let unknown: Vec<String> = titles
+                .iter()
+                .filter(|t| !self.latest.contains_key(*t))
+                .cloned()
+                .collect();
+            let mut latest = wiki.latest_revids(&unknown).await?;
+            latest.extend(self.latest.iter().map(|(t, rev)| (t.clone(), *rev)));
             titles
                 .iter()
                 .filter(|t| {

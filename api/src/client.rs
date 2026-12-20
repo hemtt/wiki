@@ -1,6 +1,6 @@
 use std::{collections::HashMap, sync::Arc, time::Duration};
 
-use reqwest::{Client, RequestBuilder, StatusCode};
+use reqwest::{Client, RequestBuilder, StatusCode, header::RETRY_AFTER};
 use serde_json::Value as Json;
 use tokio::sync::Semaphore;
 
@@ -15,7 +15,10 @@ const BROWSER_AGENT: &str =
 /// The API accepts at most 50 titles per query for normal accounts.
 const BATCH: usize = 50;
 const MAX_CONCURRENT: usize = 4;
-const RETRIES: u32 = 3;
+/// Cloudflare challenges some requests even with a valid WAF token, more so after
+/// many requests. They pass again after a while, so this has to outlast a few.
+const RETRIES: u32 = 6;
+const MAX_BACKOFF: Duration = Duration::from_secs(60);
 
 /// The latest revision of a page.
 #[derive(Debug, Clone)]
@@ -98,20 +101,30 @@ impl Wiki {
     async fn send(&self, build: impl Fn() -> RequestBuilder) -> Result<String> {
         let _permit = self.limit.acquire().await.map_err(|e| e.to_string())?;
         let mut last_error = String::new();
+        let mut retry_after = None;
         for attempt in 0..=RETRIES {
             if attempt > 0 {
-                tokio::time::sleep(Duration::from_secs(2u64.pow(attempt))).await;
+                let backoff = Duration::from_secs(2u64.pow(attempt));
+                let wait = retry_after.take().unwrap_or(backoff).min(MAX_BACKOFF);
+                tokio::time::sleep(wait).await;
             }
             match build().send().await {
                 Ok(res) => {
                     let status = res.status();
+                    retry_after = res
+                        .headers()
+                        .get(RETRY_AFTER)
+                        .and_then(|v| v.to_str().ok()?.parse().ok())
+                        .map(Duration::from_secs);
                     let body = res.text().await.map_err(|e| e.to_string())?;
+                    // Served with a 403, 429 or 503 status, or even a 200
+                    if body.contains("<title>Just a moment...</title>") {
+                        last_error = format!(
+                            "blocked by a Cloudflare challenge (HTTP {status}): is BI_WAF_SKIP correct?"
+                        );
+                        continue;
+                    }
                     if status.is_success() {
-                        if body.contains("<title>Just a moment...</title>") {
-                            return Err(
-                                "blocked by the WAF challenge: is BI_WAF_SKIP correct?".to_string()
-                            );
-                        }
                         return Ok(body);
                     }
                     last_error = format!("HTTP {status}");
@@ -138,40 +151,43 @@ impl Wiki {
         Ok(json)
     }
 
-    /// All page titles (namespace 0) in a category.
+    /// Every page (namespace 0) in a category, with its latest revision id.
+    ///
+    /// This lists 500 pages per request, where [`Self::latest_revids`] can only
+    /// check 50.
     ///
     /// # Errors
     /// On network or API errors.
-    pub async fn category_members(&self, category: &str) -> Result<Vec<String>> {
-        let mut titles = Vec::new();
+    pub async fn category_members(&self, category: &str) -> Result<HashMap<String, u64>> {
+        let mut members = HashMap::new();
         let mut cont: Option<String> = None;
         loop {
             let mut params = vec![
                 ("action", "query"),
-                ("list", "categorymembers"),
-                ("cmtitle", category),
-                ("cmnamespace", "0"),
-                ("cmlimit", "500"),
-                ("cmprop", "title"),
+                ("generator", "categorymembers"),
+                ("gcmtitle", category),
+                ("gcmnamespace", "0"),
+                ("gcmlimit", "500"),
+                ("prop", "info"),
             ];
             if let Some(c) = cont.as_deref() {
-                params.push(("cmcontinue", c));
+                params.push(("gcmcontinue", c));
             }
             let json = self.api_get(&params).await?;
-            for member in json["query"]["categorymembers"]
+            for page in json["query"]["pages"]
                 .as_array()
-                .ok_or("missing categorymembers")?
+                .ok_or("missing category pages")?
             {
-                if let Some(t) = member["title"].as_str() {
-                    titles.push(t.to_string());
+                if let (Some(t), Some(rev)) = (page["title"].as_str(), page["lastrevid"].as_u64()) {
+                    members.insert(t.to_string(), rev);
                 }
             }
-            match json["continue"]["cmcontinue"].as_str() {
+            match json["continue"]["gcmcontinue"].as_str() {
                 Some(c) => cont = Some(c.to_string()),
                 None => break,
             }
         }
-        Ok(titles)
+        Ok(members)
     }
 
     /// The latest revision id of each page, keyed by the title as given.

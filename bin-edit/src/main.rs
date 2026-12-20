@@ -223,9 +223,7 @@ async fn bulk_replace(
     let mut cache = Cache::open()?;
     let wiki = if offline { None } else { Some(Wiki::new()?) };
     let titles: Vec<String> = if pages.is_empty() {
-        cache
-            .category(wiki.as_ref(), COMMANDS_CATEGORY, false)
-            .await?
+        cache.category(wiki.as_ref(), COMMANDS_CATEGORY).await?
     } else {
         pages
             .iter()
