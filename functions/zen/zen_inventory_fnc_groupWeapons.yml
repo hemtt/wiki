@@ -1,0 +1,29 @@
+name: zen_inventory_fnc_groupWeapons
+desc: |-
+  Normalizes and groups the given weapons into a weapon cargo array.
+  Identical weapon configurations (same attachments and magazines) are grouped together.
+syntax:
+- call: !Unary
+  - weapons
+  - counts
+  ret:
+    type: !ArrayUnsized
+      value: Anything
+    desc: Weapon Cargo
+  right: !Array
+  - !Item
+    name: weapons
+    desc: Weapons - Class names or weapon items arrays.
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: counts
+    desc: Counts - Missing counts default to 1.
+    type: !ArrayUnsized
+      value: Anything
+    optional: true
+    default: '[]'
+examples:
+- '[weaponsItemsCargo _object] call zen_inventory_fnc_groupWeapons'
+public: false
+source: https://github.com/zen-mod/ZEN/blob/10318b73fcd93dbc4bf9cbbe1cb3c628c986af3c/addons/inventory/functions/fnc_groupWeapons.sqf
