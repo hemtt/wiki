@@ -33,7 +33,7 @@ since:
 examples:
 - |-
   <sqf>
-  _emitter = "#particlesource" createVehicleLocal (getPos player);
+  _emitter = "#particlesource" createVehicleLocal (player modelToWorld [0,0,0]);
   _emitter setParticleClass "MediumSmoke";
   _emitter setParticleFire [0.3,1.0,0.1];
   </sqf>
