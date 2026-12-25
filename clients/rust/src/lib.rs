@@ -203,67 +203,29 @@ impl Wiki {
             };
             Self::update_git(&repo).is_ok()
         };
-        let mut commands = HashMap::new();
-        for entry in
-            fs_err::read_dir(appdata.join("commands")).expect("Failed to read commands directory")
-        {
-            let path = entry.expect("Failed to read command entry").path();
-            if path.is_file() {
-                let command: Command = serde_yaml::from_reader(
-                    fs_err::File::open(&path).expect("Failed to open command file"),
-                )
-                .unwrap_or_else(|_| {
-                    panic!("Failed to parse command: {path}", path = path.display())
-                });
-                commands.insert(command.name().to_lowercase(), command);
-            }
-        }
+        let commands = parse_files(&files_in(&appdata.join("commands")))
+            .into_iter()
+            .map(|command: Command| (command.name().to_lowercase(), command))
+            .collect();
         let mut event_handlers = HashMap::new();
         for ns in EventHandlerNamespace::iter() {
-            let mut handlers = Vec::new();
-            for entry in fs_err::read_dir(appdata.join("events").join(ns.to_string()))
-                .expect("Failed to read event handlers directory")
-            {
-                let path = entry.expect("Failed to read event handler entry").path();
-                if path.is_file() {
-                    let handler: ParsedEventHandler = serde_yaml::from_reader(
-                        fs_err::File::open(&path).expect("Failed to open event handler file"),
-                    )
-                    .unwrap_or_else(|_| {
-                        panic!(
-                            "Failed to parse event handler: {path}",
-                            path = path.display()
-                        )
-                    });
-                    handlers.push(handler);
-                }
-            }
-            event_handlers.insert(*ns, handlers);
+            let files = files_in(&appdata.join("events").join(ns.to_string()));
+            event_handlers.insert(*ns, parse_files(&files));
         }
         let mut functions = Functions::default();
         if let Ok(packages) = fs_err::read_dir(appdata.join("functions")) {
             for package in packages.flatten() {
-                let package_path = package.path();
-                if !package_path.is_dir() {
+                if !package.path().is_dir() {
                     continue;
                 }
-                let package = package.file_name().to_string_lossy().to_string();
-                for entry in
-                    fs_err::read_dir(&package_path).expect("Failed to read functions directory")
-                {
-                    let path = entry.expect("Failed to read function entry").path();
-                    if path
-                        .extension()
+                let mut files = files_in(&package.path());
+                files.retain(|path| {
+                    path.extension()
                         .is_some_and(|e| e.eq_ignore_ascii_case("yml"))
-                    {
-                        let function: Function = serde_yaml::from_reader(
-                            fs_err::File::open(&path).expect("Failed to open function file"),
-                        )
-                        .unwrap_or_else(|_| {
-                            panic!("Failed to parse function: {path}", path = path.display())
-                        });
-                        functions.insert(&package, function);
-                    }
+                });
+                let package = package.file_name().to_string_lossy().to_string();
+                for function in parse_files(&files) {
+                    functions.insert(&package, function);
                 }
             }
         }
@@ -453,6 +415,52 @@ impl Wiki {
     }
 }
 
+/// How many files are parsed at once. Opening files on more threads than this
+/// is slower on macOS.
+#[cfg(feature = "remote")]
+const THREADS: usize = 4;
+
+/// The files directly in a folder.
+#[cfg(feature = "remote")]
+fn files_in(folder: &std::path::Path) -> Vec<PathBuf> {
+    fs_err::read_dir(folder)
+        .expect("Failed to read directory")
+        .map(|entry| entry.expect("Failed to read directory entry").path())
+        .filter(|path| path.is_file())
+        .collect()
+}
+
+/// Parse files on a few threads, in the order they are given.
+///
+/// These are not from a thread pool: the caller can be waited on by the only
+/// thread of a pool it shares.
+///
+/// # Panics
+/// Panics if a file could not be read or parsed.
+#[cfg(feature = "remote")]
+#[allow(clippy::needless_collect)] // every thread has to start before the first is joined
+fn parse_files<T: serde::de::DeserializeOwned + Send>(files: &[PathBuf]) -> Vec<T> {
+    let parse = |path: &PathBuf| {
+        let content = fs_err::read_to_string(path).expect("Failed to read file");
+        serde_yaml::from_str(&content)
+            .unwrap_or_else(|e| panic!("Failed to parse {}: {e}", path.display()))
+    };
+    std::thread::scope(|scope| {
+        let threads: Vec<_> = files
+            .chunks(files.len().div_ceil(THREADS).max(1))
+            .map(|files| scope.spawn(move || files.iter().map(parse).collect::<Vec<T>>()))
+            .collect();
+        threads
+            .into_iter()
+            .flat_map(|thread| {
+                thread
+                    .join()
+                    .unwrap_or_else(|panic| std::panic::resume_unwind(panic))
+            })
+            .collect()
+    })
+}
+
 #[cfg(feature = "remote")]
 fn get_appdata() -> PathBuf {
     let dirs = directories::ProjectDirs::from("org", "hemtt", "wiki")
@@ -460,4 +468,29 @@ fn get_appdata() -> PathBuf {
     let appdata = dirs.data_local_dir();
     fs_err::create_dir_all(appdata).expect("Failed to create appdata directory");
     appdata.to_path_buf()
+}
+
+#[cfg(all(test, feature = "remote"))]
+mod tests {
+    use super::{files_in, parse_files};
+
+    #[test]
+    fn parses_every_file_in_order() {
+        let folder = std::env::temp_dir().join(format!("arma3_wiki_{}", std::process::id()));
+        fs_err::create_dir_all(folder.join("folder")).expect("create");
+        for count in 0..10 {
+            let mut files = files_in(&folder);
+            files.sort();
+            let numbers: Vec<usize> = parse_files(&files);
+            assert_eq!(numbers, (0..count).collect::<Vec<_>>());
+            fs_err::write(folder.join(format!("{count}.yml")), count.to_string()).expect("write");
+        }
+        fs_err::write(folder.join("5.yml"), "not a number").expect("write");
+        let files = files_in(&folder);
+        assert!(
+            std::panic::catch_unwind(|| parse_files::<usize>(&files)).is_err(),
+            "a broken file is not ignored, the checkout is replaced then"
+        );
+        fs_err::remove_dir_all(&folder).expect("remove");
+    }
 }
