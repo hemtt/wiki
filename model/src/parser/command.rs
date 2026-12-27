@@ -22,7 +22,7 @@ impl CommandParser for Command {
         while let Some(start) = source.find("<!--") {
             let end = source[start..]
                 .find("-->")
-                .map_or_else(|| source.len(), |i| i + start + 3);
+                .map_or(source.len(), |i| i + start + 3);
             source.replace_range(start..end, "");
         }
 

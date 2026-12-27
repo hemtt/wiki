@@ -176,18 +176,23 @@ impl Wiki {
     /// # Panics
     /// Panics if the structure of the repository is invalid.
     fn attempt_load_git(force_pull: bool) -> Result<Self, String> {
-        let appdata = get_appdata();
-        let mut validated = appdata.join("commands").is_dir()
-            && appdata.join("functions").is_dir()
-            && appdata.join("version.txt").exists()
-            && appdata.join("version.txt").is_file();
-        for ns in EventHandlerNamespace::iter() {
-            let ns_path = appdata.join("events").join(ns.to_string());
-            if !ns_path.exists() || !ns_path.is_dir() {
-                validated = false;
-                break;
+        use std::path::Path;
+        fn validate_repo_structure(appdata: &Path) -> bool {
+            let mut validated = appdata.join("commands").is_dir()
+                && appdata.join("functions").is_dir()
+                && appdata.join("version.txt").exists()
+                && appdata.join("version.txt").is_file();
+            for ns in EventHandlerNamespace::iter() {
+                let ns_path = appdata.join("events").join(ns.to_string());
+                if !ns_path.exists() || !ns_path.is_dir() {
+                    validated = false;
+                    break;
+                }
             }
+            validated
         }
+        let appdata = get_appdata();
+        let validated = validate_repo_structure(&appdata);
         let updated = if validated && !force_pull && Self::recently_updated(&appdata) {
             false
         } else {
@@ -203,6 +208,10 @@ impl Wiki {
             };
             Self::update_git(&repo).is_ok()
         };
+        let validated = validate_repo_structure(&appdata);
+        if !validated {
+            return Err(format!("Invalid repository structure [Updated: {updated}]"));
+        }
         let commands = parse_files(&files_in(&appdata.join("commands")))
             .into_iter()
             .map(|command: Command| (command.name().to_lowercase(), command))

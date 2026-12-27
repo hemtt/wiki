@@ -135,6 +135,7 @@ fn heading(line: &str) -> Option<(usize, &str)> {
 /// What a heading names: `ffCount=1`, `animationList[]`, `armor (integer)`,
 /// `Light Class`.
 struct Name {
+    #[allow(clippy::struct_field_names)]
     name: String,
     default: Option<String>,
     array: bool,
