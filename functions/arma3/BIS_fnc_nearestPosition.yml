@@ -18,11 +18,14 @@ syntax:
     - type: String
       desc: null
       since: null
-    desc: (marker) or [[Position]] - the closest from ''items''
+    - type: Position
+      desc: null
+      since: null
+    desc: the closest from ''items''
   right: !Array
   - !Item
     name: items
-    desc: (marker) and/or [[Position]] - note that for a group, leader's position is used
+    desc: Different types can be mixed. Note that for a group, leader's position is used
     type: !ArrayUnsized
       value: !OneOf
       - type: Object
@@ -37,9 +40,11 @@ syntax:
       - type: String
         desc: null
         since: null
+      - type: Position
+        desc: null
+        since: null
   - !Item
     name: origin
-    desc: (marker) or [[Position]]
     type: !OneOf
     - type: Object
       desc: null
@@ -51,6 +56,9 @@ syntax:
       desc: null
       since: null
     - type: String
+      desc: null
+      since: null
+    - type: Position
       desc: null
       since: null
 groups:
