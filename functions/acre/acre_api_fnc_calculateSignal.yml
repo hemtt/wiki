@@ -1,0 +1,58 @@
+name: acre_api_fnc_calculateSignal
+desc: |-
+  Calculates the signal strength between two antennas at any position, without the need for radios.
+  The calculation runs in the extension, the result is passed to the callback once it is done.
+  All calculations, including those for ongoing transmissions, share one queue. Avoid sending many requests at once.
+  A custom signal function (acre_api_fnc_setCustomSignalFunc) is not applied.
+  Must be called on a machine with an interface, after the map has been loaded by ACRE2.
+syntax:
+- call: !Unary
+  - frequency
+  - power
+  - transmitter
+  - receiver
+  - callback
+  - callbackArgs
+  - model
+  ret:
+    type: Boolean
+    desc: Calculation requested
+  right: !Array
+  - !Item
+    name: frequency
+    desc: Frequency in MHz
+    type: Number
+  - !Item
+    name: power
+    desc: Transmitter power in mW
+    type: Number
+  - !Item
+    name: transmitter
+    desc: Transmitting antenna in format [antenna classname, position ASL, direction vector]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: receiver
+    desc: Receiving antenna in format [antenna classname, position ASL, direction vector]
+    type: !ArrayUnsized
+      value: Anything
+  - !Item
+    name: callback
+    desc: Callback, executed unscheduled with [signal strength in dBm (-1000 if there is no usable path), callback arguments]
+    type: Code
+  - !Item
+    name: callbackArgs
+    desc: Callback arguments
+    type: Anything
+    optional: true
+    default: '[]'
+  - !Item
+    name: model
+    desc: 'Signal model (-1: Current setting, 0: Arcade, 1: LOS Simple, 2: LOS Multipath, 3: Longley-Rice)'
+    type: Number
+    optional: true
+    default: '-1'
+examples:
+- '[60, 5000, ["ACRE_123CM_VHF_TNC", eyePos player, vectorDir player], ["ACRE_123CM_VHF_TNC", getPosASL hq, vectorDir hq], {params ["_signal", "_args"]; _args params ["_name"]; systemChat format ["%1: %2 dBm", _name, _signal]}, ["HQ"]] call acre_api_fnc_calculateSignal'
+public: true
+source: https://github.com/idi-systems/acre2/blob/7111b8225daad2e16ea9574201b5886c8ac84084/addons/api/fnc_calculateSignal.sqf
