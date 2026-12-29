@@ -3,12 +3,13 @@ import { Router } from '@angular/router';
 import { DataService } from '../services/data.service';
 import { Entry, KIND_LABEL, entryLink } from '../models';
 import { KindBadgeComponent } from './kind-badge.component';
+import { DevBadgeComponent } from './dev-badge.component';
 
 /** The search in the header: everything, by name and summary. `/` or Ctrl+K focuses it. */
 @Component({
     selector: 'app-search-box',
     standalone: true,
-    imports: [KindBadgeComponent],
+    imports: [DevBadgeComponent, KindBadgeComponent],
     template: `
     <div class="relative w-full">
         <input #input type="search" [value]="query()" (input)="onInput($any($event.target).value)"
@@ -25,7 +26,7 @@ import { KindBadgeComponent } from './kind-badge.component';
                 [class.bg-zinc-100]="active() === i" [class.dark:bg-zinc-800]="active() === i">
                 <app-kind-badge [entry]="entry" class="mt-0.5 shrink-0" />
                 <span class="min-w-0">
-                    <span class="block truncate font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">{{ entry.n }}</span>
+                    <span class="flex items-center gap-2"><span class="truncate font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">{{ entry.n }}</span><app-dev-badge [version]="entry.v" /></span>
                     <span class="block truncate text-xs text-zinc-500">{{ entry.s }}</span>
                 </span>
             </button>

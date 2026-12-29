@@ -5,6 +5,7 @@ import { map } from 'rxjs';
 import { DataService } from '../services/data.service';
 import { Entry, GAME_NAME, Kind, entryLink, sinceLabel } from '../models';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
+import { DevBadgeComponent } from '../shared/dev-badge.component';
 
 const PAGE = 100;
 
@@ -12,7 +13,7 @@ const PAGE = 100;
 @Component({
     selector: 'app-browse',
     standalone: true,
-    imports: [RouterLink, KindBadgeComponent],
+    imports: [DevBadgeComponent, RouterLink, KindBadgeComponent],
     template: `
     <div class="mb-6">
         <h1 class="text-3xl font-bold tracking-tight">{{ title() }}</h1>
@@ -80,7 +81,7 @@ const PAGE = 100;
                             @if (kind() !== 'c') { <app-kind-badge [entry]="entry" /> }
                             @if (entry.x?.includes('i')) { <span class="chip chip-muted">internal</span> }
                             @if (entry.x?.includes('s')) { <span class="chip chip-muted">scheduled</span> }
-                            @if (entry.v) { <span class="chip chip-since" [title]="sinceTitle(entry.v)">{{ since(entry.v) }}</span> }
+                            @if (entry.v) { <span class="chip chip-since" [class.dev-border]="data.isDev(entry.v)" [title]="sinceTitle(entry.v)">{{ since(entry.v) }}</span> <app-dev-badge [version]="entry.v" /> }
                         </div>
                         @if (entry.s) { <p class="mt-1 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{{ entry.s }}</p> }
                     </a>

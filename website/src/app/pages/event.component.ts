@@ -11,12 +11,13 @@ import { ParamListComponent } from '../shared/param-list.component';
 import { FactComponent } from '../shared/fact.component';
 import { DataLinksComponent } from '../shared/data-links.component';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
+import { DevBadgeComponent } from '../shared/dev-badge.component';
 import { NotFoundComponent } from './not-found.component';
 
 @Component({
     selector: 'app-event',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, ExamplesComponent, EntryMetaComponent, ParamListComponent, FactComponent, DataLinksComponent, KindBadgeComponent, NotFoundComponent],
+    imports: [DevBadgeComponent, RouterLink, WikiTextComponent, ExamplesComponent, EntryMetaComponent, ParamListComponent, FactComponent, DataLinksComponent, KindBadgeComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="event handler" />
@@ -30,6 +31,7 @@ import { NotFoundComponent } from './not-found.component';
                 <div class="flex flex-wrap items-center gap-3">
                     <h1 class="font-mono text-3xl font-bold tracking-tight break-all">{{ h.id }}</h1>
                     <app-kind-badge [entry]="entry()!" />
+                    <app-dev-badge [version]="entry()!.v" />
                 </div>
                 <app-entry-meta [since]="h.since" [argument]="h.argument_loc" [effect]="h.effect_loc" />
             </header>
@@ -51,7 +53,7 @@ import { NotFoundComponent } from './not-found.component';
             <section>
                 <h2 class="section-title">Other {{ namespace()?.name }} event handlers</h2>
                 <div class="flex flex-wrap gap-2">
-                    @for (e of others(); track e.f) { <a [routerLink]="link(e)" class="pill" [title]="e.s">{{ e.n }}</a> }
+                    @for (e of others(); track e.f) { <a [routerLink]="link(e)" class="pill" [title]="e.s">{{ e.n }} <app-dev-badge [version]="e.v" /></a> }
                 </div>
             </section>
         </article>

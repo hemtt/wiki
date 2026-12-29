@@ -12,12 +12,13 @@ import { EntryLinksComponent } from '../shared/entry-links.component';
 import { FactComponent } from '../shared/fact.component';
 import { DataLinksComponent } from '../shared/data-links.component';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
+import { DevBadgeComponent } from '../shared/dev-badge.component';
 import { NotFoundComponent } from './not-found.component';
 
 @Component({
     selector: 'app-function',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, DataLinksComponent, KindBadgeComponent, NotFoundComponent],
+    imports: [DevBadgeComponent, RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, DataLinksComponent, KindBadgeComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="function" />
@@ -32,6 +33,7 @@ import { NotFoundComponent } from './not-found.component';
                 <div class="flex flex-wrap items-center gap-3">
                     <h1 class="font-mono text-3xl font-bold tracking-tight break-all">{{ f.name }}</h1>
                     <app-kind-badge [entry]="entry()!" />
+                    <app-dev-badge [version]="entry()!.v" />
                     @if (!f.public) { <span class="chip chip-muted" title="Not part of the mod's public API">internal</span> }
                     @if (f.scheduled) { <span class="chip chip-muted" title="Must be run with spawn">scheduled</span> }
                 </div>

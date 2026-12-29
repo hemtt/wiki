@@ -1,6 +1,7 @@
 import { Component, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { CodeBlockComponent } from 'src/app/shared/code-block.component';
+import { DevBadgeComponent } from 'src/app/shared/dev-badge.component';
 import { WNode } from './wiki-tree';
 import { DataService } from 'src/app/services/data.service';
 import { GAME_NAME, entryLink } from 'src/app/models';
@@ -9,7 +10,7 @@ import { GAME_NAME, entryLink } from 'src/app/models';
 @Component({
     selector: 'app-wiki-nodes',
     standalone: true,
-    imports: [RouterLink, CodeBlockComponent],
+    imports: [RouterLink, CodeBlockComponent, DevBadgeComponent],
     template: `@for (n of nodes(); track $index) {
         @switch (n.t) {
             @case ('text') {<span class="whitespace-pre-line">{{ $any(n).v }}</span>}
@@ -34,7 +35,7 @@ import { GAME_NAME, entryLink } from 'src/app/models';
             @case ('indent') {<div class="ml-5"><app-wiki-nodes [nodes]="$any(n).c" /></div>}
             @case ('heading') {<div class="mt-3 font-semibold"><app-wiki-nodes [nodes]="$any(n).c" /></div>}
             @case ('callout') {<div class="callout my-3" [class.callout-warn]="$any(n).kind === 'warn'" [class.callout-info]="$any(n).kind === 'info'" [class.callout-danger]="$any(n).kind === 'danger'"><app-wiki-nodes [nodes]="$any(n).c" /></div>}
-            @case ('game') {<a class="chip chip-since align-middle" [routerLink]="['/versions', $any(n).game.toLowerCase(), $any(n).version]" [title]="gameTitle($any(n).game, $any(n).version)">@if ($any(n).game) {<img [src]="'assets/games/' + $any(n).game.toLowerCase() + '.webp'" alt="" class="h-3.5 w-3.5 object-contain" />}{{ $any(n).version }}</a>}
+            @case ('game') {<a class="chip chip-since align-middle" [routerLink]="['/versions', $any(n).game.toLowerCase(), $any(n).version]" [title]="gameTitle($any(n).game, $any(n).version)">@if ($any(n).game) {<img [src]="'assets/games/' + $any(n).game.toLowerCase() + '.webp'" alt="" class="h-3.5 w-3.5 object-contain" />}{{ $any(n).version }}</a> <app-dev-badge [version]="$any(n).game.toLowerCase() + ' ' + $any(n).version" />}
             @case ('kbd') {@for (k of $any(n).keys; track $index) {@if ($index > 0) {+}<kbd class="kbd">{{ k }}</kbd>}}
             @case ('codeblock') {<app-code-block class="my-3 block" [code]="$any(n).v" />}
             @case ('locality') {<span class="chip chip-muted align-middle">{{ $any(n).v }}</span>}

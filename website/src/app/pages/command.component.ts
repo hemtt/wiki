@@ -10,13 +10,14 @@ import { ExamplesComponent } from '../shared/examples.component';
 import { EntryMetaComponent } from '../shared/entry-meta.component';
 import { EntryLinksComponent } from '../shared/entry-links.component';
 import { FactComponent } from '../shared/fact.component';
+import { DevBadgeComponent } from '../shared/dev-badge.component';
 import { DataLinksComponent } from '../shared/data-links.component';
 import { NotFoundComponent } from './not-found.component';
 
 @Component({
     selector: 'app-command',
     standalone: true,
-    imports: [RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, DataLinksComponent, NotFoundComponent],
+    imports: [DevBadgeComponent, RouterLink, WikiTextComponent, SyntaxComponent, ExamplesComponent, EntryMetaComponent, EntryLinksComponent, FactComponent, DataLinksComponent, NotFoundComponent],
     template: `
     @if (!entry()) {
     <app-not-found kind="command" />
@@ -30,6 +31,7 @@ import { NotFoundComponent } from './not-found.component';
                 <div class="flex flex-wrap items-center gap-3">
                     <h1 class="font-mono text-3xl font-bold tracking-tight break-all">{{ c.name }}</h1>
                     <span class="chip chip-command">Command</span>
+                    <app-dev-badge [version]="entry()!.v" />
                 </div>
                 @if (c.alias?.length) {
                 <p class="mt-2 text-sm text-zinc-500">Also written <app-entry-links [names]="c.alias" class="inline-block align-middle" /></p>
@@ -69,7 +71,7 @@ import { NotFoundComponent } from './not-found.component';
                 <div class="grid gap-2 sm:grid-cols-2 xl:grid-cols-3">
                     @for (e of ns.events; track e.f) {
                     <a [routerLink]="link(e)" class="card block p-3 hover:border-lime-500" [title]="e.s">
-                        <div class="font-mono text-sm font-semibold">{{ e.n }}</div>
+                        <div class="font-mono text-sm font-semibold">{{ e.n }} <app-dev-badge [version]="e.v" /></div>
                         <div class="mt-0.5 line-clamp-2 text-xs text-zinc-500">{{ e.s }}</div>
                     </a>
                     }

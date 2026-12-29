@@ -5,6 +5,7 @@ import { combineLatest, map, of, switchMap } from 'rxjs';
 import { DataService } from '../services/data.service';
 import { Entry, GAME_NAME, VersionItem, entryLink } from '../models';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
+import { DevBadgeComponent } from '../shared/dev-badge.component';
 import { NotFoundComponent } from './not-found.component';
 
 interface Group {
@@ -17,7 +18,7 @@ interface Group {
 @Component({
     selector: 'app-version',
     standalone: true,
-    imports: [RouterLink, KindBadgeComponent, NotFoundComponent],
+    imports: [DevBadgeComponent, RouterLink, KindBadgeComponent, NotFoundComponent],
     template: `
     @if (state(); as s) {
     @if (!s.file) {
@@ -27,12 +28,17 @@ interface Group {
     <div class="flex flex-wrap items-center justify-between gap-4">
         <h1 class="flex items-center gap-3 text-3xl font-bold tracking-tight">
             <img [src]="'assets/games/' + s.game + '.webp'" alt="" class="h-8 w-8 object-contain" />{{ s.gameName }} <span class="font-mono">{{ s.version }}</span>
+            <app-dev-badge [version]="s.game + ' ' + s.version" />
         </h1>
         <div class="flex gap-2">
             @if (s.older) { <a class="btn font-mono" [routerLink]="['/versions', s.game, s.older]">← {{ s.older }}</a> }
             @if (s.newer) { <a class="btn font-mono" [routerLink]="['/versions', s.game, s.newer]">{{ s.newer }} →</a> }
         </div>
     </div>
+
+    @if (data.isDev(s.game + ' ' + s.version)) {
+    <div class="callout callout-dev mt-4">This version is not released yet: what it adds is only on the development branch, and may still change. The released version is {{ data.index()!.game_version }}.</div>
+    }
 
     <div class="mt-6 flex flex-wrap gap-2">
         @for (f of filters; track f.id) {
@@ -50,6 +56,7 @@ interface Group {
                 <div class="flex flex-wrap items-center gap-2">
                     <a [routerLink]="link(g.entry)" class="font-mono font-semibold hover:text-lime-700 dark:hover:text-lime-300">{{ g.entry.n }}</a>
                     <app-kind-badge [entry]="g.entry" />
+                    <app-dev-badge [version]="g.entry.v" />
                 </div>
                 @if (g.isNew) {
                 <p class="mt-1 line-clamp-2 text-sm text-zinc-600 dark:text-zinc-400">{{ g.entry.s }}</p>
@@ -68,7 +75,7 @@ interface Group {
     }`,
 })
 export class VersionComponent {
-    private data = inject(DataService);
+    readonly data = inject(DataService);
     private route = inject(ActivatedRoute);
 
     readonly filters = [

@@ -46,6 +46,7 @@ export interface Namespace {
 
 export interface IndexData {
     generated: number;
+    /** the released version of Arma 3: later ones are on the development branch */
     game_version: string;
     counts: { commands: number; functions: number; events: number; strings?: number; config?: number };
     packages: Package[];
@@ -123,6 +124,13 @@ export function sinceLabel(v?: string): string {
     if (!v) return '';
     const [game, version] = v.split(' ');
     return `${GAME_SHORT[game] ?? game} ${version}`;
+}
+
+/** Whether version `a` is later than `b` (`2.24`, `2.22`). */
+export function isLater(a: string, b: string): boolean {
+    const [aMajor, aMinor = 0] = a.split('.').map(Number);
+    const [bMajor, bMinor = 0] = b.split('.').map(Number);
+    return aMajor !== bMajor ? aMajor > bMajor : aMinor > bMinor;
 }
 
 export const GAME_SHORT: Record<string, string> = {

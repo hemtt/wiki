@@ -1,7 +1,7 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, shareReplay } from 'rxjs';
-import { ConfigIndexEntry, Entry, IndexData, Kind, StatusData, StringKey, StringsIndex, TypeCounts, VersionGame } from '../models';
+import { ConfigIndexEntry, Entry, IndexData, Kind, StatusData, StringKey, StringsIndex, TypeCounts, VersionGame, isLater } from '../models';
 import { ConfigReference } from 'src/bindings/ConfigReference';
 import { catchError, map, of } from 'rxjs';
 
@@ -46,6 +46,13 @@ export class DataService {
     resolve(name: string): Entry | undefined {
         const clean = name.split('#')[0].split('|')[0].trim().toLowerCase();
         return this.byName().get(clean) ?? this.byName().get(clean.replace(/ /g, '_'));
+    }
+
+    /** Whether a version (`arma3 2.24`) is not released yet. */
+    isDev(v?: string | null): boolean {
+        const released = this.index()?.game_version;
+        const [game, version] = (v ?? '').split(' ');
+        return game === 'arma3' && !!version && !!released && isLater(version, released);
     }
 
     find(kind: Kind, id: string, scope?: string): Entry | undefined {

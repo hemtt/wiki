@@ -7,6 +7,7 @@ import { DataService } from '../services/data.service';
 import { Entry, TypeUsage, entryLink } from '../models';
 import { TYPES } from '../util/types';
 import { KindBadgeComponent } from '../shared/kind-badge.component';
+import { DevBadgeComponent } from '../shared/dev-badge.component';
 import { CodeBlockComponent } from '../shared/code-block.component';
 import { TypeComponent } from '../components/type/type.component';
 import { NotFoundComponent } from './not-found.component';
@@ -17,7 +18,7 @@ const PAGE = 100;
 @Component({
     selector: 'app-type-page',
     standalone: true,
-    imports: [RouterLink, DecimalPipe, KindBadgeComponent, CodeBlockComponent, TypeComponent, NotFoundComponent],
+    imports: [DevBadgeComponent, RouterLink, DecimalPipe, KindBadgeComponent, CodeBlockComponent, TypeComponent, NotFoundComponent],
     template: `
     @if (!info()) {
     <app-not-found kind="data type" />
@@ -50,6 +51,7 @@ const PAGE = 100;
                         <a [routerLink]="link(e)" class="flex flex-wrap items-center gap-2 px-4 py-2.5 hover:bg-zinc-50 dark:hover:bg-zinc-800/50">
                             <span class="font-mono text-sm font-semibold">{{ e.n }}</span>
                             <app-kind-badge [entry]="e" />
+                            <app-dev-badge [version]="e.v" />
                             <span class="min-w-0 flex-1 truncate text-sm text-zinc-500">{{ e.s }}</span>
                         </a>
                     </li>
