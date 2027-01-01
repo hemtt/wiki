@@ -8937,21 +8937,6 @@
         ]
       },
       {
-        "id": "Draw",
-        "desc": "* '''Use on:''' Map, Display (only on [[Procedural_Textures#UI_On_Texture|UIOnTexture]] Display {{GVI|arma3|2.12}})\n* '''Fired on:''' Fires when the map is drawn or the UI On Texture Display received a [[displayUpdate|draw request]] (can occur more than once per second).\n* '''Returns:''' Returns the map control.\n{{Feature|important|This event handler gets destroyed when the mission it was executed in ends.}}",
-        "params": [
-          {
-            "name": "controlOrDisplay",
-            "type": "Anything"
-          }
-        ],
-        "argument_loc": "Unspecified",
-        "effect_loc": "Unspecified",
-        "examples": [
-          "params [\"_controlOrDisplay\"];"
-        ]
-      },
-      {
         "id": "EditChanged",
         "desc": "* '''Use on:''' Control\n* '''Fired on:''' Any changes to the [[CT_EDIT]] text field content.\n* '''Returns:''' Returns the control and the changed text.",
         "params": [
@@ -9028,6 +9013,29 @@
         "effect_loc": "Unspecified",
         "examples": [
           "params [\"_control\", \"_charCode\"];"
+        ]
+      },
+      {
+        "id": "JSDialog",
+        "desc": "* '''Use on:''' Control ([[CT_WEBBROWSER]])\n* '''Fired on:''' Fires when JavaScript triggers an {{hl|alert()}} or {{hl|confirm()}} dialog.",
+        "params": [
+          {
+            "name": "control",
+            "type": "Anything"
+          },
+          {
+            "name": "isConfirmDialog",
+            "type": "Anything"
+          },
+          {
+            "name": "message",
+            "type": "Anything"
+          }
+        ],
+        "argument_loc": "Unspecified",
+        "effect_loc": "Unspecified",
+        "examples": [
+          "params [\"_control\", \"_isConfirmDialog\", \"_message\"];"
         ]
       },
       {
@@ -9565,6 +9573,21 @@
         "effect_loc": "Unspecified",
         "examples": [
           "params [\"_control\", \"_offset\"];"
+        ]
+      },
+      {
+        "id": "PageLoaded",
+        "desc": "* '''Use on:''' Control ([[CT_WEBBROWSER]])\n* '''Fired on:''' Fires when the current page has finished loading. This only contains the main page, the page may contain content (scripts, images) that will load asynchronously and may not be ready. This fires multiple times, when the current page (URL) was changed or when the browser is Resumed.",
+        "params": [
+          {
+            "name": "control",
+            "type": "Anything"
+          }
+        ],
+        "argument_loc": "Unspecified",
+        "effect_loc": "Unspecified",
+        "examples": [
+          "params [\"_control\"];"
         ]
       },
       {
@@ -10706,8 +10729,64 @@
       }
     ]
   },
-  "failed_event_handlers": {},
-  "outdated_event_handlers": {},
+  "failed_event_handlers": {
+    "UserInterface": [
+      {
+        "Failed": [
+          "Draw",
+          "documented 2 times in this namespace (on User_Interface_Event_Handlers, User_Interface_Event_Handlers)"
+        ]
+      },
+      {
+        "Failed": [
+          "Draw",
+          "documented 2 times in this namespace (on User_Interface_Event_Handlers, User_Interface_Event_Handlers)"
+        ]
+      }
+    ]
+  },
+  "outdated_event_handlers": {
+    "UserInterface": [
+      {
+        "id": "JSDialog",
+        "desc": "* '''Use on:''' Control ([[CT_WEBBROWSER]])\n* '''Fired on:''' Fires when JavaScript triggers an {{hl|alert()}} or {{hl|confirm()}} dialog.",
+        "params": [
+          {
+            "name": "control",
+            "type": "Anything"
+          },
+          {
+            "name": "isConfirmDialog",
+            "type": "Anything"
+          },
+          {
+            "name": "message",
+            "type": "Anything"
+          }
+        ],
+        "argument_loc": "Unspecified",
+        "effect_loc": "Unspecified",
+        "examples": [
+          "params [\"_control\", \"_isConfirmDialog\", \"_message\"];"
+        ]
+      },
+      {
+        "id": "PageLoaded",
+        "desc": "* '''Use on:''' Control ([[CT_WEBBROWSER]])\n* '''Fired on:''' Fires when the current page has finished loading. This only contains the main page, the page may contain content (scripts, images) that will load asynchronously and may not be ready. This fires multiple times, when the current page (URL) was changed or when the browser is Resumed.",
+        "params": [
+          {
+            "name": "control",
+            "type": "Anything"
+          }
+        ],
+        "argument_loc": "Unspecified",
+        "effect_loc": "Unspecified",
+        "examples": [
+          "params [\"_control\"];"
+        ]
+      }
+    ]
+  },
   "removed_event_handlers": [],
   "passed_functions": [
     "ace/ace_advanced_ballistics_fnc_calculateAmmoTemperatureVelocityShift",
@@ -20304,8 +20383,8 @@
   ],
   "removed_functions": [],
   "mod_commits": {
-    "ace": "4f817df929d4cf774ea818d674013d7da8cd9969",
-    "acre": "fe44290153311b1a869894eb00f7a12d11e8b72c",
+    "ace": "ee52147d74e1e9c4782490fff5f38a22452257e7",
+    "acre": "b08cbc129105f24aa98317736c76a7128f181310",
     "cba": "4ed59b9c6f6537d5c8b76a565f85e46e861c63d6",
     "tfar": "b83629807d2787a782a0ea0cda4874b62270148f",
     "zen": "2590664d541ec17d43004095e90d15d20945317e"
