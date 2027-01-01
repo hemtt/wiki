@@ -82,7 +82,13 @@ syntax:
   - control
   - - Action
   ret:
-    type: Nothing
+    type: !OneOf
+    - type: Nothing
+      desc: null
+      since: null
+    - type: String
+      desc: null
+      since: null
   left: !Item
     name: control
     type: Control
