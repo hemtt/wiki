@@ -2700,7 +2700,9 @@
   ],
   "partial_commands": [],
   "failed_commands": {},
-  "outdated_commands": [],
+  "outdated_commands": [
+    "ctrlWebBrowserAction"
+  ],
   "removed_commands": [],
   "unknown_types_commands": [],
   "passed_event_handlers": {
@@ -3419,29 +3421,6 @@
         ]
       },
       {
-        "id": "CuratorWaypointDeleted",
-        "desc": "Triggered when a waypoint is deleted in curator interface.",
-        "params": [
-          {
-            "name": "curator",
-            "type": "Object"
-          },
-          {
-            "name": "waypoint",
-            "type": {
-              "ArrayUnsized": {
-                "value": "Anything"
-              }
-            }
-          }
-        ],
-        "argument_loc": "Local",
-        "effect_loc": "Unspecified",
-        "examples": [
-          "this addEventHandler [\"CuratorWaypointDeleted\", {\n\tparams [\"_curator\", \"_waypoint\"];\n}];"
-        ]
-      },
-      {
         "id": "CuratorWaypointDoubleClicked",
         "desc": "Triggered when a waypoint is double-clicked on in curator interface.",
         "params": [
@@ -3508,29 +3487,6 @@
         "effect_loc": "Unspecified",
         "examples": [
           "this addEventHandler [\"CuratorWaypointPlaced\", {\n\tparams [\"_curator\", \"_group\", \"_waypointID\"];\n}];"
-        ]
-      },
-      {
-        "id": "CuratorWaypointSelectionChanged",
-        "desc": "Triggered when a waypoint is selected in curator interface.",
-        "params": [
-          {
-            "name": "curator",
-            "type": "Object"
-          },
-          {
-            "name": "waypoint",
-            "type": {
-              "ArrayUnsized": {
-                "value": "Anything"
-              }
-            }
-          }
-        ],
-        "argument_loc": "Local",
-        "effect_loc": "Unspecified",
-        "examples": [
-          "this addEventHandler [\"CuratorWaypointSelectionChanged\", {\n\tparams [\"_curator\", \"_waypoint\"];\n}];"
         ]
       },
       {
@@ -10730,6 +10686,20 @@
     ]
   },
   "failed_event_handlers": {
+    "Standard": [
+      {
+        "Failed": [
+          "CuratorWaypointDeleted",
+          "the example's params [curator, group, waypointID] don't match the bullets [curator, waypoint]"
+        ]
+      },
+      {
+        "Failed": [
+          "CuratorWaypointSelectionChanged",
+          "the example's params [curator, group, waypointID] don't match the bullets [curator, waypoint]"
+        ]
+      }
+    ],
     "UserInterface": [
       {
         "Failed": [
@@ -10745,48 +10715,7 @@
       }
     ]
   },
-  "outdated_event_handlers": {
-    "UserInterface": [
-      {
-        "id": "JSDialog",
-        "desc": "* '''Use on:''' Control ([[CT_WEBBROWSER]])\n* '''Fired on:''' Fires when JavaScript triggers an {{hl|alert()}} or {{hl|confirm()}} dialog.",
-        "params": [
-          {
-            "name": "control",
-            "type": "Anything"
-          },
-          {
-            "name": "isConfirmDialog",
-            "type": "Anything"
-          },
-          {
-            "name": "message",
-            "type": "Anything"
-          }
-        ],
-        "argument_loc": "Unspecified",
-        "effect_loc": "Unspecified",
-        "examples": [
-          "params [\"_control\", \"_isConfirmDialog\", \"_message\"];"
-        ]
-      },
-      {
-        "id": "PageLoaded",
-        "desc": "* '''Use on:''' Control ([[CT_WEBBROWSER]])\n* '''Fired on:''' Fires when the current page has finished loading. This only contains the main page, the page may contain content (scripts, images) that will load asynchronously and may not be ready. This fires multiple times, when the current page (URL) was changed or when the browser is Resumed.",
-        "params": [
-          {
-            "name": "control",
-            "type": "Anything"
-          }
-        ],
-        "argument_loc": "Unspecified",
-        "effect_loc": "Unspecified",
-        "examples": [
-          "params [\"_control\"];"
-        ]
-      }
-    ]
-  },
+  "outdated_event_handlers": {},
   "removed_event_handlers": [],
   "passed_functions": [
     "ace/ace_advanced_ballistics_fnc_calculateAmmoTemperatureVelocityShift",
@@ -20383,8 +20312,8 @@
   ],
   "removed_functions": [],
   "mod_commits": {
-    "ace": "ee52147d74e1e9c4782490fff5f38a22452257e7",
-    "acre": "b08cbc129105f24aa98317736c76a7128f181310",
+    "ace": "5535999985347d2c952764e00932949791008176",
+    "acre": "c888e9ea0c4d51057a45451a7f33f1d8de78a6a5",
     "cba": "4ed59b9c6f6537d5c8b76a565f85e46e861c63d6",
     "tfar": "b83629807d2787a782a0ea0cda4874b62270148f",
     "zen": "2590664d541ec17d43004095e90d15d20945317e"
